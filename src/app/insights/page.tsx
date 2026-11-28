@@ -3,6 +3,7 @@ import { InsightsClient } from '@/components/insights/InsightsClient';
 import { getInsightsExtended } from '@/lib/insightsExtended';
 import { getClubIndex } from '@/lib/data';
 import { getQuadrantData } from '@/lib/quadrants';
+import { getStorylines } from '@/lib/storylines';
 
 export const metadata: Metadata = {
   title: 'Premier League Insights',
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function InsightsPage() {
-  return <InsightsClient data={getInsightsExtended()} clubs={getClubIndex()} quadrants={getQuadrantData()} />;
+  return <InsightsClient data={getInsightsExtended()} clubs={getClubIndex()} quadrants={getQuadrantData()} storylines={getStorylines()} />;
 }

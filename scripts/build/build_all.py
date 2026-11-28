@@ -1711,3 +1711,5 @@ if __name__ == "__main__":
     main()
     import build_players_compare
     build_players_compare.main()
+    import build_storylines
+    build_storylines.main()

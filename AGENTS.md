@@ -174,3 +174,14 @@ alone leave stale stat rows.
   (route `src/app/admin/site-data.json/route.ts`, `dynamic = 'force-static'`):
   club counts, played/upcoming rows, xG coverage, stale-club and
   past-unplayed checks. Public, no secrets.
+
+## Insights storylines (2026-11)
+- `scripts/build/build_storylines.py` (auto-run at the end of `build_all.py`) writes
+  `data/built/storylines.json` (read by `src/lib/storylines.ts`) and
+  `data/built/storylines-fb.md` (Thai Facebook captions, copy-paste).
+- Start vs history: first N PL games this season vs first N of every PL season of that club (2014-15+).
+  Best/worst flags need >= 3 earlier seasons; "since" flags need >= 4.
+- Manager tracker: current spell vs up to 4 previous non-interim spells starting in DB coverage,
+  each over its first N PL games. Best/worst headlines are strict (ties never claimed) and need N >= 5.
+- Insights sections: `#storylines` (top), `#rank-table`, `#start-history`, `#manager-tracker`
+  (`src/components/insights/{RankTable,Storylines}.tsx`).

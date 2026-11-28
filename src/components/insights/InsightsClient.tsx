@@ -23,6 +23,9 @@ import { bkkKickoff, fmt } from '@/lib/format';
 import { seasonShort } from '@/lib/stats';
 import { PowerQuadrant } from './PowerQuadrant';
 import { MoreQuadrants } from './MoreQuadrants';
+import { RankTable } from './RankTable';
+import { ManagerTracker, StartVsHistory, StorylineHeadlines } from './Storylines';
+import type { StorylinesData } from '@/lib/storylines';
 import type { QuadrantClub } from '@/lib/quadrants';
 import { RacesAndLuck } from './RacesAndLuck';
 import { DramaAndTiming } from './DramaAndTiming';
@@ -55,8 +58,10 @@ export function InsightsClient({
   data,
   clubs,
   quadrants,
+  storylines,
 }: {
   quadrants: Record<string, QuadrantClub[]>;
+  storylines: StorylinesData | null;
   data: InsightsExtendedData;
   clubs: ClubIndexEntry[];
 }) {
@@ -138,9 +143,13 @@ export function InsightsClient({
           className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold"
         >
           {[
+            ['#storylines', tx('Storylines', 'ประเด็นข่าว')],
             ['#matchweek', tx('Matchweek Pulse', 'สรุปสัปดาห์ & โปรแกรม')],
             ['#power-map', tx('Power Quadrant', 'แผนที่รุก-รับ')],
             ['#more-quadrants', tx('Club Comparisons', 'เปรียบเทียบ 5 มิติ')],
+            ['#rank-table', tx('Rank Heatmap', 'ตารางอันดับรายสถิติ')],
+            ['#start-history', tx('Start vs History', 'สตาร์ตเทียบอดีต')],
+            ['#manager-tracker', tx('Manager Tracker', 'เทียบกุนซือ')],
             ['#races', tx('Races & xG Luck', 'เส้นทางแต้ม & xG')],
             ['#drama', tx('Timing & Drama', 'ช่วงเวลาประตู & ดราม่า')],
             ['#splits', tx('Home/Away & Forecast', 'เหย้า-เยือน & คาดการณ์')],
@@ -155,6 +164,8 @@ export function InsightsClient({
             </a>
           ))}
         </nav>
+
+        {storylines && <StorylineHeadlines data={storylines} clubs={clubMap} th={th} />}
 
         {/* ----------------------------- Hero: Briefing + Marquee Match */}
         <section className="grid gap-5 lg:grid-cols-12">
@@ -578,6 +589,9 @@ export function InsightsClient({
         {/* ----------------------------- 20-Club Power Quadrant */}
         <PowerQuadrant table={data.table} clubs={clubMap} th={th} />
         <MoreQuadrants data={quadrants} clubs={clubMap} th={th} />
+        <RankTable data={quadrants} clubs={clubMap} th={th} />
+        {storylines && <StartVsHistory data={storylines} clubs={clubMap} th={th} />}
+        {storylines && <ManagerTracker data={storylines} clubs={clubMap} th={th} />}
 
         {/* ----------------------------- Points Races + xG Luck */}
         <RacesAndLuck
