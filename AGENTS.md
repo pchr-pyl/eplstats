@@ -183,5 +183,6 @@ alone leave stale stat rows.
   Best/worst flags need >= 3 earlier seasons; "since" flags need >= 4.
 - Manager tracker: current spell vs up to 4 previous non-interim spells starting in DB coverage,
   each over its first N PL games. Best/worst headlines are strict (ties never claimed) and need N >= 5.
-- Insights sections: `#storylines` (top), `#rank-table`, `#start-history`, `#manager-tracker`
+- Headlines feed only the Facebook caption file (no on-page section).
+- Insights sections: `#rank-table`, `#start-history`, `#manager-tracker`
   (`src/components/insights/{RankTable,Storylines}.tsx`).

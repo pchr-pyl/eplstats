@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Check, Copy, History, Newspaper, UserRound } from 'lucide-react';
+import { History, UserRound } from 'lucide-react';
 import { ClubCrest } from '@/components/LeagueHome';
 import { fmt } from '@/lib/format';
 import { seasonShort } from '@/lib/stats';
@@ -9,7 +9,6 @@ import type { ClubIndexEntry } from '@/lib/types';
 import type { StartTag, StorylinesData } from '@/lib/storylines';
 
 type Props = { data: StorylinesData; clubs: Map<string, ClubIndexEntry>; th: boolean };
-const SITE = 'https://eplstats.pages.dev/insights/';
 
 function useNames(clubs: Map<string, ClubIndexEntry>, th: boolean) {
   return (slug: string) => { const c = clubs.get(slug); return th && c?.nameTh ? c.nameTh : c?.shortName ?? c?.name ?? slug; };
@@ -23,48 +22,6 @@ const TAG_STYLE: Record<Exclude<StartTag, null>, { cls: string; en: string; th: 
   worstEq: { cls: 'bg-danger/20 text-danger', en: '= Worst', th: 'เท่าแย่ที่สุด' },
   worstSince: { cls: 'bg-danger/15 text-danger', en: 'Worst since', th: 'แย่สุดตั้งแต่' },
 };
-
-/* ------------------------------------------------------------------ Headlines */
-export function StorylineHeadlines({ data, clubs, th }: Props) {
-  const tx = (en: string, t: string) => (th ? t : en);
-  const name = useNames(clubs, th);
-  const [copied, setCopied] = useState<number | null>(null);
-  if (!data.headlines.length) return null;
-  const copy = async (i: number, text: string) => {
-    try { await navigator.clipboard.writeText(`${text}\n${SITE}`); setCopied(i); setTimeout(() => setCopied(null), 1500); } catch { /* clipboard blocked */ }
-  };
-  return (
-    <section id="storylines" className="scroll-mt-24 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-4">
-        <div>
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-muted"><Newspaper size={13} />{tx('Auto storylines', 'ประเด็นข่าวอัตโนมัติ')} · MW{data.mw}</p>
-          <h2 className="mt-0.5 font-display text-lg font-bold text-primary sm:text-xl">{tx('Records & talking points this week', 'สถิติที่เป็นข่าวได้สัปดาห์นี้')}</h2>
-        </div>
-        <p className="text-xs text-muted">{tx(`Premier League data since ${data.coverageFrom}-${String(+data.coverageFrom + 1).slice(2)}`, `ข้อมูลพรีเมียร์ลีกตั้งแต่ ${data.coverageFrom}-${String(+data.coverageFrom + 1).slice(2)}`)}</p>
-      </div>
-      <ul className="mt-4 grid gap-3 md:grid-cols-2">
-        {data.headlines.map((h, i) => {
-          const text = th ? h.th : h.en;
-          const hot = h.score >= 80;
-          return (
-            <li key={i} className={`flex items-start gap-3 rounded-xl border p-3.5 ${hot ? 'border-brand/40 bg-brand-soft/40' : 'border-border bg-bg-secondary/50'}`}>
-              <ClubCrest slug={h.slug} size={28} />
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted">
-                  {h.type === 'start' ? tx('Season start', 'สตาร์ตฤดูกาล') : tx('Manager', 'กุนซือ')} · {name(h.slug)}
-                </p>
-                <p className="mt-0.5 text-sm font-semibold leading-snug text-primary">{text}</p>
-              </div>
-              <button type="button" onClick={() => copy(i, text)} title={tx('Copy text + link', 'คัดลอกข้อความ + ลิงก์')} className="shrink-0 rounded-md p-1.5 text-muted hover:bg-surface hover:text-brand">
-                {copied === i ? <Check size={15} className="text-success" /> : <Copy size={15} />}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
 
 /* --------------------------------------------------------- Start vs history */
 export function StartVsHistory({ data, clubs, th }: Props) {

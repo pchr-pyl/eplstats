@@ -24,7 +24,7 @@ import { seasonShort } from '@/lib/stats';
 import { PowerQuadrant } from './PowerQuadrant';
 import { MoreQuadrants } from './MoreQuadrants';
 import { RankTable } from './RankTable';
-import { ManagerTracker, StartVsHistory, StorylineHeadlines } from './Storylines';
+import { ManagerTracker, StartVsHistory } from './Storylines';
 import type { StorylinesData } from '@/lib/storylines';
 import type { QuadrantClub } from '@/lib/quadrants';
 import { RacesAndLuck } from './RacesAndLuck';
@@ -143,7 +143,6 @@ export function InsightsClient({
           className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold"
         >
           {[
-            ['#storylines', tx('Storylines', 'ประเด็นข่าว')],
             ['#matchweek', tx('Matchweek Pulse', 'สรุปสัปดาห์ & โปรแกรม')],
             ['#power-map', tx('Power Quadrant', 'แผนที่รุก-รับ')],
             ['#more-quadrants', tx('Club Comparisons', 'เปรียบเทียบ 5 มิติ')],
@@ -164,8 +163,6 @@ export function InsightsClient({
             </a>
           ))}
         </nav>
-
-        {storylines && <StorylineHeadlines data={storylines} clubs={clubMap} th={th} />}
 
         {/* ----------------------------- Hero: Briefing + Marquee Match */}
         <section className="grid gap-5 lg:grid-cols-12">
