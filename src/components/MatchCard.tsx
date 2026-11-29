@@ -11,6 +11,7 @@ import {
   ReferenceDot, CartesianGrid,
 } from 'recharts';
 import type { MatchDetailData, MatchRow } from '@/lib/types';
+import { PlayerMap } from '@/components/match/PlayerMap';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -448,7 +449,7 @@ function H2HTab({ d, onOpen }: { d: MatchDetailData; onOpen: (mid: string) => vo
 }
 
 /* ---------------------------------------------------------------- card */
-const TABS = ['facts', 'lineups', 'stats', 'shots', 'players', 'h2h'] as const;
+const TABS = ['facts', 'lineups', 'playermap', 'stats', 'shots', 'players', 'h2h'] as const;
 type Tab = (typeof TABS)[number];
 
 export function MatchCard({
@@ -508,8 +509,9 @@ export function MatchCard({
   const rgb = /^#[0-9a-f]{6}$/i.test(headerColor) ? [1, 3, 5].map(i => parseInt(headerColor.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4) : [0, 0, 0];
   const headerText = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722 > 0.179 ? '#111827' : '#ffffff';
   const row = rows[index];
-  const hasShots = !!(d?.shots?.length);
-  const tabs = TABS.filter((tb) => tb !== 'shots' || hasShots || !d);
+  const hasShots = !!(d?.shots?.length || d?.tactical?.shots?.length);
+  const hasPlayerMap = !!(d?.pitch?.home?.length || d?.tactical?.passNetwork?.home?.nodes?.length || d?.tactical?.territory?.grid?.length);
+  const tabs = TABS.filter((tb) => (tb !== 'shots' || hasShots || !d) && (tb !== 'playermap' || !d || hasPlayerMap));
 
   return createPortal(
     <div
@@ -624,6 +626,7 @@ export function MatchCard({
           )}
           {d && tab === 'facts' && <FactsTab d={d} />}
           {d && tab === 'lineups' && <Pitch d={d} />}
+          {d && tab === 'playermap' && <PlayerMap d={d} />}
           {d && tab === 'stats' && <StatsTab d={d} />}
           {d && tab === 'shots' && <ShotMapTab d={d} />}
           {d && tab === 'players' && <PlayersTab d={d} />}

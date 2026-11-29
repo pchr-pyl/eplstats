@@ -449,6 +449,87 @@ export interface MatchShot {
   x: number; y: number; xg: number;
   result: string; situation: string; shotType?: string;
 }
+export interface PassNetworkNode {
+  player: string;
+  fullName?: string;
+  number: number | string;
+  x: number; // 0..100 own goal -> opp goal
+  y: number; // 0..100 left touchline -> right touchline
+  passes: number;
+  touches?: number;
+}
+export interface PassNetworkEdge {
+  from: number | string; // shirt number (preferred) or player name
+  to: number | string;
+  count: number;
+}
+export interface PassNetworkSide {
+  cutoffMinute?: number | null;
+  cutoffLabel?: string | null;
+  directed?: boolean;
+  nodes: PassNetworkNode[];
+  edges: PassNetworkEdge[];
+}
+export interface MomentumPoint {
+  minute: number;
+  value: number; // positive = home, negative = away
+}
+export interface TerritoryData {
+  cols: number;
+  rows: number;
+  fieldTilt?: { home: number; away: number } | null;
+  /** rows x cols matrix, values -1.0 (away) .. +1.0 (home); home attacks left -> right */
+  grid: number[][];
+}
+export interface TacticalTeamStats {
+  possession?: { home: number | null; away: number | null } | null;
+  totalShots?: { home: number | null; away: number | null } | null;
+  shotsOnTarget?: { home: number | null; away: number | null } | null;
+  passAccuracy?: { home: number | null; away: number | null } | null;
+  successfulDribbles?: { home: number | null; away: number | null } | null;
+  touchesInOppBox?: { home: number | null; away: number | null } | null;
+  duelsWon?: { home: number | null; away: number | null } | null;
+}
+export interface TacticalShot {
+  minute: number;
+  side: 'home' | 'away';
+  player: string;
+  x: number; // 0..100 (or 0..1 auto-normalized in UI)
+  y: number; // 0..100 (or 0..1 auto-normalized in UI)
+  xg: number;
+  isGoal: boolean;
+  result?: string;
+  situation?: string;
+  shotType?: string;
+}
+export interface TacticalLeader {
+  player: string;
+  value: number;
+}
+export interface TacticalLeadersSide {
+  xg?: TacticalLeader[];
+  xa?: TacticalLeader[];
+  defActions?: TacticalLeader[];
+}
+export interface MatchTacticalData {
+  matchId?: string;
+  date?: string;
+  homeTeam?: string;
+  awayTeam?: string;
+  sources?: Record<string, string | null>;
+  passNetwork?: {
+    home?: PassNetworkSide | null;
+    away?: PassNetworkSide | null;
+  } | null;
+  momentum?: MomentumPoint[] | null;
+  territory?: TerritoryData | null;
+  teamStats?: TacticalTeamStats | null;
+  shots?: TacticalShot[] | null;
+  leaders?: {
+    home?: TacticalLeadersSide | null;
+    away?: TacticalLeadersSide | null;
+  } | null;
+}
 export interface MatchDetailData {
   id: string; season: string; date: string | null; kickoff: string | null;
   competition: string | null; round: string | null; venue: string | null;
@@ -465,6 +546,7 @@ export interface MatchDetailData {
   keepers: { home: unknown; away: unknown } | null;
   pitch?: { home: { name: string; number: string; top: number | null; left: number | null; right: number | null }[];
             away: { name: string; number: string; top: number | null; left: number | null; right: number | null }[] };
+  tactical?: MatchTacticalData | null;
   h2h: { date: string; venue: string | null; gf: number | null; ga: number | null;
          home: string | null; competition: string; matchId?: string | null }[];
   reportUrl?: string;

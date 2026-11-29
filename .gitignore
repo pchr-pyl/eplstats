@@ -55,3 +55,6 @@ scripts/scrape/failures.jsonl
 
 # local shot dumps
 /tmp-shots/
+
+# tactical scraper raw HTML/JSON caches
+data/raw/tactical/_src/

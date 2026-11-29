@@ -578,6 +578,12 @@
    {
     "name": "Pierre Sage",
     "from": "2026-06-15",
+    "to": "2026-11-15",
+    "interim": false
+   },
+   {
+    "name": "Thomas Frank",
+    "from": "2026-11-16",
     "to": null,
     "interim": false
    }
@@ -1341,7 +1347,7 @@
   ]
  },
  "man-utd": {
-  "sourceURL": "src/lib/managers.ts",
+  "sourceURL": "https://en.wikipedia.org/wiki/List_of_Manchester_United_F.C._managers",
   "stints": [
    {
     "name": "Louis van Gaal",
@@ -1410,6 +1416,13 @@
     "name": "Michael Carrick",
     "nameTh": "ไมเคิล คาร์ริค",
     "from": "2026-01-13",
+    "to": "2026-11-12",
+    "interim": false
+   },
+   {
+    "name": "Mauricio Pochettino",
+    "nameTh": "เมาริซิโอ โปเชตติโน",
+    "from": "2026-11-18",
     "to": null,
     "interim": false
    }

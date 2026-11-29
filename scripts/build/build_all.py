@@ -1044,11 +1044,13 @@ def _rounds(season, clubs, name2slug):
         "next": {"wk": nxt, "matches": weeks[nxt]} if nxt else None}
 
 
-def league_season_files(all_club_matches, league, clubs):
+def league_season_files(all_club_matches, league, clubs, seasons_filter=None):
     """public/data/league/{season}.json — home page summary payload."""
     name2slug = _opponent_map(clubs)
     us_name2slug = _understat_name2slug(clubs)
     for season, rows in league.items():
+        if seasons_filter and season not in seasons_filter:
+            continue
         clubs_s = {r["slug"] for r in rows}
         views = {"all": [dict(r) for r in rows], "home": [], "away": [],
                  "last5": [], "xg": []}
@@ -1333,10 +1335,20 @@ def main():
     global CLUBS
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--club")
+    ap.add_argument("--club", help="Rebuild a single club slug")
+    ap.add_argument("--clubs", help="Rebuild comma-separated club slugs (e.g. arsenal,chelsea)")
+    ap.add_argument("--season", help="Incremental mode: rebuild only this season's league/match/compare files (and its 20 clubs unless --club/--clubs is set)")
     args = ap.parse_args()
     CLUBS = load_clubs()
-    targets = [CLUBS[args.club]] if args.club else list(CLUBS.values())
+    if args.club:
+        targets = [CLUBS[args.club]]
+    elif args.clubs:
+        slugs = [s.strip() for s in args.clubs.split(",") if s.strip()]
+        targets = [CLUBS[s] for s in slugs]
+    elif args.season:
+        targets = [c for c in CLUBS.values() if args.season in c["seasons"]]
+    else:
+        targets = list(CLUBS.values())
     needed = {s for c in targets for s in c["seasons"]}
     league_xg = load_league_xg(needed)
     all_matches = {}
@@ -1351,7 +1363,8 @@ def main():
             lm[slug] = (c, load_json(BUILT / slug / "matches.json"))
     league = league_rows(lm)
     write_json(BUILT / "league.json", {"seasons": league})
-    league_season_files(lm, league, CLUBS)
+    seasons_filter = {args.season} if args.season else None
+    league_season_files(lm, league, CLUBS, seasons_filter=seasons_filter)
     # in-progress season: sync each club's seasons.json PL rank with the
     # aggregate-derived league rank (table.json may be stale)
     in_prog = max((s for s, rows in league.items()
@@ -1388,12 +1401,13 @@ def main():
     mgr = DATA / "managers.json"
     if mgr.exists():
         write_json(BUILT / "managers.json", load_json(mgr), compact=False)
-    build_match_files(lm, CLUBS)
+    build_match_files(lm, CLUBS, season_filter=args.season)
     print(f"done: {len(index)} clubs in index")
     if PLAYER_COMP_NAMES:
         print(f"player comp names: {sorted(PLAYER_COMP_NAMES)}")
     if STRIPPED_CC:
         print(f"opponent cc-prefixes stripped: {sorted(STRIPPED_CC)}")
+    return args.season
 
 
 # ------------------------------------------------------- match detail files
@@ -1407,7 +1421,7 @@ def _num_or_none(v):
     return float(m.group(0)) if m else None
 
 
-def build_match_files(lm, clubs):
+def build_match_files(lm, clubs, season_filter=None):
     """public/data/match/{matchId}.json — merged fbref report + understat."""
     rawm = RAW / "matches"
     if not rawm.exists():
@@ -1434,7 +1448,8 @@ def build_match_files(lm, clubs):
                         d["a"]["title"])] = (season, str(d["id"]))
 
     sizes, unmatched = [], 0
-    for fp in sorted(rawm.glob("*/*.json")):
+    glob_pat = f"{season_filter}/*.json" if season_filter else "*/*.json"
+    for fp in sorted(rawm.glob(glob_pat)):
         season, mid = fp.parent.name, fp.stem
         raw = load_json(fp)
         rows = registry.get(mid, [])
@@ -1698,6 +1713,10 @@ def build_match_files(lm, clubs):
             "playerStats": player_stats, "keepers": raw.get("keepers"),
             "h2h": h2h, "reportUrl": raw["metadata"]["sourceURL"],
         }
+        from merge_tactical import apply_tactical, find_tactical_file
+        tact_fp = find_tactical_file(mid, season)
+        if tact_fp:
+            apply_tactical(out, load_json(tact_fp))
         outp = PUBLIC / "match" / f"{mid}.json"
         write_json(outp, out)
         sizes.append(outp.stat().st_size)
@@ -1708,8 +1727,8 @@ def build_match_files(lm, clubs):
 
 
 if __name__ == "__main__":
-    main()
+    _season = main()
     import build_players_compare
-    build_players_compare.main()
+    build_players_compare.main(season=_season)
     import build_storylines
-    build_storylines.main()
+    build_storylines.main(season=_season)

@@ -14,12 +14,13 @@ COLS = ["club", "player", "pos", "age", "mp", "starts", "min", "gls", "ast",
         "pk", "pkatt", "sh", "sot", "crdY", "crdR"]
 
 
-def main():
+def main(season=None):
     index = json.loads((ROOT / "data/built/index.json").read_text(encoding="utf8"))
     seasons = {}
+    pat = f"players-{season}.json" if season else "players-*.json"
     for c in index:
-        for f in sorted((PUB / c["slug"]).glob("players-*.json")):
-            season = f.stem.replace("players-", "")
+        for f in sorted((PUB / c["slug"]).glob(pat)):
+            s = f.stem.replace("players-", "")
             d = json.loads(f.read_text(encoding="utf8"))
             rows = (d.get("byComp") or {}).get("Premier League")
             if rows is None:
@@ -27,20 +28,24 @@ def main():
             for p in rows:
                 if not p.get("min"):
                     continue
-                seasons.setdefault(season, []).append(
+                seasons.setdefault(s, []).append(
                     [c["slug"], p["player"], p.get("pos") or "", p.get("age"),
                      p.get("mp"), p.get("starts"), p.get("min"), p.get("gls"),
                      p.get("ast"), p.get("pk"), p.get("pkatt"), p.get("sh"),
                      p.get("sot"), p.get("crdY"), p.get("crdR")])
     OUT.mkdir(parents=True, exist_ok=True)
-    for season, rows in seasons.items():
-        (OUT / f"{season}.json").write_text(
-            json.dumps({"season": season, "cols": COLS, "rows": rows},
+    for s, rows in seasons.items():
+        (OUT / f"{s}.json").write_text(
+            json.dumps({"season": s, "cols": COLS, "rows": rows},
                        ensure_ascii=False, separators=(",", ":")),
             encoding="utf8")
-    (OUT / "index.json").write_text(
-        json.dumps({"seasons": sorted(seasons), "latest": max(seasons)}),
-        encoding="utf8")
+    all_seasons = sorted(
+        f.stem for f in OUT.glob("*.json") if f.stem != "index"
+    )
+    if all_seasons:
+        (OUT / "index.json").write_text(
+            json.dumps({"seasons": all_seasons, "latest": max(all_seasons)}),
+            encoding="utf8")
     print("players-compare:", {s: len(r) for s, r in sorted(seasons.items())})
 
 
