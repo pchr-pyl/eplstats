@@ -1,0 +1,1421 @@
+{
+ "matchId": "28be67e1",
+ "date": "2026-09-19",
+ "homeTeam": "Nottingham Forest",
+ "awayTeam": "Coventry City",
+ "sources": {
+  "events": "whoscored:1983587",
+  "xg": "fotmob:5795463"
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 58,
+   "cutoffLabel": "Minutes 0' to 58'",
+   "nodes": [
+    {
+     "player": "Neco Williams",
+     "fullName": "Neco Williams",
+     "number": 3,
+     "x": 51.1,
+     "y": 14.4,
+     "passes": 36,
+     "touches": 56
+    },
+    {
+     "player": "James McAtee",
+     "fullName": "James McAtee",
+     "number": 24,
+     "x": 54.1,
+     "y": 56.4,
+     "passes": 28,
+     "touches": 46
+    },
+    {
+     "player": "Morgan Gibbs-White",
+     "fullName": "Morgan Gibbs-White",
+     "number": 10,
+     "x": 63.3,
+     "y": 53.9,
+     "passes": 28,
+     "touches": 40
+    },
+    {
+     "player": "Ousmane Diomande",
+     "fullName": "Ousmane Diomande",
+     "number": 2,
+     "x": 30.3,
+     "y": 55.0,
+     "passes": 25,
+     "touches": 46
+    },
+    {
+     "player": "Murillo",
+     "fullName": "Murillo",
+     "number": 5,
+     "x": 36.2,
+     "y": 25.9,
+     "passes": 25,
+     "touches": 53
+    },
+    {
+     "player": "Jair Cunha",
+     "fullName": "Jair Cunha",
+     "number": 23,
+     "x": 32.6,
+     "y": 72.5,
+     "passes": 25,
+     "touches": 51
+    },
+    {
+     "player": "Xaver Schlager",
+     "fullName": "Xaver Schlager",
+     "number": 21,
+     "x": 48.1,
+     "y": 39.6,
+     "passes": 21,
+     "touches": 37
+    },
+    {
+     "player": "Daniel Muñoz",
+     "fullName": "Daniel Muñoz",
+     "number": 27,
+     "x": 54.9,
+     "y": 78.8,
+     "passes": 21,
+     "touches": 39
+    },
+    {
+     "player": "Matz Sels",
+     "fullName": "Matz Sels",
+     "number": 26,
+     "x": 8.8,
+     "y": 51.3,
+     "passes": 13,
+     "touches": 30
+    },
+    {
+     "player": "Liam Delap",
+     "fullName": "Liam Delap",
+     "number": 19,
+     "x": 64.7,
+     "y": 40.6,
+     "passes": 8,
+     "touches": 34
+    },
+    {
+     "player": "Dan Ndoye",
+     "fullName": "Dan Ndoye",
+     "number": 14,
+     "x": 73.8,
+     "y": 36.7,
+     "passes": 7,
+     "touches": 24
+    }
+   ],
+   "edges": [
+    {
+     "from": 3,
+     "to": 5,
+     "count": 11
+    },
+    {
+     "from": 2,
+     "to": 23,
+     "count": 8
+    },
+    {
+     "from": 23,
+     "to": 2,
+     "count": 7
+    },
+    {
+     "from": 21,
+     "to": 10,
+     "count": 6
+    },
+    {
+     "from": 10,
+     "to": 24,
+     "count": 6
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "count": 6
+    },
+    {
+     "from": 27,
+     "to": 24,
+     "count": 6
+    },
+    {
+     "from": 24,
+     "to": 3,
+     "count": 5
+    },
+    {
+     "from": 5,
+     "to": 3,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 14,
+     "count": 5
+    },
+    {
+     "from": 5,
+     "to": 2,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 24,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 19,
+     "count": 4
+    },
+    {
+     "from": 14,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 27,
+     "count": 4
+    },
+    {
+     "from": 27,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 27,
+     "count": 4
+    },
+    {
+     "from": 27,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 26,
+     "count": 4
+    },
+    {
+     "from": 23,
+     "to": 24,
+     "count": 4
+    },
+    {
+     "from": 26,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 24,
+     "to": 2,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 10,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 26,
+     "to": 23,
+     "count": 3
+    },
+    {
+     "from": 23,
+     "to": 26,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 45,
+   "cutoffLabel": "Minutes 0' to 45'",
+   "nodes": [
+    {
+     "player": "Bobby Thomas",
+     "fullName": "Bobby Thomas",
+     "number": 4,
+     "x": 34.4,
+     "y": 54.6,
+     "passes": 24,
+     "touches": 37
+    },
+    {
+     "player": "Stephen Mfuni",
+     "fullName": "Stephen Mfuni",
+     "number": 12,
+     "x": 39.3,
+     "y": 77.0,
+     "passes": 21,
+     "touches": 33
+    },
+    {
+     "player": "Carl Rushworth",
+     "fullName": "Carl Rushworth",
+     "number": 19,
+     "x": 15.0,
+     "y": 48.6,
+     "passes": 21,
+     "touches": 40
+    },
+    {
+     "player": "Jack Rudoni",
+     "fullName": "Jack Rudoni",
+     "number": 5,
+     "x": 59.6,
+     "y": 46.8,
+     "passes": 17,
+     "touches": 35
+    },
+    {
+     "player": "Caleb Yirenkyi",
+     "fullName": "Caleb Yirenkyi",
+     "number": 8,
+     "x": 43.4,
+     "y": 82.7,
+     "passes": 17,
+     "touches": 30
+    },
+    {
+     "player": "Matt Grimes",
+     "fullName": "Matt Grimes",
+     "number": 6,
+     "x": 45.3,
+     "y": 45.9,
+     "passes": 16,
+     "touches": 29
+    },
+    {
+     "player": "Frank Onyeka",
+     "fullName": "Frank Onyeka",
+     "number": 16,
+     "x": 45.4,
+     "y": 70.2,
+     "passes": 15,
+     "touches": 30
+    },
+    {
+     "player": "Ethan Pinnock",
+     "fullName": "Ethan Pinnock",
+     "number": 2,
+     "x": 33.0,
+     "y": 29.0,
+     "passes": 13,
+     "touches": 33
+    },
+    {
+     "player": "Jay Dasilva",
+     "fullName": "Jay Dasilva",
+     "number": 3,
+     "x": 53.9,
+     "y": 20.4,
+     "passes": 12,
+     "touches": 22
+    },
+    {
+     "player": "Ephron Mason-Clark",
+     "fullName": "Ephron Mason-Clark",
+     "number": 10,
+     "x": 74.6,
+     "y": 36.9,
+     "passes": 8,
+     "touches": 25
+    },
+    {
+     "player": "Brandon Thomas-Asante",
+     "fullName": "Brandon Thomas-Asante",
+     "number": 23,
+     "x": 64.3,
+     "y": 58.0,
+     "passes": 3,
+     "touches": 24
+    }
+   ],
+   "edges": [
+    {
+     "from": 4,
+     "to": 19,
+     "count": 6
+    },
+    {
+     "from": 8,
+     "to": 16,
+     "count": 5
+    },
+    {
+     "from": 12,
+     "to": 8,
+     "count": 5
+    },
+    {
+     "from": 5,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 16,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 2,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 12,
+     "count": 4
+    },
+    {
+     "from": 12,
+     "to": 19,
+     "count": 4
+    },
+    {
+     "from": 19,
+     "to": 4,
+     "count": 4
+    },
+    {
+     "from": 19,
+     "to": 2,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 16,
+     "to": 12,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 23,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 12,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 16,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 16,
+     "to": 8,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": 49
+  },
+  {
+   "minute": 2,
+   "value": 54
+  },
+  {
+   "minute": 3,
+   "value": 22
+  },
+  {
+   "minute": 4,
+   "value": -16
+  },
+  {
+   "minute": 5,
+   "value": -22
+  },
+  {
+   "minute": 6,
+   "value": 11
+  },
+  {
+   "minute": 7,
+   "value": -30
+  },
+  {
+   "minute": 8,
+   "value": -30
+  },
+  {
+   "minute": 9,
+   "value": -19
+  },
+  {
+   "minute": 10,
+   "value": 16
+  },
+  {
+   "minute": 11,
+   "value": 22
+  },
+  {
+   "minute": 12,
+   "value": 16
+  },
+  {
+   "minute": 13,
+   "value": 57
+  },
+  {
+   "minute": 14,
+   "value": 57
+  },
+  {
+   "minute": 15,
+   "value": 19
+  },
+  {
+   "minute": 16,
+   "value": -49
+  },
+  {
+   "minute": 17,
+   "value": -79
+  },
+  {
+   "minute": 18,
+   "value": -27
+  },
+  {
+   "minute": 19,
+   "value": -11
+  },
+  {
+   "minute": 20,
+   "value": 30
+  },
+  {
+   "minute": 21,
+   "value": 22
+  },
+  {
+   "minute": 22,
+   "value": 22
+  },
+  {
+   "minute": 23,
+   "value": 8
+  },
+  {
+   "minute": 24,
+   "value": -3
+  },
+  {
+   "minute": 25,
+   "value": 3
+  },
+  {
+   "minute": 26,
+   "value": 5
+  },
+  {
+   "minute": 27,
+   "value": -33
+  },
+  {
+   "minute": 28,
+   "value": -27
+  },
+  {
+   "minute": 29,
+   "value": -33
+  },
+  {
+   "minute": 30,
+   "value": 0
+  },
+  {
+   "minute": 31,
+   "value": -22
+  },
+  {
+   "minute": 32,
+   "value": 0
+  },
+  {
+   "minute": 33,
+   "value": 22
+  },
+  {
+   "minute": 34,
+   "value": 38
+  },
+  {
+   "minute": 35,
+   "value": 57
+  },
+  {
+   "minute": 36,
+   "value": 60
+  },
+  {
+   "minute": 37,
+   "value": 81
+  },
+  {
+   "minute": 38,
+   "value": 100
+  },
+  {
+   "minute": 39,
+   "value": 81
+  },
+  {
+   "minute": 40,
+   "value": 60
+  },
+  {
+   "minute": 41,
+   "value": 0
+  },
+  {
+   "minute": 42,
+   "value": 11
+  },
+  {
+   "minute": 43,
+   "value": 3
+  },
+  {
+   "minute": 44,
+   "value": 8
+  },
+  {
+   "minute": 45,
+   "value": -3
+  },
+  {
+   "minute": 45.5,
+   "value": 14
+  },
+  {
+   "minute": 46,
+   "value": 49
+  },
+  {
+   "minute": 47,
+   "value": 49
+  },
+  {
+   "minute": 48,
+   "value": 87
+  },
+  {
+   "minute": 49,
+   "value": 46
+  },
+  {
+   "minute": 50,
+   "value": 14
+  },
+  {
+   "minute": 51,
+   "value": -30
+  },
+  {
+   "minute": 52,
+   "value": -65
+  },
+  {
+   "minute": 53,
+   "value": -11
+  },
+  {
+   "minute": 54,
+   "value": -11
+  },
+  {
+   "minute": 55,
+   "value": 8
+  },
+  {
+   "minute": 56,
+   "value": -14
+  },
+  {
+   "minute": 57,
+   "value": -19
+  },
+  {
+   "minute": 58,
+   "value": -35
+  },
+  {
+   "minute": 59,
+   "value": -35
+  },
+  {
+   "minute": 60,
+   "value": -11
+  },
+  {
+   "minute": 61,
+   "value": 38
+  },
+  {
+   "minute": 62,
+   "value": 49
+  },
+  {
+   "minute": 63,
+   "value": 57
+  },
+  {
+   "minute": 64,
+   "value": 38
+  },
+  {
+   "minute": 65,
+   "value": 22
+  },
+  {
+   "minute": 66,
+   "value": 11
+  },
+  {
+   "minute": 67,
+   "value": 22
+  },
+  {
+   "minute": 68,
+   "value": 65
+  },
+  {
+   "minute": 69,
+   "value": 79
+  },
+  {
+   "minute": 70,
+   "value": 73
+  },
+  {
+   "minute": 71,
+   "value": 57
+  },
+  {
+   "minute": 72,
+   "value": 22
+  },
+  {
+   "minute": 73,
+   "value": 11
+  },
+  {
+   "minute": 74,
+   "value": -11
+  },
+  {
+   "minute": 75,
+   "value": 5
+  },
+  {
+   "minute": 76,
+   "value": 100
+  },
+  {
+   "minute": 77,
+   "value": 100
+  },
+  {
+   "minute": 78,
+   "value": 100
+  },
+  {
+   "minute": 79,
+   "value": 49
+  },
+  {
+   "minute": 80,
+   "value": 8
+  },
+  {
+   "minute": 81,
+   "value": -8
+  },
+  {
+   "minute": 82,
+   "value": -8
+  },
+  {
+   "minute": 83,
+   "value": 16
+  },
+  {
+   "minute": 84,
+   "value": 22
+  },
+  {
+   "minute": 85,
+   "value": 49
+  },
+  {
+   "minute": 86,
+   "value": 71
+  },
+  {
+   "minute": 87,
+   "value": 49
+  },
+  {
+   "minute": 88,
+   "value": 22
+  },
+  {
+   "minute": 89,
+   "value": 0
+  },
+  {
+   "minute": 90,
+   "value": 54
+  },
+  {
+   "minute": 90.5,
+   "value": 43
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 76,
+   "away": 24
+  },
+  "grid": [
+   [
+    0.0,
+    0.2,
+    0.33,
+    0.5,
+    0.09,
+    -0.05,
+    -0.53,
+    0.0,
+    0.43,
+    0.48,
+    0.33,
+    1.0
+   ],
+   [
+    0.2,
+    0.75,
+    0.17,
+    0.08,
+    0.0,
+    -0.4,
+    0.08,
+    -0.25,
+    0.55,
+    0.38,
+    0.09,
+    0.67
+   ],
+   [
+    1.0,
+    0.8,
+    0.0,
+    0.2,
+    0.7,
+    0.53,
+    0.29,
+    0.17,
+    0.44,
+    -0.22,
+    -0.14,
+    0.33
+   ],
+   [
+    1.0,
+    0.5,
+    1.0,
+    0.73,
+    0.54,
+    0.38,
+    0.65,
+    0.2,
+    0.36,
+    -0.09,
+    -0.56,
+    -0.7
+   ],
+   [
+    1.0,
+    0.42,
+    0.08,
+    0.33,
+    0.5,
+    0.17,
+    -0.41,
+    0.0,
+    0.0,
+    -0.12,
+    -0.27,
+    -0.41
+   ],
+   [
+    0.67,
+    0.0,
+    0.23,
+    0.14,
+    0.27,
+    0.17,
+    0.09,
+    0.48,
+    0.43,
+    -0.07,
+    -0.43,
+    0.0
+   ],
+   [
+    0.33,
+    0.6,
+    0.14,
+    0.0,
+    0.0,
+    0.23,
+    0.16,
+    0.19,
+    0.46,
+    0.38,
+    0.0,
+    0.5
+   ],
+   [
+    -0.2,
+    0.17,
+    0.33,
+    -0.23,
+    0.22,
+    0.0,
+    -0.57,
+    0.07,
+    -0.23,
+    0.83,
+    -0.2,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": {
+  "possession": {
+   "home": 62,
+   "away": 38
+  },
+  "totalShots": {
+   "home": 24,
+   "away": 10
+  },
+  "shotsOnTarget": {
+   "home": 3,
+   "away": 3
+  },
+  "passAccuracy": {
+   "home": 84,
+   "away": 76
+  },
+  "successfulDribbles": {
+   "home": 10,
+   "away": 8
+  },
+  "touchesInOppBox": {
+   "home": 32,
+   "away": 13
+  },
+  "duelsWon": {
+   "home": 52,
+   "away": 54
+  }
+ },
+ "shots": [
+  {
+   "minute": 1,
+   "side": "home",
+   "player": "James McAtee",
+   "x": 76.3,
+   "y": 40.4,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 3,
+   "side": "away",
+   "player": "Jack Rudoni",
+   "x": 83.1,
+   "y": 39.2,
+   "xg": 0.09,
+   "isGoal": false
+  },
+  {
+   "minute": 13,
+   "side": "home",
+   "player": "Dan Ndoye",
+   "x": 88.3,
+   "y": 40.7,
+   "xg": 0.1,
+   "isGoal": false
+  },
+  {
+   "minute": 13,
+   "side": "home",
+   "player": "James McAtee",
+   "x": 83.2,
+   "y": 55.5,
+   "xg": 0.07,
+   "isGoal": false
+  },
+  {
+   "minute": 15,
+   "side": "away",
+   "player": "Matt Grimes",
+   "x": 78.8,
+   "y": 29.2,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 16,
+   "side": "away",
+   "player": "Brandon Thomas-Asante",
+   "x": 81.7,
+   "y": 48.4,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 18,
+   "side": "home",
+   "player": "Dan Ndoye",
+   "x": 82.1,
+   "y": 47.4,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 20,
+   "side": "home",
+   "player": "Neco Williams",
+   "x": 80.0,
+   "y": 27.7,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 25,
+   "side": "away",
+   "player": "Jay Dasilva",
+   "x": 82.5,
+   "y": 44.5,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 27,
+   "side": "away",
+   "player": "Brandon Thomas-Asante",
+   "x": 87.9,
+   "y": 52.8,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 29,
+   "side": "home",
+   "player": "Neco Williams",
+   "x": 81.9,
+   "y": 26.1,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 34,
+   "side": "away",
+   "player": "Ephron Mason-Clark",
+   "x": 74.5,
+   "y": 64.3,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 35,
+   "side": "home",
+   "player": "Dan Ndoye",
+   "x": 91.3,
+   "y": 38.0,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 35,
+   "side": "home",
+   "player": "Liam Delap",
+   "x": 91.5,
+   "y": 39.5,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 35,
+   "side": "home",
+   "player": "Daniel Muñoz",
+   "x": 91.1,
+   "y": 52.4,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 35,
+   "side": "home",
+   "player": "Jair Cunha",
+   "x": 81.8,
+   "y": 55.4,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 35,
+   "side": "home",
+   "player": "Liam Delap",
+   "x": 80.9,
+   "y": 28.4,
+   "xg": 0.01,
+   "isGoal": false
+  },
+  {
+   "minute": 37,
+   "side": "home",
+   "player": "James McAtee",
+   "x": 74.5,
+   "y": 67.9,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 38,
+   "side": "home",
+   "player": "Murillo",
+   "x": 95.7,
+   "y": 58.9,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 46,
+   "side": "home",
+   "player": "Xaver Schlager",
+   "x": 78.2,
+   "y": 48.3,
+   "xg": 0.01,
+   "isGoal": false
+  },
+  {
+   "minute": 46,
+   "side": "home",
+   "player": "James McAtee",
+   "x": 89.0,
+   "y": 50.8,
+   "xg": 0.08,
+   "isGoal": false
+  },
+  {
+   "minute": 46,
+   "side": "home",
+   "player": "Daniel Muñoz",
+   "x": 88.4,
+   "y": 67.7,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 52,
+   "side": "away",
+   "player": "Loum Tchaouna",
+   "x": 89.7,
+   "y": 69.2,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 55,
+   "side": "away",
+   "player": "Jay Dasilva",
+   "x": 90.9,
+   "y": 31.8,
+   "xg": 0.29,
+   "isGoal": true
+  },
+  {
+   "minute": 58,
+   "side": "away",
+   "player": "Bobby Thomas",
+   "x": 91.9,
+   "y": 44.7,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 61,
+   "side": "home",
+   "player": "Ousmane Diomande",
+   "x": 91.7,
+   "y": 52.6,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 69,
+   "side": "home",
+   "player": "Neco Williams",
+   "x": 92.3,
+   "y": 31.7,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 72,
+   "side": "home",
+   "player": "Liam Delap",
+   "x": 82.8,
+   "y": 28.6,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 76,
+   "side": "home",
+   "player": "Igor Jesus",
+   "x": 95.7,
+   "y": 62.3,
+   "xg": 0.12,
+   "isGoal": false
+  },
+  {
+   "minute": 77,
+   "side": "home",
+   "player": "Liam Delap",
+   "x": 90.2,
+   "y": 34.1,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 79,
+   "side": "home",
+   "player": "Igor Jesus",
+   "x": 90.4,
+   "y": 54.6,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 80,
+   "side": "away",
+   "player": "Brandon Thomas-Asante",
+   "x": 91.5,
+   "y": 43.0,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 85,
+   "side": "home",
+   "player": "Xaver Schlager",
+   "x": 81.3,
+   "y": 45.1,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 96,
+   "side": "home",
+   "player": "Murillo",
+   "x": 72.6,
+   "y": 30.5,
+   "xg": 0.02,
+   "isGoal": false
+  }
+ ],
+ "leaders": {
+  "home": {
+   "xg": [
+    {
+     "player": "James McAtee",
+     "value": 0.21
+    },
+    {
+     "player": "Dan Ndoye",
+     "value": 0.2
+    },
+    {
+     "player": "Igor Jesus",
+     "value": 0.16
+    }
+   ],
+   "xa": [
+    {
+     "player": "Morgan Gibbs-White",
+     "value": 0.4
+    },
+    {
+     "player": "Neco Williams",
+     "value": 0.21
+    },
+    {
+     "player": "Liam Delap",
+     "value": 0.21
+    }
+   ],
+   "defActions": [
+    {
+     "player": "Murillo",
+     "value": 18
+    },
+    {
+     "player": "Ousmane Diomande",
+     "value": 15
+    },
+    {
+     "player": "Jair Cunha",
+     "value": 14
+    }
+   ]
+  },
+  "away": {
+   "xg": [
+    {
+     "player": "Jay Dasilva",
+     "value": 0.32
+    },
+    {
+     "player": "Brandon Thomas-Asante",
+     "value": 0.12
+    },
+    {
+     "player": "Jack Rudoni",
+     "value": 0.09
+    }
+   ],
+   "xa": [
+    {
+     "player": "Jack Rudoni",
+     "value": 0.2
+    },
+    {
+     "player": "Matt Grimes",
+     "value": 0.06
+    },
+    {
+     "player": "Ephron Mason-Clark",
+     "value": 0.05
+    }
+   ],
+   "defActions": [
+    {
+     "player": "Ethan Pinnock",
+     "value": 21
+    },
+    {
+     "player": "Brandon Thomas-Asante",
+     "value": 18
+    },
+    {
+     "player": "Bobby Thomas",
+     "value": 14
+    }
+   ]
+  }
+ }
+}

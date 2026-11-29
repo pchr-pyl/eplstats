@@ -66,7 +66,7 @@ def norm_name(s: str) -> str:
     s = s.lower()
     s = re.sub(r"[^a-z0-9 ]", " ", s)
     toks = [t for t in s.split()
-            if t not in {"fc", "afc", "cf", "sc", "rc", "the", "cfd"}]
+            if t not in {"fc", "afc", "fk", "cf", "sc", "rc", "the", "cfd"}]
     toks = ["united" if t == "utd" else t for t in toks]
     return " ".join(toks)
 
@@ -113,6 +113,32 @@ def fm_get(path: str, params: dict):
     return r.json()
 
 
+FM_NAME_ALIASES = {
+    # folded fbref-style name -> folded FotMob name
+    "bayern munich": "bayern munchen",
+    "borussia dortmund": "dortmund",
+    "jagiellonia": "jagiellonia bialystok",
+}
+
+
+_FOLD_EXTRA = str.maketrans({
+    "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ø": "o", "Ø": "O",
+    "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "ß": "ss",
+    "ð": "d", "Ð": "D", "þ": "th", "Þ": "TH", "ı": "i", "ŋ": "n",
+})
+
+
+def _fold_ascii(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s).translate(_FOLD_EXTRA)
+    return s.encode("ascii", "ignore").decode()
+
+
+def _fm_name_key(s: str) -> str:
+    s = _fold_ascii(s).lower()
+    return FM_NAME_ALIASES.get(s, s)
+
+
 def find_fotmob_match(date_iso: str, home: str, away: str):
     ymd = date_iso.replace("-", "")
     data = fm_get("matches", {"date": ymd})
@@ -120,8 +146,10 @@ def find_fotmob_match(date_iso: str, home: str, away: str):
     for lg in data.get("leagues", []):
         for m in lg.get("matches", []):
             hn, an = m.get("home", {}).get("name", ""), m.get("away", {}).get("name", "")
-            if (name_match(hn, home) and name_match(an, away)) or \
-               (name_match(hn, away) and name_match(an, home)):
+            h1, h2 = _fm_name_key(home), _fm_name_key(hn)
+            a1, a2 = _fm_name_key(away), _fm_name_key(an)
+            if (name_match(h1, h2) and name_match(a1, a2)) or \
+               (name_match(h1, a2) and name_match(a1, h2)):
                 cands.append((lg.get("name"), m))
     if not cands:
         raise SystemExit(f"no FotMob match for {home} vs {away} on {date_iso}")
@@ -222,6 +250,228 @@ def find_ws_match_id(home_name: str, away_name: str, venue_home: bool,
     fmap = ws_fixtures_map(api_key)
     h, a = slug_of(home_name), slug_of(away_name)
     return fmap.get(f"{h}-{a}")
+
+
+# ------------------------------------------------- WS team fixture pages (all comps)
+#
+# Each PL club's /Teams/{id}/Fixtures page embeds `fixtureMatches`: every
+# 2026/27 fixture in every competition (PL, cups, Europe) with WS match id,
+# date, home/away names, comp name and status. Scrape the 20 PL team pages
+# once -> complete match-id map for every match a PL club plays.
+
+# WS team ids for the 20 PL clubs (parsed from the PL season page).
+WS_PL_TEAM_PAGES = [
+    (13, "england-arsenal"), (15, "england-chelsea"), (16, "england-sunderland"),
+    (162, "england-crystal-palace"), (165, "england-ipswich"),
+    (167, "england-manchester-city"), (17, "england-coventry"),
+    (170, "england-fulham"), (174, "england-nottingham-forest"),
+    (183, "england-bournemouth"), (189, "england-brentford"),
+    (19, "england-leeds"), (211, "england-brighton"), (214, "england-hull"),
+    (23, "england-newcastle"), (24, "england-aston-villa"),
+    (26, "england-liverpool"), (30, "england-tottenham"),
+    (31, "england-everton"), (32, "england-man-utd"),
+]
+
+# WS display name -> data/clubs.json slug, for names that name_match can't
+# bridge (fbref "Hull City" vs WS "Hull", "Tottenham Hotspur" vs "Tottenham"...).
+WS_NAME_ALIASES = {
+    "hull": "hull-city", "tottenham": "tottenham",
+    "newcastle": "newcastle-united", "west ham": "west-ham",
+    "sheffield united": "sheffield-united", "coventry": "coventry-city",
+    "manchester united": "man-utd", "manchester city": "man-city",
+    "wolverhampton wanderers": "wolves", "wolverhampton": "wolves",
+    "brighton": "brighton", "nottingham forest": "nottingham-forest",
+    "leeds": "leeds-united", "ipswich": "ipswich-town",
+    "sunderland": "sunderland", "west bromwich albion": "west-brom",
+    "queens park rangers": "qpr",
+    # non-PL opponents: canonical token is 'n:' + slugified WS display name
+    "fenerbahçe": "n:fenerbahce", "fenerbahce": "n:fenerbahce",
+    "fenerbah e": "n:fenerbahce",
+    "lech poznań": "n:lech-poznan", "lech poznan": "n:lech-poznan",
+    "lech pozna": "n:lech-poznan",
+    "plymouth argyle": "n:plymouth", "plymouth": "n:plymouth",
+    "charlton athletic": "n:charlton", "charlton": "n:charlton",
+    "fleetwood town": "n:fleetwood", "fleetwood": "n:fleetwood",
+    "atlético madrid": "n:atletico-madrid", "atletico madrid": "n:atletico-madrid",
+    "atl tico madrid": "n:atletico-madrid",
+    "tromsø": "n:tromsoe", "tromsoe": "n:tromsoe", "troms": "n:tromsoe",
+    "preston north end": "n:preston", "preston": "n:preston",
+    "porto": "n:fc-porto", "fc porto": "n:fc-porto",
+    "beşiktaş": "n:besiktas", "besiktas": "n:besiktas", "be ikta": "n:besiktas",
+    "milan": "n:ac-milan", "ac milan": "n:ac-milan",
+    "birmingham city": "n:birmingham", "birmingham": "n:birmingham",
+    # historical PL clubs WS shortens (fbref side already resolves to slug)
+    "norwich": "norwich-city", "leicester": "leicester-city",
+    "stoke": "stoke-city", "luton": "luton-town", "wolves": "wolves",
+    "dortmund": "n:borussia-dortmund", "borussia dortmund": "n:borussia-dortmund",
+    "jagiellonia": "n:jagiellonia-bialystok",
+    "kauno a algiris": "n:fk-kauno-zalgiris", "kauno algiris": "n:fk-kauno-zalgiris",
+}
+
+
+def fc_scrape(url: str, api_key: str, cache_path: Path, retries: int = 3):
+    """Firecrawl rawHtml scrape with on-disk cache."""
+    if cache_path.exists() and cache_path.stat().st_size > 20_000:
+        return cache_path.read_text(encoding="utf-8", errors="replace")
+    endpoint = "https://api.firecrawl.dev/v1/scrape"
+    payload = {"url": url, "formats": ["rawHtml"], "onlyMainContent": False,
+               "maxAge": 0, "timeout": 120000}
+    last = None
+    for attempt in range(retries):
+        try:
+            r = requests.post(endpoint, json=payload, timeout=180,
+                              headers={"Authorization": f"Bearer {api_key}",
+                                       "Content-Type": "application/json"})
+            if r.status_code == 200:
+                html = (r.json().get("data") or {}).get("rawHtml") or ""
+                if html:
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    cache_path.write_text(html, encoding="utf-8")
+                    return html
+                last = RuntimeError("empty rawHtml")
+            else:
+                last = RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+        except requests.RequestException as e:
+            last = e
+        time.sleep(4 * (attempt + 1))
+    raise RuntimeError(f"scrape failed {url}: {last}")
+
+
+def _extract_fixture_matches(html: str):
+    """Parse `fixtureMatches: [[...],...]` JS literal from a WS team page."""
+    i = html.find("fixtureMatches:")
+    if i < 0:
+        return []
+    i += len("fixtureMatches:")
+    while i < len(html) and html[i].isspace():
+        i += 1
+    if i >= len(html) or html[i] != "[":
+        return []
+    depth, in_str, q = 0, False, ""
+    for j in range(i, len(html)):
+        c = html[j]
+        if in_str:
+            if c == "\\":
+                j += 1
+            elif c == q:
+                in_str = False
+            continue
+        if c in "\"'":
+            in_str, q = True, c
+        elif c == "[":
+            depth += 1
+        elif c == "]":
+            depth -= 1
+            if depth == 0:
+                seg = html[i:j + 1]
+                # JS sparse arrays ([1,,2]) -> None for ast.literal_eval
+                while ",," in seg:
+                    seg = seg.replace(",,", ",None,")
+                try:
+                    import ast
+                    return ast.literal_eval(seg)
+                except Exception:
+                    return []
+    return []
+
+
+def _ws_team_slug_map():
+    """{wsTeamDisplayNameLower: clubSlug} built from clubs.json + aliases."""
+    clubs = load_clubs()
+    out = {}
+    for c in clubs.values():
+        for alias in {c["name"], c["fbrefSlug"].replace("-", " "),
+                      slugify(c["name"]), slugify(c["fbrefSlug"])}:
+            out[norm_name(alias)] = c["slug"]
+    for ws_name, slug in WS_NAME_ALIASES.items():
+        out[norm_name(ws_name)] = slug
+    return out
+
+
+def _fbref_name_to_slug(name: str):
+    clubs = load_clubs()
+    for c in clubs.values():
+        if name_match(c["name"], name) or name_match(c["fbrefSlug"], name):
+            return c["slug"]
+    return None
+
+
+def _team_token(name: str, ws_style: bool = False):
+    """Canonical team key shared by WS rows and fbref scorebox names.
+
+    PL clubs -> clubs.json slug (both sides resolve to it). Non-PL teams
+    -> 'n:' + slugified display name (works when both sources spell it the
+    same, e.g. 'Lyon', 'Feyenoord')."""
+    if ws_style:
+        slug = _ws_team_slug_map().get(norm_name(name))
+        if slug:
+            return slug
+    else:
+        slug = _fbref_name_to_slug(name)
+        if slug:
+            return slug
+    # fbref/WS alias bridge for non-club names
+    alias = WS_NAME_ALIASES.get(norm_name(name))
+    if alias:
+        return alias
+    return "n:" + slugify(name)
+
+
+def ws_team_fixtures(api_key: str, team_ids=None):
+    """All fixtureMatches rows from every PL team page (cached per team)."""
+    team_dir = SRC_DIR / "team-fixtures"
+    rows = []
+    ids = team_ids or [t for t, _ in WS_PL_TEAM_PAGES]
+    slugs = dict(WS_PL_TEAM_PAGES)
+    for tid in ids:
+        slug = slugs.get(tid, "")
+        url = f"https://www.whoscored.com/Teams/{tid}/Fixtures/{slug}"
+        cache = team_dir / f"{tid}.html"
+        try:
+            html = fc_scrape(url, api_key, cache)
+        except Exception as e:
+            log(f"  ws team page {tid} failed: {e}")
+            continue
+        rows.extend(_extract_fixture_matches(html))
+    return rows
+
+
+def ws_match_map(api_key: str):
+    """{ 'YYYY-MM-DD|homeClubSlug|awayClubSlug': wsMatchId } all comps."""
+    cache = SRC_DIR / "ws-match-map.json"
+    SRC_DIR.mkdir(parents=True, exist_ok=True)
+    if cache.exists():
+        return json.load(open(cache, encoding="utf-8"))
+    out = {}
+    conflicts = []
+    slug_of_ws = _ws_team_slug_map()
+    for r in ws_team_fixtures(api_key):
+        try:
+            ws_id = int(r[0])
+            dd, mm, yy = r[2].split("-")
+            date_iso = f"20{yy}-{mm}-{dd}"
+            home_name, away_name = str(r[5]), str(r[8])
+        except Exception:
+            continue
+        h_tok = slug_of_ws.get(norm_name(home_name)) or \
+            WS_NAME_ALIASES.get(norm_name(home_name)) or "n:" + slugify(home_name)
+        a_tok = slug_of_ws.get(norm_name(away_name)) or \
+            WS_NAME_ALIASES.get(norm_name(away_name)) or "n:" + slugify(away_name)
+        key = f"{date_iso}|{h_tok}|{a_tok}"
+        if key in out and out[key] != ws_id:
+            conflicts.append((key, out[key], ws_id))
+        else:
+            out[key] = ws_id
+    json.dump(out, open(cache, "w", encoding="utf-8"), indent=1, sort_keys=True)
+    log(f"  ws-match-map: {len(out)} fixtures ({len(conflicts)} conflicts)")
+    return out
+
+
+def resolve_ws_id(date_iso: str, home_name: str, away_name: str, api_key: str):
+    """fbref-style names -> WS match id via team fixture map."""
+    h_tok = _team_token(home_name)
+    a_tok = _team_token(away_name)
+    return ws_match_map(api_key).get(f"{date_iso}|{h_tok}|{a_tok}")
 
 
 def load_api_key():
@@ -644,36 +894,36 @@ def build_leaders(fm, def_home, def_away):
 
 # ---------------------------------------------------------------- main
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("fbref_match_id")
-    ap.add_argument("--ws-id", type=int, default=None,
-                    help="WhoScored match id (auto-detected for PL 2026-27 "
-                         "via WS fixtures page if omitted)")
-    ap.add_argument("--fm-id", type=int, default=None,
-                    help="FotMob match id (auto-detected from date if omitted)")
-    args = ap.parse_args()
+def build_match(fbref_id: str, match_info: dict, ws_id=None, fm_id=None,
+                api_key=None, write: bool = True):
+    """Build one tactical JSON. match_info = {date, homeTeam, awayTeam}.
 
-    fbref_id = args.fbref_match_id
-    match = find_fbref_match(fbref_id)
+    Returns the output dict. ws_id/fm_id auto-resolved when omitted.
+    """
+    match = match_info
     log(f"fbref {fbref_id}: {match['date']} {match['homeTeam']} vs {match['awayTeam']}")
 
-    fm_id = args.fm_id or find_fotmob_match(match["date"], match["homeTeam"],
-                                            match["awayTeam"])
+    if fm_id is None:
+        fm_id = find_fotmob_match(match["date"], match["homeTeam"],
+                                  match["awayTeam"])
     fm = get_fotmob(fbref_id, fm_id)
     gen = fm["general"]
     fm_home_name = (gen.get("homeTeam") or {}).get("name", "")
     log(f"  fotmob teams: {fm_home_name} vs {(gen.get('awayTeam') or {}).get('name')}")
 
-    api_key = load_api_key()
-    ws_id = args.ws_id
+    if api_key is None:
+        api_key = load_api_key()
+    if ws_id is None:
+        ws_id = resolve_ws_id(match["date"], match["homeTeam"],
+                              match["awayTeam"], api_key)
     if ws_id is None:
         ws_id = find_ws_match_id(match["homeTeam"], match["awayTeam"],
-                                 match["venue"] == "Home", api_key)
-        if ws_id is None:
-            raise SystemExit("WhoScored id not found — pass --ws-id "
-                             "(auto-map currently covers PL 2026-27 only)")
-        log(f"  whoscored id auto: {ws_id}")
+                                 True, api_key)
+    if ws_id is None:
+        raise RuntimeError("WhoScored id not found for "
+                           f"{match['homeTeam']} vs {match['awayTeam']} "
+                           f"on {match['date']}")
+    log(f"  whoscored id: {ws_id}")
     ws = get_whoscored(ws_id, api_key)
     mcd = ws["matchCentreData"]
     ws_home_tid = mcd["home"]["teamId"]
@@ -712,12 +962,34 @@ def main():
         "leaders": build_leaders(fm, def_home, def_away),
     }
 
-    dest = RAW_TACTICAL / f"{fbref_id}.json"
-    json.dump(out, open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    log(f"wrote {dest} "
-        f"(nodes h={len(pn_home['nodes'])} a={len(pn_away['nodes'])}, "
-        f"edges h={len(pn_home['edges'])} a={len(pn_away['edges'])}, "
-        f"shots={len(out['shots'])}, momentum={len(momentum)})")
+    if write:
+        dest = RAW_TACTICAL / f"{fbref_id}.json"
+        json.dump(out, open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        log(f"wrote {dest} "
+            f"(nodes h={len(pn_home['nodes'])} a={len(pn_away['nodes'])}, "
+            f"edges h={len(pn_home['edges'])} a={len(pn_away['edges'])}, "
+            f"shots={len(out['shots'])}, momentum={len(momentum)})")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("fbref_match_id")
+    ap.add_argument("--ws-id", type=int, default=None,
+                    help="WhoScored match id (auto-detected if omitted)")
+    ap.add_argument("--fm-id", type=int, default=None,
+                    help="FotMob match id (auto-detected from date if omitted)")
+    args = ap.parse_args()
+
+    fbref_id = args.fbref_match_id
+    match = find_fbref_match(fbref_id)
+    try:
+        build_match(fbref_id,
+                    {"date": match["date"], "homeTeam": match["homeTeam"],
+                     "awayTeam": match["awayTeam"]},
+                    ws_id=args.ws_id, fm_id=args.fm_id)
+    except RuntimeError as e:
+        raise SystemExit(str(e))
 
 
 if __name__ == "__main__":

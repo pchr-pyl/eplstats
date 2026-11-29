@@ -1,0 +1,1450 @@
+{
+ "matchId": "85c18508",
+ "date": "2026-09-08",
+ "homeTeam": "FC Porto",
+ "awayTeam": "Manchester City",
+ "sources": {
+  "events": "whoscored:2029165",
+  "xg": "fotmob:6106286"
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 67,
+   "cutoffLabel": "Minutes 0' to 67'",
+   "nodes": [
+    {
+     "player": "Jakub Kiwior",
+     "fullName": "Jakub Kiwior",
+     "number": 4,
+     "x": 24.7,
+     "y": 33.6,
+     "passes": 40,
+     "touches": 53
+    },
+    {
+     "player": "Martim Fernandes",
+     "fullName": "Martim Fernandes",
+     "number": 52,
+     "x": 42.3,
+     "y": 16.2,
+     "passes": 32,
+     "touches": 48
+    },
+    {
+     "player": "Diogo Costa",
+     "fullName": "Diogo Costa",
+     "number": 99,
+     "x": 11.0,
+     "y": 47.4,
+     "passes": 30,
+     "touches": 54
+    },
+    {
+     "player": "Gabri Veiga",
+     "fullName": "Gabri Veiga",
+     "number": 10,
+     "x": 46.8,
+     "y": 40.2,
+     "passes": 25,
+     "touches": 50
+    },
+    {
+     "player": "Alan Varela",
+     "fullName": "Alan Varela",
+     "number": 22,
+     "x": 42.2,
+     "y": 52.3,
+     "passes": 20,
+     "touches": 33
+    },
+    {
+     "player": "Nehuén Pérez",
+     "fullName": "Nehuén Pérez",
+     "number": 18,
+     "x": 29.5,
+     "y": 64.0,
+     "passes": 18,
+     "touches": 29
+    },
+    {
+     "player": "Pepê",
+     "fullName": "Pepê",
+     "number": 11,
+     "x": 49.7,
+     "y": 20.0,
+     "passes": 17,
+     "touches": 42
+    },
+    {
+     "player": "Pablo Rosario",
+     "fullName": "Pablo Rosario",
+     "number": 13,
+     "x": 46.6,
+     "y": 53.0,
+     "passes": 17,
+     "touches": 27
+    },
+    {
+     "player": "Alberto Costa",
+     "fullName": "Alberto Costa",
+     "number": 20,
+     "x": 39.7,
+     "y": 84.7,
+     "passes": 13,
+     "touches": 34
+    },
+    {
+     "player": "André Silva",
+     "fullName": "André Silva",
+     "number": 19,
+     "x": 52.7,
+     "y": 46.7,
+     "passes": 8,
+     "touches": 29
+    },
+    {
+     "player": "William Gomes",
+     "fullName": "William Gomes",
+     "number": 7,
+     "x": 64.4,
+     "y": 83.6,
+     "passes": 5,
+     "touches": 27
+    }
+   ],
+   "edges": [
+    {
+     "from": 99,
+     "to": 4,
+     "count": 12
+    },
+    {
+     "from": 18,
+     "to": 99,
+     "count": 7
+    },
+    {
+     "from": 4,
+     "to": 22,
+     "count": 7
+    },
+    {
+     "from": 4,
+     "to": 13,
+     "count": 7
+    },
+    {
+     "from": 4,
+     "to": 99,
+     "count": 7
+    },
+    {
+     "from": 52,
+     "to": 4,
+     "count": 7
+    },
+    {
+     "from": 52,
+     "to": 11,
+     "count": 6
+    },
+    {
+     "from": 4,
+     "to": 10,
+     "count": 6
+    },
+    {
+     "from": 99,
+     "to": 52,
+     "count": 6
+    },
+    {
+     "from": 11,
+     "to": 10,
+     "count": 5
+    },
+    {
+     "from": 52,
+     "to": 10,
+     "count": 5
+    },
+    {
+     "from": 22,
+     "to": 99,
+     "count": 4
+    },
+    {
+     "from": 99,
+     "to": 19,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 52,
+     "count": 4
+    },
+    {
+     "from": 11,
+     "to": 52,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 10,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 11,
+     "count": 3
+    },
+    {
+     "from": 11,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 10,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 52,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 52,
+     "to": 99,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 47,
+   "cutoffLabel": "Minutes 0' to 47'",
+   "nodes": [
+    {
+     "player": "Marc Guéhi",
+     "fullName": "Marc Guéhi",
+     "number": 6,
+     "x": 46.9,
+     "y": 71.5,
+     "passes": 51,
+     "touches": 64
+    },
+    {
+     "player": "Rúben Dias",
+     "fullName": "Rúben Dias",
+     "number": 3,
+     "x": 41.7,
+     "y": 46.0,
+     "passes": 50,
+     "touches": 61
+    },
+    {
+     "player": "Enzo Fernández",
+     "fullName": "Enzo Fernández",
+     "number": 17,
+     "x": 56.2,
+     "y": 39.5,
+     "passes": 44,
+     "touches": 56
+    },
+    {
+     "player": "Rayan Cherki",
+     "fullName": "Rayan Cherki",
+     "number": 10,
+     "x": 59.2,
+     "y": 54.4,
+     "passes": 40,
+     "touches": 53
+    },
+    {
+     "player": "Ayyoub Bouaddi",
+     "fullName": "Ayyoub Bouaddi",
+     "number": 32,
+     "x": 51.1,
+     "y": 51.1,
+     "passes": 40,
+     "touches": 57
+    },
+    {
+     "player": "Josko Gvardiol",
+     "fullName": "Josko Gvardiol",
+     "number": 24,
+     "x": 46.2,
+     "y": 22.3,
+     "passes": 40,
+     "touches": 56
+    },
+    {
+     "player": "Matheus Nunes",
+     "fullName": "Matheus Nunes",
+     "number": 27,
+     "x": 58.1,
+     "y": 89.3,
+     "passes": 37,
+     "touches": 47
+    },
+    {
+     "player": "Phil Foden",
+     "fullName": "Phil Foden",
+     "number": 47,
+     "x": 68.1,
+     "y": 73.0,
+     "passes": 27,
+     "touches": 36
+    },
+    {
+     "player": "Antoine Semenyo",
+     "fullName": "Antoine Semenyo",
+     "number": 42,
+     "x": 75.8,
+     "y": 14.9,
+     "passes": 20,
+     "touches": 39
+    },
+    {
+     "player": "Gianluigi Donnarumma",
+     "fullName": "Gianluigi Donnarumma",
+     "number": 1,
+     "x": 10.4,
+     "y": 49.1,
+     "passes": 17,
+     "touches": 19
+    },
+    {
+     "player": "Erling Haaland",
+     "fullName": "Erling Haaland",
+     "number": 9,
+     "x": 77.2,
+     "y": 53.5,
+     "passes": 1,
+     "touches": 9
+    }
+   ],
+   "edges": [
+    {
+     "from": 27,
+     "to": 6,
+     "count": 16
+    },
+    {
+     "from": 3,
+     "to": 24,
+     "count": 14
+    },
+    {
+     "from": 6,
+     "to": 3,
+     "count": 12
+    },
+    {
+     "from": 24,
+     "to": 3,
+     "count": 11
+    },
+    {
+     "from": 27,
+     "to": 47,
+     "count": 8
+    },
+    {
+     "from": 17,
+     "to": 10,
+     "count": 8
+    },
+    {
+     "from": 27,
+     "to": 10,
+     "count": 8
+    },
+    {
+     "from": 6,
+     "to": 27,
+     "count": 8
+    },
+    {
+     "from": 3,
+     "to": 17,
+     "count": 7
+    },
+    {
+     "from": 32,
+     "to": 17,
+     "count": 7
+    },
+    {
+     "from": 32,
+     "to": 27,
+     "count": 7
+    },
+    {
+     "from": 42,
+     "to": 24,
+     "count": 7
+    },
+    {
+     "from": 24,
+     "to": 32,
+     "count": 7
+    },
+    {
+     "from": 17,
+     "to": 42,
+     "count": 7
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "count": 6
+    },
+    {
+     "from": 10,
+     "to": 47,
+     "count": 6
+    },
+    {
+     "from": 10,
+     "to": 3,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 17,
+     "count": 6
+    },
+    {
+     "from": 24,
+     "to": 17,
+     "count": 6
+    },
+    {
+     "from": 3,
+     "to": 27,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 1,
+     "count": 5
+    },
+    {
+     "from": 32,
+     "to": 3,
+     "count": 5
+    },
+    {
+     "from": 47,
+     "to": 27,
+     "count": 5
+    },
+    {
+     "from": 10,
+     "to": 17,
+     "count": 5
+    },
+    {
+     "from": 17,
+     "to": 32,
+     "count": 5
+    },
+    {
+     "from": 32,
+     "to": 42,
+     "count": 5
+    },
+    {
+     "from": 10,
+     "to": 32,
+     "count": 5
+    },
+    {
+     "from": 17,
+     "to": 24,
+     "count": 5
+    },
+    {
+     "from": 32,
+     "to": 6,
+     "count": 5
+    },
+    {
+     "from": 10,
+     "to": 27,
+     "count": 5
+    },
+    {
+     "from": 47,
+     "to": 10,
+     "count": 5
+    },
+    {
+     "from": 24,
+     "to": 42,
+     "count": 5
+    },
+    {
+     "from": 17,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 32,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 32,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 47,
+     "count": 4
+    },
+    {
+     "from": 17,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 1,
+     "to": 9,
+     "count": 3
+    },
+    {
+     "from": 10,
+     "to": 42,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 47,
+     "to": 42,
+     "count": 3
+    },
+    {
+     "from": 42,
+     "to": 32,
+     "count": 3
+    },
+    {
+     "from": 42,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 47,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 47,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 47,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": -22
+  },
+  {
+   "minute": 2,
+   "value": -22
+  },
+  {
+   "minute": 3,
+   "value": -14
+  },
+  {
+   "minute": 4,
+   "value": 8
+  },
+  {
+   "minute": 5,
+   "value": -8
+  },
+  {
+   "minute": 6,
+   "value": -57
+  },
+  {
+   "minute": 7,
+   "value": -57
+  },
+  {
+   "minute": 8,
+   "value": -24
+  },
+  {
+   "minute": 9,
+   "value": 22
+  },
+  {
+   "minute": 10,
+   "value": 11
+  },
+  {
+   "minute": 11,
+   "value": -22
+  },
+  {
+   "minute": 12,
+   "value": -49
+  },
+  {
+   "minute": 13,
+   "value": -43
+  },
+  {
+   "minute": 14,
+   "value": -52
+  },
+  {
+   "minute": 15,
+   "value": -35
+  },
+  {
+   "minute": 16,
+   "value": -35
+  },
+  {
+   "minute": 17,
+   "value": -5
+  },
+  {
+   "minute": 18,
+   "value": 0
+  },
+  {
+   "minute": 19,
+   "value": -3
+  },
+  {
+   "minute": 20,
+   "value": -14
+  },
+  {
+   "minute": 21,
+   "value": -90
+  },
+  {
+   "minute": 22,
+   "value": -81
+  },
+  {
+   "minute": 23,
+   "value": -87
+  },
+  {
+   "minute": 24,
+   "value": -22
+  },
+  {
+   "minute": 25,
+   "value": -16
+  },
+  {
+   "minute": 26,
+   "value": 0
+  },
+  {
+   "minute": 27,
+   "value": -24
+  },
+  {
+   "minute": 28,
+   "value": -35
+  },
+  {
+   "minute": 29,
+   "value": -68
+  },
+  {
+   "minute": 30,
+   "value": -33
+  },
+  {
+   "minute": 31,
+   "value": -38
+  },
+  {
+   "minute": 32,
+   "value": -65
+  },
+  {
+   "minute": 33,
+   "value": -65
+  },
+  {
+   "minute": 34,
+   "value": -43
+  },
+  {
+   "minute": 35,
+   "value": 22
+  },
+  {
+   "minute": 36,
+   "value": 16
+  },
+  {
+   "minute": 37,
+   "value": 5
+  },
+  {
+   "minute": 38,
+   "value": -5
+  },
+  {
+   "minute": 39,
+   "value": -5
+  },
+  {
+   "minute": 40,
+   "value": -5
+  },
+  {
+   "minute": 41,
+   "value": -14
+  },
+  {
+   "minute": 42,
+   "value": -8
+  },
+  {
+   "minute": 43,
+   "value": -8
+  },
+  {
+   "minute": 44,
+   "value": 0
+  },
+  {
+   "minute": 45,
+   "value": 3
+  },
+  {
+   "minute": 45.5,
+   "value": -13
+  },
+  {
+   "minute": 46,
+   "value": -11
+  },
+  {
+   "minute": 47,
+   "value": -92
+  },
+  {
+   "minute": 48,
+   "value": -92
+  },
+  {
+   "minute": 49,
+   "value": -76
+  },
+  {
+   "minute": 50,
+   "value": 5
+  },
+  {
+   "minute": 51,
+   "value": -14
+  },
+  {
+   "minute": 52,
+   "value": -30
+  },
+  {
+   "minute": 53,
+   "value": -22
+  },
+  {
+   "minute": 54,
+   "value": -14
+  },
+  {
+   "minute": 55,
+   "value": -5
+  },
+  {
+   "minute": 56,
+   "value": -14
+  },
+  {
+   "minute": 57,
+   "value": 14
+  },
+  {
+   "minute": 58,
+   "value": 5
+  },
+  {
+   "minute": 59,
+   "value": 22
+  },
+  {
+   "minute": 60,
+   "value": 0
+  },
+  {
+   "minute": 61,
+   "value": 11
+  },
+  {
+   "minute": 62,
+   "value": 16
+  },
+  {
+   "minute": 63,
+   "value": 38
+  },
+  {
+   "minute": 64,
+   "value": 22
+  },
+  {
+   "minute": 65,
+   "value": -11
+  },
+  {
+   "minute": 66,
+   "value": -43
+  },
+  {
+   "minute": 67,
+   "value": -33
+  },
+  {
+   "minute": 68,
+   "value": -22
+  },
+  {
+   "minute": 69,
+   "value": -60
+  },
+  {
+   "minute": 70,
+   "value": -43
+  },
+  {
+   "minute": 71,
+   "value": -54
+  },
+  {
+   "minute": 72,
+   "value": -14
+  },
+  {
+   "minute": 73,
+   "value": -16
+  },
+  {
+   "minute": 74,
+   "value": 0
+  },
+  {
+   "minute": 75,
+   "value": 8
+  },
+  {
+   "minute": 76,
+   "value": 41
+  },
+  {
+   "minute": 77,
+   "value": -19
+  },
+  {
+   "minute": 78,
+   "value": -14
+  },
+  {
+   "minute": 79,
+   "value": -52
+  },
+  {
+   "minute": 80,
+   "value": 14
+  },
+  {
+   "minute": 81,
+   "value": 8
+  },
+  {
+   "minute": 82,
+   "value": -5
+  },
+  {
+   "minute": 83,
+   "value": -95
+  },
+  {
+   "minute": 84,
+   "value": -62
+  },
+  {
+   "minute": 85,
+   "value": -41
+  },
+  {
+   "minute": 86,
+   "value": 33
+  },
+  {
+   "minute": 87,
+   "value": 5
+  },
+  {
+   "minute": 88,
+   "value": 5
+  },
+  {
+   "minute": 89,
+   "value": 11
+  },
+  {
+   "minute": 90,
+   "value": -5
+  },
+  {
+   "minute": 90.5,
+   "value": -42
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 22,
+   "away": 78
+  },
+  "grid": [
+   [
+    -0.2,
+    -0.33,
+    -0.08,
+    -0.33,
+    0.05,
+    0.12,
+    0.0,
+    0.04,
+    0.0,
+    0.0,
+    -0.2,
+    1.0
+   ],
+   [
+    0.14,
+    0.43,
+    0.0,
+    -0.18,
+    -0.3,
+    0.0,
+    -0.53,
+    -0.52,
+    -0.1,
+    -1.0,
+    -0.6,
+    0
+   ],
+   [
+    1.0,
+    0.4,
+    0.73,
+    -0.2,
+    -0.12,
+    -0.07,
+    -0.14,
+    -0.65,
+    -0.25,
+    -0.33,
+    -0.67,
+    -0.6
+   ],
+   [
+    0.73,
+    0.77,
+    0.69,
+    -0.12,
+    -0.48,
+    0.0,
+    -0.29,
+    -0.57,
+    -0.36,
+    -0.43,
+    -1.0,
+    -1.0
+   ],
+   [
+    0.67,
+    0.16,
+    0.2,
+    -0.22,
+    -0.33,
+    -0.41,
+    -0.54,
+    -0.39,
+    -0.2,
+    -0.33,
+    -0.6,
+    -1.0
+   ],
+   [
+    -1.0,
+    -0.67,
+    -0.27,
+    -0.55,
+    -0.41,
+    -0.19,
+    -0.46,
+    -0.29,
+    -0.56,
+    -0.33,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -0.14,
+    -0.23,
+    -0.5,
+    -0.17,
+    -0.56,
+    0.14,
+    -0.47,
+    -0.44,
+    -0.5,
+    -0.71,
+    0.2
+   ],
+   [
+    -0.5,
+    0.27,
+    -0.43,
+    -0.82,
+    -0.38,
+    -1.0,
+    0.08,
+    -0.18,
+    -0.64,
+    -0.6,
+    -0.33,
+    0
+   ]
+  ]
+ },
+ "teamStats": {
+  "possession": {
+   "home": 36,
+   "away": 64
+  },
+  "totalShots": {
+   "home": 5,
+   "away": 20
+  },
+  "shotsOnTarget": {
+   "home": 0,
+   "away": 10
+  },
+  "passAccuracy": {
+   "home": 81,
+   "away": 93
+  },
+  "successfulDribbles": {
+   "home": 2,
+   "away": 4
+  },
+  "touchesInOppBox": {
+   "home": 8,
+   "away": 29
+  },
+  "duelsWon": {
+   "home": 49,
+   "away": 44
+  }
+ },
+ "shots": [
+  {
+   "minute": 16,
+   "side": "away",
+   "player": "Antoine Semenyo",
+   "x": 78.2,
+   "y": 25.0,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 21,
+   "side": "away",
+   "player": "Erling Haaland",
+   "x": 93.7,
+   "y": 53.8,
+   "xg": 0.28,
+   "isGoal": false
+  },
+  {
+   "minute": 27,
+   "side": "away",
+   "player": "Erling Haaland",
+   "x": 91.7,
+   "y": 49.7,
+   "xg": 0.07,
+   "isGoal": false
+  },
+  {
+   "minute": 29,
+   "side": "away",
+   "player": "Phil Foden",
+   "x": 88.9,
+   "y": 65.9,
+   "xg": 0.13,
+   "isGoal": false
+  },
+  {
+   "minute": 32,
+   "side": "away",
+   "player": "Erling Haaland",
+   "x": 92.0,
+   "y": 44.6,
+   "xg": 0.53,
+   "isGoal": false
+  },
+  {
+   "minute": 32,
+   "side": "away",
+   "player": "Rayan Cherki",
+   "x": 91.9,
+   "y": 50.6,
+   "xg": 0.39,
+   "isGoal": false
+  },
+  {
+   "minute": 47,
+   "side": "away",
+   "player": "Erling Haaland",
+   "x": 95.4,
+   "y": 53.1,
+   "xg": 0.23,
+   "isGoal": true
+  },
+  {
+   "minute": 53,
+   "side": "away",
+   "player": "Ayyoub Bouaddi",
+   "x": 76.6,
+   "y": 56.1,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 57,
+   "side": "home",
+   "player": "Alan Varela",
+   "x": 78.9,
+   "y": 55.6,
+   "xg": 0.08,
+   "isGoal": false
+  },
+  {
+   "minute": 62,
+   "side": "home",
+   "player": "William Gomes",
+   "x": 85.8,
+   "y": 66.4,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 63,
+   "side": "home",
+   "player": "Gabriel Veiga",
+   "x": 76.2,
+   "y": 26.6,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 66,
+   "side": "away",
+   "player": "Iliman Ndiaye",
+   "x": 86.8,
+   "y": 35.7,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 69,
+   "side": "away",
+   "player": "Phil Foden",
+   "x": 86.7,
+   "y": 54.0,
+   "xg": 0.12,
+   "isGoal": false
+  },
+  {
+   "minute": 76,
+   "side": "home",
+   "player": "Pepê",
+   "x": 90.0,
+   "y": 60.8,
+   "xg": 0.12,
+   "isGoal": false
+  },
+  {
+   "minute": 77,
+   "side": "away",
+   "player": "Rayan Aït-Nouri",
+   "x": 87.0,
+   "y": 44.5,
+   "xg": 0.07,
+   "isGoal": false
+  },
+  {
+   "minute": 83,
+   "side": "away",
+   "player": "Erling Haaland",
+   "x": 93.1,
+   "y": 44.6,
+   "xg": 0.08,
+   "isGoal": false
+  },
+  {
+   "minute": 84,
+   "side": "home",
+   "player": "Seko Fofana",
+   "x": 94.8,
+   "y": 29.8,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 85,
+   "side": "away",
+   "player": "Rayan Aït-Nouri",
+   "x": 83.4,
+   "y": 52.4,
+   "xg": 0.13,
+   "isGoal": false
+  },
+  {
+   "minute": 90,
+   "side": "away",
+   "player": "Elliot Anderson",
+   "x": 79.1,
+   "y": 31.5,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 91,
+   "side": "away",
+   "player": "Iliman Ndiaye",
+   "x": 92.0,
+   "y": 49.7,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 91,
+   "side": "away",
+   "player": "Erling Haaland",
+   "x": 90.5,
+   "y": 39.6,
+   "xg": 0.14,
+   "isGoal": true
+  },
+  {
+   "minute": 94,
+   "side": "away",
+   "player": "Enzo Fernández",
+   "x": 73.3,
+   "y": 50.1,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 94,
+   "side": "away",
+   "player": "Enzo Fernández",
+   "x": 78.4,
+   "y": 31.7,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 95,
+   "side": "away",
+   "player": "Marc Guéhi",
+   "x": 92.3,
+   "y": 43.0,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 95,
+   "side": "away",
+   "player": "Enzo Fernández",
+   "x": 80.0,
+   "y": 43.5,
+   "xg": 0.06,
+   "isGoal": false
+  }
+ ],
+ "leaders": {
+  "home": {
+   "xg": [
+    {
+     "player": "Pepê",
+     "value": 0.12
+    },
+    {
+     "player": "Alan Varela",
+     "value": 0.08
+    },
+    {
+     "player": "Seko Fofana",
+     "value": 0.04
+    }
+   ],
+   "xa": [
+    {
+     "player": "Gabriel Veiga",
+     "value": 0.05
+    },
+    {
+     "player": "Santiago Giménez",
+     "value": 0.04
+    },
+    {
+     "player": "Pablo Rosario",
+     "value": 0.02
+    }
+   ],
+   "defActions": [
+    {
+     "player": "Alberto Costa",
+     "value": 13
+    },
+    {
+     "player": "Pepê",
+     "value": 10
+    },
+    {
+     "player": "Nehuén Pérez",
+     "value": 10
+    }
+   ]
+  },
+  "away": {
+   "xg": [
+    {
+     "player": "Erling Haaland",
+     "value": 1.33
+    },
+    {
+     "player": "Rayan Cherki",
+     "value": 0.39
+    },
+    {
+     "player": "Phil Foden",
+     "value": 0.24
+    }
+   ],
+   "xa": [
+    {
+     "player": "Enzo Fernández",
+     "value": 0.6
+    },
+    {
+     "player": "Phil Foden",
+     "value": 0.27
+    },
+    {
+     "player": "Antoine Semenyo",
+     "value": 0.22
+    }
+   ],
+   "defActions": [
+    {
+     "player": "Marc Guéhi",
+     "value": 16
+    },
+    {
+     "player": "Ayyoub Bouaddi",
+     "value": 11
+    },
+    {
+     "player": "Rúben Dias",
+     "value": 11
+    }
+   ]
+  }
+ }
+}

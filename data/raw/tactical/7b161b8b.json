@@ -1,0 +1,715 @@
+{
+ "matchId": "7b161b8b",
+ "date": "2026-08-12",
+ "homeTeam": "Paris Saint-Germain",
+ "awayTeam": "Aston Villa",
+ "sources": {
+  "events": "whoscored:1980554",
+  "xg": "fotmob:5729447"
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 45,
+   "cutoffLabel": "Minutes 0' to 45'",
+   "nodes": [
+    {
+     "player": "Nuno Mendes",
+     "fullName": "Nuno Mendes",
+     "number": 25,
+     "x": 43.0,
+     "y": 17.4,
+     "passes": 39,
+     "touches": 62
+    },
+    {
+     "player": "Willian Pacho",
+     "fullName": "Willian Pacho",
+     "number": 51,
+     "x": 28.3,
+     "y": 41.8,
+     "passes": 38,
+     "touches": 49
+    },
+    {
+     "player": "Vitinha",
+     "fullName": "Vitinha",
+     "number": 17,
+     "x": 46.0,
+     "y": 45.3,
+     "passes": 35,
+     "touches": 43
+    },
+    {
+     "player": "Achraf Hakimi",
+     "fullName": "Achraf Hakimi",
+     "number": 2,
+     "x": 47.3,
+     "y": 87.3,
+     "passes": 33,
+     "touches": 49
+    },
+    {
+     "player": "Marquinhos",
+     "fullName": "Marquinhos",
+     "number": 5,
+     "x": 29.2,
+     "y": 63.1,
+     "passes": 26,
+     "touches": 38
+    },
+    {
+     "player": "João Neves",
+     "fullName": "João Neves",
+     "number": 87,
+     "x": 49.2,
+     "y": 30.8,
+     "passes": 23,
+     "touches": 32
+    },
+    {
+     "player": "Maghnes Akliouche",
+     "fullName": "Maghnes Akliouche",
+     "number": 11,
+     "x": 59.7,
+     "y": 74.9,
+     "passes": 22,
+     "touches": 35
+    },
+    {
+     "player": "Khvicha Kvaratskhelia",
+     "fullName": "Khvicha Kvaratskhelia",
+     "number": 7,
+     "x": 62.4,
+     "y": 23.2,
+     "passes": 20,
+     "touches": 35
+    },
+    {
+     "player": "Warren Zaïre-Emery",
+     "fullName": "Warren Zaïre-Emery",
+     "number": 33,
+     "x": 56.1,
+     "y": 59.8,
+     "passes": 19,
+     "touches": 29
+    },
+    {
+     "player": "Matvey Safonov",
+     "fullName": "Matvey Safonov",
+     "number": 39,
+     "x": 9.0,
+     "y": 51.9,
+     "passes": 14,
+     "touches": 24
+    },
+    {
+     "player": "Désiré Doué",
+     "fullName": "Désiré Doué",
+     "number": 14,
+     "x": 61.4,
+     "y": 70.8,
+     "passes": 14,
+     "touches": 27
+    }
+   ],
+   "edges": [
+    {
+     "from": 2,
+     "to": 11,
+     "count": 13
+    },
+    {
+     "from": 51,
+     "to": 25,
+     "count": 10
+    },
+    {
+     "from": 17,
+     "to": 51,
+     "count": 8
+    },
+    {
+     "from": 5,
+     "to": 2,
+     "count": 7
+    },
+    {
+     "from": 87,
+     "to": 25,
+     "count": 7
+    },
+    {
+     "from": 25,
+     "to": 17,
+     "count": 7
+    },
+    {
+     "from": 25,
+     "to": 51,
+     "count": 7
+    },
+    {
+     "from": 51,
+     "to": 5,
+     "count": 7
+    },
+    {
+     "from": 11,
+     "to": 2,
+     "count": 7
+    },
+    {
+     "from": 5,
+     "to": 51,
+     "count": 6
+    },
+    {
+     "from": 25,
+     "to": 7,
+     "count": 6
+    },
+    {
+     "from": 17,
+     "to": 25,
+     "count": 6
+    },
+    {
+     "from": 39,
+     "to": 25,
+     "count": 5
+    },
+    {
+     "from": 39,
+     "to": 5,
+     "count": 4
+    },
+    {
+     "from": 25,
+     "to": 87,
+     "count": 4
+    },
+    {
+     "from": 17,
+     "to": 2,
+     "count": 4
+    },
+    {
+     "from": 25,
+     "to": 33,
+     "count": 4
+    },
+    {
+     "from": 11,
+     "to": 17,
+     "count": 4
+    },
+    {
+     "from": 87,
+     "to": 2,
+     "count": 4
+    },
+    {
+     "from": 51,
+     "to": 17,
+     "count": 4
+    },
+    {
+     "from": 51,
+     "to": 39,
+     "count": 4
+    },
+    {
+     "from": 17,
+     "to": 7,
+     "count": 4
+    },
+    {
+     "from": 33,
+     "to": 25,
+     "count": 4
+    },
+    {
+     "from": 25,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 33,
+     "count": 3
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 33,
+     "count": 3
+    },
+    {
+     "from": 33,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 51,
+     "to": 2,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 87,
+     "count": 3
+    },
+    {
+     "from": 11,
+     "to": 51,
+     "count": 3
+    },
+    {
+     "from": 87,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 33,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 33,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 14,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 71,
+   "cutoffLabel": "Minutes 0' to 71'",
+   "nodes": [
+    {
+     "player": "Matty Cash",
+     "fullName": "Matty Cash",
+     "number": 2,
+     "x": 42.1,
+     "y": 89.5,
+     "passes": 27,
+     "touches": 45
+    },
+    {
+     "player": "Pau Torres",
+     "fullName": "Pau Torres",
+     "number": 14,
+     "x": 28.1,
+     "y": 36.0,
+     "passes": 23,
+     "touches": 35
+    },
+    {
+     "player": "Victor Lindelöf",
+     "fullName": "Victor Lindelöf",
+     "number": 3,
+     "x": 27.6,
+     "y": 66.2,
+     "passes": 21,
+     "touches": 29
+    },
+    {
+     "player": "Ian Maatsen",
+     "fullName": "Ian Maatsen",
+     "number": 22,
+     "x": 41.0,
+     "y": 14.2,
+     "passes": 21,
+     "touches": 52
+    },
+    {
+     "player": "Emiliano Buendía",
+     "fullName": "Emiliano Buendía",
+     "number": 10,
+     "x": 51.0,
+     "y": 46.1,
+     "passes": 20,
+     "touches": 47
+    },
+    {
+     "player": "Boubacar Kamara",
+     "fullName": "Boubacar Kamara",
+     "number": 8,
+     "x": 42.3,
+     "y": 63.6,
+     "passes": 19,
+     "touches": 36
+    },
+    {
+     "player": "Marco Bizot",
+     "fullName": "Marco Bizot",
+     "number": 40,
+     "x": 8.2,
+     "y": 51.2,
+     "passes": 16,
+     "touches": 33
+    },
+    {
+     "player": "João Gomes",
+     "fullName": "João Gomes",
+     "number": 35,
+     "x": 45.5,
+     "y": 45.8,
+     "passes": 13,
+     "touches": 30
+    },
+    {
+     "player": "George Hemmings",
+     "fullName": "George Hemmings",
+     "number": 53,
+     "x": 57.6,
+     "y": 30.6,
+     "passes": 11,
+     "touches": 29
+    },
+    {
+     "player": "Brian Madjo",
+     "fullName": "Brian Madjo",
+     "number": 39,
+     "x": 64.2,
+     "y": 47.3,
+     "passes": 7,
+     "touches": 30
+    },
+    {
+     "player": "John McGinn",
+     "fullName": "John McGinn",
+     "number": 7,
+     "x": 61.1,
+     "y": 83.2,
+     "passes": 7,
+     "touches": 29
+    }
+   ],
+   "edges": [
+    {
+     "from": 2,
+     "to": 3,
+     "count": 7
+    },
+    {
+     "from": 3,
+     "to": 40,
+     "count": 7
+    },
+    {
+     "from": 14,
+     "to": 10,
+     "count": 6
+    },
+    {
+     "from": 10,
+     "to": 39,
+     "count": 6
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "count": 6
+    },
+    {
+     "from": 40,
+     "to": 8,
+     "count": 5
+    },
+    {
+     "from": 40,
+     "to": 22,
+     "count": 5
+    },
+    {
+     "from": 53,
+     "to": 10,
+     "count": 5
+    },
+    {
+     "from": 14,
+     "to": 40,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 2,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 22,
+     "to": 53,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 39,
+     "count": 3
+    },
+    {
+     "from": 35,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 39,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 7,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 52,
+   "away": 48
+  },
+  "grid": [
+   [
+    0.33,
+    0.11,
+    -0.33,
+    0.38,
+    0.42,
+    -0.12,
+    -0.04,
+    0.46,
+    -0.11,
+    0.0,
+    -0.78,
+    0
+   ],
+   [
+    -0.2,
+    -0.33,
+    0.44,
+    0.58,
+    0.08,
+    0.62,
+    0.28,
+    0.11,
+    -0.17,
+    -0.3,
+    0.14,
+    -0.33
+   ],
+   [
+    0.2,
+    0.67,
+    0.45,
+    0.2,
+    0.47,
+    0.52,
+    -0.27,
+    0.04,
+    0.06,
+    -0.2,
+    -0.07,
+    -0.33
+   ],
+   [
+    0.62,
+    0.43,
+    0.36,
+    0.6,
+    0.63,
+    0.07,
+    0.28,
+    0.11,
+    0.03,
+    0.22,
+    -0.45,
+    -1.0
+   ],
+   [
+    0.37,
+    0.64,
+    -0.33,
+    -0.12,
+    0.54,
+    0.5,
+    0.07,
+    0.33,
+    -0.17,
+    -1.0,
+    -0.76,
+    -1.0
+   ],
+   [
+    0.17,
+    0.09,
+    0.79,
+    0.33,
+    0.43,
+    0.41,
+    0.2,
+    0.0,
+    0.22,
+    -0.43,
+    -0.14,
+    -0.25
+   ],
+   [
+    0.2,
+    -0.23,
+    0.11,
+    -0.08,
+    0.75,
+    0.3,
+    0.18,
+    0.12,
+    0.12,
+    -0.12,
+    0.22,
+    0.43
+   ],
+   [
+    -0.17,
+    -0.2,
+    0.2,
+    0.43,
+    0.2,
+    0.42,
+    0.33,
+    0.33,
+    0.17,
+    0.12,
+    0.2,
+    0
+   ]
+  ]
+ },
+ "teamStats": {
+  "possession": {
+   "home": 61,
+   "away": 39
+  },
+  "totalShots": {
+   "home": 12,
+   "away": 15
+  },
+  "shotsOnTarget": {
+   "home": 6,
+   "away": 4
+  },
+  "passAccuracy": {
+   "home": 89,
+   "away": 78
+  },
+  "successfulDribbles": {
+   "home": 14,
+   "away": 10
+  },
+  "touchesInOppBox": {
+   "home": 31,
+   "away": 37
+  },
+  "duelsWon": {
+   "home": 57,
+   "away": 43
+  }
+ },
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Nuno Mendes",
+     "value": 17
+    },
+    {
+     "player": "Willian Pacho",
+     "value": 15
+    },
+    {
+     "player": "Achraf Hakimi",
+     "value": 15
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Victor Lindelöf",
+     "value": 12
+    },
+    {
+     "player": "Ian Maatsen",
+     "value": 9
+    },
+    {
+     "player": "Matty Cash",
+     "value": 9
+    }
+   ]
+  }
+ }
+}

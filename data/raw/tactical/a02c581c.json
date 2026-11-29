@@ -1,0 +1,1460 @@
+{
+ "matchId": "a02c581c",
+ "date": "2026-08-23",
+ "homeTeam": "Newcastle United",
+ "awayTeam": "Liverpool",
+ "sources": {
+  "events": "whoscored:1983547",
+  "xg": "fotmob:5795371"
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 55,
+   "cutoffLabel": "Minutes 0' to 55'",
+   "nodes": [
+    {
+     "player": "Sven Botman",
+     "fullName": "Sven Botman",
+     "number": 4,
+     "x": 22.0,
+     "y": 29.5,
+     "passes": 23,
+     "touches": 36
+    },
+    {
+     "player": "Sean Steur",
+     "fullName": "Sean Steur",
+     "number": 14,
+     "x": 35.0,
+     "y": 59.8,
+     "passes": 22,
+     "touches": 33
+    },
+    {
+     "player": "Lewis Miley",
+     "fullName": "Lewis Miley",
+     "number": 67,
+     "x": 40.6,
+     "y": 36.3,
+     "passes": 22,
+     "touches": 42
+    },
+    {
+     "player": "Lukás Hornícek",
+     "fullName": "Lukás Hornícek",
+     "number": 21,
+     "x": 9.6,
+     "y": 53.3,
+     "passes": 20,
+     "touches": 33
+    },
+    {
+     "player": "Amar Dedic",
+     "fullName": "Amar Dedic",
+     "number": 37,
+     "x": 42.3,
+     "y": 81.5,
+     "passes": 19,
+     "touches": 39
+    },
+    {
+     "player": "Malick Thiaw",
+     "fullName": "Malick Thiaw",
+     "number": 12,
+     "x": 25.7,
+     "y": 68.7,
+     "passes": 17,
+     "touches": 42
+    },
+    {
+     "player": "Lewis Hall",
+     "fullName": "Lewis Hall",
+     "number": 3,
+     "x": 39.4,
+     "y": 26.0,
+     "passes": 14,
+     "touches": 39
+    },
+    {
+     "player": "Yoane Wissa",
+     "fullName": "Yoane Wissa",
+     "number": 9,
+     "x": 50.8,
+     "y": 60.2,
+     "passes": 9,
+     "touches": 27
+    },
+    {
+     "player": "Harvey Barnes",
+     "fullName": "Harvey Barnes",
+     "number": 11,
+     "x": 53.8,
+     "y": 17.7,
+     "passes": 9,
+     "touches": 20
+    },
+    {
+     "player": "Anthony Elanga",
+     "fullName": "Anthony Elanga",
+     "number": 19,
+     "x": 59.1,
+     "y": 70.2,
+     "passes": 7,
+     "touches": 22
+    },
+    {
+     "player": "William Osula",
+     "fullName": "William Osula",
+     "number": 10,
+     "x": 54.4,
+     "y": 41.9,
+     "passes": 4,
+     "touches": 26
+    }
+   ],
+   "edges": [
+    {
+     "from": 4,
+     "to": 21,
+     "count": 10
+    },
+    {
+     "from": 14,
+     "to": 67,
+     "count": 7
+    },
+    {
+     "from": 21,
+     "to": 12,
+     "count": 7
+    },
+    {
+     "from": 67,
+     "to": 14,
+     "count": 6
+    },
+    {
+     "from": 37,
+     "to": 9,
+     "count": 5
+    },
+    {
+     "from": 37,
+     "to": 14,
+     "count": 5
+    },
+    {
+     "from": 37,
+     "to": 12,
+     "count": 5
+    },
+    {
+     "from": 12,
+     "to": 21,
+     "count": 5
+    },
+    {
+     "from": 67,
+     "to": 4,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 14,
+     "count": 4
+    },
+    {
+     "from": 14,
+     "to": 37,
+     "count": 4
+    },
+    {
+     "from": 67,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 14,
+     "to": 12,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 37,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 62,
+   "cutoffLabel": "Minutes 0' to 62'",
+   "nodes": [
+    {
+     "player": "Jérémy Jacquet",
+     "fullName": "Jérémy Jacquet",
+     "number": 5,
+     "x": 45.3,
+     "y": 67.9,
+     "passes": 35,
+     "touches": 50
+    },
+    {
+     "player": "Dominik Szoboszlai",
+     "fullName": "Dominik Szoboszlai",
+     "number": 8,
+     "x": 56.4,
+     "y": 61.3,
+     "passes": 34,
+     "touches": 63
+    },
+    {
+     "player": "Ryan Gravenberch",
+     "fullName": "Ryan Gravenberch",
+     "number": 38,
+     "x": 57.1,
+     "y": 45.7,
+     "passes": 33,
+     "touches": 54
+    },
+    {
+     "player": "Virgil van Dijk",
+     "fullName": "Virgil van Dijk",
+     "number": 4,
+     "x": 36.9,
+     "y": 32.6,
+     "passes": 29,
+     "touches": 54
+    },
+    {
+     "player": "Florian Wirtz",
+     "fullName": "Florian Wirtz",
+     "number": 7,
+     "x": 59.4,
+     "y": 42.8,
+     "passes": 29,
+     "touches": 46
+    },
+    {
+     "player": "Milos Kerkez",
+     "fullName": "Milos Kerkez",
+     "number": 6,
+     "x": 56.6,
+     "y": 14.0,
+     "passes": 23,
+     "touches": 49
+    },
+    {
+     "player": "Jeremie Frimpong",
+     "fullName": "Jeremie Frimpong",
+     "number": 30,
+     "x": 52.8,
+     "y": 83.0,
+     "passes": 23,
+     "touches": 41
+    },
+    {
+     "player": "Cody Gakpo",
+     "fullName": "Cody Gakpo",
+     "number": 18,
+     "x": 68.6,
+     "y": 26.4,
+     "passes": 12,
+     "touches": 42
+    },
+    {
+     "player": "Rio Ngumoha",
+     "fullName": "Rio Ngumoha",
+     "number": 73,
+     "x": 73.2,
+     "y": 84.2,
+     "passes": 11,
+     "touches": 22
+    },
+    {
+     "player": "Alexander Isak",
+     "fullName": "Alexander Isak",
+     "number": 9,
+     "x": 68.8,
+     "y": 54.5,
+     "passes": 7,
+     "touches": 21
+    },
+    {
+     "player": "Alisson Becker",
+     "fullName": "Alisson Becker",
+     "number": 1,
+     "x": 13.9,
+     "y": 47.6,
+     "passes": 7,
+     "touches": 17
+    }
+   ],
+   "edges": [
+    {
+     "from": 5,
+     "to": 38,
+     "count": 9
+    },
+    {
+     "from": 38,
+     "to": 7,
+     "count": 9
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "count": 9
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "count": 7
+    },
+    {
+     "from": 8,
+     "to": 5,
+     "count": 7
+    },
+    {
+     "from": 38,
+     "to": 8,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "count": 6
+    },
+    {
+     "from": 38,
+     "to": 18,
+     "count": 6
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "count": 6
+    },
+    {
+     "from": 7,
+     "to": 6,
+     "count": 6
+    },
+    {
+     "from": 8,
+     "to": 30,
+     "count": 6
+    },
+    {
+     "from": 4,
+     "to": 8,
+     "count": 5
+    },
+    {
+     "from": 5,
+     "to": 30,
+     "count": 4
+    },
+    {
+     "from": 30,
+     "to": 7,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 73,
+     "count": 4
+    },
+    {
+     "from": 30,
+     "to": 5,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 38,
+     "count": 4
+    },
+    {
+     "from": 7,
+     "to": 18,
+     "count": 4
+    },
+    {
+     "from": 30,
+     "to": 73,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 18,
+     "count": 4
+    },
+    {
+     "from": 8,
+     "to": 38,
+     "count": 4
+    },
+    {
+     "from": 8,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 73,
+     "count": 3
+    },
+    {
+     "from": 73,
+     "to": 30,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 9,
+     "to": 30,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 38,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": 3
+  },
+  {
+   "minute": 2,
+   "value": -46
+  },
+  {
+   "minute": 3,
+   "value": -35
+  },
+  {
+   "minute": 4,
+   "value": -68
+  },
+  {
+   "minute": 5,
+   "value": 3
+  },
+  {
+   "minute": 6,
+   "value": -14
+  },
+  {
+   "minute": 7,
+   "value": 0
+  },
+  {
+   "minute": 8,
+   "value": -38
+  },
+  {
+   "minute": 9,
+   "value": -98
+  },
+  {
+   "minute": 10,
+   "value": -76
+  },
+  {
+   "minute": 11,
+   "value": -54
+  },
+  {
+   "minute": 12,
+   "value": 27
+  },
+  {
+   "minute": 13,
+   "value": 5
+  },
+  {
+   "minute": 14,
+   "value": -5
+  },
+  {
+   "minute": 15,
+   "value": -22
+  },
+  {
+   "minute": 16,
+   "value": 0
+  },
+  {
+   "minute": 17,
+   "value": -16
+  },
+  {
+   "minute": 18,
+   "value": -22
+  },
+  {
+   "minute": 19,
+   "value": -27
+  },
+  {
+   "minute": 20,
+   "value": 0
+  },
+  {
+   "minute": 21,
+   "value": -30
+  },
+  {
+   "minute": 22,
+   "value": -11
+  },
+  {
+   "minute": 23,
+   "value": -14
+  },
+  {
+   "minute": 24,
+   "value": 22
+  },
+  {
+   "minute": 25,
+   "value": -3
+  },
+  {
+   "minute": 26,
+   "value": -5
+  },
+  {
+   "minute": 27,
+   "value": -16
+  },
+  {
+   "minute": 28,
+   "value": -41
+  },
+  {
+   "minute": 29,
+   "value": -46
+  },
+  {
+   "minute": 30,
+   "value": -30
+  },
+  {
+   "minute": 31,
+   "value": 0
+  },
+  {
+   "minute": 32,
+   "value": 0
+  },
+  {
+   "minute": 33,
+   "value": -11
+  },
+  {
+   "minute": 34,
+   "value": -11
+  },
+  {
+   "minute": 35,
+   "value": 5
+  },
+  {
+   "minute": 36,
+   "value": 0
+  },
+  {
+   "minute": 37,
+   "value": 11
+  },
+  {
+   "minute": 38,
+   "value": -33
+  },
+  {
+   "minute": 39,
+   "value": -81
+  },
+  {
+   "minute": 40,
+   "value": -100
+  },
+  {
+   "minute": 41,
+   "value": -71
+  },
+  {
+   "minute": 42,
+   "value": -11
+  },
+  {
+   "minute": 43,
+   "value": -11
+  },
+  {
+   "minute": 44,
+   "value": -5
+  },
+  {
+   "minute": 45,
+   "value": -5
+  },
+  {
+   "minute": 45.5,
+   "value": 6
+  },
+  {
+   "minute": 46,
+   "value": -27
+  },
+  {
+   "minute": 47,
+   "value": -16
+  },
+  {
+   "minute": 48,
+   "value": 5
+  },
+  {
+   "minute": 49,
+   "value": 27
+  },
+  {
+   "minute": 50,
+   "value": 5
+  },
+  {
+   "minute": 51,
+   "value": -27
+  },
+  {
+   "minute": 52,
+   "value": -22
+  },
+  {
+   "minute": 53,
+   "value": -27
+  },
+  {
+   "minute": 54,
+   "value": -33
+  },
+  {
+   "minute": 55,
+   "value": -33
+  },
+  {
+   "minute": 56,
+   "value": -22
+  },
+  {
+   "minute": 57,
+   "value": -33
+  },
+  {
+   "minute": 58,
+   "value": -33
+  },
+  {
+   "minute": 59,
+   "value": -33
+  },
+  {
+   "minute": 60,
+   "value": -22
+  },
+  {
+   "minute": 61,
+   "value": 5
+  },
+  {
+   "minute": 62,
+   "value": 11
+  },
+  {
+   "minute": 63,
+   "value": 27
+  },
+  {
+   "minute": 64,
+   "value": -5
+  },
+  {
+   "minute": 65,
+   "value": -5
+  },
+  {
+   "minute": 66,
+   "value": -27
+  },
+  {
+   "minute": 67,
+   "value": 43
+  },
+  {
+   "minute": 68,
+   "value": 43
+  },
+  {
+   "minute": 69,
+   "value": 60
+  },
+  {
+   "minute": 70,
+   "value": 16
+  },
+  {
+   "minute": 71,
+   "value": 16
+  },
+  {
+   "minute": 72,
+   "value": 22
+  },
+  {
+   "minute": 73,
+   "value": -16
+  },
+  {
+   "minute": 74,
+   "value": -38
+  },
+  {
+   "minute": 75,
+   "value": -49
+  },
+  {
+   "minute": 76,
+   "value": -33
+  },
+  {
+   "minute": 77,
+   "value": 33
+  },
+  {
+   "minute": 78,
+   "value": 38
+  },
+  {
+   "minute": 79,
+   "value": -5
+  },
+  {
+   "minute": 80,
+   "value": -49
+  },
+  {
+   "minute": 81,
+   "value": -43
+  },
+  {
+   "minute": 82,
+   "value": -5
+  },
+  {
+   "minute": 83,
+   "value": -14
+  },
+  {
+   "minute": 84,
+   "value": -35
+  },
+  {
+   "minute": 85,
+   "value": -62
+  },
+  {
+   "minute": 86,
+   "value": -5
+  },
+  {
+   "minute": 87,
+   "value": 11
+  },
+  {
+   "minute": 88,
+   "value": 27
+  },
+  {
+   "minute": 89,
+   "value": 0
+  },
+  {
+   "minute": 90,
+   "value": 49
+  },
+  {
+   "minute": 90.5,
+   "value": -4
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 29,
+   "away": 71
+  },
+  "grid": [
+   [
+    0.0,
+    -0.23,
+    -0.33,
+    -0.14,
+    -0.39,
+    0.18,
+    0.29,
+    0.24,
+    -0.23,
+    -0.6,
+    -0.43,
+    0
+   ],
+   [
+    -0.43,
+    -0.11,
+    0.0,
+    -0.04,
+    -0.56,
+    -0.57,
+    0.0,
+    -0.59,
+    0.2,
+    0.14,
+    -0.2,
+    0
+   ],
+   [
+    0.0,
+    -0.27,
+    0.78,
+    -0.04,
+    -0.29,
+    -0.45,
+    -0.11,
+    -0.62,
+    -0.2,
+    0.2,
+    -0.11,
+    1.0
+   ],
+   [
+    0.75,
+    0.5,
+    0.47,
+    -0.53,
+    -0.33,
+    -0.33,
+    0.2,
+    -0.64,
+    -0.33,
+    -0.71,
+    -0.45,
+    -0.33
+   ],
+   [
+    0.6,
+    0.42,
+    0.33,
+    -0.41,
+    -0.25,
+    -0.12,
+    -0.14,
+    -1.0,
+    -0.25,
+    -0.67,
+    -0.6,
+    -1.0
+   ],
+   [
+    0.33,
+    0.0,
+    -0.23,
+    0.04,
+    -0.42,
+    0.0,
+    0.18,
+    -0.53,
+    -0.78,
+    0.43,
+    0.2,
+    0.33
+   ],
+   [
+    -0.5,
+    0.0,
+    -0.33,
+    -0.45,
+    -0.38,
+    -0.27,
+    -0.3,
+    -0.6,
+    0.11,
+    0.2,
+    -0.11,
+    1.0
+   ],
+   [
+    -1.0,
+    0.33,
+    -0.33,
+    0.0,
+    -0.31,
+    0.24,
+    -0.38,
+    -0.08,
+    0.25,
+    -0.67,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": {
+  "possession": {
+   "home": 39,
+   "away": 61
+  },
+  "totalShots": {
+   "home": 13,
+   "away": 27
+  },
+  "shotsOnTarget": {
+   "home": 4,
+   "away": 7
+  },
+  "passAccuracy": {
+   "home": 76,
+   "away": 84
+  },
+  "successfulDribbles": {
+   "home": 4,
+   "away": 5
+  },
+  "touchesInOppBox": {
+   "home": 16,
+   "away": 36
+  },
+  "duelsWon": {
+   "home": 48,
+   "away": 51
+  }
+ },
+ "shots": [
+  {
+   "minute": 2,
+   "side": "away",
+   "player": "Florian Wirtz",
+   "x": 86.7,
+   "y": 58.2,
+   "xg": 0.13,
+   "isGoal": false
+  },
+  {
+   "minute": 5,
+   "side": "home",
+   "player": "Anthony Elanga",
+   "x": 89.9,
+   "y": 67.5,
+   "xg": 0.2,
+   "isGoal": true
+  },
+  {
+   "minute": 9,
+   "side": "away",
+   "player": "Virgil van Dijk",
+   "x": 93.8,
+   "y": 48.8,
+   "xg": 0.15,
+   "isGoal": false
+  },
+  {
+   "minute": 9,
+   "side": "away",
+   "player": "Cody Gakpo",
+   "x": 89.9,
+   "y": 36.0,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 12,
+   "side": "home",
+   "player": "Yoane Wissa",
+   "x": 70.0,
+   "y": 43.5,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 18,
+   "side": "away",
+   "player": "Florian Wirtz",
+   "x": 89.0,
+   "y": 36.1,
+   "xg": 0.09,
+   "isGoal": false
+  },
+  {
+   "minute": 18,
+   "side": "away",
+   "player": "Milos Kerkez",
+   "x": 82.0,
+   "y": 28.6,
+   "xg": 0.01,
+   "isGoal": false
+  },
+  {
+   "minute": 22,
+   "side": "home",
+   "player": "Amar Dedic",
+   "x": 94.3,
+   "y": 72.3,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 26,
+   "side": "away",
+   "player": "Dominik Szoboszlai",
+   "x": 68.5,
+   "y": 62.2,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 27,
+   "side": "away",
+   "player": "Cody Gakpo",
+   "x": 81.5,
+   "y": 31.4,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 29,
+   "side": "away",
+   "player": "Milos Kerkez",
+   "x": 74.1,
+   "y": 33.9,
+   "xg": 0.01,
+   "isGoal": false
+  },
+  {
+   "minute": 31,
+   "side": "home",
+   "player": "William Osula",
+   "x": 73.5,
+   "y": 51.9,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 32,
+   "side": "home",
+   "player": "William Osula",
+   "x": 74.9,
+   "y": 44.8,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 41,
+   "side": "away",
+   "player": "Ryan Gravenberch",
+   "x": 73.9,
+   "y": 45.4,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 44,
+   "side": "home",
+   "player": "Yoane Wissa",
+   "x": 80.7,
+   "y": 73.5,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 46,
+   "side": "away",
+   "player": "Alexander Isak",
+   "x": 98.9,
+   "y": 54.3,
+   "xg": 0.35,
+   "isGoal": false
+  },
+  {
+   "minute": 47,
+   "side": "away",
+   "player": "Florian Wirtz",
+   "x": 88.3,
+   "y": 53.8,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 47,
+   "side": "away",
+   "player": "Alexander Isak",
+   "x": 98.9,
+   "y": 53.1,
+   "xg": 0.48,
+   "isGoal": false
+  },
+  {
+   "minute": 48,
+   "side": "home",
+   "player": "Lewis Miley",
+   "x": 81.0,
+   "y": 39.2,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 53,
+   "side": "away",
+   "player": "Cody Gakpo",
+   "x": 81.1,
+   "y": 38.5,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 55,
+   "side": "away",
+   "player": "Cody Gakpo",
+   "x": 75.8,
+   "y": 65.1,
+   "xg": 0.04,
+   "isGoal": true
+  },
+  {
+   "minute": 57,
+   "side": "away",
+   "player": "Rio Ngumoha",
+   "x": 86.3,
+   "y": 67.6,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 57,
+   "side": "away",
+   "player": "Cody Gakpo",
+   "x": 88.2,
+   "y": 45.6,
+   "xg": 0.09,
+   "isGoal": false
+  },
+  {
+   "minute": 57,
+   "side": "away",
+   "player": "Ryan Gravenberch",
+   "x": 77.6,
+   "y": 46.4,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 57,
+   "side": "home",
+   "player": "Joseph Willock",
+   "x": 83.5,
+   "y": 36.7,
+   "xg": 0.09,
+   "isGoal": true
+  },
+  {
+   "minute": 60,
+   "side": "away",
+   "player": "Cody Gakpo",
+   "x": 78.4,
+   "y": 31.1,
+   "xg": 0.02,
+   "isGoal": false
+  },
+  {
+   "minute": 66,
+   "side": "away",
+   "player": "Virgil van Dijk",
+   "x": 93.1,
+   "y": 34.3,
+   "xg": 0.1,
+   "isGoal": false
+  },
+  {
+   "minute": 67,
+   "side": "home",
+   "player": "Yoane Wissa",
+   "x": 96.1,
+   "y": 46.2,
+   "xg": 0.51,
+   "isGoal": false
+  },
+  {
+   "minute": 68,
+   "side": "home",
+   "player": "Anthony Elanga",
+   "x": 78.2,
+   "y": 72.9,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 69,
+   "side": "away",
+   "player": "Alexander Isak",
+   "x": 87.3,
+   "y": 47.0,
+   "xg": 0.17,
+   "isGoal": false
+  },
+  {
+   "minute": 70,
+   "side": "home",
+   "player": "Jacob Ramsey",
+   "x": 86.2,
+   "y": 45.9,
+   "xg": 0.06,
+   "isGoal": false
+  },
+  {
+   "minute": 78,
+   "side": "away",
+   "player": "Víctor Muñoz",
+   "x": 94.5,
+   "y": 68.1,
+   "xg": 0.05,
+   "isGoal": false
+  },
+  {
+   "minute": 80,
+   "side": "away",
+   "player": "Dominik Szoboszlai",
+   "x": 73.0,
+   "y": 38.1,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 85,
+   "side": "away",
+   "player": "Alexander Isak",
+   "x": 92.0,
+   "y": 47.6,
+   "xg": 0.08,
+   "isGoal": false
+  },
+  {
+   "minute": 86,
+   "side": "away",
+   "player": "Víctor Muñoz",
+   "x": 92.2,
+   "y": 68.9,
+   "xg": 0.04,
+   "isGoal": false
+  },
+  {
+   "minute": 86,
+   "side": "home",
+   "player": "Yoane Wissa",
+   "x": 90.5,
+   "y": 62.3,
+   "xg": 0.41,
+   "isGoal": false
+  },
+  {
+   "minute": 90,
+   "side": "home",
+   "player": "Harvey Barnes",
+   "x": 84.7,
+   "y": 34.7,
+   "xg": 0.07,
+   "isGoal": false
+  },
+  {
+   "minute": 91,
+   "side": "away",
+   "player": "Lewis Koumas",
+   "x": 90.3,
+   "y": 27.5,
+   "xg": 0.03,
+   "isGoal": false
+  },
+  {
+   "minute": 92,
+   "side": "away",
+   "player": "Jeremie Frimpong",
+   "x": 74.5,
+   "y": 67.4,
+   "xg": 0.01,
+   "isGoal": false
+  },
+  {
+   "minute": 99,
+   "side": "away",
+   "player": "Dominik Szoboszlai",
+   "x": 89.5,
+   "y": 50.0,
+   "xg": 0.79,
+   "isGoal": true
+  }
+ ],
+ "leaders": {
+  "home": {
+   "xg": [
+    {
+     "player": "Yoane Wissa",
+     "value": 1
+    },
+    {
+     "player": "Anthony Elanga",
+     "value": 0.22
+    },
+    {
+     "player": "Joseph Willock",
+     "value": 0.09
+    }
+   ],
+   "xa": [
+    {
+     "player": "Lewis Hall",
+     "value": 0.35
+    },
+    {
+     "player": "Joseph Willock",
+     "value": 0.17
+    },
+    {
+     "player": "William Osula",
+     "value": 0.14
+    }
+   ],
+   "defActions": [
+    {
+     "player": "Lewis Hall",
+     "value": 18
+    },
+    {
+     "player": "Malick Thiaw",
+     "value": 14
+    },
+    {
+     "player": "Lewis Miley",
+     "value": 13
+    }
+   ]
+  },
+  "away": {
+   "xg": [
+    {
+     "player": "Alexander Isak",
+     "value": 1.09
+    },
+    {
+     "player": "Dominik Szoboszlai",
+     "value": 0.85
+    },
+    {
+     "player": "Cody Gakpo",
+     "value": 0.3
+    }
+   ],
+   "xa": [
+    {
+     "player": "Dominik Szoboszlai",
+     "value": 0.27
+    },
+    {
+     "player": "Cody Gakpo",
+     "value": 0.15
+    },
+    {
+     "player": "Jeremie Frimpong",
+     "value": 0.09
+    }
+   ],
+   "defActions": [
+    {
+     "player": "Virgil van Dijk",
+     "value": 19
+    },
+    {
+     "player": "Cody Gakpo",
+     "value": 13
+    },
+    {
+     "player": "Ryan Gravenberch",
+     "value": 10
+    }
+   ]
+  }
+ }
+}
