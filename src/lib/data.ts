@@ -115,6 +115,26 @@ export const getSquadCompare = cache(
   },
 );
 
+export const getClubShotsCompare = cache(
+  (): import('./types').ClubShotsCompareData => {
+    const out: import('./types').ClubShotsCompareData = {};
+    for (const c of getClubIndex()) {
+      const ts = getTeamStats(c.slug);
+      for (const [season, comps] of Object.entries(ts)) {
+        const pl = comps?.['Premier League'];
+        if (!pl) continue;
+        (out[season] ??= {})[c.slug] = {
+          sh: pl.sh ?? null,
+          sot: pl.sot ?? null,
+          shA: pl.shA ?? null,
+          sota: pl.sota ?? null,
+        };
+      }
+    }
+    return out;
+  },
+);
+
 export const getLeagueSeason = cache((season: string) => {
   return readJson<import('./types').LeagueSeasonData | null>(
     join(process.cwd(), 'public', 'data', 'league', `${season}.json`),

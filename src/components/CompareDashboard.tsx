@@ -1080,7 +1080,7 @@ export function CompareDashboard() {
           <table className="w-full min-w-[960px] border-collapse whitespace-nowrap">
             <thead className="bg-surface-elevated">
               <tr className="border-b border-border text-[11px] font-bold uppercase tracking-wider text-muted">
-                <th className="px-4 py-3 text-left">{t('table.season')}</th>
+                <th className="sticky left-0 z-10 bg-surface-elevated px-4 py-3 text-left">{t('table.season')}</th>
                 <th className="px-3 py-3 text-right">{t('table.mp')}</th>
                 <th className="px-3 py-3 text-right">W–D–L</th>
                 <th className="px-3 py-3 text-right">{t('compare.points')}</th>
@@ -1121,7 +1121,7 @@ export function CompareDashboard() {
                     key={season}
                     className="border-b border-border-light transition-colors last:border-0 hover:bg-bg-secondary/60"
                   >
-                    <td className="px-4 py-3 text-sm font-bold text-primary tabular-nums">
+                    <td className="sticky left-0 z-10 bg-surface px-4 py-3 text-sm font-bold text-primary tabular-nums">
                       <span className="inline-flex items-center gap-2">
                         <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
                         <span>{season}</span>

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Grid3x3 } from 'lucide-react';
 import { ClubCrest } from '@/components/LeagueHome';
+import { VisualFrame } from '@/components/VisualFrame';
 import { fmt, signed } from '@/lib/format';
 import type { ClubIndexEntry } from '@/lib/types';
 import type { QuadrantClub } from '@/lib/quadrants';
@@ -138,35 +139,43 @@ export function RankTable({ data, clubs, th }: { data: Record<string, QuadrantCl
       {!n ? <p className="py-12 text-center text-sm text-muted">{tx('No data for this season.', 'ฤดูกาลนี้ยังไม่มีข้อมูล')}</p> : view === 'card' && active ? (
         <div className="mt-4 grid gap-5 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <label className="mb-3 flex items-center gap-2 text-xs font-bold text-muted">
+            <label className="mb-3 flex flex-wrap items-center gap-2 text-xs font-bold text-muted">
               <ClubCrest slug={active.slug} size={22} />
               <select value={active.slug} onChange={e => setClub(e.target.value)} className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-sm text-primary">
                 {byName.map(r => <option key={r.slug} value={r.slug}>{name(r.slug)}</option>)}
               </select>
               <span className="font-normal">{active.mp} {tx('PL matches', 'นัดพรีเมียร์ลีก')}</span>
             </label>
-            <div className="overflow-hidden rounded-xl border border-border">
-              <table className="w-full text-sm tabular-nums">
-                {GROUPS.map(g => (
-                  <tbody key={g.key}>
-                    <tr className="bg-bg-secondary text-[11px] font-bold uppercase tracking-wider text-muted">
-                      <th className="px-3 py-1.5 text-left" colSpan={2}>{tx(g.en, g.th)}</th>
-                      <th className="w-24 px-3 py-1.5 text-center">{tx('Rank', 'อันดับ')}</th>
-                    </tr>
-                    {METRICS.filter(m => m.group === g.key).map(m => {
-                      const c = cells[m.key] ?? { value: null, rank: null, tie: false };
-                      return (
-                        <tr key={m.key} className="border-t border-border">
-                          <td className="px-3 py-2 text-secondary">{tx(m.en, m.th)}</td>
-                          <td className="px-3 py-2 text-right font-semibold text-primary">{c.value == null ? '—' : m.show(c.value)}</td>
-                          <td className="px-3 py-2 text-center text-xs font-bold" style={heat(c.rank, n)}>{rankLabel(c)}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                ))}
-              </table>
-            </div>
+            <VisualFrame
+              title={`${name(active.slug)} — ${tx('Rank Card', 'การ์ดอันดับสถิติ')}`}
+              subtitle={`PL ${season} · ${active.mp} ${tx('matches', 'นัด')}`}
+              filename={`rank-card-${active.slug}-${season}`}
+              th={th}
+              fitMode="none"
+            >
+              <div className="overflow-hidden rounded-xl border border-border">
+                <table className="w-full text-sm tabular-nums">
+                  {GROUPS.map(g => (
+                    <tbody key={g.key}>
+                      <tr className="bg-bg-secondary text-[11px] font-bold uppercase tracking-wider text-muted">
+                        <th className="px-3 py-1.5 text-left" colSpan={2}>{tx(g.en, g.th)}</th>
+                        <th className="w-24 px-3 py-1.5 text-center">{tx('Rank', 'อันดับ')}</th>
+                      </tr>
+                      {METRICS.filter(m => m.group === g.key).map(m => {
+                        const c = cells[m.key] ?? { value: null, rank: null, tie: false };
+                        return (
+                          <tr key={m.key} className="border-t border-border">
+                            <td className="px-3 py-2 text-secondary">{tx(m.en, m.th)}</td>
+                            <td className="px-3 py-2 text-right font-semibold text-primary">{c.value == null ? '—' : m.show(c.value)}</td>
+                            <td className="px-3 py-2 text-center text-xs font-bold" style={heat(c.rank, n)}>{rankLabel(c)}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  ))}
+                </table>
+              </div>
+            </VisualFrame>
           </div>
           <aside className="flex flex-col gap-3 lg:col-span-5">
             <div className="rounded-xl border border-border bg-bg-secondary/60 p-4">
@@ -190,45 +199,54 @@ export function RankTable({ data, clubs, th }: { data: Record<string, QuadrantCl
           </aside>
         </div>
       ) : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[860px] border-separate border-spacing-0.5 text-xs tabular-nums">
-            <thead>
-              <tr className="text-[10px] font-bold uppercase tracking-wider text-muted">
-                <th className="sticky left-0 z-10 bg-surface" />
-                {GROUPS.map(g => <th key={g.key} colSpan={METRICS.filter(m => m.group === g.key).length} className="border-b border-border pb-1">{tx(g.en, g.th)}</th>)}
-              </tr>
-              <tr className="text-[10px] font-bold text-muted">
-                <th className="sticky left-0 z-10 bg-surface px-2 py-1 text-left">{tx('Club', 'สโมสร')}</th>
-                {METRICS.map(m => (
-                  <th key={m.key} className="px-1 py-1">
-                    <button type="button" title={tx(m.en, m.th)} onClick={() => setSortKey(m.key)} className={`w-full rounded px-1 py-0.5 ${sortKey === m.key ? 'bg-brand text-white' : 'hover:text-primary'}`}>{m.short}</button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map(r => {
-                const rc = ranks.get(r.slug) ?? {};
-                return (
-                  <tr key={r.slug}>
-                    <td className="sticky left-0 z-10 bg-surface px-2 py-1">
-                      <button type="button" onClick={() => { setClub(r.slug); setView('card'); }} className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-primary hover:text-brand">
-                        <ClubCrest slug={r.slug} size={16} />{name(r.slug)}
-                      </button>
-                    </td>
-                    {METRICS.map(m => {
-                      const c = rc[m.key] ?? { value: null, rank: null, tie: false };
-                      return (
-                        <td key={m.key} title={`${tx(m.en, m.th)}: ${c.value == null ? '—' : m.show(c.value)}`} className="rounded px-1 py-1.5 text-center font-bold" style={heat(c.rank, n)}>
-                          {c.rank ?? '—'}{c.tie ? '=' : ''}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="mt-4">
+          <VisualFrame
+            title={tx(`PL ${season} Rank Heatmap (All ${n} Clubs)`, `ตารางจัดอันดับทุกสถิติทั้ง ${n} ทีม · PL ${season}`)}
+            subtitle={tx('1 = best in league (green) · 20 = bottom (red)', '1 = ดีที่สุดในลีก (เขียว) · 20 = อันดับสุดท้าย (แดง)')}
+            filename={`rank-heatmap-${season}`}
+            th={th}
+            fitMode="table"
+            defaultFit
+          >
+            <table className="w-full min-w-[820px] border-separate border-spacing-0.5 text-xs tabular-nums">
+              <thead>
+                <tr className="text-[10px] font-bold uppercase tracking-wider text-muted">
+                  <th className="sticky left-0 z-10 bg-surface" />
+                  {GROUPS.map(g => <th key={g.key} colSpan={METRICS.filter(m => m.group === g.key).length} className="border-b border-border pb-1">{tx(g.en, g.th)}</th>)}
+                </tr>
+                <tr className="text-[10px] font-bold text-muted">
+                  <th className="sticky left-0 z-10 bg-surface px-2 py-1 text-left">{tx('Club', 'สโมสร')}</th>
+                  {METRICS.map(m => (
+                    <th key={m.key} className="px-1 py-1">
+                      <button type="button" title={tx(m.en, m.th)} onClick={() => setSortKey(m.key)} className={`w-full rounded px-1 py-0.5 ${sortKey === m.key ? 'bg-brand text-white' : 'hover:text-primary'}`}>{m.short}</button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sorted.map(r => {
+                  const rc = ranks.get(r.slug) ?? {};
+                  return (
+                    <tr key={r.slug}>
+                      <td className="sticky left-0 z-10 bg-surface px-2 py-1">
+                        <button type="button" onClick={() => { setClub(r.slug); setView('card'); }} className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-primary hover:text-brand">
+                          <ClubCrest slug={r.slug} size={16} />{name(r.slug)}
+                        </button>
+                      </td>
+                      {METRICS.map(m => {
+                        const c = rc[m.key] ?? { value: null, rank: null, tie: false };
+                        return (
+                          <td key={m.key} title={`${tx(m.en, m.th)}: ${c.value == null ? '—' : m.show(c.value)}`} className="rounded px-1 py-1.5 text-center font-bold" style={heat(c.rank, n)}>
+                            {c.rank ?? '—'}{c.tie ? '=' : ''}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </VisualFrame>
           <p className="mt-2 text-xs text-muted">{tx('Cells show rank (1 = best). Hover for the value, click a header to sort, click a club for its card.', 'ตัวเลขในช่อง = อันดับ (1 = ดีสุด) ชี้เพื่อดูค่าจริง คลิกหัวคอลัมน์เพื่อเรียง คลิกชื่อทีมเพื่อดูการ์ด')}</p>
         </div>
       )}

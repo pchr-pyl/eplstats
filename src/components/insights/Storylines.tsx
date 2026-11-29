@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { History, UserRound } from 'lucide-react';
 import { ClubCrest } from '@/components/LeagueHome';
+import { VisualFrame } from '@/components/VisualFrame';
 import { fmt } from '@/lib/format';
 import { seasonShort } from '@/lib/stats';
 import type { ClubIndexEntry } from '@/lib/types';
@@ -125,8 +126,16 @@ export function ManagerTracker({ data, clubs, th }: Props) {
           </select>
         </label>
       </div>
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[640px] text-sm tabular-nums">
+      <VisualFrame
+        className="mt-4"
+        title={`${name(sel.slug)} — ${tx('Manager Tracker', 'เทียบผลงานกุนซือ')}`}
+        subtitle={tx(`First ${sel.n} Premier League games`, `${sel.n} นัดพรีเมียร์ลีกแรก`)}
+        filename={`manager-tracker-${sel.slug}`}
+        th={th}
+        fitMode="table"
+        defaultFit
+      >
+        <table className="w-full min-w-[600px] text-sm tabular-nums">
           <thead className="text-[10px] font-bold uppercase tracking-wider text-muted">
             <tr><th className="px-2 py-1.5 text-left">{tx('Manager', 'กุนซือ')}</th><th className="px-2 py-1.5 text-left">{tx('Spell', 'ช่วงคุมทีม')}</th><th className="px-2 py-1.5">{tx('Games', 'นัด')}</th><th className="px-2 py-1.5">W-D-L</th><th className="px-2 py-1.5">{tx('Pts', 'แต้ม')}</th><th className="w-[34%] px-2 py-1.5 text-left">PPG</th></tr>
           </thead>
@@ -151,7 +160,7 @@ export function ManagerTracker({ data, clubs, th }: Props) {
             })}
           </tbody>
         </table>
-      </div>
+      </VisualFrame>
       <p className="mt-2 text-[11px] text-muted">
         {tx(`Each predecessor is measured over his first ${sel.n} Premier League games in charge. `, `กุนซือแต่ละคนวัดจาก ${sel.n} นัดพรีเมียร์ลีกแรกที่คุมทีม `)}
         {spells.some(s => !s.isCur && s.n < sel.n) && tx('* fewer PL games than the current manager, shown in full. ', '* คุมพรีเมียร์ลีกน้อยกว่ากุนซือปัจจุบัน แสดงทั้งหมดที่มี ')}

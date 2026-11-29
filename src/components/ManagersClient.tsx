@@ -143,33 +143,43 @@ export function ManagersClient({ group }: { group: CompGroup }) {
           <h3 className="mb-2 font-display text-lg font-semibold text-primary">
             {t('managers.chartTitle')}
           </h3>
-          <div className="h-64 w-full">
+          <div className="h-72 w-full">
             <ResponsiveContainer>
-              <BarChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+              <BarChart data={chartData} margin={{ top: 8, right: 6, left: -12, bottom: 20 }}>
                 <CartesianGrid stroke="var(--border-light)" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: 'var(--text-muted)' }} />
+                <XAxis
+                  dataKey="name"
+                  interval={0}
+                  angle={-25}
+                  textAnchor="end"
+                  height={56}
+                  tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
+                />
                 <YAxis
                   yAxisId="pts"
-                  tick={{ fontSize: 12, fill: 'var(--text-muted)' }}
+                  width={36}
+                  tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
                   domain={[0, 3]}
                 />
                 <YAxis
                   yAxisId="pct"
                   orientation="right"
-                  tick={{ fontSize: 12, fill: 'var(--text-muted)' }}
+                  width={38}
+                  tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
                   domain={[0, 100]}
                   tickFormatter={(v: number) => `${v}%`}
                 />
                 <Tooltip
+                  wrapperStyle={{ zIndex: 40, pointerEvents: 'none' }}
                   contentStyle={{
                     background: 'var(--surface-elevated)',
                     border: '1px solid var(--border)',
                     borderRadius: 12,
-                    fontSize: 13,
+                    fontSize: 12,
                   }}
-                  labelStyle={{ color: 'var(--text)' }}
+                  labelStyle={{ color: 'var(--text)', fontWeight: 700 }}
                 />
-                <Legend />
+                <Legend verticalAlign="top" height={28} />
                 <Bar
                   yAxisId="pts"
                   dataKey={t('managers.ptsPerMp')}
@@ -215,7 +225,7 @@ export function ManagersClient({ group }: { group: CompGroup }) {
                   <th
                     key={i}
                     className={`border-b border-border px-3 py-3 text-xs font-semibold uppercase tracking-wider text-muted ${
-                      i < 2 ? 'text-left' : 'text-right'
+                      i === 0 ? 'sticky left-0 z-10 bg-surface-elevated text-left' : i < 2 ? 'text-left' : 'text-right'
                     }`}
                   >
                     {h}
@@ -235,8 +245,8 @@ export function ManagersClient({ group }: { group: CompGroup }) {
                     onClick={() => setExpanded(isOpen ? null : mid)}
                     className="cursor-pointer border-b border-border transition-colors hover:bg-bg-secondary"
                   >
-                    <td className="px-3 py-2.5 text-sm font-medium text-primary">
-                      <span className="flex items-center gap-1.5">
+                    <td className="sticky left-0 z-10 bg-surface px-3 py-2.5 text-sm font-medium text-primary">
+                      <span className="flex items-center gap-1.5 whitespace-nowrap">
                         {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                         {name(mid)}
                         {m.interim && (

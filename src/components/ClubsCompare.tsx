@@ -8,7 +8,6 @@ import {
   CartesianGrid,
   Cell,
   LabelList,
-  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -32,16 +31,23 @@ import {
   X,
 } from 'lucide-react';
 import { LabelsBtn } from './LabelsBtn';
-import { ShareBtn } from './ShareBtn';
 import { ClubCrest } from './LeagueHome';
+import { VisualFrame } from './VisualFrame';
 import { useI18n } from '@/i18n/I18nContext';
 import { useTheme } from './ThemeProvider';
-import type { ClubIndexEntry, LeagueData, SquadCompareData } from '@/lib/types';
+import type {
+  ClubIndexEntry,
+  ClubShotsCompareData,
+  LeagueData,
+  SquadCompareData,
+} from '@/lib/types';
 import { fmt, gbp, signed } from '@/lib/format';
 import { seasonShort } from '@/lib/stats';
 
 const MAX_CLUBS = 8;
 const DEFAULTS = ['man-utd', 'arsenal'];
+
+type TrendField = 'rank' | 'pts' | 'gf' | 'ga' | 'gd' | 'xg' | 'xga' | 'xgd' | 'sot' | 'sota';
 
 interface Row {
   season: string;
@@ -75,14 +81,41 @@ const PRESETS: { id: string; en: string; th: string; slugs: string[] }[] = [
   },
 ];
 
+// High-contrast fallback palette used when multiple picked clubs share close brand hues (e.g., 3 red clubs)
+const DISTINCT_PALETTE = [
+  '#dc2626',
+  '#2563eb',
+  '#0d9488',
+  '#d97706',
+  '#7c3aed',
+  '#059669',
+  '#db2777',
+  '#0284c7',
+  '#ea580c',
+  '#4f46e5',
+];
+
+function hexToRgb(hex: string): [number, number, number] | null {
+  const m = hex.trim().match(/^#([0-9a-f]{6})$/i);
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function rgbDist(a: [number, number, number], b: [number, number, number]) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
 export function ClubsCompare({
   clubs,
   league,
   squad,
+  shots = {},
 }: {
   clubs: ClubIndexEntry[];
   league: LeagueData;
   squad: SquadCompareData;
+  shots?: ClubShotsCompareData;
 }) {
   const { t, lang } = useI18n();
   const { theme } = useTheme();
@@ -187,7 +220,34 @@ export function ClubsCompare({
     const c = clubMap.get(slug);
     return th && c?.nameTh ? c.nameTh : (c?.shortName ?? c?.name ?? slug);
   };
+
+  // Collision-aware color assignment so picked clubs never share indistinguishable hues
+  const pickedColorMap = useMemo(() => {
+    const assigned: { slug: string; hex: string; rgb: [number, number, number] | null }[] = [];
+    for (const slug of picked) {
+      const c = clubMap.get(slug);
+      const raw = (dark ? c?.brandDark : c?.brandLight) || c?.color || '#888888';
+      const rawRgb = hexToRgb(raw);
+      const collides = (rgb: [number, number, number] | null) =>
+        rgb != null && assigned.some((a) => a.rgb != null && rgbDist(a.rgb, rgb) < 88);
+
+      let chosen = raw;
+      let chosenRgb = rawRgb;
+      if (collides(rawRgb)) {
+        const alt = DISTINCT_PALETTE.find((p) => !collides(hexToRgb(p)));
+        if (alt) {
+          chosen = alt;
+          chosenRgb = hexToRgb(alt);
+        }
+      }
+      assigned.push({ slug, hex: chosen, rgb: chosenRgb });
+    }
+    return new Map(assigned.map((a) => [a.slug, a.hex]));
+  }, [picked, clubMap, dark]);
+
   const color = (slug: string) => {
+    const hit = pickedColorMap.get(slug);
+    if (hit) return hit;
     const c = clubMap.get(slug);
     return (dark ? c?.brandDark : c?.brandLight) || c?.color || '#888888';
   };
@@ -278,12 +338,17 @@ export function ClubsCompare({
     };
   }, [picked, seasons, league]);
 
-  const series = (field: 'rank' | 'pts' | 'gd' | 'xg' | 'xga' | 'xgd'): Row[] =>
+  const series = (field: TrendField): Row[] =>
     seasons.map((s) => {
       const row: Row = { season: s };
       for (const slug of picked) {
         const r = (league[s] ?? []).find((x) => x.slug === slug);
-        const v = r ? r[field] : null;
+        let v: number | null = null;
+        if (field === 'sot' || field === 'sota') {
+          v = shots[s]?.[slug]?.[field] ?? null;
+        } else {
+          v = r ? r[field] : null;
+        }
         row[slug] =
           perMatch && field !== 'rank' && typeof v === 'number' && r?.mp
             ? v / r.mp
@@ -295,22 +360,27 @@ export function ClubsCompare({
   const leagueRows = useMemo(() => {
     const rs = picked.map((slug) => {
       const found = sideRows.find((x) => x.slug === slug);
+      const shRow = shots[season]?.[slug];
       const mp = found?.mp ?? null;
       const pts = found?.pts ?? null;
+      const scale = (v: number | null) =>
+        perMatch && v != null && mp ? v / mp : v;
       return {
         slug,
         mp,
         w: found?.w ?? null,
         d: found?.d ?? null,
         l: found?.l ?? null,
-        gf: found?.gf ?? null,
-        ga: found?.ga ?? null,
-        gd: found?.gd ?? null,
+        gf: scale(found?.gf ?? null),
+        ga: scale(found?.ga ?? null),
+        gd: scale(found?.gd ?? null),
+        sot: scale(shRow?.sot ?? null),
+        sota: scale(shRow?.sota ?? null),
         pts,
         ppg: mp && pts != null ? pts / mp : null,
-        xg: found?.xg ?? null,
-        xga: found?.xga ?? null,
-        xgd: found?.xgd ?? null,
+        xg: scale(found?.xg ?? null),
+        xga: scale(found?.xga ?? null),
+        xgd: scale(found?.xgd ?? null),
         cs: found?.cs ?? null,
         rank: found?.rank ?? null,
       };
@@ -334,7 +404,7 @@ export function ClubsCompare({
       lgSort.dir === 'asc' ? cmp(a, b) : -cmp(a, b),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [picked, sideRows, lgSort, lang, clubs]);
+  }, [picked, sideRows, shots, season, perMatch, lgSort, lang, clubs]);
 
   // Column leaders for subtle highlighting
   const bestLg = useMemo(() => {
@@ -351,6 +421,8 @@ export function ClubsCompare({
       gf: maxOf((r) => r.gf),
       ga: minOf((r) => r.ga),
       gd: maxOf((r) => r.gd),
+      sot: maxOf((r) => r.sot),
+      sota: minOf((r) => r.sota),
       xg: maxOf((r) => r.xg),
       xga: minOf((r) => r.xga),
     };
@@ -398,13 +470,19 @@ export function ClubsCompare({
       sqSort.dir === 'asc' ? cmp(a, b) : -cmp(a, b),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [picked, season, squad, sideRows, clubs, sqSort, lang, dark]);
+  }, [picked, season, squad, sideRows, clubs, sqSort, lang, dark, pickedColorMap]);
 
   const bestValueClub = useMemo(() => {
     const valid = squadRows.filter((r) => r.costPerPtM != null);
     if (valid.length < 2) return null;
     return valid.reduce((a, b) => (b.costPerPtM! < a.costPerPtM! ? b : a));
   }, [squadRows]);
+
+  const legendItems = useMemo(
+    () => picked.map((slug) => ({ label: shortName(slug), color: color(slug) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [picked, pickedColorMap, lang, clubs],
+  );
 
   const copyShare = async () => {
     try {
@@ -418,166 +496,217 @@ export function ClubsCompare({
 
   const renderTrendChart = (
     title: string,
-    field: 'rank' | 'pts' | 'gd' | 'xg' | 'xga' | 'xgd',
+    field: TrendField,
     reversed = false,
     extraHeader?: React.ReactNode,
   ) => (
-    <section className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+    <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-5">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-display text-base font-bold text-primary sm:text-lg">
             {title}
           </h3>
           {extraHeader}
         </div>
-        <div className="flex items-center gap-1.5">
-          <LabelsBtn on={lblOn(field)} onClick={() => toggleLbl(field)} />
-          <ShareBtn />
-        </div>
       </div>
-      <div className="h-56 w-full">
-        <ResponsiveContainer>
-          <LineChart
-            data={series(field)}
-            margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
-          >
-            <CartesianGrid stroke="var(--border-light)" vertical={false} />
-            <XAxis
-              dataKey="season"
-              tickFormatter={(v: string) => seasonShort(v)}
-              tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
-            />
-            <YAxis
-              reversed={reversed}
-              tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
-            />
-            <Tooltip
-              contentStyle={{
-                background: 'var(--surface-elevated)',
-                border: '1px solid var(--border)',
-                borderRadius: 12,
-                fontSize: 13,
-              }}
-              labelStyle={{ color: 'var(--text)' }}
-              formatter={(
-                v: number | string | readonly (string | number)[] | undefined,
-              ) =>
-                typeof v === 'number' && !Number.isInteger(v)
-                  ? fmt(v)
-                  : typeof v === 'string' || typeof v === 'number'
-                  ? v
-                  : '—'
-              }
-            />
-            <Legend formatter={(v: string) => shortName(v)} />
-            {picked.map((slug) => (
-              <Line
-                key={slug}
-                dataKey={slug}
-                stroke={color(slug)}
-                strokeWidth={2.3}
-                dot={{ r: 2.5 }}
-                activeDot={{ r: 5 }}
-                connectNulls
-                type="monotone"
-              >
-                {lblOn(field) && (
-                  <LabelList
-                    dataKey={slug}
-                    position="top"
-                    fontSize={9}
-                    fill={color(slug)}
-                    formatter={numFmt}
+
+      <VisualFrame
+        title={title}
+        subtitle={`Premier League 2014–2027 · ${perMatch && field !== 'rank' ? tx('Per match', 'ต่อนัด') : tx('Season totals', 'รวมทั้งฤดูกาล')}`}
+        filename={`clubs-compare-${field}`}
+        legend={legendItems}
+        th={th}
+        extraActions={<LabelsBtn on={lblOn(field)} onClick={() => toggleLbl(field)} />}
+      >
+        {({ fullscreen }) => (
+          <div>
+            <div className={fullscreen ? 'h-[62vh] min-h-[360px] w-full' : 'h-56 w-full sm:h-60'}>
+              <ResponsiveContainer>
+                <LineChart
+                  data={series(field)}
+                  margin={{ top: 10, right: 12, left: -10, bottom: 2 }}
+                >
+                  <CartesianGrid stroke="var(--border-light)" vertical={false} />
+                  <XAxis
+                    dataKey="season"
+                    tickFormatter={(v: string) => seasonShort(v)}
+                    tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
+                    minTickGap={16}
+                    interval="preserveStartEnd"
                   />
-                )}
-              </Line>
-            ))}
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
+                  <YAxis
+                    reversed={reversed}
+                    width={42}
+                    tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
+                  />
+                  <Tooltip
+                    wrapperStyle={{ zIndex: 40, pointerEvents: 'none' }}
+                    contentStyle={{
+                      background: 'var(--surface-elevated)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 10,
+                      fontSize: 11,
+                      padding: '6px 10px',
+                      lineHeight: 1.35,
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.16)',
+                    }}
+                    itemStyle={{ padding: '1px 0' }}
+                    labelStyle={{ color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}
+                    formatter={(
+                      v: number | string | readonly (string | number)[] | undefined,
+                      slugKey: string | number | undefined,
+                    ) => [
+                      typeof v === 'number' && !Number.isInteger(v)
+                        ? fmt(v, 2)
+                        : typeof v === 'string' || typeof v === 'number'
+                        ? v
+                        : '—',
+                      shortName(String(slugKey ?? '')),
+                    ]}
+                  />
+                  {picked.map((slug) => (
+                    <Line
+                      key={slug}
+                      dataKey={slug}
+                      stroke={color(slug)}
+                      strokeWidth={2.2}
+                      dot={{ r: 2.2 }}
+                      activeDot={{ r: 4.5 }}
+                      connectNulls
+                      type="monotone"
+                      isAnimationActive={false}
+                    >
+                      {lblOn(field) && (
+                        <LabelList
+                          dataKey={slug}
+                          position="top"
+                          fontSize={9}
+                          fill={color(slug)}
+                          formatter={numFmt}
+                        />
+                      )}
+                    </Line>
+                  ))}
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+
+            {/* External HTML Legend — never gets covered by Tooltip on mobile */}
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 border-t border-border/60 pt-2.5 text-[11px]">
+              {picked.map((slug) => (
+                <span key={slug} className="inline-flex items-center gap-1.5 font-medium text-secondary">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: color(slug) }}
+                  />
+                  <ClubCrest slug={slug} size={13} />
+                  <span className="truncate">{shortName(slug)}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </VisualFrame>
     </section>
   );
 
+  // Horizontal BarChart guarantees EVERY club label is readable on 390px phones
   const renderSquadBar = (
     title: string,
     field: 'avgAge' | 'weeklyBill' | 'costPerPtM',
     money = false,
   ) => {
-    const dataKey =
-      field === 'weeklyBill' ? 'weeklyBillM' : field;
+    const dataKey = field === 'weeklyBill' ? 'weeklyBillM' : field;
+    const chartH = Math.max(170, squadRows.length * 34 + 34);
     return (
       <div className="min-w-0">
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-1.5 flex items-center justify-between gap-2">
           <h4 className="font-display text-sm font-bold text-primary">
             {title}
           </h4>
-          <div className="flex items-center gap-1.5">
-            <LabelsBtn on={lblOn(field)} onClick={() => toggleLbl(field)} />
-            <ShareBtn />
-          </div>
         </div>
-        <div className="h-48 w-full">
-          <ResponsiveContainer>
-            <BarChart
-              data={squadRows}
-              margin={{ top: 10, right: 14, left: 0, bottom: 0 }}
-            >
-              <CartesianGrid stroke="var(--border-light)" vertical={false} />
-              <XAxis
-                dataKey="name"
-                tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
-              />
-              <YAxis
-                tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
-                tickFormatter={(v: number) =>
-                  money ? `£${fmt(v, 2)}M` : fmt(v, 2)
-                }
-                width={52}
-              />
-              <Tooltip
-                contentStyle={{
-                  background: 'var(--surface-elevated)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 12,
-                  fontSize: 13,
-                }}
-                labelStyle={{ color: 'var(--text)' }}
-                formatter={(
-                  v: number | string | readonly (string | number)[] | undefined,
-                ) =>
-                  typeof v === 'number'
-                    ? money
-                      ? `£${fmt(v, 2)}M`
-                      : fmt(v, 2)
-                    : '—'
-                }
-              />
-              <Bar
-                dataKey={dataKey}
-                radius={[6, 6, 0, 0]}
-                isAnimationActive={false}
-              >
-                {lblOn(field) && (
-                  <LabelList
-                    dataKey={dataKey}
-                    position="top"
-                    fontSize={10}
-                    fill="var(--text-muted)"
-                    formatter={(v: unknown) =>
-                      money ? `£${fmt(Number(v), 2)}M` : fmt(Number(v), 2)
+        <VisualFrame
+          title={title}
+          subtitle={`PL ${seasonShort(season)}`}
+          filename={`clubs-compare-${field}-${season}`}
+          th={th}
+          extraActions={<LabelsBtn on={lblOn(field)} onClick={() => toggleLbl(field)} />}
+        >
+          {({ fullscreen }) => (
+            <div style={{ height: fullscreen ? Math.max(320, squadRows.length * 46 + 40) : chartH }} className="w-full">
+              <ResponsiveContainer>
+                <BarChart
+                  data={squadRows}
+                  layout="vertical"
+                  margin={{ top: 6, right: lblOn(field) ? 54 : 18, left: 4, bottom: 2 }}
+                >
+                  <CartesianGrid stroke="var(--border-light)" horizontal={false} />
+                  <XAxis
+                    type="number"
+                    tick={{ fontSize: 10, fill: 'var(--text-muted)' }}
+                    tickFormatter={(v: number) =>
+                      money ? `£${fmt(v, 2)}M` : fmt(v, 2)
                     }
                   />
-                )}
-                {squadRows.map((r) => (
-                  <Cell key={r.slug} fill={r.color} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+                  <YAxis
+                    type="category"
+                    dataKey="name"
+                    width={96}
+                    interval={0}
+                    tick={{ fontSize: 11, fill: 'var(--text-secondary)' }}
+                  />
+                  <Tooltip
+                    wrapperStyle={{ zIndex: 40, pointerEvents: 'none' }}
+                    contentStyle={{
+                      background: 'var(--surface-elevated)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 10,
+                      fontSize: 12,
+                    }}
+                    labelStyle={{ color: 'var(--text)', fontWeight: 700 }}
+                    formatter={(
+                      v: number | string | readonly (string | number)[] | undefined,
+                    ) => [
+                      typeof v === 'number'
+                        ? money
+                          ? `£${fmt(v, 2)}M`
+                          : fmt(v, 2)
+                        : '—',
+                      title,
+                    ]}
+                  />
+                  <Bar
+                    dataKey={dataKey}
+                    radius={[0, 6, 6, 0]}
+                    barSize={18}
+                    isAnimationActive={false}
+                  >
+                    {lblOn(field) && (
+                      <LabelList
+                        dataKey={dataKey}
+                        position="right"
+                        fontSize={10}
+                        fill="var(--text-secondary)"
+                        formatter={(v: unknown) =>
+                          v == null ? '' : money ? `£${fmt(Number(v), 2)}M` : fmt(Number(v), 2)
+                        }
+                      />
+                    )}
+                    {squadRows.map((r) => (
+                      <Cell key={r.slug} fill={r.color} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </VisualFrame>
       </div>
     );
   };
+
+  const fmtStat = (v: number | null) =>
+    v == null ? '—' : perMatch ? fmt(v, 2) : String(Math.round(v));
 
   return (
     <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 pb-16 pt-6 sm:px-6 lg:px-10">
@@ -592,8 +721,8 @@ export function ClubsCompare({
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-secondary">
             {tx(
-              'Compare up to 8 Premier League clubs across 13 seasons: rankings, points, xG trajectories, squad wages and cost per point.',
-              'เปรียบเทียบได้สูงสุด 8 สโมสรข้าม 13 ฤดูกาล: อันดับ คะแนน xG/xGA ค่าเหนื่อยทีม และความคุ้มค่าต่อคะแนน',
+              'Compare up to 8 Premier League clubs across 13 seasons: rankings, points, goals (GF/GA/GD), shots on target (SoT/SoTA), xG trajectories and squad wages.',
+              'เปรียบเทียบได้สูงสุด 8 สโมสรข้าม 13 ฤดูกาล: อันดับ คะแนน ประตูได้/เสีย (GF/GA/GD) ยิงเข้ากรอบ/โดนยิงเข้ากรอบ (SoT/SoTA) xG/xGA และค่าเหนื่อยทีม',
             )}
           </p>
         </div>
@@ -927,6 +1056,22 @@ export function ClubsCompare({
               'pts',
             )}
             {renderTrendChart(
+              `${tx('Goals For (GF)', 'ประตูได้ (GF)')}${perMatch ? '/MP' : ''}`,
+              'gf',
+            )}
+            {renderTrendChart(
+              `${tx('Goals Against (GA)', 'ประตูเสีย (GA)')}${perMatch ? '/MP' : ''}`,
+              'ga',
+            )}
+            {renderTrendChart(
+              `${tx('Shots on Target (SoT)', 'ยิงเข้ากรอบ (SoT)')}${perMatch ? '/MP' : ''}`,
+              'sot',
+            )}
+            {renderTrendChart(
+              `${tx('Shots on Target Against (SoTA)', 'โดนยิงเข้ากรอบ (SoTA)')}${perMatch ? '/MP' : ''}`,
+              'sota',
+            )}
+            {renderTrendChart(
               `${t('table.gd')}${perMatch ? '/MP' : ''}`,
               'gd',
             )}
@@ -954,11 +1099,11 @@ export function ClubsCompare({
           </div>
 
           {/* --------------------------------- Season League Table Compare */}
-          <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+          <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface p-4 sm:p-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
-                  PL {seasonShort(season)}
+                  PL {seasonShort(season)} · {perMatch ? tx('Per match', 'ต่อนัด') : tx('Totals', 'รวมทั้งซีซัน')}
                 </p>
                 <h2 className="font-display text-lg font-bold text-primary">
                   {t('home.leagueTable')}
@@ -969,8 +1114,15 @@ export function ClubsCompare({
               </span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px] border-collapse">
+            <VisualFrame
+              title={`${t('home.leagueTable')} · PL ${seasonShort(season)}`}
+              subtitle={perMatch ? tx('Per-match averages', 'ค่าเฉลี่ยต่อนัด') : tx('Season totals', 'สถิติรวมทั้งฤดูกาล')}
+              filename={`clubs-compare-table-${season}`}
+              th={th}
+              fitMode="table"
+              defaultFit={false}
+            >
+              <table className="w-full min-w-[940px] border-collapse">
                 <thead className="bg-surface-elevated">
                   <tr>
                     {[
@@ -979,21 +1131,23 @@ export function ClubsCompare({
                       { key: 'w', label: 'W', tip: t('colTip.w') },
                       { key: 'd', label: 'D', tip: t('colTip.d') },
                       { key: 'l', label: 'L', tip: t('colTip.l') },
-                      { key: 'gf', label: 'GF', tip: t('colTip.gf') },
-                      { key: 'ga', label: 'GA', tip: t('colTip.ga') },
-                      { key: 'gd', label: 'GD', tip: t('colTip.gd') },
+                      { key: 'gf', label: perMatch ? 'GF/M' : 'GF', tip: t('colTip.gf') },
+                      { key: 'ga', label: perMatch ? 'GA/M' : 'GA', tip: t('colTip.ga') },
+                      { key: 'gd', label: perMatch ? 'GD/M' : 'GD', tip: t('colTip.gd') },
+                      { key: 'sot', label: perMatch ? 'SoT/M' : 'SoT', tip: tx('Shots on target', 'ยิงเข้ากรอบ') },
+                      { key: 'sota', label: perMatch ? 'SoTA/M' : 'SoTA', tip: tx('Shots on target against', 'โดนยิงเข้ากรอบ') },
                       { key: 'pts', label: t('table.pts'), tip: t('colTip.pts') },
                       { key: 'ppg', label: 'PPG', tip: '' },
-                      { key: 'xg', label: 'xG', tip: t('colTip.xg') },
-                      { key: 'xga', label: 'xGA', tip: t('colTip.xga') },
-                      { key: 'xgd', label: 'xGD', tip: t('colTip.xgd') },
+                      { key: 'xg', label: perMatch ? 'xG/M' : 'xG', tip: t('colTip.xg') },
+                      { key: 'xga', label: perMatch ? 'xGA/M' : 'xGA', tip: t('colTip.xga') },
+                      { key: 'xgd', label: perMatch ? 'xGD/M' : 'xGD', tip: t('colTip.xgd') },
                     ].map((c, i) => (
                       <th
                         key={c.key}
                         title={c.tip || undefined}
                         onClick={() => clickSort(lgSort, setLgSort, c.key)}
-                        className={`cursor-pointer border-b border-border px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-muted transition-colors hover:bg-bg-secondary ${
-                          i === 0 ? 'text-left' : 'text-right'
+                        className={`cursor-pointer border-b border-border px-2.5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-muted transition-colors hover:bg-bg-secondary ${
+                          i === 0 ? 'sticky left-0 z-10 bg-surface-elevated text-left' : 'text-right'
                         }`}
                       >
                         <div
@@ -1014,59 +1168,83 @@ export function ClubsCompare({
                       key={r.slug}
                       className="transition-colors hover:bg-bg-secondary/60"
                     >
-                      <td className="px-3 py-2.5 text-sm font-semibold text-primary">
+                      <td className="sticky left-0 z-10 bg-surface px-2.5 py-2.5 text-sm font-semibold text-primary">
                         <Link
                           href={`/${r.slug}/`}
-                          className="inline-flex items-center gap-2 hover:text-brand"
+                          className="inline-flex items-center gap-2 whitespace-nowrap hover:text-brand"
                         >
                           <ClubCrest slug={r.slug} size={18} />
-                          <span>{name(r.slug)}</span>
+                          <span>{shortName(r.slug)}</span>
                           <span className="rounded bg-bg-secondary px-1.5 py-0.5 text-[10px] font-bold text-muted">
                             {r.rank != null ? `#${r.rank}` : '—'}
                           </span>
                         </Link>
                       </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                      <td className="px-2.5 py-2.5 text-right text-sm text-secondary">
                         {r.mp ?? '—'}
                       </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                      <td className="px-2.5 py-2.5 text-right text-sm text-secondary">
                         {r.w ?? '—'}
                       </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                      <td className="px-2.5 py-2.5 text-right text-sm text-secondary">
                         {r.d ?? '—'}
                       </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                      <td className="px-2.5 py-2.5 text-right text-sm text-secondary">
                         {r.l ?? '—'}
                       </td>
                       <td
-                        className={`px-3 py-2.5 text-right text-sm ${
+                        className={`px-2.5 py-2.5 text-right text-sm ${
                           r.gf != null && r.gf === bestLg.gf && picked.length > 1
                             ? 'font-bold text-success'
                             : 'text-secondary'
                         }`}
                       >
-                        {r.gf ?? '—'}
+                        {fmtStat(r.gf)}
                       </td>
                       <td
-                        className={`px-3 py-2.5 text-right text-sm ${
+                        className={`px-2.5 py-2.5 text-right text-sm ${
                           r.ga != null && r.ga === bestLg.ga && picked.length > 1
                             ? 'font-bold text-success'
                             : 'text-secondary'
                         }`}
                       >
-                        {r.ga ?? '—'}
+                        {fmtStat(r.ga)}
                       </td>
                       <td
-                        className={`px-3 py-2.5 text-right text-sm ${
+                        className={`px-2.5 py-2.5 text-right text-sm ${
                           r.gd != null && r.gd === bestLg.gd && picked.length > 1
                             ? 'font-bold text-success'
                             : 'text-secondary'
                         }`}
                       >
-                        {r.gd != null ? (r.gd > 0 ? `+${r.gd}` : r.gd) : '—'}
+                        {r.gd != null
+                          ? perMatch
+                            ? signed(r.gd, 2)
+                            : r.gd > 0
+                            ? `+${r.gd}`
+                            : r.gd
+                          : '—'}
                       </td>
                       <td
-                        className={`px-3 py-2.5 text-right font-display text-sm font-extrabold ${
+                        className={`px-2.5 py-2.5 text-right text-sm ${
+                          r.sot != null && r.sot === bestLg.sot && picked.length > 1
+                            ? 'font-bold text-success'
+                            : 'text-secondary'
+                        }`}
+                      >
+                        {fmtStat(r.sot)}
+                      </td>
+                      <td
+                        className={`px-2.5 py-2.5 text-right text-sm ${
+                          r.sota != null && r.sota === bestLg.sota && picked.length > 1
+                            ? 'font-bold text-success'
+                            : 'text-secondary'
+                        }`}
+                      >
+                        {fmtStat(r.sota)}
+                      </td>
+                      <td
+                        className={`px-2.5 py-2.5 text-right font-display text-sm font-extrabold ${
                           r.pts != null && r.pts === bestLg.pts && picked.length > 1
                             ? 'text-success'
                             : 'text-primary'
@@ -1074,11 +1252,11 @@ export function ClubsCompare({
                       >
                         {r.pts ?? '—'}
                       </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                      <td className="px-2.5 py-2.5 text-right text-sm text-secondary">
                         {fmt(r.ppg, 2)}
                       </td>
                       <td
-                        className={`px-3 py-2.5 text-right text-sm ${
+                        className={`px-2.5 py-2.5 text-right text-sm ${
                           r.xg != null && r.xg === bestLg.xg && picked.length > 1
                             ? 'font-bold text-success'
                             : 'text-secondary'
@@ -1087,7 +1265,7 @@ export function ClubsCompare({
                         {fmt(r.xg, 2)}
                       </td>
                       <td
-                        className={`px-3 py-2.5 text-right text-sm ${
+                        className={`px-2.5 py-2.5 text-right text-sm ${
                           r.xga != null && r.xga === bestLg.xga && picked.length > 1
                             ? 'font-bold text-success'
                             : 'text-secondary'
@@ -1095,19 +1273,19 @@ export function ClubsCompare({
                       >
                         {fmt(r.xga, 2)}
                       </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                      <td className="px-2.5 py-2.5 text-right text-sm text-secondary">
                         {signed(r.xgd, 2)}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
+            </VisualFrame>
           </section>
 
           {/* --------------------------- Squad Costs & Wage Efficiency */}
-          <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+          <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface p-4 sm:p-5">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3.5">
               <div>
                 <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                   <Wallet size={13} />
@@ -1127,7 +1305,7 @@ export function ClubsCompare({
               )}
             </div>
 
-            <div className="grid gap-6 p-5 lg:grid-cols-3">
+            <div className="grid gap-6 pb-5 lg:grid-cols-3">
               {renderSquadBar(t('clubCompare.avgAge'), 'avgAge')}
               {renderSquadBar(t('clubCompare.weeklyBill'), 'weeklyBill', true)}
               {renderSquadBar(
@@ -1137,84 +1315,96 @@ export function ClubsCompare({
               )}
             </div>
 
-            <div className="overflow-x-auto border-t border-border">
-              <table className="w-full min-w-[780px] border-collapse">
-                <thead className="bg-surface-elevated">
-                  <tr>
-                    {[
-                      { key: 'club', label: t('table.club'), tip: '' },
-                      { key: 'players', label: t('clubCompare.players'), tip: t('colTip.players') },
-                      { key: 'avgAge', label: t('clubCompare.avgAge'), tip: t('colTip.avgAge') },
-                      { key: 'weeklyBill', label: t('clubCompare.weeklyBill'), tip: t('colTip.weeklyBill') },
-                      { key: 'yearlyBill', label: t('clubCompare.yearlyBill'), tip: t('colTip.yearlyBill') },
-                      { key: 'costPerPtM', label: tx('£M / Pt', '£M / แต้ม'), tip: '' },
-                      { key: 'topEarner', label: t('clubCompare.topEarner'), tip: t('colTip.topEarner') },
-                    ].map((c, i) => (
-                      <th
-                        key={c.key}
-                        title={c.tip || undefined}
-                        onClick={() => clickSort(sqSort, setSqSort, c.key)}
-                        className={`cursor-pointer border-b border-border px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-muted transition-colors hover:bg-bg-secondary ${
-                          i === 0 || i === 6 ? 'text-left' : 'text-right'
-                        }`}
-                      >
-                        <div
-                          className={`flex items-center gap-1 ${
-                            i === 0 || i === 6 ? '' : 'justify-end'
+            <div className="border-t border-border pt-4">
+              <VisualFrame
+                title={`${t('clubCompare.squadCompare')} · PL ${seasonShort(season)}`}
+                filename={`clubs-compare-squad-${season}`}
+                th={th}
+                fitMode="table"
+                defaultFit={false}
+              >
+                <table className="w-full min-w-[780px] border-collapse">
+                  <thead className="bg-surface-elevated">
+                    <tr>
+                      {[
+                        { key: 'club', label: t('table.club'), tip: '' },
+                        { key: 'players', label: t('clubCompare.players'), tip: t('colTip.players') },
+                        { key: 'avgAge', label: t('clubCompare.avgAge'), tip: t('colTip.avgAge') },
+                        { key: 'weeklyBill', label: t('clubCompare.weeklyBill'), tip: t('colTip.weeklyBill') },
+                        { key: 'yearlyBill', label: t('clubCompare.yearlyBill'), tip: t('colTip.yearlyBill') },
+                        { key: 'costPerPtM', label: tx('£M / Pt', '£M / แต้ม'), tip: '' },
+                        { key: 'topEarner', label: t('clubCompare.topEarner'), tip: t('colTip.topEarner') },
+                      ].map((c, i) => (
+                        <th
+                          key={c.key}
+                          title={c.tip || undefined}
+                          onClick={() => clickSort(sqSort, setSqSort, c.key)}
+                          className={`cursor-pointer border-b border-border px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-muted transition-colors hover:bg-bg-secondary ${
+                            i === 0
+                              ? 'sticky left-0 z-10 bg-surface-elevated text-left'
+                              : i === 6
+                              ? 'text-left'
+                              : 'text-right'
                           }`}
                         >
-                          <span>{c.label}</span>
-                          {arrow(sqSort, c.key)}
-                        </div>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border-light tabular-nums">
-                  {squadRows.map((r) => (
-                    <tr
-                      key={r.slug}
-                      className="transition-colors hover:bg-bg-secondary/60"
-                    >
-                      <td className="px-3 py-2.5 text-sm font-semibold text-primary">
-                        <Link
-                          href={`/${r.slug}/squad/`}
-                          className="inline-flex items-center gap-2 hover:text-brand"
-                        >
-                          <ClubCrest slug={r.slug} size={18} />
-                          {name(r.slug)}
-                        </Link>
-                      </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
-                        {r.players ?? '—'}
-                      </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
-                        {fmt(r.avgAge, 2)}
-                      </td>
-                      <td className="px-3 py-2.5 text-right text-sm text-secondary">
-                        {gbp(r.weeklyBill, 0)}
-                      </td>
-                      <td className="px-3 py-2.5 text-right text-sm font-semibold text-primary">
-                        {gbp(r.yearlyBill, 0)}
-                      </td>
-                      <td
-                        className={`px-3 py-2.5 text-right text-sm font-bold ${
-                          bestValueClub?.slug === r.slug
-                            ? 'text-success'
-                            : 'text-secondary'
-                        }`}
-                      >
-                        {r.costPerPtM != null ? `£${fmt(r.costPerPtM, 2)}M` : '—'}
-                      </td>
-                      <td className="px-3 py-2.5 text-sm text-secondary">
-                        {r.topEarner ?? '—'}
-                      </td>
+                          <div
+                            className={`flex items-center gap-1 ${
+                              i === 0 || i === 6 ? '' : 'justify-end'
+                            }`}
+                          >
+                            <span>{c.label}</span>
+                            {arrow(sqSort, c.key)}
+                          </div>
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-border-light tabular-nums">
+                    {squadRows.map((r) => (
+                      <tr
+                        key={r.slug}
+                        className="transition-colors hover:bg-bg-secondary/60"
+                      >
+                        <td className="sticky left-0 z-10 bg-surface px-3 py-2.5 text-sm font-semibold text-primary">
+                          <Link
+                            href={`/${r.slug}/squad/`}
+                            className="inline-flex items-center gap-2 whitespace-nowrap hover:text-brand"
+                          >
+                            <ClubCrest slug={r.slug} size={18} />
+                            {shortName(r.slug)}
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                          {r.players ?? '—'}
+                        </td>
+                        <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                          {fmt(r.avgAge, 2)}
+                        </td>
+                        <td className="px-3 py-2.5 text-right text-sm text-secondary">
+                          {gbp(r.weeklyBill, 0)}
+                        </td>
+                        <td className="px-3 py-2.5 text-right text-sm font-semibold text-primary">
+                          {gbp(r.yearlyBill, 0)}
+                        </td>
+                        <td
+                          className={`px-3 py-2.5 text-right text-sm font-bold ${
+                            bestValueClub?.slug === r.slug
+                              ? 'text-success'
+                              : 'text-secondary'
+                          }`}
+                        >
+                          {r.costPerPtM != null ? `£${fmt(r.costPerPtM, 2)}M` : '—'}
+                        </td>
+                        <td className="px-3 py-2.5 text-sm text-secondary">
+                          {r.topEarner ?? '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </VisualFrame>
             </div>
-            <p className="border-t border-border bg-bg-secondary/35 px-5 py-3 text-xs text-muted">
+            <p className="mt-3 border-t border-border pt-3 text-xs text-muted">
               {t('clubCompare.squadNote')}
             </p>
           </section>

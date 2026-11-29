@@ -92,7 +92,7 @@ export function AppHeader({ seasonRange }: { seasonRange?: string }) {
           {/* Center: Global Navigation with clear labels */}
           <nav
             aria-label="Main navigation"
-            className="order-3 flex w-full items-center justify-center gap-1.5 overflow-x-auto pb-0.5 xl:order-2 xl:w-auto xl:pb-0"
+            className="order-3 flex w-full items-center justify-start gap-1.5 overflow-x-auto pb-0.5 xl:order-2 xl:w-auto xl:justify-center xl:pb-0"
           >
             <Link
               href="/"

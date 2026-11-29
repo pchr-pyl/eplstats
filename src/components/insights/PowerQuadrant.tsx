@@ -7,8 +7,44 @@ import type { ClubIndexEntry } from '@/lib/types';
 import type { TableInsightRow } from '@/lib/insightsExtended';
 import { fmt } from '@/lib/format';
 import { ClubCrest } from '@/components/LeagueHome';
+import { VisualFrame } from '@/components/VisualFrame';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+function separateCrests<T>(
+  items: { item: T; ox: number; oy: number }[],
+  bounds: { x1: number; x2: number; y1: number; y2: number },
+  minDist = 25,
+) {
+  const pts = items.map((it) => ({ ...it, x: it.ox, y: it.oy }));
+  for (let iter = 0; iter < 20; iter++) {
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i];
+        const b = pts[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        if (d < minDist) {
+          const push = (minDist - d) * 0.5;
+          const ux = dx / d;
+          const uy = dy / d;
+          a.x -= ux * push;
+          a.y -= uy * push;
+          b.x += ux * push;
+          b.y += uy * push;
+        }
+      }
+    }
+    for (const p of pts) {
+      p.x += (p.ox - p.x) * 0.06;
+      p.y += (p.oy - p.y) * 0.06;
+      p.x = Math.max(bounds.x1, Math.min(bounds.x2, p.x));
+      p.y = Math.max(bounds.y1, Math.min(bounds.y2, p.y));
+    }
+  }
+  return pts;
+}
 
 export function PowerQuadrant({
   table,
@@ -62,8 +98,19 @@ export function PowerQuadrant({
   const xTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => minX + t * (maxX - minX));
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => minY + t * (maxY - minY));
 
+  const placedPts = useMemo(
+    () =>
+      separateCrests(
+        pts.map((p) => ({ item: p, ox: sx(p.x), oy: sy(p.y) })),
+        { x1: pad.l + 15, x2: W - pad.r - 15, y1: pad.t + 15, y2: H - pad.b - 15 },
+        28,
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pts, minX, maxX, minY, maxY],
+  );
+
   return (
-    <section id="power-map" className="scroll-mt-24 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+    <section id="power-map" className="scroll-mt-24 rounded-2xl border border-border bg-surface p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
         <div>
           <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
@@ -103,192 +150,217 @@ export function PowerQuadrant({
         </div>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="h-auto w-full min-w-[580px] select-none"
-          role="img"
-          aria-label={th ? 'แผนที่เกมรุกและเกมรับพรีเมียร์ลีก' : 'Premier League attack vs defense quadrant'}
-        >
-          {/* Subtle Top-Right elite tint & Bottom-Left danger tint */}
-          <rect
-            x={sx(avgX)}
-            y={pad.t}
-            width={Math.max(0, W - pad.r - sx(avgX))}
-            height={Math.max(0, sy(avgY) - pad.t)}
-            className="fill-success"
-            fillOpacity={0.05}
-          />
-          <rect
-            x={pad.l}
-            y={sy(avgY)}
-            width={Math.max(0, sx(avgX) - pad.l)}
-            height={Math.max(0, H - pad.b - sy(avgY))}
-            className="fill-danger"
-            fillOpacity={0.04}
-          />
+      <VisualFrame
+        className="mt-3"
+        title={th ? 'แผนที่ขุมพลัง 20 สโมสร (เกมรุก vs เกมรับ)' : '20-Club Power Quadrant — Attack vs Defense'}
+        subtitle={mode === 'xg' ? 'xG vs xGA per Match' : 'GF vs GA per Match'}
+        filename={`power-quadrant-${mode}`}
+        th={th}
+        fitMode="svg"
+        defaultFit
+      >
+        {({ fit }) => (
+          <div className={fit ? 'w-full' : 'overflow-x-auto'}>
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              className={`h-auto w-full select-none ${fit ? '' : 'min-w-[580px]'}`}
+              role="img"
+              aria-label={th ? 'แผนที่เกมรุกและเกมรับพรีเมียร์ลีก' : 'Premier League attack vs defense quadrant'}
+            >
+              {/* Subtle Top-Right elite tint & Bottom-Left danger tint */}
+              <rect
+                x={sx(avgX)}
+                y={pad.t}
+                width={Math.max(0, W - pad.r - sx(avgX))}
+                height={Math.max(0, sy(avgY) - pad.t)}
+                className="fill-success"
+                fillOpacity={0.05}
+              />
+              <rect
+                x={pad.l}
+                y={sy(avgY)}
+                width={Math.max(0, sx(avgX) - pad.l)}
+                height={Math.max(0, H - pad.b - sy(avgY))}
+                className="fill-danger"
+                fillOpacity={0.04}
+              />
 
-          {/* Grid lines */}
-          {yTicks.map((tv, i) => (
-            <g key={`y-${i}`}>
+              {/* Grid lines */}
+              {yTicks.map((tv, i) => (
+                <g key={`y-${i}`}>
+                  <line
+                    x1={pad.l}
+                    x2={W - pad.r}
+                    y1={sy(tv)}
+                    y2={sy(tv)}
+                    className="stroke-border/60"
+                    strokeWidth={0.8}
+                  />
+                  <text
+                    x={pad.l - 8}
+                    y={sy(tv)}
+                    textAnchor="end"
+                    dominantBaseline="central"
+                    className="fill-muted text-[10px] tabular-nums"
+                  >
+                    {fmt(tv, 2)}
+                  </text>
+                </g>
+              ))}
+              {xTicks.map((tv, i) => (
+                <g key={`x-${i}`}>
+                  <line
+                    x1={sx(tv)}
+                    x2={sx(tv)}
+                    y1={pad.t}
+                    y2={H - pad.b}
+                    className="stroke-border/60"
+                    strokeWidth={0.8}
+                  />
+                  <text
+                    x={sx(tv)}
+                    y={H - pad.b + 16}
+                    textAnchor="middle"
+                    className="fill-muted text-[10px] tabular-nums"
+                  >
+                    {fmt(tv, 2)}
+                  </text>
+                </g>
+              ))}
+
+              {/* League Average Crosshairs */}
+              <line
+                x1={sx(avgX)}
+                x2={sx(avgX)}
+                y1={pad.t}
+                y2={H - pad.b}
+                className="stroke-muted/60"
+                strokeDasharray="4 4"
+                strokeWidth={1.1}
+              />
               <line
                 x1={pad.l}
                 x2={W - pad.r}
-                y1={sy(tv)}
-                y2={sy(tv)}
-                className="stroke-border/60"
-                strokeWidth={0.8}
+                y1={sy(avgY)}
+                y2={sy(avgY)}
+                className="stroke-muted/60"
+                strokeDasharray="4 4"
+                strokeWidth={1.1}
               />
+
+              {/* Quadrant labels */}
               <text
-                x={pad.l - 8}
-                y={sy(tv)}
+                x={W - pad.r - 8}
+                y={pad.t + 16}
                 textAnchor="end"
-                dominantBaseline="central"
-                className="fill-muted text-[10px] tabular-nums"
+                className="fill-success text-[10px] font-bold uppercase tracking-wider"
               >
-                {fmt(tv, 2)}
+                {th ? 'ลุ้นแชมป์ · รุกคมรับแน่น' : 'Elite Both Ends'}
               </text>
-            </g>
-          ))}
-          {xTicks.map((tv, i) => (
-            <g key={`x-${i}`}>
-              <line
-                x1={sx(tv)}
-                x2={sx(tv)}
-                y1={pad.t}
-                y2={H - pad.b}
-                className="stroke-border/60"
-                strokeWidth={0.8}
-              />
               <text
-                x={sx(tv)}
-                y={H - pad.b + 16}
-                textAnchor="middle"
-                className="fill-muted text-[10px] tabular-nums"
+                x={pad.l + 8}
+                y={pad.t + 16}
+                textAnchor="start"
+                className="fill-muted text-[10px] font-bold uppercase tracking-wider"
               >
-                {fmt(tv, 2)}
+                {th ? 'เน้นรับเหนียว · ยิงน้อย' : 'Defensive / Low Event'}
               </text>
-            </g>
-          ))}
-
-          {/* League Average Crosshairs */}
-          <line
-            x1={sx(avgX)}
-            x2={sx(avgX)}
-            y1={pad.t}
-            y2={H - pad.b}
-            className="stroke-muted/60"
-            strokeDasharray="4 4"
-            strokeWidth={1.1}
-          />
-          <line
-            x1={pad.l}
-            x2={W - pad.r}
-            y1={sy(avgY)}
-            y2={sy(avgY)}
-            className="stroke-muted/60"
-            strokeDasharray="4 4"
-            strokeWidth={1.1}
-          />
-
-          {/* Quadrant labels */}
-          <text
-            x={W - pad.r - 8}
-            y={pad.t + 16}
-            textAnchor="end"
-            className="fill-success text-[10px] font-bold uppercase tracking-wider"
-          >
-            {th ? 'ลุ้นแชมป์ · รุกคมรับแน่น' : 'Elite Both Ends'}
-          </text>
-          <text
-            x={pad.l + 8}
-            y={pad.t + 16}
-            textAnchor="start"
-            className="fill-muted text-[10px] font-bold uppercase tracking-wider"
-          >
-            {th ? 'เน้นรับเหนียว · ยิงน้อย' : 'Defensive / Low Event'}
-          </text>
-          <text
-            x={W - pad.r - 8}
-            y={H - pad.b - 8}
-            textAnchor="end"
-            className="fill-warning text-[10px] font-bold uppercase tracking-wider"
-          >
-            {th ? 'เกมเปิดแลก · ยิงเยอะเสียเยอะ' : 'Open / Shootout'}
-          </text>
-          <text
-            x={pad.l + 8}
-            y={H - pad.b - 8}
-            textAnchor="start"
-            className="fill-danger text-[10px] font-bold uppercase tracking-wider"
-          >
-            {th ? 'โซนอันตราย · ฝืดและรั่ว' : 'Struggling Both Ends'}
-          </text>
-
-          {/* Club crests */}
-          {pts.map(({ row, x, y }) => {
-            const cx = sx(x);
-            const cy = sy(y);
-            const isHover = hovered?.slug === row.slug;
-            const size = isHover ? 30 : 24;
-            return (
-              <g
-                key={row.slug}
-                className="cursor-pointer"
-                onMouseEnter={() => setHovered(row)}
-                onMouseLeave={() => setHovered((cur) => (cur?.slug === row.slug ? null : cur))}
+              <text
+                x={W - pad.r - 8}
+                y={H - pad.b - 8}
+                textAnchor="end"
+                className="fill-warning text-[10px] font-bold uppercase tracking-wider"
               >
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={isHover ? 18 : 14}
-                  className={isHover ? 'fill-surface stroke-primary' : 'fill-surface/90 stroke-border'}
-                  strokeWidth={isHover ? 2 : 1}
-                />
-                <image
-                  href={`${BASE_PATH}/logos/${row.slug}.png`}
-                  x={cx - size / 2}
-                  y={cy - size / 2}
-                  width={size}
-                  height={size}
-                  preserveAspectRatio="xMidYMid meet"
-                />
-              </g>
-            );
-          })}
+                {th ? 'เกมเปิดแลก · ยิงเยอะเสียเยอะ' : 'Open / Shootout'}
+              </text>
+              <text
+                x={pad.l + 8}
+                y={H - pad.b - 8}
+                textAnchor="start"
+                className="fill-danger text-[10px] font-bold uppercase tracking-wider"
+              >
+                {th ? 'โซนอันตราย · ฝืดและรั่ว' : 'Struggling Both Ends'}
+              </text>
 
-          {/* Axis labels */}
-          <text
-            x={pad.l + iw / 2}
-            y={H - 8}
-            textAnchor="middle"
-            className="fill-muted text-[11px] font-bold uppercase tracking-wider"
-          >
-            {mode === 'xg'
-              ? th
-                ? 'xG ต่อนัด (ยิ่งมากยิ่งสร้างโอกาสดี) →'
-                : 'xG per Match (Better Attack) →'
-              : th
-              ? 'ประตูได้ต่อนัด (GF / นัด) →'
-              : 'Goals Scored per Match →'}
-          </text>
-          <text
-            x={16}
-            y={pad.t + ih / 2}
-            textAnchor="middle"
-            transform={`rotate(-90 16 ${pad.t + ih / 2})`}
-            className="fill-muted text-[11px] font-bold uppercase tracking-wider"
-          >
-            {mode === 'xg'
-              ? th
-                ? '← xGA ต่อนัด (ยิ่งสูงยิ่งรับแน่น)'
-                : '← xGA per Match (Stronger Defense ↑)'
-              : th
-              ? '← ประตูเสียต่อนัด (ยิ่งสูงยิ่งรับแน่น)'
-              : '← Goals Conceded / Match (Better Defense ↑)'}
-          </text>
-        </svg>
-      </div>
+              {/* Club crests (collision-separated) */}
+              {placedPts.map(({ item: { row }, x: cx, y: cy, ox, oy }) => {
+                const isHover = hovered?.slug === row.slug;
+                const size = isHover ? 28 : 22;
+                const shifted = Math.hypot(cx - ox, cy - oy) > 7;
+                return (
+                  <g
+                    key={row.slug}
+                    className="cursor-pointer"
+                    onMouseEnter={() => setHovered(row)}
+                    onClick={() => setHovered((cur) => (cur?.slug === row.slug ? null : row))}
+                  >
+                    {shifted && (
+                      <>
+                        <line
+                          x1={ox}
+                          y1={oy}
+                          x2={cx}
+                          y2={cy}
+                          className="stroke-muted/50"
+                          strokeWidth={0.9}
+                          strokeDasharray="2 2"
+                        />
+                        <circle cx={ox} cy={oy} r={2.2} className="fill-muted/70" />
+                      </>
+                    )}
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={isHover ? 17 : 13}
+                      className={isHover ? 'fill-surface stroke-primary' : 'fill-surface/95 stroke-border'}
+                      strokeWidth={isHover ? 2 : 1}
+                    />
+                    <image
+                      href={`${BASE_PATH}/logos/${row.slug}.png`}
+                      x={cx - size / 2}
+                      y={cy - size / 2}
+                      width={size}
+                      height={size}
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+                  </g>
+                );
+              })}
+
+              {/* Axis labels */}
+              <text
+                x={pad.l + iw / 2}
+                y={H - 8}
+                textAnchor="middle"
+                className="fill-muted text-[11px] font-bold uppercase tracking-wider"
+              >
+                {mode === 'xg'
+                  ? th
+                    ? 'xG ต่อนัด (ยิ่งมากยิ่งสร้างโอกาสดี) →'
+                    : 'xG per Match (Better Attack) →'
+                  : th
+                  ? 'ประตูได้ต่อนัด (GF / นัด) →'
+                  : 'Goals Scored per Match →'}
+              </text>
+              <text
+                x={16}
+                y={pad.t + ih / 2}
+                textAnchor="middle"
+                transform={`rotate(-90 16 ${pad.t + ih / 2})`}
+                className="fill-muted text-[11px] font-bold uppercase tracking-wider"
+              >
+                {mode === 'xg'
+                  ? th
+                    ? '← xGA ต่อนัด (ยิ่งสูงยิ่งรับแน่น)'
+                    : '← xGA per Match (Stronger Defense ↑)'
+                  : th
+                  ? '← ประตูเสียต่อนัด (ยิ่งสูงยิ่งรับแน่น)'
+                  : '← Goals Conceded / Match (Better Defense ↑)'}
+              </text>
+            </svg>
+          </div>
+        )}
+      </VisualFrame>
 
       {/* Live Hover Readout Bar */}
       <div className="mt-3 flex min-h-[46px] flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-secondary/70 px-3.5 py-2 text-xs">

@@ -709,7 +709,7 @@ export function InsightsClient({
               </h2>
             </div>
 
-            <div className="mt-3 max-h-[420px] overflow-y-auto">
+            <div className="mt-3 max-h-[420px] overflow-y-auto pr-2">
               <table className="w-full text-xs">
                 <thead className="sticky top-0 bg-surface text-[10px] uppercase tracking-wider text-muted">
                   <tr>

@@ -376,7 +376,7 @@ export function DramaAndTiming({
             </h2>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-3">
             {(
               [
                 [th ? 'ไร้พ่าย' : 'Unbeaten', unbeaten, 'text-success'],

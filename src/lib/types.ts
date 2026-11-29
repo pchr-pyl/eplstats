@@ -246,6 +246,16 @@ export interface SquadCompareRow {
 /** season -> club slug -> squad summary */
 export type SquadCompareData = Record<string, Record<string, SquadCompareRow>>;
 
+export interface ClubShotsCompareRow {
+  sh: number | null;
+  sot: number | null;
+  shA: number | null;
+  sota: number | null;
+}
+
+/** season -> club slug -> Premier League shooting & faced-shots totals */
+export type ClubShotsCompareData = Record<string, Record<string, ClubShotsCompareRow>>;
+
 export interface PlayerSeasonStats {
   player: string;
   nation: string | null;

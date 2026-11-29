@@ -8,6 +8,7 @@ import type { XgRaceClub } from '@/lib/insights';
 import type { PointsRaceClub, TableInsightRow } from '@/lib/insightsExtended';
 import { fmt } from '@/lib/format';
 import { ClubCrest } from '@/components/LeagueHome';
+import { VisualFrame } from '@/components/VisualFrame';
 import { useTheme } from '@/components/ThemeProvider';
 
 type RacePreset = 'title' | 'europe' | 'relegation';
@@ -110,11 +111,11 @@ export function RacesAndLuck({
             </h2>
           </div>
 
-          <div className="inline-flex rounded-lg border border-border bg-bg-secondary p-0.5 text-xs font-bold">
+          <div className="inline-flex max-w-full overflow-x-auto rounded-lg border border-border bg-bg-secondary p-0.5 text-xs font-bold">
             {(
               [
                 ['title', th ? 'ลุ้นแชมป์ (Top 5)' : 'Title (Top 5)'],
-                ['europe', th ? 'โควตายุโรป (#4–9)' : 'Europe (#4–9)'],
+                ['europe', th ? 'ยุโรป (#4–9)' : 'Europe (#4–9)'],
                 ['relegation', th ? 'หนีตกชั้น (#15–20)' : 'Survival (#15–20)'],
               ] as const
             ).map(([id, label]) => (
@@ -122,7 +123,7 @@ export function RacesAndLuck({
                 key={id}
                 type="button"
                 onClick={() => setPreset(id)}
-                className={`rounded-md px-2.5 py-1 transition-colors ${
+                className={`whitespace-nowrap rounded-md px-2.5 py-1 transition-colors ${
                   preset === id
                     ? 'bg-surface text-primary shadow-sm'
                     : 'text-muted hover:text-primary'
@@ -154,112 +155,126 @@ export function RacesAndLuck({
         </div>
 
         {/* SVG Chart */}
-        <div className="mt-3 overflow-x-auto">
-          <svg
-            viewBox={`0 0 ${W} ${H}`}
-            className="h-auto w-full min-w-[520px] select-none"
-            role="img"
-            aria-label={th ? 'กราฟเส้นทางคะแนนสะสม' : 'Cumulative points race chart'}
-          >
-            {[0, 0.25, 0.5, 0.75, 1].map((t, i) => {
-              const v = Math.round(t * maxPts);
-              return (
-                <g key={i}>
-                  <line
-                    x1={pad.l}
-                    x2={W - pad.r}
-                    y1={sy(v)}
-                    y2={sy(v)}
-                    className="stroke-border/60"
-                    strokeWidth={0.8}
-                  />
-                  <text
-                    x={pad.l - 8}
-                    y={sy(v)}
-                    textAnchor="end"
-                    dominantBaseline="central"
-                    className="fill-muted text-[10px] tabular-nums"
-                  >
-                    {v}
-                  </text>
-                </g>
-              );
-            })}
+        <VisualFrame
+          className="mt-3"
+          title={th ? 'เส้นทางคะแนนสะสมรายนัด' : 'Cumulative Points Race'}
+          subtitle={preset === 'title' ? 'Top 5' : preset === 'europe' ? '#4–9' : '#15–20'}
+          filename={`points-race-${preset}`}
+          legend={activeClubs.map((c, idx) => ({ label: `${nameOf(c.slug)} (${c.pts})`, color: colorOf(c.slug, idx) }))}
+          th={th}
+          fitMode="svg"
+          defaultFit
+        >
+          {({ fit }) => (
+            <div className={fit ? 'w-full' : 'overflow-x-auto'}>
+              <svg
+                viewBox={`0 0 ${W} ${H}`}
+                className={`h-auto w-full select-none ${fit ? '' : 'min-w-[520px]'}`}
+                role="img"
+                aria-label={th ? 'กราฟเส้นทางคะแนนสะสม' : 'Cumulative points race chart'}
+              >
+                {[0, 0.25, 0.5, 0.75, 1].map((t, i) => {
+                  const v = Math.round(t * maxPts);
+                  return (
+                    <g key={i}>
+                      <line
+                        x1={pad.l}
+                        x2={W - pad.r}
+                        y1={sy(v)}
+                        y2={sy(v)}
+                        className="stroke-border/60"
+                        strokeWidth={0.8}
+                      />
+                      <text
+                        x={pad.l - 8}
+                        y={sy(v)}
+                        textAnchor="end"
+                        dominantBaseline="central"
+                        className="fill-muted text-[10px] tabular-nums"
+                      >
+                        {v}
+                      </text>
+                    </g>
+                  );
+                })}
 
-            {/* Matchweek ticks + hover bands */}
-            {Array.from({ length: maxMp }, (_, i) => i + 1).map((mp) => {
-              const x = sx(mp);
-              const showLabel =
-                maxMp <= 14 || mp === 1 || mp === maxMp || mp % Math.ceil(maxMp / 10) === 0;
-              return (
-                <g key={mp}>
-                  {hoverMp === mp && (
-                    <line
-                      x1={x}
-                      x2={x}
-                      y1={pad.t}
-                      y2={H - pad.b}
-                      className="stroke-primary/35"
-                      strokeDasharray="3 3"
-                    />
-                  )}
-                  {showLabel && (
-                    <text
-                      x={x}
-                      y={H - 10}
-                      textAnchor="middle"
-                      className={`text-[10px] tabular-nums ${
-                        mp === inspectedMp ? 'fill-primary font-bold' : 'fill-muted'
-                      }`}
-                    >
-                      MW{mp}
-                    </text>
-                  )}
-                  <rect
-                    x={x - iw / Math.max(2, maxMp * 2)}
-                    y={pad.t}
-                    width={iw / Math.max(1, maxMp)}
-                    height={ih}
-                    fill="transparent"
-                    onMouseEnter={() => setHoverMp(mp)}
-                    onMouseLeave={() => setHoverMp(null)}
-                  />
-                </g>
-              );
-            })}
+                {/* Matchweek ticks + hover bands */}
+                {Array.from({ length: maxMp }, (_, i) => i + 1).map((mp) => {
+                  const x = sx(mp);
+                  const showLabel =
+                    maxMp <= 14 || mp === 1 || mp === maxMp || mp % Math.ceil(maxMp / 10) === 0;
+                  return (
+                    <g key={mp}>
+                      {hoverMp === mp && (
+                        <line
+                          x1={x}
+                          x2={x}
+                          y1={pad.t}
+                          y2={H - pad.b}
+                          className="stroke-primary/35"
+                          strokeDasharray="3 3"
+                        />
+                      )}
+                      {showLabel && (
+                        <text
+                          x={x}
+                          y={H - 10}
+                          textAnchor="middle"
+                          className={`text-[10px] tabular-nums ${
+                            mp === inspectedMp ? 'fill-primary font-bold' : 'fill-muted'
+                          }`}
+                        >
+                          MW{mp}
+                        </text>
+                      )}
+                      <rect
+                        x={x - iw / Math.max(2, maxMp * 2)}
+                        y={pad.t}
+                        width={iw / Math.max(1, maxMp)}
+                        height={ih}
+                        fill="transparent"
+                        onMouseEnter={() => setHoverMp(mp)}
+                        onMouseLeave={() => setHoverMp(null)}
+                        onClick={() => setHoverMp((cur) => (cur === mp ? null : mp))}
+                      />
+                    </g>
+                  );
+                })}
 
-            {/* Lines */}
-            {activeClubs.map((c, idx) => {
-              const stroke = colorOf(c.slug, idx);
-              const d = c.series
-                .map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.mp).toFixed(1)} ${sy(p.pts).toFixed(1)}`)
-                .join(' ');
-              const curPt = c.series.find((p) => p.mp === inspectedMp) ?? c.series.at(-1);
-              return (
-                <g key={c.slug}>
-                  <path
-                    d={d}
-                    fill="none"
-                    stroke={stroke}
-                    strokeWidth={2.4}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  {curPt && (
-                    <circle
-                      cx={sx(curPt.mp)}
-                      cy={sy(curPt.pts)}
-                      r={4.2}
-                      fill={stroke}
-                      className="stroke-surface"
-                      strokeWidth={1.6}
-                    />
-                  )}
-                </g>
-              );
-            })}
-          </svg>
-        </div>
+                {/* Lines */}
+                {activeClubs.map((c, idx) => {
+                  const stroke = colorOf(c.slug, idx);
+                  const d = c.series
+                    .map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.mp).toFixed(1)} ${sy(p.pts).toFixed(1)}`)
+                    .join(' ');
+                  const curPt = c.series.find((p) => p.mp === inspectedMp) ?? c.series.at(-1);
+                  return (
+                    <g key={c.slug}>
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke={stroke}
+                        strokeWidth={2.4}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      {curPt && (
+                        <circle
+                          cx={sx(curPt.mp)}
+                          cy={sy(curPt.pts)}
+                          r={4.2}
+                          fill={stroke}
+                          className="stroke-surface"
+                          strokeWidth={1.6}
+                        />
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          )}
+        </VisualFrame>
 
         {/* Matchweek Readout */}
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-secondary/70 px-3.5 py-2 text-xs">
