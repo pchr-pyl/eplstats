@@ -1,46 +1,35 @@
-# Manchester United — Season-by-Season Analytics Dashboard
+# EPL Stats — multi-club Premier League analytics dashboard
 
-A data-first analytics UI for Manchester United season-by-season performance, built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
+Season-by-season analytics for every club that played in the Premier League from
+2014-15 onward (2026-27 in progress): league home, per-club season tables, match
+logs, attack / defense / squad / managers tabs, club and player comparison, and an
+insights page (xG race, home/away splits, projections).
+
+Built with Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4
+and Recharts. Hosted on Cloudflare Pages with Pages Functions + D1/KV for feedback and
+analytics.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
+npm run build && npm run serve   # production static export on :3002
 ```
 
-Build for production:
+## Update data (weekly)
 
 ```bash
-npm run build
+python -X utf8 scripts/refresh.py              # dry run: shows the plan, validates current data
+python -X utf8 scripts/refresh.py --execute    # scrape -> build -> validate
+npm run build && npm run deploy                # deploy stays manual
 ```
 
-## How to update data
+Data comes from fbref (matches, stats), Understat (xG) and Capology (estimated wages —
+not official figures). Raw scrapes live in `data/raw/`, built JSON in `data/built/` and
+`public/data/`.
 
-Replace `data/man-utd-seasons.csv` (or `data/man-utd-seasons.json`) with a new export from fbref's [Manchester United Stats and History](https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History) season-by-competition table.
+## More
 
-Expected CSV columns:
-
-`Season`, `Competition`, `LgRank`, `MP`, `W`, `D`, `L`, `GF`, `GA`, `GD`, `Pts`, `Pts/MP`, `xG`, `xGA`, `xGD`, `CS`, `Top Team Scorer`, `Goalkeeper`, `Notes`
-
-The parser accepts either these fbref-style headers or the JSON keys (e.g. `season`, `competition`, `rank`, `ptsPerMp`, `topScorer`). Empty strings become `null` and numeric columns are parsed as numbers.
-
-xG/xGA in the shipped data comes from Understat (Premier League only, 2014-15 onwards). Clean sheets (`CS`) are derived from match logs where available.
-
-## Match-level data
-
-`data/man-utd-matches.json` powers the per-match detail shown when you click a season row in the table. Regenerate it from the raw fbref matchlog dumps under `data/raw/` with:
-
-```bash
-python scripts/build_matches.py
-```
-
-Columns follow fbref's "Scores & Fixtures" log: `date`, `competition`, `round`, `venue`, `result`, `gf`/`ga` (plus `gfPens`/`gaPens` for shoot-outs), `opponent`, `possession`, `attendance`, `captain`, `formation`, `oppFormation`, `referee`, `notes`, and `xg`/`xga` merged from Understat where available (Premier League, 2014-15+).
-
-## Deploy
-
-Deploy with Vercel or any Next.js-compatible host:
-
-```bash
-vercel
-```
+`AGENTS.md` has the full technical notes: data layout, scraping gotchas (Cloudflare),
+build pipeline, deploy and admin/feedback functions.

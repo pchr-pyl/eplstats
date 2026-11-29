@@ -23,9 +23,14 @@ progress). Only a club's PL seasons are in scope — Championship seasons skippe
   `shooting-against.json`, `keeper-matchlog.json` (markdown dup of keeper.json),
   `history.json`. See `scripts/scrape/migration-log.txt`.
 - `scripts/scrape/` — Playwright scraper (`run.py`), resumable, driven by `data/clubs.json`.
-- `scripts/` — legacy Man Utd build scripts (point at old paths; being refactored in a later phase).
+- `scripts/build/build_all.py` — multi-club build: `data/raw` -> `data/built` + `public/data` (see "Multi-club build + UI").
+- `scripts/refresh.py` — weekly refresh orchestrator (scrape -> build -> validate). Dry run by default; see "Refreshing the current season".
+- `scripts/*.py` at the top level (`build_data.py`, `build_matches.py`, `build_matchlogs.py`) — legacy Man Utd builders; nothing in `src` uses them.
 
 ## Scraping fbref (Cloudflare 403 on bots)
+> **Status 2026-11:** the Playwright route below is blocked (IP-level Cloudflare challenge);
+> the working route is firecrawl via an agent - see "Refreshing the current season".
+
 - Raw HTTP/XHR fetch fails. Use Playwright: `page.goto()` one fbref page, wait
   ~8s if a "Just a moment..." challenge appears, then same-origin
   `fetch(url, {credentials:'include'})` inside `page.evaluate` works for all
@@ -128,6 +133,16 @@ shooting, keeper, misc, players, keeper-squad + league table/fixtures/
 understat) with maxAge:0 on firecrawl calls, then run build_all.py. Schedules
 alone leave stale stat rows.
 
+**Real weekly flow = firecrawl, agent-driven; follow `scripts/REFRESH_RUNBOOK.md`.**
+`run.py`/Playwright is currently blocked by fbref's Cloudflare and Understat is blocked too
+(xG stays null for new matches). The per-matchweek helper scripts live in `tmp/` (gitignored):
+`mw10_jobs.py` (builds `tmp/fc_jobs.json`), `mw11_save.py --scan` (overflow -> `data/raw`).
+`python -X utf8 scripts/refresh.py --validate-only` is the gate before pushing: it fails when
+a club's played PL matches differ from its MP in the league table (stale firecrawl cache),
+when scores are empty, or when built files are missing. Its scrape steps (`--execute`) still
+target `run.py` and only work if Cloudflare ever clears. Roll back a bad build:
+`git checkout -- data/built public/data`.
+
 ## Deploy (Cloudflare Pages)
 - Project `eplstats` → https://eplstats.pages.dev — git-connected to
   github.com/pchr-pyl/eplstats (public); every push to `main` triggers a
@@ -154,8 +169,11 @@ alone leave stale stat rows.
   `FEEDBACK_IMAGES` as `IMG`. Applies to both git-connected builds and
   `wrangler pages deploy`.
 - `/admin` = static client page (login → Bearer token in sessionStorage).
-  Creds default `admin@gmail.com` / `admin123` — override via Pages env vars
-  `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_SECRET` (token signing).
+  Auth fails CLOSED: there are NO default credentials. Set Pages secrets `ADMIN_EMAIL`,
+  `ADMIN_PASSWORD` and `ADMIN_SECRET` (random, >=16 chars, different from the password) —
+  unset/weak config = login returns 503 and all tokens are rejected. Login allows 5 failures
+  per IP per 15 min (429), best-effort via the edge Cache (per data centre). Set them with
+  `npx wrangler pages secret put ADMIN_PASSWORD --project-name eplstats` (same for the others).
 - Local test: `wrangler d1 execute eplstats-feedback --local --file=scripts/schema-feedback.sql`
   then `npx wrangler pages dev out`.
 - Agent workflow ("check feedback"): read items straight from prod —
@@ -186,3 +204,35 @@ alone leave stale stat rows.
 - Headlines feed only the Facebook caption file (no on-page section).
 - Insights sections: `#rank-table`, `#start-history`, `#manager-tracker`
   (`src/components/insights/{RankTable,Storylines}.tsx`).
+
+## Match tactical data (WhoScored + FotMob, 2026-11)
+- `scripts/tactical/build_tactical.py <fbrefMatchId> [--ws-id N] [--fm-id N]` →
+  `data/raw/tactical/{fbrefMatchId}.json` (Match Tactical Dashboard payload:
+  passNetwork, momentum, territory, teamStats, shots, leaders). Raw API/page
+  caches live in `data/raw/tactical/_src/` (gitignored-able; large).
+- Sources: WhoScored `matchCentreData` (events w/ x,y,endX,endY — pass network,
+  territory, defensive actions) + FotMob `/api/data/matchDetails` (shotmap xG,
+  momentum, team stats, player xG/xA). fbref is blocked for bots; WS is too —
+  both go through Firecrawl `rawHtml` scrape (`FIRECRAWL_API_KEY`, falls back
+  to `~/.claude.json` mcpServers.firecrawl.env). `extract_ws_args.js` (node)
+  pulls the `require.config.params["args"]` literal out of the WS `/live` page.
+- Coordinate conventions (verified): WS/FotMob events are attack-normalised per
+  team — x 0=own goal→100=opp goal; WS y≈81 = attacker's left. Output
+  passNetwork/shots use per-team attack frame, y_out = 100 - y_ws (0=left).
+  territory.grid is unified in the HOME attack frame (away rotated 180°),
+  cell = (home-away)/(home+away) in [-1,+1], + = home territory.
+- Pass edges are DIRECTIONAL passer→receiver (`edgeMode` field), receiver
+  resolved via pass endX/endY → next same-team touch coords (tol 6, ≤4s
+  fallback); only pairs >= 3 kept. Pass-network window = 0' until each team's
+  FIRST substitution minute (any half), else HT.
+- defActions = Tackle + Interception + Clearance + BallRecovery + successful
+  Aerial (WS has no clean "duel won" event). leaders.xg/xa from FotMob
+  playerStats; defActions leaders from WS counts.
+- WS match-id auto-map works ONLY for PL 2026-27 (`WS_PL_2026_27_URL` fixtures
+  page → slug map cached in `_src/ws-fixtures.json`). Older seasons + cups
+  (FA Cup, EFL Cup, Europe) need their WS season URL added or `--ws-id`.
+  FotMob side auto-detects by date+teams across all leagues.
+- WHEN USER SAYS "ดึงข้อมูล" / "อัพเดตข้อมูล" / refresh: after the normal
+  scrape→build→validate flow, ALSO run tactical builds for newly played
+  matches (all clubs, `data/built/*/matches.json` matchIds) — see
+  `scripts/REFRESH_RUNBOOK.md` "Tactical data" section.

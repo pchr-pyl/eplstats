@@ -9,6 +9,7 @@ Checks per file:
 Usage: python -X utf8 scripts/build/check_matches.py
 """
 
+import argparse
 import json
 import re
 import sys
@@ -16,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PUB = ROOT / "public" / "data" / "match"
+RAW_M = ROOT / "data" / "raw" / "matches"
 
 
 def num(v):
@@ -24,7 +26,16 @@ def num(v):
 
 
 def main():
-    files = sorted(PUB.glob("*.json"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--season", help="Only validate match files for YYYY-YYYY")
+    args = ap.parse_args()
+
+    if args.season:
+        raw_dir = RAW_M / args.season
+        mids = sorted(p.stem for p in raw_dir.glob("*.json")) if raw_dir.exists() else []
+        files = [PUB / f"{mid}.json" for mid in mids if (PUB / f"{mid}.json").exists()]
+    else:
+        files = sorted(PUB.glob("*.json"))
     if not files:
         print("no match files")
         return

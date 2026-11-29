@@ -105,6 +105,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--season")
     ap.add_argument("--delay", type=float, default=0.4)
+    ap.add_argument("--fail-fast", type=int, default=0,
+                    help="Stop after N consecutive failures (0 = disabled)")
     args = ap.parse_args()
 
     jobs = collect_jobs()
@@ -118,19 +120,27 @@ def main():
     print(f"{len(jobs)} total, {len(items)} to fetch", flush=True)
 
     cli = Client()
-    done = failed = 0
+    done = failed = consec_fail = 0
+    attempts = 1 if args.fail_fast > 0 else 4
     for mid, season in items:
-        for attempt in range(4):
+        for attempt in range(attempts):
             try:
                 save_atomic(OUT / season / f"{mid}.json", cli.fetch(mid))
                 done += 1
+                consec_fail = 0
                 break
             except Exception as e:
                 err = e
-                time.sleep(3 * (attempt + 1))
+                if attempt + 1 < attempts:
+                    time.sleep(3 * (attempt + 1))
         else:
             failed += 1
+            consec_fail += 1
             log_failure("understat-match", f"{season}/{mid}", err)
+            if args.fail_fast > 0 and consec_fail >= args.fail_fast:
+                print(f"FAIL-FAST: stopping after {consec_fail} consecutive failure(s): {err}",
+                      flush=True)
+                break
         if (done + failed) % 100 == 0:
             print(f"{done} saved, {failed} failed, "
                   f"{len(items) - done - failed} left", flush=True)
