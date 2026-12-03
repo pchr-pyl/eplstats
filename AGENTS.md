@@ -239,9 +239,16 @@ target `run.py` and only work if Cloudflare ever clears. Roll back a bad build:
   Force with `--no-fotmob`, or re-run without it once FotMob unblocks to fill
   the FotMob-sourced fields.
 - Tactical data is a SEPARATE fetch from the weekly scrape→build flow: it does
-  not come from `data/raw/clubs/*` scrapes. When the user says "ดึงข้อมูล" /
-  "อัพเดตข้อมูล" / refresh, AFTER the normal scrape→build→validate flow ALSO
-  run tactical builds for newly played matches (all clubs,
-  `data/built/*/matches.json` matchIds) — see `scripts/REFRESH_RUNBOOK.md`
-  "Tactical data" section. Then re-run `scripts/build/merge_tactical.py` (or
-  rebuild) so `public/data/match/{matchId}.json` picks up the new files.
+  not come from `data/raw/clubs/*` scrapes. MANDATORY on every "ดึงข้อมูล" /
+  "อัพเดตข้อมูล" / refresh — do the FULL sequence, not partial:
+  1. scrape → `build_all.py` → `refresh.py --validate-only` (usual flow)
+  2. tactical: scan ALL `data/built/*/matches.json` matchIds with date <= today
+     that lack `data/raw/tactical/{matchId}.json` (not only the newest
+     matchweek — backfill any gaps) and run
+     `python -X utf8 scripts/tactical/build_tactical.py <matchId>` for each
+     (auto WS-id for PL 2026-27; `--ws-id`/`--no-fotmob` as needed; FotMob 401
+     falls back to WhoScored-only automatically)
+  3. `python -X utf8 scripts/build/merge_tactical.py` so
+     `public/data/match/{matchId}.json` picks up the new files
+  4. commit + push everything together
+  See `scripts/REFRESH_RUNBOOK.md` "Tactical data" section.

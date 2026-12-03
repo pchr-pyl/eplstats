@@ -115,13 +115,16 @@ Write `tmp/refresh-last-report.md`: matchweek reached, mode (delta/full), clubs 
 scraped/failed, new match reports saved, validation output, commit hash (or the reason
 nothing was pushed). Print a 5-line summary in the final message.
 
-## Tactical data (Match Tactical Dashboard) — run when user asks for it or as part of "ดึงข้อมูล/อัพเดตข้อมูล"
+## Tactical data (Match Tactical Dashboard) — MANDATORY part of every "ดึงข้อมูล"/"อัพเดตข้อมูล" run
 
 Per-match tactical JSON for new matches: `python -X utf8 scripts/tactical/build_tactical.py <fbrefMatchId>`
 → `data/raw/tactical/{fbrefMatchId}.json`. See AGENTS.md "Match tactical data" for conventions.
 
-- Find newly played matchIds: `data/built/{slug}/matches.json` entries with `matchId` set and
-  date <= today that lack `data/raw/tactical/{matchId}.json`.
+- Scan ALL `data/built/*/matches.json` matchIds with date <= today that lack
+  `data/raw/tactical/{matchId}.json` — backfill gaps, not just the newest
+  matchweek. FotMob 401 → script auto-falls back to WhoScored-only
+  (passNetwork/territory/defActions); `--no-fotmob` forces it, re-run without
+  the flag once FotMob unblocks to fill shots/xG/momentum.
 - PL 2026-27: WS id auto-maps (fixtures page already cached in `_src/`). Each match costs ~2
   Firecrawl credits (1 WS live page + cached FM API is free). Older seasons/cups need `--ws-id`
   or new WS season URLs — report skipped matches rather than guessing.
