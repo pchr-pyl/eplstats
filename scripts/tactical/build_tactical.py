@@ -869,8 +869,12 @@ def player_stat_map(fm, stat_key):
 
 
 def build_leaders(fm, def_home, def_away):
-    xg = player_stat_map(fm, "expected_goals")
-    xa = player_stat_map(fm, "expected_assists")
+    if fm:
+        xg = player_stat_map(fm, "expected_goals")
+        xa = player_stat_map(fm, "expected_assists")
+    else:
+        xg = {"home": [], "away": []}
+        xa = {"home": [], "away": []}
 
     def top3(rows):
         return [{"player": r["player"], "value": r["value"]} for r in rows[:3]]
@@ -895,21 +899,34 @@ def build_leaders(fm, def_home, def_away):
 # ---------------------------------------------------------------- main
 
 def build_match(fbref_id: str, match_info: dict, ws_id=None, fm_id=None,
-                api_key=None, write: bool = True):
+                api_key=None, write: bool = True, use_fotmob: bool = True):
     """Build one tactical JSON. match_info = {date, homeTeam, awayTeam}.
 
     Returns the output dict. ws_id/fm_id auto-resolved when omitted.
+    When FotMob is unreachable, falls back to WhoScored-only data
+    (passNetwork/territory/defActions; shots/xG/momentum/teamStats empty).
     """
     match = match_info
     log(f"fbref {fbref_id}: {match['date']} {match['homeTeam']} vs {match['awayTeam']}")
 
-    if fm_id is None:
-        fm_id = find_fotmob_match(match["date"], match["homeTeam"],
-                                  match["awayTeam"])
-    fm = get_fotmob(fbref_id, fm_id)
-    gen = fm["general"]
-    fm_home_name = (gen.get("homeTeam") or {}).get("name", "")
-    log(f"  fotmob teams: {fm_home_name} vs {(gen.get('awayTeam') or {}).get('name')}")
+    fm = None
+    fm_id = None
+    fm_home_name = match["homeTeam"]
+    fm_away_name = match["awayTeam"]
+    if use_fotmob:
+        try:
+            if fm_id is None:
+                fm_id = find_fotmob_match(match["date"], match["homeTeam"],
+                                          match["awayTeam"])
+            fm = get_fotmob(fbref_id, fm_id)
+            gen = fm["general"]
+            fm_home_name = (gen.get("homeTeam") or {}).get("name", "") or fm_home_name
+            fm_away_name = (gen.get("awayTeam") or {}).get("name", "") or fm_away_name
+            log(f"  fotmob teams: {fm_home_name} vs {fm_away_name}")
+        except (Exception, SystemExit) as e:
+            log(f"  fotmob unavailable ({e}); falling back to WhoScored-only data")
+            fm = None
+            fm_id = None
 
     if api_key is None:
         api_key = load_api_key()
@@ -942,23 +959,30 @@ def build_match(fbref_id: str, match_info: dict, ws_id=None, fm_id=None,
     def_home = build_def_actions(mcd, ws_home_tid)
     def_away = build_def_actions(mcd, ws_away_tid)
 
-    mom = (fm["content"].get("momentum") or {}).get("main", {}).get("data", [])
-    momentum = [{"minute": p["minute"], "value": p["value"]} for p in mom]
+    if fm:
+        mom = (fm["content"].get("momentum") or {}).get("main", {}).get("data", [])
+        momentum = [{"minute": p["minute"], "value": p["value"]} for p in mom]
+        team_stats = build_team_stats(fm)
+        shots = build_shots(fm)
+    else:
+        momentum = []
+        team_stats = None
+        shots = []
 
     out = {
         "matchId": fbref_id,
         "date": match["date"],
         "homeTeam": fm_home_name or match["homeTeam"],
-        "awayTeam": (gen.get("awayTeam") or {}).get("name") or match["awayTeam"],
+        "awayTeam": fm_away_name or match["awayTeam"],
         "sources": {
             "events": f"whoscored:{ws_id}",
-            "xg": f"fotmob:{fm_id}",
+            "xg": f"fotmob:{fm_id}" if fm_id else None,
         },
         "passNetwork": {"home": pn_home, "away": pn_away},
         "momentum": momentum,
         "territory": terr,
-        "teamStats": build_team_stats(fm),
-        "shots": build_shots(fm),
+        "teamStats": team_stats,
+        "shots": shots,
         "leaders": build_leaders(fm, def_home, def_away),
     }
 
@@ -979,6 +1003,8 @@ def main():
                     help="WhoScored match id (auto-detected if omitted)")
     ap.add_argument("--fm-id", type=int, default=None,
                     help="FotMob match id (auto-detected from date if omitted)")
+    ap.add_argument("--no-fotmob", action="store_true",
+                    help="Skip FotMob entirely (WhoScored-only tactical data)")
     args = ap.parse_args()
 
     fbref_id = args.fbref_match_id
@@ -987,7 +1013,8 @@ def main():
         build_match(fbref_id,
                     {"date": match["date"], "homeTeam": match["homeTeam"],
                      "awayTeam": match["awayTeam"]},
-                    ws_id=args.ws_id, fm_id=args.fm_id)
+                    ws_id=args.ws_id, fm_id=args.fm_id,
+                    use_fotmob=not args.no_fotmob)
     except RuntimeError as e:
         raise SystemExit(str(e))
 

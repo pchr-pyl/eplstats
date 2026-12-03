@@ -1,0 +1,661 @@
+{
+ "matchId": "c8baa129",
+ "date": "2026-12-02",
+ "homeTeam": "Liverpool",
+ "awayTeam": "Sunderland",
+ "sources": {
+  "events": "whoscored:1983849",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 62,
+   "cutoffLabel": "Minutes 0' to 62'",
+   "nodes": [
+    {
+     "player": "Jérémy Jacquet",
+     "fullName": "Jérémy Jacquet",
+     "number": 5,
+     "x": 35.3,
+     "y": 68.3,
+     "passes": 50,
+     "touches": 67
+    },
+    {
+     "player": "Trey Nyoni",
+     "fullName": "Trey Nyoni",
+     "number": 42,
+     "x": 50.5,
+     "y": 41.9,
+     "passes": 45,
+     "touches": 64
+    },
+    {
+     "player": "Kostas Tsimikas",
+     "fullName": "Kostas Tsimikas",
+     "number": 21,
+     "x": 50.0,
+     "y": 15.6,
+     "passes": 36,
+     "touches": 57
+    },
+    {
+     "player": "Virgil van Dijk",
+     "fullName": "Virgil van Dijk",
+     "number": 4,
+     "x": 40.1,
+     "y": 39.1,
+     "passes": 35,
+     "touches": 63
+    },
+    {
+     "player": "Florian Wirtz",
+     "fullName": "Florian Wirtz",
+     "number": 7,
+     "x": 62.6,
+     "y": 50.9,
+     "passes": 33,
+     "touches": 54
+    },
+    {
+     "player": "Dominik Szoboszlai",
+     "fullName": "Dominik Szoboszlai",
+     "number": 8,
+     "x": 65.5,
+     "y": 64.1,
+     "passes": 29,
+     "touches": 48
+    },
+    {
+     "player": "Ronald Araujo",
+     "fullName": "Ronald Araujo",
+     "number": 33,
+     "x": 45.9,
+     "y": 85.5,
+     "passes": 29,
+     "touches": 54
+    },
+    {
+     "player": "Víctor Muñoz",
+     "fullName": "Víctor Muñoz",
+     "number": 23,
+     "x": 69.1,
+     "y": 84.4,
+     "passes": 19,
+     "touches": 41
+    },
+    {
+     "player": "Rio Ngumoha",
+     "fullName": "Rio Ngumoha",
+     "number": 73,
+     "x": 70.1,
+     "y": 20.3,
+     "passes": 19,
+     "touches": 51
+    },
+    {
+     "player": "Alisson Becker",
+     "fullName": "Alisson Becker",
+     "number": 1,
+     "x": 9.7,
+     "y": 50.7,
+     "passes": 15,
+     "touches": 24
+    },
+    {
+     "player": "Alexander Isak",
+     "fullName": "Alexander Isak",
+     "number": 9,
+     "x": 63.4,
+     "y": 47.1,
+     "passes": 3,
+     "touches": 9
+    }
+   ],
+   "edges": [
+    {
+     "from": 33,
+     "to": 5,
+     "count": 11
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "count": 11
+    },
+    {
+     "from": 42,
+     "to": 5,
+     "count": 11
+    },
+    {
+     "from": 7,
+     "to": 42,
+     "count": 11
+    },
+    {
+     "from": 21,
+     "to": 73,
+     "count": 9
+    },
+    {
+     "from": 5,
+     "to": 33,
+     "count": 9
+    },
+    {
+     "from": 5,
+     "to": 23,
+     "count": 8
+    },
+    {
+     "from": 8,
+     "to": 33,
+     "count": 7
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "count": 7
+    },
+    {
+     "from": 42,
+     "to": 21,
+     "count": 7
+    },
+    {
+     "from": 21,
+     "to": 42,
+     "count": 7
+    },
+    {
+     "from": 8,
+     "to": 5,
+     "count": 7
+    },
+    {
+     "from": 23,
+     "to": 33,
+     "count": 6
+    },
+    {
+     "from": 42,
+     "to": 4,
+     "count": 6
+    },
+    {
+     "from": 4,
+     "to": 21,
+     "count": 6
+    },
+    {
+     "from": 42,
+     "to": 73,
+     "count": 6
+    },
+    {
+     "from": 73,
+     "to": 42,
+     "count": 6
+    },
+    {
+     "from": 1,
+     "to": 5,
+     "count": 6
+    },
+    {
+     "from": 23,
+     "to": 8,
+     "count": 5
+    },
+    {
+     "from": 42,
+     "to": 8,
+     "count": 5
+    },
+    {
+     "from": 23,
+     "to": 7,
+     "count": 5
+    },
+    {
+     "from": 4,
+     "to": 42,
+     "count": 4
+    },
+    {
+     "from": 42,
+     "to": 7,
+     "count": 4
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "count": 4
+    },
+    {
+     "from": 73,
+     "to": 21,
+     "count": 4
+    },
+    {
+     "from": 33,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 7,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 73,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 21,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 73,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 23,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 73,
+   "cutoffLabel": "Minutes 0' to 73'",
+   "nodes": [
+    {
+     "player": "Noah Sadiki",
+     "fullName": "Noah Sadiki",
+     "number": 27,
+     "x": 45.1,
+     "y": 35.5,
+     "passes": 22,
+     "touches": 48
+    },
+    {
+     "player": "Reinildo Mandava",
+     "fullName": "Reinildo Mandava",
+     "number": 17,
+     "x": 36.5,
+     "y": 14.6,
+     "passes": 19,
+     "touches": 47
+    },
+    {
+     "player": "Jules Ahoka",
+     "fullName": "Jules Ahoka",
+     "number": 29,
+     "x": 49.4,
+     "y": 46.8,
+     "passes": 19,
+     "touches": 43
+    },
+    {
+     "player": "Kevin Danso",
+     "fullName": "Kevin Danso",
+     "number": 4,
+     "x": 26.2,
+     "y": 64.9,
+     "passes": 17,
+     "touches": 41
+    },
+    {
+     "player": "Nordi Mukiele",
+     "fullName": "Nordi Mukiele",
+     "number": 20,
+     "x": 44.7,
+     "y": 80.6,
+     "passes": 16,
+     "touches": 61
+    },
+    {
+     "player": "Chemsdine Talbi",
+     "fullName": "Chemsdine Talbi",
+     "number": 7,
+     "x": 57.4,
+     "y": 18.4,
+     "passes": 16,
+     "touches": 40
+    },
+    {
+     "player": "Chris Rigg",
+     "fullName": "Chris Rigg",
+     "number": 11,
+     "x": 50.5,
+     "y": 46.1,
+     "passes": 13,
+     "touches": 34
+    },
+    {
+     "player": "Trai Hume",
+     "fullName": "Trai Hume",
+     "number": 32,
+     "x": 53.0,
+     "y": 71.4,
+     "passes": 12,
+     "touches": 34
+    },
+    {
+     "player": "Robin Roefs",
+     "fullName": "Robin Roefs",
+     "number": 22,
+     "x": 14.4,
+     "y": 46.2,
+     "passes": 10,
+     "touches": 42
+    },
+    {
+     "player": "Wilson Isidor",
+     "fullName": "Wilson Isidor",
+     "number": 18,
+     "x": 61.7,
+     "y": 44.6,
+     "passes": 8,
+     "touches": 33
+    },
+    {
+     "player": "Luke O'Nien",
+     "fullName": "Luke O'Nien",
+     "number": 13,
+     "x": 24.8,
+     "y": 34.1,
+     "passes": 6,
+     "touches": 25
+    }
+   ],
+   "edges": [
+    {
+     "from": 4,
+     "to": 22,
+     "count": 7
+    },
+    {
+     "from": 27,
+     "to": 7,
+     "count": 7
+    },
+    {
+     "from": 20,
+     "to": 32,
+     "count": 7
+    },
+    {
+     "from": 29,
+     "to": 4,
+     "count": 5
+    },
+    {
+     "from": 22,
+     "to": 4,
+     "count": 5
+    },
+    {
+     "from": 20,
+     "to": 18,
+     "count": 5
+    },
+    {
+     "from": 17,
+     "to": 22,
+     "count": 5
+    },
+    {
+     "from": 27,
+     "to": 17,
+     "count": 5
+    },
+    {
+     "from": 27,
+     "to": 29,
+     "count": 5
+    },
+    {
+     "from": 17,
+     "to": 18,
+     "count": 4
+    },
+    {
+     "from": 32,
+     "to": 20,
+     "count": 4
+    },
+    {
+     "from": 29,
+     "to": 17,
+     "count": 4
+    },
+    {
+     "from": 17,
+     "to": 7,
+     "count": 4
+    },
+    {
+     "from": 11,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 11,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 13,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 80,
+   "away": 20
+  },
+  "grid": [
+   [
+    -1.0,
+    -0.25,
+    0.2,
+    0.06,
+    0.5,
+    0.2,
+    0.18,
+    0.44,
+    0.33,
+    0.44,
+    0.65,
+    0.5
+   ],
+   [
+    0.0,
+    0.0,
+    0.5,
+    0.33,
+    0.5,
+    0.58,
+    0.45,
+    0.55,
+    0.52,
+    0.67,
+    0.45,
+    0.6
+   ],
+   [
+    0.6,
+    0.2,
+    0.14,
+    0.0,
+    0.5,
+    -0.11,
+    0.26,
+    0.71,
+    0.69,
+    0.44,
+    0.06,
+    0.07
+   ],
+   [
+    1.0,
+    -0.11,
+    0.5,
+    0.5,
+    0.44,
+    0.62,
+    0.4,
+    -0.11,
+    0.0,
+    -0.2,
+    -0.69,
+    -0.52
+   ],
+   [
+    0.67,
+    0.44,
+    -0.2,
+    0.82,
+    0.05,
+    0.14,
+    -0.41,
+    0.11,
+    0.22,
+    -0.11,
+    -0.36,
+    -0.6
+   ],
+   [
+    -0.2,
+    0.43,
+    0.56,
+    0.55,
+    0.5,
+    0.1,
+    -0.1,
+    0.38,
+    0.33,
+    0.0,
+    -0.14,
+    0.09
+   ],
+   [
+    -1.0,
+    0.27,
+    0.0,
+    0.43,
+    0.27,
+    0.43,
+    0.2,
+    0.17,
+    0.17,
+    0.54,
+    0.2,
+    -0.33
+   ],
+   [
+    0.0,
+    -0.14,
+    0.08,
+    0.37,
+    0.0,
+    -0.4,
+    0.13,
+    0.33,
+    -0.11,
+    0.2,
+    0.16,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Virgil van Dijk",
+     "value": 20
+    },
+    {
+     "player": "Jérémy Jacquet",
+     "value": 14
+    },
+    {
+     "player": "Milos Kerkez",
+     "value": 11
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Nordi Mukiele",
+     "value": 25
+    },
+    {
+     "player": "Jules Ahoka",
+     "value": 22
+    },
+    {
+     "player": "Noah Sadiki",
+     "value": 18
+    }
+   ]
+  }
+ }
+}

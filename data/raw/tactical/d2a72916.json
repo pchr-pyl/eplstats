@@ -1,0 +1,721 @@
+{
+ "matchId": "d2a72916",
+ "date": "2026-11-29",
+ "homeTeam": "Sunderland",
+ "awayTeam": "Tottenham",
+ "sources": {
+  "events": "whoscored:1983835",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 68,
+   "cutoffLabel": "Minutes 0' to 68'",
+   "nodes": [
+    {
+     "player": "Luke O'Nien",
+     "fullName": "Luke O'Nien",
+     "number": 13,
+     "x": 35.6,
+     "y": 27.6,
+     "passes": 17,
+     "touches": 33
+    },
+    {
+     "player": "Chemsdine Talbi",
+     "fullName": "Chemsdine Talbi",
+     "number": 7,
+     "x": 56.6,
+     "y": 21.5,
+     "passes": 16,
+     "touches": 25
+    },
+    {
+     "player": "Noah Sadiki",
+     "fullName": "Noah Sadiki",
+     "number": 27,
+     "x": 49.7,
+     "y": 33.0,
+     "passes": 16,
+     "touches": 30
+    },
+    {
+     "player": "Nordi Mukiele",
+     "fullName": "Nordi Mukiele",
+     "number": 20,
+     "x": 43.4,
+     "y": 62.6,
+     "passes": 16,
+     "touches": 34
+    },
+    {
+     "player": "Reinildo Mandava",
+     "fullName": "Reinildo Mandava",
+     "number": 17,
+     "x": 35.5,
+     "y": 14.5,
+     "passes": 13,
+     "touches": 32
+    },
+    {
+     "player": "Robin Roefs",
+     "fullName": "Robin Roefs",
+     "number": 22,
+     "x": 15.1,
+     "y": 44.6,
+     "passes": 12,
+     "touches": 34
+    },
+    {
+     "player": "Trai Hume",
+     "fullName": "Trai Hume",
+     "number": 32,
+     "x": 31.2,
+     "y": 82.2,
+     "passes": 12,
+     "touches": 30
+    },
+    {
+     "player": "Thomas Meunier",
+     "fullName": "Thomas Meunier",
+     "number": 12,
+     "x": 34.9,
+     "y": 82.1,
+     "passes": 9,
+     "touches": 14
+    },
+    {
+     "player": "Enzo Le Fée",
+     "fullName": "Enzo Le Fée",
+     "number": 28,
+     "x": 49.5,
+     "y": 71.5,
+     "passes": 8,
+     "touches": 29
+    },
+    {
+     "player": "Jules Ahoka",
+     "fullName": "Jules Ahoka",
+     "number": 29,
+     "x": 45.1,
+     "y": 55.6,
+     "passes": 7,
+     "touches": 31
+    },
+    {
+     "player": "Wilson Isidor",
+     "fullName": "Wilson Isidor",
+     "number": 18,
+     "x": 54.1,
+     "y": 57.9,
+     "passes": 4,
+     "touches": 18
+    }
+   ],
+   "edges": [
+    {
+     "from": 17,
+     "to": 27,
+     "count": 5
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "count": 4
+    },
+    {
+     "from": 7,
+     "to": 13,
+     "count": 4
+    },
+    {
+     "from": 28,
+     "to": 32,
+     "count": 4
+    },
+    {
+     "from": 7,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 27,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 27,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 27,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 28,
+     "count": 3
+    },
+    {
+     "from": 32,
+     "to": 20,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 70,
+   "cutoffLabel": "Minutes 0' to 70'",
+   "nodes": [
+    {
+     "player": "Jan Paul van Hecke",
+     "fullName": "Jan Paul van Hecke",
+     "number": 6,
+     "x": 49.0,
+     "y": 66.8,
+     "passes": 96,
+     "touches": 124
+    },
+    {
+     "player": "Micky van de Ven",
+     "fullName": "Micky van de Ven",
+     "number": 37,
+     "x": 44.7,
+     "y": 32.0,
+     "passes": 86,
+     "touches": 98
+    },
+    {
+     "player": "Andy Robertson",
+     "fullName": "Andy Robertson",
+     "number": 3,
+     "x": 61.5,
+     "y": 10.9,
+     "passes": 76,
+     "touches": 97
+    },
+    {
+     "player": "Rodrigo Bentancur",
+     "fullName": "Rodrigo Bentancur",
+     "number": 30,
+     "x": 53.0,
+     "y": 35.2,
+     "passes": 51,
+     "touches": 60
+    },
+    {
+     "player": "James Maddison",
+     "fullName": "James Maddison",
+     "number": 10,
+     "x": 65.6,
+     "y": 31.8,
+     "passes": 44,
+     "touches": 59
+    },
+    {
+     "player": "Sandro Tonali",
+     "fullName": "Sandro Tonali",
+     "number": 16,
+     "x": 58.8,
+     "y": 71.6,
+     "passes": 39,
+     "touches": 50
+    },
+    {
+     "player": "Omar Marmoush",
+     "fullName": "Omar Marmoush",
+     "number": 22,
+     "x": 68.7,
+     "y": 19.1,
+     "passes": 38,
+     "touches": 59
+    },
+    {
+     "player": "Mohammed Kudus",
+     "fullName": "Mohammed Kudus",
+     "number": 20,
+     "x": 62.7,
+     "y": 85.1,
+     "passes": 35,
+     "touches": 64
+    },
+    {
+     "player": "Archie Gray",
+     "fullName": "Archie Gray",
+     "number": 14,
+     "x": 48.9,
+     "y": 86.1,
+     "passes": 31,
+     "touches": 50
+    },
+    {
+     "player": "Antonín Kinsky",
+     "fullName": "Antonín Kinsky",
+     "number": 31,
+     "x": 13.2,
+     "y": 56.1,
+     "passes": 26,
+     "touches": 34
+    },
+    {
+     "player": "Dominic Solanke",
+     "fullName": "Dominic Solanke",
+     "number": 19,
+     "x": 60.1,
+     "y": 50.0,
+     "passes": 6,
+     "touches": 20
+    }
+   ],
+   "edges": [
+    {
+     "from": 37,
+     "to": 6,
+     "count": 28
+    },
+    {
+     "from": 3,
+     "to": 37,
+     "count": 24
+    },
+    {
+     "from": 6,
+     "to": 37,
+     "count": 21
+    },
+    {
+     "from": 37,
+     "to": 3,
+     "count": 20
+    },
+    {
+     "from": 22,
+     "to": 3,
+     "count": 19
+    },
+    {
+     "from": 10,
+     "to": 3,
+     "count": 14
+    },
+    {
+     "from": 3,
+     "to": 30,
+     "count": 14
+    },
+    {
+     "from": 14,
+     "to": 6,
+     "count": 13
+    },
+    {
+     "from": 3,
+     "to": 10,
+     "count": 13
+    },
+    {
+     "from": 6,
+     "to": 20,
+     "count": 13
+    },
+    {
+     "from": 3,
+     "to": 22,
+     "count": 13
+    },
+    {
+     "from": 31,
+     "to": 37,
+     "count": 12
+    },
+    {
+     "from": 6,
+     "to": 30,
+     "count": 12
+    },
+    {
+     "from": 20,
+     "to": 16,
+     "count": 11
+    },
+    {
+     "from": 30,
+     "to": 3,
+     "count": 11
+    },
+    {
+     "from": 37,
+     "to": 10,
+     "count": 10
+    },
+    {
+     "from": 6,
+     "to": 16,
+     "count": 10
+    },
+    {
+     "from": 14,
+     "to": 20,
+     "count": 9
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "count": 8
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "count": 8
+    },
+    {
+     "from": 30,
+     "to": 6,
+     "count": 8
+    },
+    {
+     "from": 16,
+     "to": 14,
+     "count": 8
+    },
+    {
+     "from": 20,
+     "to": 14,
+     "count": 7
+    },
+    {
+     "from": 16,
+     "to": 20,
+     "count": 7
+    },
+    {
+     "from": 10,
+     "to": 30,
+     "count": 7
+    },
+    {
+     "from": 16,
+     "to": 6,
+     "count": 7
+    },
+    {
+     "from": 30,
+     "to": 16,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 14,
+     "count": 6
+    },
+    {
+     "from": 30,
+     "to": 10,
+     "count": 6
+    },
+    {
+     "from": 37,
+     "to": 30,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 3,
+     "count": 6
+    },
+    {
+     "from": 10,
+     "to": 37,
+     "count": 5
+    },
+    {
+     "from": 30,
+     "to": 22,
+     "count": 5
+    },
+    {
+     "from": 22,
+     "to": 37,
+     "count": 5
+    },
+    {
+     "from": 16,
+     "to": 37,
+     "count": 5
+    },
+    {
+     "from": 10,
+     "to": 16,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 22,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 31,
+     "count": 4
+    },
+    {
+     "from": 37,
+     "to": 31,
+     "count": 4
+    },
+    {
+     "from": 22,
+     "to": 30,
+     "count": 4
+    },
+    {
+     "from": 37,
+     "to": 22,
+     "count": 4
+    },
+    {
+     "from": 22,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 14,
+     "count": 4
+    },
+    {
+     "from": 20,
+     "to": 31,
+     "count": 3
+    },
+    {
+     "from": 30,
+     "to": 37,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 16,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 22,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 14,
+   "away": 86
+  },
+  "grid": [
+   [
+    1.0,
+    0,
+    -0.17,
+    -0.47,
+    -0.64,
+    0.3,
+    -0.2,
+    -0.29,
+    -0.33,
+    -0.43,
+    0.5,
+    0.0
+   ],
+   [
+    0.0,
+    -0.38,
+    -0.33,
+    -0.53,
+    -0.29,
+    -0.45,
+    -0.43,
+    -0.57,
+    -0.37,
+    -0.56,
+    -0.6,
+    0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.17,
+    -0.84,
+    -0.81,
+    -0.48,
+    -0.3,
+    -0.53,
+    -0.75,
+    -0.57,
+    -0.43,
+    -0.2
+   ],
+   [
+    1.0,
+    0.62,
+    0.5,
+    -0.28,
+    -0.88,
+    -0.69,
+    -0.67,
+    0.0,
+    -0.43,
+    -0.33,
+    -1.0,
+    -1.0
+   ],
+   [
+    0.54,
+    0.4,
+    0.0,
+    -0.22,
+    -0.6,
+    -0.56,
+    -0.57,
+    -0.71,
+    -0.43,
+    -0.71,
+    -0.64,
+    -0.45
+   ],
+   [
+    -0.11,
+    -0.27,
+    -0.14,
+    -0.66,
+    -0.75,
+    -0.38,
+    -0.82,
+    -0.44,
+    -0.76,
+    -0.18,
+    -0.27,
+    -0.33
+   ],
+   [
+    -0.25,
+    -0.16,
+    -0.38,
+    -0.62,
+    -0.81,
+    -0.29,
+    -0.2,
+    -0.3,
+    -0.6,
+    -0.6,
+    -0.6,
+    -1.0
+   ],
+   [
+    -0.75,
+    -0.43,
+    -0.6,
+    -0.45,
+    -0.44,
+    -0.62,
+    0.0,
+    -0.23,
+    -0.6,
+    0.14,
+    1.0,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Luke O'Nien",
+     "value": 14
+    },
+    {
+     "player": "Jules Ahoka",
+     "value": 12
+    },
+    {
+     "player": "Trai Hume",
+     "value": 11
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Jan Paul van Hecke",
+     "value": 23
+    },
+    {
+     "player": "Archie Gray",
+     "value": 14
+    },
+    {
+     "player": "Rodrigo Bentancur",
+     "value": 10
+    }
+   ]
+  }
+ }
+}

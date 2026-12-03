@@ -1,0 +1,596 @@
+{
+ "matchId": "cf7d6d62",
+ "date": "2026-11-29",
+ "homeTeam": "Brighton & Hove Albion",
+ "awayTeam": "Newcastle",
+ "sources": {
+  "events": "whoscored:1983825",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 43,
+   "cutoffLabel": "Minutes 0' to 43'",
+   "nodes": [
+    {
+     "player": "Michael Svoboda",
+     "fullName": "Michael Svoboda",
+     "number": 30,
+     "x": 37.9,
+     "y": 36.3,
+     "passes": 25,
+     "touches": 36
+    },
+    {
+     "player": "Luka Vuskovic",
+     "fullName": "Luka Vuskovic",
+     "number": 44,
+     "x": 39.8,
+     "y": 69.0,
+     "passes": 24,
+     "touches": 41
+    },
+    {
+     "player": "Ferdi Kadıoğlu",
+     "fullName": "Ferdi Kadıoğlu",
+     "number": 24,
+     "x": 49.3,
+     "y": 82.6,
+     "passes": 23,
+     "touches": 33
+    },
+    {
+     "player": "Pascal Groß",
+     "fullName": "Pascal Groß",
+     "number": 13,
+     "x": 64.5,
+     "y": 62.1,
+     "passes": 19,
+     "touches": 40
+    },
+    {
+     "player": "Bart Verbruggen",
+     "fullName": "Bart Verbruggen",
+     "number": 1,
+     "x": 17.4,
+     "y": 51.7,
+     "passes": 18,
+     "touches": 34
+    },
+    {
+     "player": "Diego Gómez",
+     "fullName": "Diego Gómez",
+     "number": 25,
+     "x": 61.6,
+     "y": 75.7,
+     "passes": 15,
+     "touches": 34
+    },
+    {
+     "player": "Olivier Boscagli",
+     "fullName": "Olivier Boscagli",
+     "number": 21,
+     "x": 46.3,
+     "y": 24.5,
+     "passes": 15,
+     "touches": 20
+    },
+    {
+     "player": "Chema Andrés",
+     "fullName": "Chema Andrés",
+     "number": 14,
+     "x": 53.1,
+     "y": 43.9,
+     "passes": 11,
+     "touches": 22
+    },
+    {
+     "player": "Maxim De Cuyper",
+     "fullName": "Maxim De Cuyper",
+     "number": 29,
+     "x": 68.3,
+     "y": 23.7,
+     "passes": 9,
+     "touches": 19
+    },
+    {
+     "player": "Yasin Ayari",
+     "fullName": "Yasin Ayari",
+     "number": 26,
+     "x": 65.3,
+     "y": 47.1,
+     "passes": 5,
+     "touches": 9
+    },
+    {
+     "player": "Georginio Rutter",
+     "fullName": "Georginio Rutter",
+     "number": 10,
+     "x": 64.0,
+     "y": 57.5,
+     "passes": 3,
+     "touches": 19
+    }
+   ],
+   "edges": [
+    {
+     "from": 30,
+     "to": 1,
+     "count": 8
+    },
+    {
+     "from": 44,
+     "to": 30,
+     "count": 7
+    },
+    {
+     "from": 24,
+     "to": 25,
+     "count": 5
+    },
+    {
+     "from": 25,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 30,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 13,
+     "count": 4
+    },
+    {
+     "from": 44,
+     "to": 13,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 1,
+     "count": 4
+    },
+    {
+     "from": 1,
+     "to": 44,
+     "count": 4
+    },
+    {
+     "from": 1,
+     "to": 30,
+     "count": 3
+    },
+    {
+     "from": 30,
+     "to": 21,
+     "count": 3
+    },
+    {
+     "from": 29,
+     "to": 25,
+     "count": 3
+    },
+    {
+     "from": 25,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 30,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 30,
+     "to": 24,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 25,
+     "count": 3
+    },
+    {
+     "from": 25,
+     "to": 24,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 66,
+   "cutoffLabel": "Minutes 0' to 66'",
+   "nodes": [
+    {
+     "player": "Jacob Ramsey",
+     "fullName": "Jacob Ramsey",
+     "number": 41,
+     "x": 50.9,
+     "y": 37.1,
+     "passes": 25,
+     "touches": 52
+    },
+    {
+     "player": "Lewis Hall",
+     "fullName": "Lewis Hall",
+     "number": 3,
+     "x": 51.8,
+     "y": 22.9,
+     "passes": 21,
+     "touches": 59
+    },
+    {
+     "player": "Dan Burn",
+     "fullName": "Dan Burn",
+     "number": 33,
+     "x": 41.1,
+     "y": 32.6,
+     "passes": 20,
+     "touches": 48
+    },
+    {
+     "player": "Lewis Miley",
+     "fullName": "Lewis Miley",
+     "number": 67,
+     "x": 42.2,
+     "y": 54.7,
+     "passes": 18,
+     "touches": 39
+    },
+    {
+     "player": "Malick Thiaw",
+     "fullName": "Malick Thiaw",
+     "number": 12,
+     "x": 36.3,
+     "y": 62.2,
+     "passes": 16,
+     "touches": 38
+    },
+    {
+     "player": "Joe Willock",
+     "fullName": "Joe Willock",
+     "number": 28,
+     "x": 63.0,
+     "y": 40.6,
+     "passes": 15,
+     "touches": 33
+    },
+    {
+     "player": "Tino Livramento",
+     "fullName": "Tino Livramento",
+     "number": 2,
+     "x": 39.5,
+     "y": 82.3,
+     "passes": 14,
+     "touches": 30
+    },
+    {
+     "player": "Harvey Barnes",
+     "fullName": "Harvey Barnes",
+     "number": 11,
+     "x": 67.8,
+     "y": 23.0,
+     "passes": 11,
+     "touches": 28
+    },
+    {
+     "player": "Anthony Elanga",
+     "fullName": "Anthony Elanga",
+     "number": 19,
+     "x": 58.0,
+     "y": 64.4,
+     "passes": 6,
+     "touches": 31
+    },
+    {
+     "player": "Lukás Hornícek",
+     "fullName": "Lukás Hornícek",
+     "number": 21,
+     "x": 11.7,
+     "y": 50.1,
+     "passes": 5,
+     "touches": 43
+    },
+    {
+     "player": "William Osula",
+     "fullName": "William Osula",
+     "number": 10,
+     "x": 68.9,
+     "y": 35.5,
+     "passes": 5,
+     "touches": 22
+    }
+   ],
+   "edges": [
+    {
+     "from": 3,
+     "to": 41,
+     "count": 7
+    },
+    {
+     "from": 41,
+     "to": 3,
+     "count": 6
+    },
+    {
+     "from": 3,
+     "to": 11,
+     "count": 6
+    },
+    {
+     "from": 41,
+     "to": 12,
+     "count": 4
+    },
+    {
+     "from": 11,
+     "to": 41,
+     "count": 4
+    },
+    {
+     "from": 33,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 67,
+     "to": 12,
+     "count": 4
+    },
+    {
+     "from": 12,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 11,
+     "to": 28,
+     "count": 4
+    },
+    {
+     "from": 67,
+     "to": 41,
+     "count": 4
+    },
+    {
+     "from": 67,
+     "to": 2,
+     "count": 3
+    },
+    {
+     "from": 28,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 41,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 28,
+     "to": 41,
+     "count": 3
+    },
+    {
+     "from": 33,
+     "to": 67,
+     "count": 3
+    },
+    {
+     "from": 33,
+     "to": 21,
+     "count": 3
+    },
+    {
+     "from": 41,
+     "to": 67,
+     "count": 3
+    },
+    {
+     "from": 28,
+     "to": 11,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 67,
+     "count": 3
+    },
+    {
+     "from": 67,
+     "to": 33,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 67,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 70,
+   "away": 30
+  },
+  "grid": [
+   [
+    -0.33,
+    0.33,
+    -0.09,
+    0.0,
+    0.2,
+    -0.4,
+    0.33,
+    0.5,
+    -0.08,
+    0.75,
+    0.09,
+    0.0
+   ],
+   [
+    1.0,
+    1.0,
+    0.6,
+    0.54,
+    0.4,
+    -0.2,
+    0.18,
+    0.0,
+    0.14,
+    0.6,
+    1.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.56,
+    0.43,
+    0.07,
+    0.73,
+    0.22,
+    0.1,
+    0.12,
+    0.16,
+    -0.43,
+    0.0
+   ],
+   [
+    0.71,
+    0.85,
+    0.33,
+    0.85,
+    0.78,
+    0.2,
+    0.71,
+    0.82,
+    0.06,
+    0.22,
+    -0.33,
+    -0.75
+   ],
+   [
+    0.82,
+    0.56,
+    0.09,
+    0.88,
+    0.8,
+    0.67,
+    0.14,
+    0.2,
+    0.41,
+    0.25,
+    -0.31,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.45,
+    -0.09,
+    0.43,
+    0.39,
+    0.53,
+    -0.07,
+    0.11,
+    0.06,
+    0.22,
+    -0.18,
+    -0.2
+   ],
+   [
+    -0.2,
+    -0.2,
+    0.17,
+    -0.17,
+    0.3,
+    0.14,
+    0.22,
+    0.09,
+    0.14,
+    0.33,
+    0.71,
+    -0.33
+   ],
+   [
+    -0.71,
+    -1.0,
+    -0.38,
+    0.18,
+    0.07,
+    -0.14,
+    0.46,
+    -0.43,
+    0.43,
+    0.0,
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Chema Andrés",
+     "value": 16
+    },
+    {
+     "player": "Michael Svoboda",
+     "value": 11
+    },
+    {
+     "player": "Diego Gómez",
+     "value": 10
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Dan Burn",
+     "value": 16
+    },
+    {
+     "player": "Malick Thiaw",
+     "value": 16
+    },
+    {
+     "player": "Lewis Miley",
+     "value": 16
+    }
+   ]
+  }
+ }
+}

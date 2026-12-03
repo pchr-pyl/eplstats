@@ -1,0 +1,676 @@
+{
+ "matchId": "364b4281",
+ "date": "2026-11-29",
+ "homeTeam": "Crystal Palace",
+ "awayTeam": "Hull City",
+ "sources": {
+  "events": "whoscored:1983826",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 45,
+   "cutoffLabel": "Minutes 0' to 45'",
+   "nodes": [
+    {
+     "player": "Adam Wharton",
+     "fullName": "Adam Wharton",
+     "number": 20,
+     "x": 50.8,
+     "y": 33.7,
+     "passes": 45,
+     "touches": 66
+    },
+    {
+     "player": "Chris Richards",
+     "fullName": "Chris Richards",
+     "number": 26,
+     "x": 36.0,
+     "y": 31.5,
+     "passes": 42,
+     "touches": 62
+    },
+    {
+     "player": "Tyrick Mitchell",
+     "fullName": "Tyrick Mitchell",
+     "number": 3,
+     "x": 47.9,
+     "y": 13.1,
+     "passes": 33,
+     "touches": 62
+    },
+    {
+     "player": "Axel Disasi",
+     "fullName": "Axel Disasi",
+     "number": 5,
+     "x": 38.8,
+     "y": 67.5,
+     "passes": 31,
+     "touches": 41
+    },
+    {
+     "player": "Óscar Mingueza",
+     "fullName": "Óscar Mingueza",
+     "number": 30,
+     "x": 50.8,
+     "y": 74.8,
+     "passes": 26,
+     "touches": 38
+    },
+    {
+     "player": "Daichi Kamada",
+     "fullName": "Daichi Kamada",
+     "number": 18,
+     "x": 64.0,
+     "y": 32.0,
+     "passes": 22,
+     "touches": 31
+    },
+    {
+     "player": "Jefferson Lerma",
+     "fullName": "Jefferson Lerma",
+     "number": 8,
+     "x": 47.6,
+     "y": 53.1,
+     "passes": 21,
+     "touches": 38
+    },
+    {
+     "player": "Evann Guessand",
+     "fullName": "Evann Guessand",
+     "number": 29,
+     "x": 66.1,
+     "y": 17.0,
+     "passes": 19,
+     "touches": 49
+    },
+    {
+     "player": "Dwight McNeil",
+     "fullName": "Dwight McNeil",
+     "number": 11,
+     "x": 61.8,
+     "y": 63.5,
+     "passes": 13,
+     "touches": 28
+    },
+    {
+     "player": "Jørgen Strand Larsen",
+     "fullName": "Jørgen Strand Larsen",
+     "number": 22,
+     "x": 63.6,
+     "y": 30.1,
+     "passes": 11,
+     "touches": 23
+    },
+    {
+     "player": "Dean Henderson",
+     "fullName": "Dean Henderson",
+     "number": 1,
+     "x": 10.8,
+     "y": 52.0,
+     "passes": 7,
+     "touches": 17
+    }
+   ],
+   "edges": [
+    {
+     "from": 5,
+     "to": 26,
+     "count": 10
+    },
+    {
+     "from": 11,
+     "to": 30,
+     "count": 9
+    },
+    {
+     "from": 26,
+     "to": 5,
+     "count": 9
+    },
+    {
+     "from": 3,
+     "to": 26,
+     "count": 8
+    },
+    {
+     "from": 8,
+     "to": 20,
+     "count": 7
+    },
+    {
+     "from": 3,
+     "to": 29,
+     "count": 7
+    },
+    {
+     "from": 3,
+     "to": 20,
+     "count": 7
+    },
+    {
+     "from": 26,
+     "to": 3,
+     "count": 7
+    },
+    {
+     "from": 20,
+     "to": 18,
+     "count": 7
+    },
+    {
+     "from": 29,
+     "to": 20,
+     "count": 6
+    },
+    {
+     "from": 20,
+     "to": 26,
+     "count": 6
+    },
+    {
+     "from": 30,
+     "to": 20,
+     "count": 6
+    },
+    {
+     "from": 5,
+     "to": 20,
+     "count": 6
+    },
+    {
+     "from": 20,
+     "to": 22,
+     "count": 5
+    },
+    {
+     "from": 20,
+     "to": 3,
+     "count": 5
+    },
+    {
+     "from": 30,
+     "to": 11,
+     "count": 5
+    },
+    {
+     "from": 20,
+     "to": 30,
+     "count": 5
+    },
+    {
+     "from": 26,
+     "to": 20,
+     "count": 5
+    },
+    {
+     "from": 20,
+     "to": 5,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 22,
+     "count": 4
+    },
+    {
+     "from": 20,
+     "to": 11,
+     "count": 4
+    },
+    {
+     "from": 30,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 26,
+     "to": 1,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 8,
+     "to": 30,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 26,
+     "count": 4
+    },
+    {
+     "from": 26,
+     "to": 29,
+     "count": 4
+    },
+    {
+     "from": 29,
+     "to": 26,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 30,
+     "count": 4
+    },
+    {
+     "from": 8,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 29,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 26,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 30,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 26,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 29,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 11,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 76,
+   "cutoffLabel": "Minutes 0' to 76'",
+   "nodes": [
+    {
+     "player": "Konstantinos Tzolakis",
+     "fullName": "Konstantinos Tzolakis",
+     "number": 19,
+     "x": 12.7,
+     "y": 50.4,
+     "passes": 23,
+     "touches": 49
+    },
+    {
+     "player": "Nobel Mendy",
+     "fullName": "Nobel Mendy",
+     "number": 32,
+     "x": 28.3,
+     "y": 34.8,
+     "passes": 22,
+     "touches": 40
+    },
+    {
+     "player": "Brooke Norton-Cuffy",
+     "fullName": "Brooke Norton-Cuffy",
+     "number": 18,
+     "x": 41.7,
+     "y": 84.7,
+     "passes": 18,
+     "touches": 55
+    },
+    {
+     "player": "Elliot Stroud",
+     "fullName": "Elliot Stroud",
+     "number": 21,
+     "x": 44.6,
+     "y": 13.7,
+     "passes": 17,
+     "touches": 46
+    },
+    {
+     "player": "Lucas Gourna-Douath",
+     "fullName": "Lucas Gourna-Douath",
+     "number": 29,
+     "x": 45.6,
+     "y": 66.4,
+     "passes": 14,
+     "touches": 33
+    },
+    {
+     "player": "John Egan",
+     "fullName": "John Egan",
+     "number": 15,
+     "x": 36.1,
+     "y": 58.2,
+     "passes": 14,
+     "touches": 37
+    },
+    {
+     "player": "Mohamed Belloumi",
+     "fullName": "Mohamed Belloumi",
+     "number": 10,
+     "x": 61.4,
+     "y": 82.6,
+     "passes": 13,
+     "touches": 56
+    },
+    {
+     "player": "Regan Slater",
+     "fullName": "Regan Slater",
+     "number": 27,
+     "x": 47.5,
+     "y": 48.1,
+     "passes": 13,
+     "touches": 31
+    },
+    {
+     "player": "Semi Ajayi",
+     "fullName": "Semi Ajayi",
+     "number": 6,
+     "x": 29.3,
+     "y": 72.3,
+     "passes": 13,
+     "touches": 47
+    },
+    {
+     "player": "Sorba Thomas",
+     "fullName": "Sorba Thomas",
+     "number": 7,
+     "x": 62.9,
+     "y": 21.4,
+     "passes": 10,
+     "touches": 26
+    },
+    {
+     "player": "Oliver McBurnie",
+     "fullName": "Oliver McBurnie",
+     "number": 9,
+     "x": 62.5,
+     "y": 62.7,
+     "passes": 10,
+     "touches": 37
+    }
+   ],
+   "edges": [
+    {
+     "from": 32,
+     "to": 19,
+     "count": 13
+    },
+    {
+     "from": 21,
+     "to": 7,
+     "count": 8
+    },
+    {
+     "from": 10,
+     "to": 18,
+     "count": 6
+    },
+    {
+     "from": 15,
+     "to": 29,
+     "count": 5
+    },
+    {
+     "from": 29,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 7,
+     "to": 21,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 27,
+     "count": 4
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 9,
+     "count": 3
+    },
+    {
+     "from": 27,
+     "to": 9,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 32,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 18,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 68,
+   "away": 32
+  },
+  "grid": [
+   [
+    -0.33,
+    -0.14,
+    0.0,
+    0.0,
+    0.3,
+    0.14,
+    0.55,
+    0.16,
+    0.45,
+    0.46,
+    -0.67,
+    0.14
+   ],
+   [
+    0,
+    0.0,
+    0.33,
+    0.05,
+    -0.04,
+    0.57,
+    0.67,
+    0.45,
+    0.21,
+    -0.38,
+    -0.11,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.33,
+    0.7,
+    0.89,
+    0.2,
+    0.44,
+    0.24,
+    0.33,
+    -0.22,
+    -0.09,
+    -0.38
+   ],
+   [
+    0.57,
+    0.38,
+    0.67,
+    0.6,
+    0.88,
+    0.64,
+    0.53,
+    0.62,
+    0.38,
+    -0.33,
+    -0.5,
+    -0.53
+   ],
+   [
+    1.0,
+    0.25,
+    0.2,
+    0.8,
+    0.65,
+    0.18,
+    0.18,
+    0.5,
+    -0.56,
+    -0.45,
+    -0.67,
+    -0.64
+   ],
+   [
+    0.33,
+    0.2,
+    0.67,
+    1.0,
+    1.0,
+    0.87,
+    0.62,
+    0.58,
+    0.09,
+    0.25,
+    0.43,
+    -0.11
+   ],
+   [
+    0.33,
+    -1.0,
+    0.2,
+    0.43,
+    0.11,
+    0.29,
+    0.67,
+    0.27,
+    -0.54,
+    0.27,
+    -0.2,
+    0.5
+   ],
+   [
+    -0.23,
+    -0.12,
+    0.23,
+    -0.14,
+    0.2,
+    -0.25,
+    0.73,
+    0.09,
+    0.06,
+    -0.11,
+    0.2,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Chris Richards",
+     "value": 21
+    },
+    {
+     "player": "Evann Guessand",
+     "value": 15
+    },
+    {
+     "player": "Adam Wharton",
+     "value": 12
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Brooke Norton-Cuffy",
+     "value": 18
+    },
+    {
+     "player": "Semi Ajayi",
+     "value": 18
+    },
+    {
+     "player": "Nobel Mendy",
+     "value": 16
+    }
+   ]
+  }
+ }
+}

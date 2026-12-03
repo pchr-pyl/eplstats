@@ -1,0 +1,726 @@
+{
+ "matchId": "add32fd4",
+ "date": "2026-12-02",
+ "homeTeam": "Chelsea",
+ "awayTeam": "Crystal Palace",
+ "sources": {
+  "events": "whoscored:1983843",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 61,
+   "cutoffLabel": "Minutes 0' to 61'",
+   "nodes": [
+    {
+     "player": "Moisés Caicedo",
+     "fullName": "Moisés Caicedo",
+     "number": 25,
+     "x": 40.6,
+     "y": 68.1,
+     "passes": 84,
+     "touches": 106
+    },
+    {
+     "player": "Levi Colwill",
+     "fullName": "Levi Colwill",
+     "number": 6,
+     "x": 39.3,
+     "y": 39.4,
+     "passes": 84,
+     "touches": 100
+    },
+    {
+     "player": "Pep Chavarría",
+     "fullName": "Pep Chavarría",
+     "number": 29,
+     "x": 51.2,
+     "y": 17.8,
+     "passes": 66,
+     "touches": 79
+    },
+    {
+     "player": "Roméo Lavia",
+     "fullName": "Roméo Lavia",
+     "number": 45,
+     "x": 56.7,
+     "y": 40.8,
+     "passes": 45,
+     "touches": 68
+    },
+    {
+     "player": "Jordan Henderson",
+     "fullName": "Jordan Henderson",
+     "number": 14,
+     "x": 56.7,
+     "y": 60.4,
+     "passes": 44,
+     "touches": 62
+    },
+    {
+     "player": "Pedro Neto",
+     "fullName": "Pedro Neto",
+     "number": 7,
+     "x": 58.4,
+     "y": 20.0,
+     "passes": 43,
+     "touches": 66
+    },
+    {
+     "player": "Malo Gusto",
+     "fullName": "Malo Gusto",
+     "number": 27,
+     "x": 52.8,
+     "y": 87.3,
+     "passes": 37,
+     "touches": 53
+    },
+    {
+     "player": "Morgan Rogers",
+     "fullName": "Morgan Rogers",
+     "number": 17,
+     "x": 69.4,
+     "y": 23.2,
+     "passes": 28,
+     "touches": 55
+    },
+    {
+     "player": "Cole Palmer",
+     "fullName": "Cole Palmer",
+     "number": 10,
+     "x": 61.3,
+     "y": 74.3,
+     "passes": 28,
+     "touches": 36
+    },
+    {
+     "player": "Emiliano Martínez",
+     "fullName": "Emiliano Martínez",
+     "number": 1,
+     "x": 12.0,
+     "y": 50.6,
+     "passes": 23,
+     "touches": 34
+    },
+    {
+     "player": "Emmanuel Emegha",
+     "fullName": "Emmanuel Emegha",
+     "number": 22,
+     "x": 73.7,
+     "y": 48.0,
+     "passes": 2,
+     "touches": 17
+    }
+   ],
+   "edges": [
+    {
+     "from": 25,
+     "to": 6,
+     "count": 20
+    },
+    {
+     "from": 25,
+     "to": 27,
+     "count": 20
+    },
+    {
+     "from": 6,
+     "to": 25,
+     "count": 17
+    },
+    {
+     "from": 6,
+     "to": 29,
+     "count": 17
+    },
+    {
+     "from": 29,
+     "to": 6,
+     "count": 14
+    },
+    {
+     "from": 27,
+     "to": 25,
+     "count": 14
+    },
+    {
+     "from": 29,
+     "to": 17,
+     "count": 14
+    },
+    {
+     "from": 29,
+     "to": 7,
+     "count": 13
+    },
+    {
+     "from": 7,
+     "to": 17,
+     "count": 12
+    },
+    {
+     "from": 25,
+     "to": 29,
+     "count": 11
+    },
+    {
+     "from": 45,
+     "to": 25,
+     "count": 11
+    },
+    {
+     "from": 27,
+     "to": 14,
+     "count": 10
+    },
+    {
+     "from": 45,
+     "to": 6,
+     "count": 10
+    },
+    {
+     "from": 17,
+     "to": 29,
+     "count": 10
+    },
+    {
+     "from": 6,
+     "to": 45,
+     "count": 9
+    },
+    {
+     "from": 6,
+     "to": 14,
+     "count": 9
+    },
+    {
+     "from": 7,
+     "to": 29,
+     "count": 8
+    },
+    {
+     "from": 14,
+     "to": 6,
+     "count": 8
+    },
+    {
+     "from": 25,
+     "to": 45,
+     "count": 8
+    },
+    {
+     "from": 29,
+     "to": 45,
+     "count": 8
+    },
+    {
+     "from": 6,
+     "to": 1,
+     "count": 8
+    },
+    {
+     "from": 14,
+     "to": 25,
+     "count": 7
+    },
+    {
+     "from": 7,
+     "to": 45,
+     "count": 7
+    },
+    {
+     "from": 10,
+     "to": 25,
+     "count": 7
+    },
+    {
+     "from": 1,
+     "to": 6,
+     "count": 7
+    },
+    {
+     "from": 1,
+     "to": 25,
+     "count": 7
+    },
+    {
+     "from": 17,
+     "to": 7,
+     "count": 7
+    },
+    {
+     "from": 14,
+     "to": 27,
+     "count": 6
+    },
+    {
+     "from": 45,
+     "to": 7,
+     "count": 6
+    },
+    {
+     "from": 29,
+     "to": 25,
+     "count": 6
+    },
+    {
+     "from": 45,
+     "to": 14,
+     "count": 6
+    },
+    {
+     "from": 14,
+     "to": 10,
+     "count": 6
+    },
+    {
+     "from": 27,
+     "to": 10,
+     "count": 6
+    },
+    {
+     "from": 25,
+     "to": 1,
+     "count": 5
+    },
+    {
+     "from": 25,
+     "to": 14,
+     "count": 5
+    },
+    {
+     "from": 25,
+     "to": 10,
+     "count": 5
+    },
+    {
+     "from": 10,
+     "to": 14,
+     "count": 5
+    },
+    {
+     "from": 10,
+     "to": 27,
+     "count": 4
+    },
+    {
+     "from": 7,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 7,
+     "count": 4
+    },
+    {
+     "from": 17,
+     "to": 45,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 45,
+     "count": 4
+    },
+    {
+     "from": 45,
+     "to": 29,
+     "count": 4
+    },
+    {
+     "from": 14,
+     "to": 45,
+     "count": 4
+    },
+    {
+     "from": 1,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 17,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 49,
+   "cutoffLabel": "Minutes 0' to 49'",
+   "nodes": [
+    {
+     "player": "Daichi Kamada",
+     "fullName": "Daichi Kamada",
+     "number": 18,
+     "x": 46.6,
+     "y": 35.8,
+     "passes": 23,
+     "touches": 43
+    },
+    {
+     "player": "Jaydee Canvot",
+     "fullName": "Jaydee Canvot",
+     "number": 6,
+     "x": 35.8,
+     "y": 25.2,
+     "passes": 22,
+     "touches": 34
+    },
+    {
+     "player": "Jefferson Lerma",
+     "fullName": "Jefferson Lerma",
+     "number": 8,
+     "x": 33.2,
+     "y": 75.2,
+     "passes": 20,
+     "touches": 36
+    },
+    {
+     "player": "Chris Richards",
+     "fullName": "Chris Richards",
+     "number": 26,
+     "x": 32.5,
+     "y": 53.3,
+     "passes": 18,
+     "touches": 40
+    },
+    {
+     "player": "Adam Wharton",
+     "fullName": "Adam Wharton",
+     "number": 20,
+     "x": 37.5,
+     "y": 57.0,
+     "passes": 11,
+     "touches": 22
+    },
+    {
+     "player": "Tyrick Mitchell",
+     "fullName": "Tyrick Mitchell",
+     "number": 3,
+     "x": 56.5,
+     "y": 11.6,
+     "passes": 11,
+     "touches": 23
+    },
+    {
+     "player": "Dean Henderson",
+     "fullName": "Dean Henderson",
+     "number": 1,
+     "x": 9.8,
+     "y": 47.3,
+     "passes": 10,
+     "touches": 31
+    },
+    {
+     "player": "Anan Khalaili",
+     "fullName": "Anan Khalaili",
+     "number": 25,
+     "x": 32.1,
+     "y": 87.1,
+     "passes": 8,
+     "touches": 26
+    },
+    {
+     "player": "Yéremy Pino",
+     "fullName": "Yéremy Pino",
+     "number": 10,
+     "x": 54.5,
+     "y": 36.6,
+     "passes": 7,
+     "touches": 22
+    },
+    {
+     "player": "Dwight McNeil",
+     "fullName": "Dwight McNeil",
+     "number": 11,
+     "x": 46.6,
+     "y": 61.3,
+     "passes": 5,
+     "touches": 15
+    },
+    {
+     "player": "Jean-Philippe Mateta",
+     "fullName": "Jean-Philippe Mateta",
+     "number": 14,
+     "x": 55.9,
+     "y": 62.1,
+     "passes": 3,
+     "touches": 13
+    }
+   ],
+   "edges": [
+    {
+     "from": 26,
+     "to": 8,
+     "count": 7
+    },
+    {
+     "from": 8,
+     "to": 25,
+     "count": 6
+    },
+    {
+     "from": 8,
+     "to": 26,
+     "count": 5
+    },
+    {
+     "from": 18,
+     "to": 3,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 26,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 26,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 18,
+     "count": 4
+    },
+    {
+     "from": 26,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 25,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 25,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 26,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 1,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 87,
+   "away": 13
+  },
+  "grid": [
+   [
+    -0.2,
+    0.33,
+    0.33,
+    0.08,
+    0.25,
+    0.06,
+    0.67,
+    0.31,
+    0.62,
+    0.33,
+    -0.23,
+    0.45
+   ],
+   [
+    0.0,
+    0.33,
+    1.0,
+    0.6,
+    0.5,
+    0.68,
+    0.83,
+    0.79,
+    0.55,
+    0.39,
+    0.0,
+    0.14
+   ],
+   [
+    0.33,
+    1.0,
+    0.82,
+    1.0,
+    0.65,
+    0.47,
+    0.6,
+    0.2,
+    0.63,
+    0.25,
+    -0.36,
+    0.0
+   ],
+   [
+    0.82,
+    0.71,
+    0.67,
+    0.6,
+    0.67,
+    0.23,
+    0.3,
+    0.53,
+    0.0,
+    -0.5,
+    -0.5,
+    -0.62
+   ],
+   [
+    0.71,
+    0.78,
+    0.86,
+    1.0,
+    0.0,
+    0.88,
+    0.33,
+    -0.45,
+    0.0,
+    0.0,
+    -0.45,
+    -0.07
+   ],
+   [
+    0,
+    0.43,
+    0.0,
+    0.64,
+    0.52,
+    0.4,
+    0.28,
+    0.23,
+    0.15,
+    -0.07,
+    0.11,
+    0.0
+   ],
+   [
+    1.0,
+    0.33,
+    0.5,
+    0.09,
+    0.33,
+    0.6,
+    0.11,
+    0.05,
+    0.74,
+    0.27,
+    0.05,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.07,
+    0.0,
+    -0.17,
+    0.06,
+    0.06,
+    0.6,
+    0.78,
+    0.18,
+    0.41,
+    0.33,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Moisés Caicedo",
+     "value": 15
+    },
+    {
+     "player": "Levi Colwill",
+     "value": 10
+    },
+    {
+     "player": "Roméo Lavia",
+     "value": 9
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Chris Richards",
+     "value": 24
+    },
+    {
+     "player": "Jaydee Canvot",
+     "value": 15
+    },
+    {
+     "player": "Jefferson Lerma",
+     "value": 13
+    }
+   ]
+  }
+ }
+}

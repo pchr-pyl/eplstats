@@ -232,7 +232,16 @@ target `run.py` and only work if Cloudflare ever clears. Roll back a bad build:
   page → slug map cached in `_src/ws-fixtures.json`). Older seasons + cups
   (FA Cup, EFL Cup, Europe) need their WS season URL added or `--ws-id`.
   FotMob side auto-detects by date+teams across all leagues.
-- WHEN USER SAYS "ดึงข้อมูล" / "อัพเดตข้อมูล" / refresh: after the normal
-  scrape→build→validate flow, ALSO run tactical builds for newly played
-  matches (all clubs, `data/built/*/matches.json` matchIds) — see
-  `scripts/REFRESH_RUNBOOK.md` "Tactical data" section.
+- FotMob `/api/data/*` intermittently 401s (IP block / new auth). Since
+  2026-12-03 `build_tactical.py` auto-falls back to WhoScored-only output on
+  FotMob failure — passNetwork/territory/defActions leaders only; shots, xG,
+  momentum and teamStats stay empty (UI falls back to fbref/Understat data).
+  Force with `--no-fotmob`, or re-run without it once FotMob unblocks to fill
+  the FotMob-sourced fields.
+- Tactical data is a SEPARATE fetch from the weekly scrape→build flow: it does
+  not come from `data/raw/clubs/*` scrapes. When the user says "ดึงข้อมูล" /
+  "อัพเดตข้อมูล" / refresh, AFTER the normal scrape→build→validate flow ALSO
+  run tactical builds for newly played matches (all clubs,
+  `data/built/*/matches.json` matchIds) — see `scripts/REFRESH_RUNBOOK.md`
+  "Tactical data" section. Then re-run `scripts/build/merge_tactical.py` (or
+  rebuild) so `public/data/match/{matchId}.json` picks up the new files.
