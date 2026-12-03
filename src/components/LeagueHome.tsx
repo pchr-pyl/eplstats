@@ -1138,6 +1138,7 @@ export function LeagueHome({
           mid={openMatch.mid}
           rows={openMatch.rows}
           index={openMatch.index}
+          clubs={clubs}
           onNavigate={(i) => {
             const dir = i > openMatch.index ? 1 : -1;
             let j = i;

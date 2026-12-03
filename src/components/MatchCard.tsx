@@ -10,8 +10,9 @@ import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
   ReferenceDot, CartesianGrid,
 } from 'recharts';
-import type { MatchDetailData, MatchRow } from '@/lib/types';
+import type { ClubIndexEntry, MatchDetailData, MatchRow } from '@/lib/types';
 import { PlayerMap } from '@/components/match/PlayerMap';
+import { useTeamColors, withAlpha, type TeamColors } from '@/components/match/teamColors';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -73,7 +74,7 @@ const EV_BADGE: Record<string, string> = {
 
 /* ---------------------------------------------------------------- tabs */
 const GOAL_TYPES = ['goal', 'pen_goal', 'own_goal'];
-function FactsTab({ d }: { d: MatchDetailData }) {
+function FactsTab({ d, colors }: { d: MatchDetailData; colors: TeamColors }) {
   const { t } = useI18n();
   const [filter, setFilter] = useState('all');
   const events = [...d.events].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
@@ -99,7 +100,7 @@ function FactsTab({ d }: { d: MatchDetailData }) {
                 <div className="mt-1 flex items-center gap-1.5 text-xs text-muted"><Crest slug={d[e.side].slug} size={14} />{d[e.side].name}</div>
                 {e.assist && <div className="mt-1 text-xs text-muted">{t('match.assist')}: {e.assist}</div>}
               </div>
-              {GOAL_TYPES.includes(e.type) && e.score && <span className="shrink-0 rounded-full bg-brand/10 px-3 py-1 text-sm font-bold tabular-nums text-brand">{e.score}</span>}
+              {GOAL_TYPES.includes(e.type) && e.score && (() => { const c = colors[e.side]; return <span className="shrink-0 rounded-full px-3 py-1 text-sm font-bold tabular-nums" style={{ backgroundColor: withAlpha(c, '26'), color: c }}>{e.score}</span>; })()}
             </li>
           ))}
         </ul>
@@ -112,7 +113,7 @@ function FactsTab({ d }: { d: MatchDetailData }) {
             {label: t('match.stat.yellow'), home: events.filter(e => e.side === 'home' && ['yellow', 'second_yellow'].includes(e.type)).length, away: events.filter(e => e.side === 'away' && ['yellow', 'second_yellow'].includes(e.type)).length}].map((stat) => (
             <div key={stat.label}>
               <div className="flex items-center justify-between gap-2 text-primary"><Crest slug={d.home.slug} size={28}/><strong>{stat.home ?? '—'}</strong><span className="text-xs text-muted">{stat.label}</span><strong>{stat.away ?? '—'}</strong><Crest slug={d.away.slug} size={28}/></div>
-              {stat.home != null && stat.away != null && stat.home + stat.away > 0 && <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-border" aria-hidden><span className="bg-brand" style={{width: `${stat.home / (stat.home + stat.away) * 100}%`}}/><span className="flex-1 bg-muted/40"/></div>}
+              {stat.home != null && stat.away != null && stat.home + stat.away > 0 && <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-border" aria-hidden><span style={{width: `${stat.home / (stat.home + stat.away) * 100}%`, backgroundColor: colors.home}}/><span className="flex-1" style={{ backgroundColor: colors.away, opacity: 0.45 }}/></div>}
             </div>
           ))}
         </div>
@@ -127,7 +128,7 @@ function FactsTab({ d }: { d: MatchDetailData }) {
   );
 }
 
-function Pitch({ d }: { d: MatchDetailData }) {
+function Pitch({ d, colors }: { d: MatchDetailData; colors: TeamColors }) {
   const { t } = useI18n();
   type Dot = { name: string; number: string; top: number | null; left: number | null; right: number | null };
   const players = (side: 'home' | 'away') => {
@@ -148,7 +149,6 @@ function Pitch({ d }: { d: MatchDetailData }) {
       const card = cards.get(p.name);
       const g = goals.get(p.name);
       const out = outMin.get(p.name);
-      const home = side === 'home';
       return (
         <div
           key={`${side}-${p.name}`}
@@ -158,7 +158,10 @@ function Pitch({ d }: { d: MatchDetailData }) {
         >
           {out != null && <span className="mb-0.5 text-[9px] font-semibold leading-none tabular-nums text-muted sm:text-[10px]">{out}′</span>}
           <span className="relative">
-            <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-[11px] font-bold tabular-nums shadow-sm sm:h-10 sm:w-10 sm:text-sm ${home ? 'border-brand bg-brand text-white' : 'border-border bg-surface-elevated text-primary'}`}>
+            <span
+              className="flex h-7 w-7 items-center justify-center rounded-full border-2 text-[11px] font-bold tabular-nums shadow-sm sm:h-10 sm:w-10 sm:text-sm"
+              style={{ borderColor: colors[side], backgroundColor: colors[side], color: colors.inks[side] }}
+            >
               {p.number}
             </span>
             {g ? <span className="absolute -bottom-1 -right-2 flex h-4 items-center justify-center rounded-full border border-border bg-surface px-1 text-[9px] font-bold leading-none text-primary shadow-sm">⚽{g > 1 ? g : ''}</span> : null}
@@ -187,7 +190,7 @@ function Pitch({ d }: { d: MatchDetailData }) {
           <li key={p.name} className="flex items-center gap-3 px-3 py-2">
             <span className="w-6 text-right text-xs font-semibold tabular-nums text-muted">{p.number}</span>
             <span className="min-w-0 flex-1 truncate text-primary">{p.name}</span>
-            {p.subInMin && <span className="text-xs font-semibold tabular-nums text-brand">↑ {p.subInMin}′</span>}
+            {p.subInMin && <span className="text-xs font-semibold tabular-nums" style={{ color: colors[side] }}>↑ {p.subInMin}′</span>}
           </li>
         ))}
       </ul>
@@ -233,8 +236,8 @@ const STAT_GROUPS: { title: string; keys: string[] }[] = [
   { title: 'discipline', keys: ['fouls', 'yellow', 'red'] },
 ];
 
-function StatBar({ label, h, a, dec = 0, pct = false }: {
-  label: string; h: number | null; a: number | null; dec?: number; pct?: boolean;
+function StatBar({ label, h, a, dec = 0, pct = false, colors }: {
+  label: string; h: number | null; a: number | null; dec?: number; pct?: boolean; colors: TeamColors;
 }) {
   const tot = (h ?? 0) + (a ?? 0);
   const share = tot > 0 ? ((h ?? 0) / tot) * 100 : 50;
@@ -248,14 +251,14 @@ function StatBar({ label, h, a, dec = 0, pct = false }: {
         <span className="text-right font-semibold text-primary">{show(a)}</span>
       </div>
       <div className="mt-0.5 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
-        <span className="rounded-l-full bg-brand" style={{ width: `${share}%` }} />
-        <span className="flex-1 rounded-r-full bg-muted/30" />
+        <span className="rounded-l-full" style={{ width: `${share}%`, backgroundColor: colors.home }} />
+        <span className="flex-1 rounded-r-full" style={{ backgroundColor: colors.away, opacity: 0.45 }} />
       </div>
     </div>
   );
 }
 
-function StatsTab({ d }: { d: MatchDetailData }) {
+function StatsTab({ d, colors }: { d: MatchDetailData; colors: TeamColors }) {
   const { t } = useI18n();
   const ts = d.teamStats;
   const get = (k: string): [number | null, number | null] => {
@@ -286,7 +289,7 @@ function StatsTab({ d }: { d: MatchDetailData }) {
               {rows.map((k) => {
                 const [h, a] = get(k);
                 return (
-                  <StatBar key={k} label={label(k)} h={h} a={a}
+                  <StatBar key={k} label={label(k)} h={h} a={a} colors={colors}
                     dec={k === 'xg' || k === 'ppda' ? 2 : 0}
                     pct={k === 'possession'} />
                 );
@@ -299,7 +302,7 @@ function StatsTab({ d }: { d: MatchDetailData }) {
   );
 }
 
-function ShotMapTab({ d }: { d: MatchDetailData }) {
+function ShotMapTab({ d, colors }: { d: MatchDetailData; colors: TeamColors }) {
   const { t } = useI18n();
   const shots = d.shots ?? [];
   return (
@@ -320,7 +323,7 @@ function ShotMapTab({ d }: { d: MatchDetailData }) {
                 cx={(1 - s.x) * 92 + 4}
                 cy={s.y * 60 + 4}
                 r={r}
-                className={s.side === 'home' ? 'fill-sky-300' : 'fill-orange-300'}
+                style={{ fill: s.side === 'home' ? colors.home : colors.away }}
                 fillOpacity={goal ? 0.95 : 0.35}
                 stroke={goal ? '#fff' : 'none'}
                 strokeWidth={goal ? 0.6 : 0}
@@ -331,8 +334,8 @@ function ShotMapTab({ d }: { d: MatchDetailData }) {
           })}
         </svg>
         <div className="mt-1 flex justify-center gap-4 text-[11px] text-muted">
-          <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-sky-300" />{d.home.name}</span>
-          <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-orange-300" />{d.away.name}</span>
+          <span><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: colors.home }} />{d.home.name}</span>
+          <span><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: colors.away }} />{d.away.name}</span>
           <span>{t('match.shotSize')}</span>
         </div>
       </div>
@@ -347,11 +350,11 @@ function ShotMapTab({ d }: { d: MatchDetailData }) {
                 formatter={((v: unknown, name: unknown) => [fmt(Number(v)), name === 'home' ? d.home.name : d.away.name]) as never}
                 labelFormatter={(v) => `${v}’`}
               />
-              <Line type="stepAfter" dataKey="home" stroke="#7dd3fc" dot={false} strokeWidth={2} />
-              <Line type="stepAfter" dataKey="away" stroke="#fdba74" dot={false} strokeWidth={2} />
+              <Line type="stepAfter" dataKey="home" stroke={colors.home} dot={false} strokeWidth={2} />
+              <Line type="stepAfter" dataKey="away" stroke={colors.away} dot={false} strokeWidth={2} />
               {(d.xgFlow || []).filter((p) => p.goal).map((p, i) => (
                 <ReferenceDot key={i} x={p.minute} y={p[p.side as 'home' | 'away']} r={4}
-                  fill={p.side === 'home' ? '#0ea5e9' : '#ea580c'} stroke="#fff" />
+                  fill={p.side === 'home' ? colors.home : colors.away} stroke="#fff" />
               ))}
             </LineChart>
           </ResponsiveContainer>
@@ -362,7 +365,7 @@ function ShotMapTab({ d }: { d: MatchDetailData }) {
   );
 }
 
-function PlayersTab({ d }: { d: MatchDetailData }) {
+function PlayersTab({ d, colors }: { d: MatchDetailData; colors: TeamColors }) {
   const { t } = useI18n();
   const [sortKey, setSortKey] = useState<string>('minutes');
   const [dir, setDir] = useState(-1);
@@ -376,7 +379,7 @@ function PlayersTab({ d }: { d: MatchDetailData }) {
       return (yv - xv) * dir * -1;
     });
     return (
-      <div key={side} className="min-w-0">
+      <div key={side} className="min-w-0 border-l-2 pl-3" style={{ borderColor: colors[side] }}>
         <h4 className="mb-1 flex items-center gap-2 text-sm font-semibold text-primary">
           <Crest slug={d[side].slug} size={14} /> {d[side].name}
         </h4>
@@ -453,13 +456,14 @@ const TABS = ['facts', 'lineups', 'playermap', 'stats', 'shots', 'players', 'h2h
 type Tab = (typeof TABS)[number];
 
 export function MatchCard({
-  mid, rows, index, onNavigate, onClose,
+  mid, rows, index, onNavigate, onClose, clubs,
 }: {
   mid: string;
   rows: MatchRow[];
   index: number;
   onNavigate: (idx: number) => void;
   onClose: () => void;
+  clubs?: ClubIndexEntry[] | null;
 }) {
   const { t } = useI18n();
   const clubContext = useClubOptional();
@@ -505,6 +509,7 @@ export function MatchCard({
   }, [onClose]);
 
   const d = data;
+  const teamColors = useTeamColors(d?.home.slug ?? null, d?.away.slug ?? null, clubs);
   const headerColor = clubContext?.club.color ?? clubContext?.clubs.find(c => c.slug === d?.home.slug)?.color ?? '#15345b';
   const rgb = /^#[0-9a-f]{6}$/i.test(headerColor) ? [1, 3, 5].map(i => parseInt(headerColor.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4) : [0, 0, 0];
   const headerText = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722 > 0.179 ? '#111827' : '#ffffff';
@@ -624,12 +629,12 @@ export function MatchCard({
               </button>
             </div>
           )}
-          {d && tab === 'facts' && <FactsTab d={d} />}
-          {d && tab === 'lineups' && <Pitch d={d} />}
-          {d && tab === 'playermap' && <PlayerMap d={d} />}
-          {d && tab === 'stats' && <StatsTab d={d} />}
-          {d && tab === 'shots' && <ShotMapTab d={d} />}
-          {d && tab === 'players' && <PlayersTab d={d} />}
+          {d && tab === 'facts' && <FactsTab d={d} colors={teamColors} />}
+          {d && tab === 'lineups' && <Pitch d={d} colors={teamColors} />}
+          {d && tab === 'playermap' && <PlayerMap d={d} colors={teamColors} />}
+          {d && tab === 'stats' && <StatsTab d={d} colors={teamColors} />}
+          {d && tab === 'shots' && <ShotMapTab d={d} colors={teamColors} />}
+          {d && tab === 'players' && <PlayersTab d={d} colors={teamColors} />}
           {d && tab === 'h2h' && <H2HTab d={d} onOpen={(m2) => { const i = rows.findIndex((r) => r.matchId === m2); if (i >= 0) onNavigate(i); }} />}
         </div>
 

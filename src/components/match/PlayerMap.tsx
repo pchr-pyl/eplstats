@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { useI18n } from '@/i18n/I18nContext';
 import { fmt } from '@/lib/format';
+import { inkFor, type TeamColors, type TeamSide } from './teamColors';
 import type {
   MatchDetailData,
   MomentumPoint,
@@ -12,14 +13,10 @@ import type {
   TerritoryData,
 } from '@/lib/types';
 
-type Side = 'home' | 'away';
+type Side = TeamSide;
 
 /** Optional pass links between two players of one side (kept exported for compatibility). */
 export interface PassEdge { side: Side; from: string; to: string; count: number }
-
-const HOME_HEX = '#c81e24';
-const AWAY_HEX = '#7f9fc4';
-const sideHex = (s: Side) => (s === 'home' ? HOME_HEX : AWAY_HEX);
 
 // Vertical pitch (68m x 105m), attacking UPWARD.
 const W = 68;
@@ -87,7 +84,6 @@ interface RenderedEdge {
 }
 
 function PassNetworkPitch({
-  side,
   teamName,
   formation,
   nodes,
@@ -95,8 +91,9 @@ function PassNetworkPitch({
   cutoffText,
   isRealAvgPos,
   th,
+  color,
+  ink,
 }: {
-  side: Side;
   teamName: string;
   formation?: string | null;
   nodes: RenderedNode[];
@@ -104,8 +101,9 @@ function PassNetworkPitch({
   cutoffText: string | null;
   isRealAvgPos: boolean;
   th: boolean;
+  color: string;
+  ink: string;
 }) {
-  const color = sideHex(side);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   const byKey = useMemo(() => new Map(nodes.map(n => [n.key, n])), [nodes]);
@@ -298,8 +296,8 @@ function PassNetworkPitch({
     <div className="flex flex-col">
       {/* Team Pill Header */}
       <div
-        className="mb-2.5 flex items-center justify-center gap-2 rounded-full px-3 py-1.5 text-center text-xs font-bold tracking-wide text-white shadow-xs"
-        style={{ backgroundColor: color }}
+        className="mb-2.5 flex items-center justify-center gap-2 rounded-full px-3 py-1.5 text-center text-xs font-bold tracking-wide shadow-xs"
+        style={{ backgroundColor: color, color: ink }}
       >
         <span className="truncate">{teamName}</span>
         {formation && (
@@ -405,7 +403,7 @@ function PassNetworkPitch({
                       x={x}
                       y={y + 0.95}
                       textAnchor="middle"
-                      fill="#ffffff"
+                      fill={ink}
                       style={{ fontSize: r >= 3.2 ? 2.8 : 2.45, fontWeight: 700 }}
                     >
                       {n.number}
@@ -520,23 +518,24 @@ function PassNetworkPitch({
 
 /* ----------------------------------------------------- Leaderboards (Top 3) */
 function Leaderboards({
-  side,
   xg,
   xa,
   defActions,
   fallbackShots,
   fallbackCrosses,
   th,
+  color,
+  ink,
 }: {
-  side: Side;
   xg: TacticalLeader[];
   xa: TacticalLeader[];
   defActions: TacticalLeader[];
   fallbackShots?: TacticalLeader[];
   fallbackCrosses?: TacticalLeader[];
   th: boolean;
+  color: string;
+  ink: string;
 }) {
-  const color = sideHex(side);
   const useFallback = !xg.length && !xa.length && ((fallbackShots?.length ?? 0) > 0 || (fallbackCrosses?.length ?? 0) > 0);
 
   const cards: { title: string; rows: TacticalLeader[]; dec: number }[] = useFallback
@@ -559,8 +558,8 @@ function Leaderboards({
       {cards.map(card => (
         <div key={card.title}>
           <div
-            className="rounded-full px-3 py-0.5 text-center text-[10px] font-bold tracking-wide text-white"
-            style={{ backgroundColor: color }}
+            className="rounded-full px-3 py-0.5 text-center text-[10px] font-bold tracking-wide"
+            style={{ backgroundColor: color, color: ink }}
           >
             {card.title}
           </div>
@@ -611,10 +610,12 @@ function MomentumChart({
   momentum,
   goals,
   th,
+  colors,
 }: {
   momentum: MomentumPoint[] | null | undefined;
   goals: { minute: number; label: string; side: Side; score: string | null }[];
   th: boolean;
+  colors: TeamColors;
 }) {
   const uid = useId().replace(/:/g, '');
   if (!momentum?.length) return null;
@@ -641,12 +642,12 @@ function MomentumChart({
         <svg viewBox={`0 0 ${VW} ${VH}`} className="block h-16 w-full overflow-visible" role="img" aria-label="Match momentum">
           <defs>
             <linearGradient id={`momH-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={HOME_HEX} stopOpacity="0.82" />
-              <stop offset="100%" stopColor={HOME_HEX} stopOpacity="0.16" />
+              <stop offset="0%" stopColor={colors.home} stopOpacity="0.82" />
+              <stop offset="100%" stopColor={colors.home} stopOpacity="0.16" />
             </linearGradient>
             <linearGradient id={`momA-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={AWAY_HEX} stopOpacity="0.18" />
-              <stop offset="100%" stopColor={AWAY_HEX} stopOpacity="0.85" />
+              <stop offset="0%" stopColor={colors.away} stopOpacity="0.18" />
+              <stop offset="100%" stopColor={colors.away} stopOpacity="0.85" />
             </linearGradient>
             <clipPath id={`clipH-${uid}`}>
               <rect x="0" y="0" width={VW} height={MID} />
@@ -670,7 +671,7 @@ function MomentumChart({
           <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-border/50 pt-1.5 text-[10px] font-semibold tabular-nums text-secondary">
             {goals.map((g, i) => (
               <span key={i} className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: sideHex(g.side) }} />
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colors[g.side] }} />
                 <span>{g.label}&prime;</span>
                 {g.score && <span className="text-muted">· {g.score.replace(':', '–')}</span>}
               </span>
@@ -688,11 +689,13 @@ function VerticalShareBar({
   homeVal,
   awayVal,
   sideLabelPos,
+  colors,
 }: {
   label: string;
   homeVal: number | null;
   awayVal: number | null;
   sideLabelPos: 'left' | 'right';
+  colors: TeamColors;
 }) {
   const has = homeVal != null && awayVal != null && homeVal + awayVal > 0;
   const hPct = has ? Math.round((homeVal! / (homeVal! + awayVal!)) * 100) : 50;
@@ -713,14 +716,14 @@ function VerticalShareBar({
         {has ? (
           <>
             <div
-              className="flex items-center justify-center text-[10px] font-bold tabular-nums text-white transition-all"
-              style={{ height: `${Math.max(18, Math.min(82, hPct))}%`, backgroundColor: HOME_HEX }}
+              className="flex items-center justify-center text-[10px] font-bold tabular-nums transition-all"
+              style={{ height: `${Math.max(18, Math.min(82, hPct))}%`, backgroundColor: colors.home, color: inkFor(colors.home) }}
             >
               {Math.round(homeVal!)}
             </div>
             <div
-              className="flex flex-1 items-center justify-center text-[10px] font-bold tabular-nums text-white transition-all"
-              style={{ backgroundColor: AWAY_HEX }}
+              className="flex flex-1 items-center justify-center text-[10px] font-bold tabular-nums transition-all"
+              style={{ backgroundColor: colors.away, color: inkFor(colors.away) }}
             >
               {Math.round(awayVal!)}
             </div>
@@ -738,10 +741,12 @@ function TerritorySection({
   territory,
   possession,
   th,
+  colors,
 }: {
   territory: TerritoryData | null | undefined;
   possession: { home: number | null; away: number | null } | null;
   th: boolean;
+  colors: TeamColors;
 }) {
   const uid = useId().replace(/:/g, '');
   const grid = territory?.grid ?? [];
@@ -760,6 +765,7 @@ function TerritorySection({
         homeVal={possession?.home ?? null}
         awayVal={possession?.away ?? null}
         sideLabelPos="left"
+        colors={colors}
       />
 
       <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl border border-border bg-bg-secondary/60 p-1.5">
@@ -790,7 +796,7 @@ function TerritorySection({
                       y={r * cellH - 0.6}
                       width={cellW + 1.2}
                       height={cellH + 1.2}
-                      fill={clamped >= 0 ? HOME_HEX : AWAY_HEX}
+                      fill={clamped >= 0 ? colors.home : colors.away}
                       fillOpacity={0.12 + mag * 0.68}
                     />
                   );
@@ -830,6 +836,7 @@ function TerritorySection({
         homeVal={fieldTilt?.home ?? null}
         awayVal={fieldTilt?.away ?? null}
         sideLabelPos="right"
+        colors={colors}
       />
     </div>
   );
@@ -842,19 +849,19 @@ interface StatCompareRow {
   away: string;
 }
 
-function TeamStatsCompare({ rows }: { rows: StatCompareRow[] }) {
+function TeamStatsCompare({ rows, colors }: { rows: StatCompareRow[]; colors: TeamColors }) {
   if (!rows.length) return null;
   return (
     <div className="mb-4 divide-y divide-border/50 px-1">
       {rows.map(r => (
         <div key={r.label} className="grid grid-cols-[3.5rem_1fr_3.5rem] items-center py-1.5 text-xs">
-          <span className="text-left font-bold tabular-nums" style={{ color: HOME_HEX }}>
+          <span className="text-left font-bold tabular-nums" style={{ color: colors.home }}>
             {r.home}
           </span>
           <span className="truncate text-center text-[11px] font-medium text-secondary">
             {r.label}
           </span>
-          <span className="text-right font-bold tabular-nums" style={{ color: AWAY_HEX }}>
+          <span className="text-right font-bold tabular-nums" style={{ color: colors.away }}>
             {r.away}
           </span>
         </div>
@@ -871,6 +878,8 @@ function ShotMapPair({
   homeName,
   awayName,
   th,
+  colors,
+  inks,
 }: {
   shots: TacticalShot[];
   homeXg: number | null;
@@ -878,6 +887,8 @@ function ShotMapPair({
   homeName: string;
   awayName: string;
   th: boolean;
+  colors: Record<Side, string>;
+  inks: Record<Side, string>;
 }) {
   const [activeShot, setActiveShot] = useState<TacticalShot | null>(null);
 
@@ -905,7 +916,8 @@ function ShotMapPair({
     <div>
       <div className="grid grid-cols-2 gap-3">
         {(['home', 'away'] as Side[]).map(side => {
-          const color = sideHex(side);
+          const color = colors[side];
+          const ink = inks[side];
           const list = bySide[side];
           const totalXg = side === 'home' ? hXg : aXg;
           return (
@@ -958,8 +970,8 @@ function ShotMapPair({
               {/* Total xG Pill */}
               {totalXg != null && (
                 <div
-                  className="mt-2 rounded-full px-4 py-1 text-[11px] font-bold tabular-nums text-white shadow-xs"
-                  style={{ backgroundColor: color }}
+                  className="mt-2 rounded-full px-4 py-1 text-[11px] font-bold tabular-nums shadow-xs"
+                  style={{ backgroundColor: color, color: ink }}
                 >
                   {fmt(totalXg, 2)} xG
                 </div>
@@ -989,7 +1001,7 @@ function ShotMapPair({
 }
 
 /* ----------------------------------------------------------- Main Dashboard */
-export function PlayerMap({ d, edges = [] }: { d: MatchDetailData; edges?: PassEdge[] }) {
+export function PlayerMap({ d, edges = [], colors }: { d: MatchDetailData; edges?: PassEdge[]; colors: TeamColors }) {
   const { lang } = useI18n();
   const th = lang === 'th';
   const tact = d.tactical ?? null;
@@ -1249,7 +1261,6 @@ export function PlayerMap({ d, edges = [] }: { d: MatchDetailData; edges?: PassE
         {/* LEFT COLUMN — Home Pass Network + Top 3 */}
         <section className="min-w-0">
           <PassNetworkPitch
-            side="home"
             teamName={d.home.name ?? 'Home'}
             formation={d.home.formation}
             nodes={homeNet.nodes}
@@ -1257,23 +1268,26 @@ export function PlayerMap({ d, edges = [] }: { d: MatchDetailData; edges?: PassE
             cutoffText={homeNet.cutoffText}
             isRealAvgPos={homeNet.isRealAvgPos}
             th={th}
+            color={colors.home}
+            ink={colors.inks.home}
           />
           <Leaderboards
-            side="home"
             xg={leaders.home.xg}
             xa={leaders.home.xa}
             defActions={leaders.home.defActions}
             fallbackShots={leaders.home.fallbackShots}
             fallbackCrosses={leaders.home.fallbackCrosses}
             th={th}
+            color={colors.home}
+            ink={colors.inks.home}
           />
         </section>
 
         {/* CENTER COLUMN — Momentum + Territory + Team Stats + Shot Maps */}
         <section className="min-w-0 rounded-2xl border border-border/70 bg-surface p-3 sm:p-4">
-          <MomentumChart momentum={tact?.momentum} goals={goals} th={th} />
-          <TerritorySection territory={tact?.territory} possession={possession} th={th} />
-          <TeamStatsCompare rows={statRows} />
+          <MomentumChart momentum={tact?.momentum} goals={goals} th={th} colors={colors} />
+          <TerritorySection territory={tact?.territory} possession={possession} th={th} colors={colors} />
+          <TeamStatsCompare rows={statRows} colors={colors} />
           <ShotMapPair
             shots={unifiedShots}
             homeXg={d.home.xg ?? null}
@@ -1281,13 +1295,14 @@ export function PlayerMap({ d, edges = [] }: { d: MatchDetailData; edges?: PassE
             homeName={d.home.name ?? 'Home'}
             awayName={d.away.name ?? 'Away'}
             th={th}
+            colors={colors}
+            inks={colors.inks}
           />
         </section>
 
         {/* RIGHT COLUMN — Away Pass Network + Top 3 */}
         <section className="min-w-0">
           <PassNetworkPitch
-            side="away"
             teamName={d.away.name ?? 'Away'}
             formation={d.away.formation}
             nodes={awayNet.nodes}
@@ -1295,15 +1310,18 @@ export function PlayerMap({ d, edges = [] }: { d: MatchDetailData; edges?: PassE
             cutoffText={awayNet.cutoffText}
             isRealAvgPos={awayNet.isRealAvgPos}
             th={th}
+            color={colors.away}
+            ink={colors.inks.away}
           />
           <Leaderboards
-            side="away"
             xg={leaders.away.xg}
             xa={leaders.away.xa}
             defActions={leaders.away.defActions}
             fallbackShots={leaders.away.fallbackShots}
             fallbackCrosses={leaders.away.fallbackCrosses}
             th={th}
+            color={colors.away}
+            ink={colors.inks.away}
           />
         </section>
       </div>
