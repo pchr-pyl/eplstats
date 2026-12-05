@@ -1,0 +1,716 @@
+{
+ "matchId": "49da6eaa",
+ "date": "2026-12-03",
+ "homeTeam": "Tottenham",
+ "awayTeam": "Fulham",
+ "sources": {
+  "events": "whoscored:1983855",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 45,
+   "cutoffLabel": "Minutes 0' to 45'",
+   "nodes": [
+    {
+     "player": "Micky van de Ven",
+     "fullName": "Micky van de Ven",
+     "number": 37,
+     "x": 45.2,
+     "y": 30.4,
+     "passes": 52,
+     "touches": 70
+    },
+    {
+     "player": "Jan Paul van Hecke",
+     "fullName": "Jan Paul van Hecke",
+     "number": 6,
+     "x": 47.3,
+     "y": 68.1,
+     "passes": 51,
+     "touches": 72
+    },
+    {
+     "player": "Mateus Fernandes",
+     "fullName": "Mateus Fernandes",
+     "number": 18,
+     "x": 53.2,
+     "y": 49.8,
+     "passes": 34,
+     "touches": 48
+    },
+    {
+     "player": "Conor Gallagher",
+     "fullName": "Conor Gallagher",
+     "number": 8,
+     "x": 57.6,
+     "y": 34.0,
+     "passes": 25,
+     "touches": 39
+    },
+    {
+     "player": "Archie Gray",
+     "fullName": "Archie Gray",
+     "number": 14,
+     "x": 46.6,
+     "y": 85.5,
+     "passes": 25,
+     "touches": 37
+    },
+    {
+     "player": "Destiny Udogie",
+     "fullName": "Destiny Udogie",
+     "number": 13,
+     "x": 61.8,
+     "y": 19.0,
+     "passes": 24,
+     "touches": 35
+    },
+    {
+     "player": "Antonín Kinsky",
+     "fullName": "Antonín Kinsky",
+     "number": 31,
+     "x": 13.8,
+     "y": 47.9,
+     "passes": 15,
+     "touches": 25
+    },
+    {
+     "player": "Sandro Tonali",
+     "fullName": "Sandro Tonali",
+     "number": 16,
+     "x": 52.9,
+     "y": 74.1,
+     "passes": 15,
+     "touches": 35
+    },
+    {
+     "player": "Pedro Porro",
+     "fullName": "Pedro Porro",
+     "number": 23,
+     "x": 54.5,
+     "y": 80.7,
+     "passes": 14,
+     "touches": 29
+    },
+    {
+     "player": "Luca Williams-Barnett",
+     "fullName": "Luca Williams-Barnett",
+     "number": 68,
+     "x": 65.1,
+     "y": 14.5,
+     "passes": 6,
+     "touches": 13
+    },
+    {
+     "player": "Omar Marmoush",
+     "fullName": "Omar Marmoush",
+     "number": 22,
+     "x": 73.1,
+     "y": 59.7,
+     "passes": 3,
+     "touches": 17
+    }
+   ],
+   "edges": [
+    {
+     "from": 6,
+     "to": 37,
+     "count": 14
+    },
+    {
+     "from": 37,
+     "to": 6,
+     "count": 11
+    },
+    {
+     "from": 14,
+     "to": 6,
+     "count": 10
+    },
+    {
+     "from": 6,
+     "to": 16,
+     "count": 10
+    },
+    {
+     "from": 37,
+     "to": 18,
+     "count": 10
+    },
+    {
+     "from": 13,
+     "to": 37,
+     "count": 9
+    },
+    {
+     "from": 37,
+     "to": 8,
+     "count": 9
+    },
+    {
+     "from": 37,
+     "to": 31,
+     "count": 8
+    },
+    {
+     "from": 8,
+     "to": 13,
+     "count": 7
+    },
+    {
+     "from": 37,
+     "to": 13,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 18,
+     "count": 6
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "count": 6
+    },
+    {
+     "from": 18,
+     "to": 37,
+     "count": 6
+    },
+    {
+     "from": 23,
+     "to": 14,
+     "count": 5
+    },
+    {
+     "from": 14,
+     "to": 23,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 23,
+     "count": 5
+    },
+    {
+     "from": 13,
+     "to": 8,
+     "count": 5
+    },
+    {
+     "from": 8,
+     "to": 37,
+     "count": 5
+    },
+    {
+     "from": 31,
+     "to": 14,
+     "count": 4
+    },
+    {
+     "from": 68,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 8,
+     "to": 18,
+     "count": 4
+    },
+    {
+     "from": 16,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 23,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 16,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 16,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 37,
+     "to": 68,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 23,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 14,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 63,
+   "cutoffLabel": "Minutes 0' to 63'",
+   "nodes": [
+    {
+     "player": "Calvin Bassey",
+     "fullName": "Calvin Bassey",
+     "number": 3,
+     "x": 30.2,
+     "y": 25.4,
+     "passes": 33,
+     "touches": 42
+    },
+    {
+     "player": "Sander Berge",
+     "fullName": "Sander Berge",
+     "number": 16,
+     "x": 43.9,
+     "y": 55.6,
+     "passes": 30,
+     "touches": 45
+    },
+    {
+     "player": "Antonee Robinson",
+     "fullName": "Antonee Robinson",
+     "number": 33,
+     "x": 48.4,
+     "y": 11.3,
+     "passes": 28,
+     "touches": 55
+    },
+    {
+     "player": "Shea Charles",
+     "fullName": "Shea Charles",
+     "number": 19,
+     "x": 47.8,
+     "y": 35.8,
+     "passes": 24,
+     "touches": 56
+    },
+    {
+     "player": "Bernd Leno",
+     "fullName": "Bernd Leno",
+     "number": 1,
+     "x": 12.4,
+     "y": 54.2,
+     "passes": 23,
+     "touches": 38
+    },
+    {
+     "player": "Alex Iwobi",
+     "fullName": "Alex Iwobi",
+     "number": 17,
+     "x": 48.0,
+     "y": 26.0,
+     "passes": 23,
+     "touches": 47
+    },
+    {
+     "player": "David Affengruber",
+     "fullName": "David Affengruber",
+     "number": 22,
+     "x": 29.1,
+     "y": 57.9,
+     "passes": 22,
+     "touches": 36
+    },
+    {
+     "player": "Kenny Tete",
+     "fullName": "Kenny Tete",
+     "number": 2,
+     "x": 34.1,
+     "y": 79.4,
+     "passes": 22,
+     "touches": 45
+    },
+    {
+     "player": "Josh King",
+     "fullName": "Josh King",
+     "number": 24,
+     "x": 53.2,
+     "y": 64.1,
+     "passes": 15,
+     "touches": 30
+    },
+    {
+     "player": "Ryan Sessegnon",
+     "fullName": "Ryan Sessegnon",
+     "number": 30,
+     "x": 61.7,
+     "y": 72.8,
+     "passes": 9,
+     "touches": 28
+    },
+    {
+     "player": "Rodrigo Muniz",
+     "fullName": "Rodrigo Muniz",
+     "number": 9,
+     "x": 54.6,
+     "y": 50.2,
+     "passes": 8,
+     "touches": 35
+    }
+   ],
+   "edges": [
+    {
+     "from": 3,
+     "to": 33,
+     "count": 9
+    },
+    {
+     "from": 33,
+     "to": 19,
+     "count": 8
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "count": 7
+    },
+    {
+     "from": 3,
+     "to": 19,
+     "count": 7
+    },
+    {
+     "from": 16,
+     "to": 19,
+     "count": 7
+    },
+    {
+     "from": 16,
+     "to": 1,
+     "count": 6
+    },
+    {
+     "from": 33,
+     "to": 17,
+     "count": 6
+    },
+    {
+     "from": 2,
+     "to": 9,
+     "count": 6
+    },
+    {
+     "from": 17,
+     "to": 33,
+     "count": 6
+    },
+    {
+     "from": 17,
+     "to": 3,
+     "count": 5
+    },
+    {
+     "from": 22,
+     "to": 1,
+     "count": 5
+    },
+    {
+     "from": 24,
+     "to": 16,
+     "count": 4
+    },
+    {
+     "from": 1,
+     "to": 22,
+     "count": 4
+    },
+    {
+     "from": 22,
+     "to": 2,
+     "count": 4
+    },
+    {
+     "from": 16,
+     "to": 22,
+     "count": 4
+    },
+    {
+     "from": 22,
+     "to": 17,
+     "count": 4
+    },
+    {
+     "from": 2,
+     "to": 24,
+     "count": 4
+    },
+    {
+     "from": 19,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 2,
+     "to": 30,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 2,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 24,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 16,
+     "count": 3
+    },
+    {
+     "from": 22,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 16,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 16,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 33,
+     "count": 3
+    },
+    {
+     "from": 17,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 33,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 54,
+   "away": 46
+  },
+  "grid": [
+   [
+    0.0,
+    -0.25,
+    -0.33,
+    -0.29,
+    0.33,
+    0.11,
+    0.12,
+    0.17,
+    0.33,
+    0.0,
+    -0.09,
+    1.0
+   ],
+   [
+    0.0,
+    0.09,
+    0.5,
+    0.25,
+    -0.14,
+    0.12,
+    0.45,
+    0.36,
+    0.41,
+    0.6,
+    0.11,
+    -0.33
+   ],
+   [
+    0.33,
+    0.33,
+    0.2,
+    0.06,
+    0.23,
+    0.24,
+    0.33,
+    0.06,
+    -0.2,
+    -0.36,
+    -0.68,
+    0.0
+   ],
+   [
+    0.78,
+    0.33,
+    0.0,
+    0.43,
+    0.11,
+    0.33,
+    0.26,
+    0.2,
+    -0.44,
+    -0.33,
+    -1.0,
+    -0.82
+   ],
+   [
+    1.0,
+    0.67,
+    0.71,
+    0.11,
+    0.19,
+    0.2,
+    0.45,
+    0.2,
+    -0.46,
+    -1.0,
+    -0.44,
+    -0.67
+   ],
+   [
+    0.33,
+    0.71,
+    0.09,
+    -0.12,
+    -0.04,
+    0.42,
+    0.56,
+    0.12,
+    0.08,
+    0.0,
+    0.08,
+    0.2
+   ],
+   [
+    0,
+    0.0,
+    0.0,
+    -0.07,
+    0.1,
+    0.15,
+    0.11,
+    0.26,
+    -0.1,
+    -0.33,
+    -0.33,
+    0.33
+   ],
+   [
+    -0.6,
+    0.64,
+    -0.33,
+    -0.09,
+    0.17,
+    -0.43,
+    0.57,
+    0.12,
+    0.17,
+    0.27,
+    -0.09,
+    0.2
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Archie Gray",
+     "value": 15
+    },
+    {
+     "player": "Jan Paul van Hecke",
+     "value": 12
+    },
+    {
+     "player": "Micky van de Ven",
+     "value": 12
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Kenny Tete",
+     "value": 23
+    },
+    {
+     "player": "Sander Berge",
+     "value": 12
+    },
+    {
+     "player": "Shea Charles",
+     "value": 12
+    }
+   ]
+  }
+ }
+}
