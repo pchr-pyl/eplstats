@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+  ChevronUp,
   Copy,
   Pause,
   Pencil,
@@ -38,6 +39,17 @@ export function SceneTimeline() {
 
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [nameDraft, setNameDraft] = useState('');
+  const [expanded, setExpanded] = useState(false);
+  const timelineRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!timelineRef.current?.contains(event.target as Node)) setExpanded(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [expanded]);
 
   if (!project) return null;
 
@@ -60,18 +72,39 @@ export function SceneTimeline() {
 
   return (
     <section
+      ref={timelineRef}
       aria-label="Scene & Animation Timeline"
-      className="flex shrink-0 flex-col border-t border-tb-border bg-tb-bar text-tb-text"
+      className="relative z-20 flex shrink-0 flex-col border-t border-tb-border bg-tb-bar text-tb-text max-lg:pb-[env(safe-area-inset-bottom)]"
     >
+      <div className="flex min-w-0 items-center gap-1.5 px-2 py-1 lg:hidden">
+        <button type="button" onClick={togglePlaying} disabled={scenes.length < 2} aria-label={isPlaying ? 'Pause animation' : 'Play animation'} className="grid size-11 shrink-0 place-items-center rounded-lg bg-tb-accent-soft text-tb-accent disabled:opacity-40">
+          {isPlaying ? <Pause size={18} /> : <Play size={18} />}
+        </button>
+        <button type="button" onClick={stepPrev} disabled={activeIdx === 0} aria-label="Previous scene" className="grid size-11 shrink-0 place-items-center rounded-lg text-tb-muted hover:bg-tb-hover disabled:opacity-35">
+          <SkipBack size={16} />
+        </button>
+        <button type="button" onClick={() => setExpanded(!expanded)} aria-label="Scene timeline" aria-expanded={expanded} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-tb-border bg-tb-card px-2 text-xs font-semibold hover:bg-tb-hover">
+          <span className="truncate">{activeScene.name}</span>
+          <span className="shrink-0 tabular-nums text-tb-muted">{activeIdx + 1}/{scenes.length}</span>
+          <ChevronUp size={14} className={expanded ? 'shrink-0 rotate-180' : 'shrink-0'} />
+        </button>
+        <button type="button" onClick={stepNext} disabled={activeIdx === scenes.length - 1} aria-label="Next scene" className="grid size-11 shrink-0 place-items-center rounded-lg text-tb-muted hover:bg-tb-hover disabled:opacity-35">
+          <SkipForward size={16} />
+        </button>
+        <button type="button" onClick={() => addScene('clone')} aria-label="Add scene" className="grid size-11 shrink-0 place-items-center rounded-lg border border-tb-border bg-tb-card text-tb-accent hover:bg-tb-hover">
+          <Plus size={19} />
+        </button>
+      </div>
+      <div className={`${expanded ? 'flex' : 'hidden'} absolute inset-x-2 bottom-full mb-1 max-h-[calc(100dvh-8rem)] flex-col overflow-y-auto overscroll-contain rounded-xl border border-tb-border bg-tb-bar shadow-xl lg:contents`}>
       {/* Transport + Scrubber + Tactical Note Row */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-tb-border-subtle px-3 py-1.5">
         {/* Playback Controls */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex w-full min-w-0 items-center gap-1.5 lg:w-auto">
           <button
             type="button"
             onClick={resetPlayback}
             title="Reset to Scene 1"
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-tb-border bg-tb-card text-tb-text-2 hover:bg-tb-hover hover:text-tb-text"
+            className="flex size-11 shrink-0 items-center justify-center rounded-md border border-tb-border bg-tb-card text-tb-text-2 hover:bg-tb-hover hover:text-tb-text lg:size-7"
           >
             <RotateCcw size={13} />
           </button>
@@ -80,7 +113,7 @@ export function SceneTimeline() {
             onClick={stepPrev}
             disabled={activeIdx === 0}
             title="Previous Scene"
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-tb-border bg-tb-card text-tb-text-2 hover:text-tb-text disabled:opacity-35"
+            className="hidden size-7 items-center justify-center rounded-md border border-tb-border bg-tb-card text-tb-text-2 hover:text-tb-text disabled:opacity-35 lg:flex"
           >
             <SkipBack size={13} />
           </button>
@@ -90,7 +123,7 @@ export function SceneTimeline() {
             title={
               isPlaying ? 'Pause Animation (Space)' : 'Play Animation (Space)'
             }
-            className={`flex h-7 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors ${
+            className={`hidden h-7 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors lg:flex ${
               isPlaying
                 ? 'bg-amber-500 text-slate-950 hover:bg-amber-400'
                 : 'bg-emerald-600 text-white hover:bg-emerald-500'
@@ -104,7 +137,7 @@ export function SceneTimeline() {
             onClick={stepNext}
             disabled={activeIdx >= scenes.length - 1}
             title="Next Scene"
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-tb-border bg-tb-card text-tb-text-2 hover:text-tb-text disabled:opacity-35"
+            className="hidden size-7 items-center justify-center rounded-md border border-tb-border bg-tb-card text-tb-text-2 hover:text-tb-text disabled:opacity-35 lg:flex"
           >
             <SkipForward size={13} />
           </button>
@@ -113,7 +146,7 @@ export function SceneTimeline() {
             type="button"
             onClick={() => setLoop(!loop)}
             title="Toggle Loop Playback"
-            className={`flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${
+            className={`flex size-11 shrink-0 items-center justify-center rounded-md border transition-colors lg:size-7 ${
               loop
                 ? 'border-sky-500/50 bg-sky-500/15 text-sky-500'
                 : 'border-tb-border bg-tb-card text-tb-muted hover:text-tb-text'
@@ -123,7 +156,10 @@ export function SceneTimeline() {
           </button>
 
           {/* Speed Selector */}
-          <div className="ml-1 flex items-center rounded-md border border-tb-border bg-tb-input p-0.5 text-[11px]">
+          <select aria-label="Playback speed" value={playbackSpeed} onChange={(e) => setPlaybackSpeed(Number(e.target.value))} className="h-11 min-w-0 flex-1 rounded-md border border-tb-border bg-tb-input px-2 text-base lg:hidden">
+            {SPEEDS.map((speed) => <option key={speed} value={speed}>{speed.toFixed(2)}×</option>)}
+          </select>
+          <div className="ml-1 hidden items-center rounded-md border border-tb-border bg-tb-input p-0.5 text-[11px] lg:flex">
             {SPEEDS.map((sp) => (
               <button
                 key={sp}
@@ -135,7 +171,7 @@ export function SceneTimeline() {
                     : 'text-tb-muted hover:text-tb-text'
                 }`}
               >
-                {sp}x
+                  {Number.isInteger(sp) ? sp : sp.toFixed(2)}x
               </button>
             ))}
           </div>
@@ -145,7 +181,7 @@ export function SceneTimeline() {
         {scenes.length > 1 && (
           <div className="flex min-w-[140px] flex-1 items-center gap-2 px-1 sm:max-w-xs">
             <span className="font-mono text-[11px] text-tb-muted">
-              S{(playhead + 1).toFixed(1)}/{scenes.length}
+              S{(playhead + 1).toFixed(2)}/{scenes.length}
             </span>
             <input
               type="range"
@@ -155,13 +191,13 @@ export function SceneTimeline() {
               value={playhead}
               onChange={(e) => setPlayhead(parseFloat(e.target.value))}
               aria-label="Animation timeline scrubber"
-              className="h-1.5 flex-1 cursor-pointer accent-emerald-500"
+              className="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-500 lg:h-1.5"
             />
           </div>
         )}
 
         {/* Active Scene Tactical Note Input */}
-        <div className="flex min-w-[180px] flex-1 items-center gap-1.5 sm:max-w-md">
+        <div className="flex min-w-[180px] flex-1 items-center gap-1.5 max-lg:basis-full lg:max-w-md">
           <span className="shrink-0 text-[10px] font-semibold tracking-wider text-tb-muted uppercase">
             Note
           </span>
@@ -170,7 +206,8 @@ export function SceneTimeline() {
             value={activeScene.notes}
             onChange={(e) => updateSceneNotes(activeScene.id, e.target.value)}
             placeholder="Scene coaching note (included in Presentation Slide export)..."
-            className="h-7 w-full rounded-md border border-tb-border bg-tb-input px-2.5 text-xs text-tb-text placeholder:text-tb-muted/70 focus:border-emerald-500/60 focus:outline-none"
+            aria-label="Scene coaching note"
+            className="h-11 w-full min-w-0 rounded-md border border-tb-border bg-tb-input px-2.5 text-base text-tb-text placeholder:text-tb-muted/70 focus:border-emerald-500/60 focus:outline-none lg:h-7 lg:text-xs"
           />
         </div>
       </div>
@@ -210,7 +247,7 @@ export function SceneTimeline() {
                       setNameDraft(sc.name);
                     }}
                     title="Rename Scene"
-                    className="rounded p-1 text-tb-muted hover:bg-tb-hover hover:text-tb-text"
+                    className="grid size-11 place-items-center rounded text-tb-muted hover:bg-tb-hover hover:text-tb-text lg:size-auto lg:p-1"
                   >
                     <Pencil size={11} />
                   </button>
@@ -221,7 +258,7 @@ export function SceneTimeline() {
                       duplicateScene(sc.id);
                     }}
                     title="Duplicate Scene"
-                    className="rounded p-1 text-tb-muted hover:bg-tb-hover hover:text-tb-text"
+                    className="grid size-11 place-items-center rounded text-tb-muted hover:bg-tb-hover hover:text-tb-text lg:size-auto lg:p-1"
                   >
                     <Copy size={11} />
                   </button>
@@ -233,7 +270,7 @@ export function SceneTimeline() {
                     }}
                     disabled={scenes.length <= 1}
                     title="Delete Scene"
-                    className="rounded p-1 text-tb-muted hover:bg-rose-500/20 hover:text-rose-500 disabled:opacity-30"
+                    className="grid size-11 place-items-center rounded text-tb-muted hover:bg-rose-500/20 hover:text-rose-500 disabled:opacity-30 lg:size-auto lg:p-1"
                   >
                     <Trash2 size={11} />
                   </button>
@@ -261,7 +298,7 @@ export function SceneTimeline() {
                       }
                       if (e.key === 'Escape') setRenamingId(null);
                     }}
-                    className="w-full rounded border border-emerald-500 bg-tb-input px-1.5 py-0.5 text-xs font-semibold text-tb-text outline-none"
+                      className="w-full rounded border border-emerald-500 bg-tb-input px-1.5 py-0.5 text-base font-semibold text-tb-text outline-none lg:text-xs"
                   />
                 ) : (
                   <div className="truncate text-xs font-semibold text-tb-text">
@@ -286,6 +323,7 @@ export function SceneTimeline() {
           <Plus size={15} />
           <span>Add Scene</span>
         </button>
+      </div>
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ import type {
 import { PitchSvg } from './PitchSvg';
 
 type DragMode =
-  | { kind: 'move-selected'; lastLogical: Point }
+  | { kind: 'move-selected'; lastLogical: Point; moved: boolean }
   | {
       kind: 'handle';
       drawingId: string;
@@ -63,8 +63,10 @@ function arrowMarkerId(color: string): string {
 
 export function TacticalCanvas({
   svgRef,
+  orientation,
 }: {
   svgRef: RefObject<SVGSVGElement | null>;
+  orientation: PitchOrientation;
 }) {
   const project = useTacticalStore((s) => s.project);
   const tool = useTacticalStore((s) => s.tool);
@@ -87,9 +89,14 @@ export function TacticalCanvas({
   const addPlayerToPitch = useTacticalStore((s) => s.addPlayerToPitch);
 
   const [drag, setDrag] = useState<DragMode>(null);
+  const dragRef = useRef<DragMode>(null);
   const [textEdit, setTextEdit] = useState<InlineTextEdit | null>(null);
   const [dropActive, setDropActive] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const updateDrag = (next: DragMode) => {
+    dragRef.current = next;
+    setDrag(next);
+  };
 
   const activeSceneIdx = useMemo(() => {
     if (!project) return 0;
@@ -170,7 +177,6 @@ export function TacticalCanvas({
   if (!project || !activeScene) return null;
 
   const { pitch, home, away } = project;
-  const orientation = pitch.orientation;
   const vb = getPitchViewBox(pitch.view, orientation);
   const selectedSet = new Set(selectedIds);
 
@@ -192,8 +198,8 @@ export function TacticalCanvas({
         const screenPt = pt.matrixTransform(ctm);
         const rect = container.getBoundingClientRect();
         screen = {
-          left: screenPt.x - rect.left,
-          top: screenPt.y - rect.top,
+          left: Math.max(100, Math.min(rect.width - 100, screenPt.x - rect.left)),
+          top: Math.max(24, Math.min(rect.height - 24, screenPt.y - rect.top)),
         };
       }
     }
@@ -248,9 +254,8 @@ export function TacticalCanvas({
   };
 
   const handleBackgroundPointerDown = (e: PointerEvent<SVGSVGElement>) => {
-    if (isPlaying) return;
+    if (isPlaying || !e.isPrimary || dragRef.current || e.button !== 0) return;
     if (textEdit) commitTextEdit();
-    if (e.button !== 0) return;
 
     const svg = svgRef.current;
     if (!svg) return;
@@ -259,9 +264,24 @@ export function TacticalCanvas({
     );
 
     if (tool === 'select') {
+      const ctm = svg.getScreenCTM();
+      if (e.pointerType === 'touch' && ctm) {
+        let nearestId: string | undefined;
+        let maxDistance = 22 / Math.hypot(ctm.a, ctm.b);
+        for (const item of [...visiblePlayers, ...frame.balls]) {
+          const distance = Math.hypot(item.x - pt.x, item.y - pt.y);
+          if (distance >= maxDistance) continue;
+          nearestId = item.id;
+          maxDistance = distance;
+        }
+        if (nearestId) {
+          handleObjectPointerDown(e, nearestId);
+          return;
+        }
+      }
       if (!e.shiftKey) clearSelection();
       svg.setPointerCapture(e.pointerId);
-      setDrag({ kind: 'marquee', start: pt, current: pt });
+      updateDrag({ kind: 'marquee', start: pt, current: pt });
       return;
     }
 
@@ -279,7 +299,7 @@ export function TacticalCanvas({
       const erasedIds = new Set<string>();
       eraseAtPoint(pt, erasedIds);
       svg.setPointerCapture(e.pointerId);
-      setDrag({ kind: 'erase', erasedIds });
+      updateDrag({ kind: 'erase', erasedIds });
       return;
     }
 
@@ -362,7 +382,7 @@ export function TacticalCanvas({
     }
 
     svg.setPointerCapture(e.pointerId);
-    setDrag({ kind: 'draw', draft, start: pt });
+    updateDrag({ kind: 'draw', draft, start: pt });
   };
 
   const handleObjectPointerDown = (
@@ -370,7 +390,7 @@ export function TacticalCanvas({
     id: string,
     isErasable = false,
   ) => {
-    if (isPlaying) return;
+    if (isPlaying || !e.isPrimary || dragRef.current || e.button !== 0) return;
     if (tool === 'eraser' && isErasable) {
       e.stopPropagation();
       if (id.startsWith('ball-')) removeBall(id);
@@ -393,9 +413,8 @@ export function TacticalCanvas({
       selectOnly(id);
     }
 
-    captureHistory();
     svg.setPointerCapture(e.pointerId);
-    setDrag({ kind: 'move-selected', lastLogical: pt });
+    updateDrag({ kind: 'move-selected', lastLogical: pt, moved: false });
   };
 
   const handleControlPointDown = (
@@ -403,17 +422,18 @@ export function TacticalCanvas({
     drawingId: string,
     handle: 'start' | 'end' | 'ctrl',
   ) => {
-    if (isPlaying || tool !== 'select') return;
+    if (isPlaying || tool !== 'select' || !e.isPrimary || dragRef.current || e.button !== 0) return;
     e.stopPropagation();
     const svg = svgRef.current;
     if (!svg) return;
     captureHistory();
     svg.setPointerCapture(e.pointerId);
-    setDrag({ kind: 'handle', drawingId, handle });
+    updateDrag({ kind: 'handle', drawingId, handle });
   };
 
   const handlePointerMove = (e: PointerEvent<SVGSVGElement>) => {
-    if (!drag) return;
+    const drag = dragRef.current;
+    if (!e.isPrimary || !drag) return;
     const svg = svgRef.current;
     if (!svg) return;
     const pt = clampLogical(
@@ -424,8 +444,9 @@ export function TacticalCanvas({
       const dx = pt.x - drag.lastLogical.x;
       const dy = pt.y - drag.lastLogical.y;
       if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        if (!drag.moved) captureHistory();
         moveSelectedBy(dx, dy);
-        setDrag({ kind: 'move-selected', lastLogical: pt });
+        updateDrag({ kind: 'move-selected', lastLogical: pt, moved: true });
       }
       return;
     }
@@ -456,7 +477,7 @@ export function TacticalCanvas({
     }
 
     if (drag.kind === 'marquee') {
-      setDrag({ ...drag, current: pt });
+      updateDrag({ ...drag, current: pt });
       return;
     }
 
@@ -512,12 +533,13 @@ export function TacticalCanvas({
           };
           break;
       }
-      setDrag({ ...drag, draft: next });
+      updateDrag({ ...drag, draft: next });
     }
   };
 
   const handlePointerUp = (e: PointerEvent<SVGSVGElement>) => {
-    if (!drag) return;
+    const drag = dragRef.current;
+    if (!e.isPrimary || !drag) return;
     const svg = svgRef.current;
     if (svg && svg.hasPointerCapture(e.pointerId)) {
       svg.releasePointerCapture(e.pointerId);
@@ -588,7 +610,7 @@ export function TacticalCanvas({
       }
     }
 
-    setDrag(null);
+    updateDrag(null);
   };
 
   // Drag & Drop from Squad Panel onto Pitch
@@ -642,7 +664,7 @@ export function TacticalCanvas({
       onDragOver={handleDragOver}
       onDragLeave={() => setDropActive(false)}
       onDrop={handleDrop}
-      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-tb-canvas p-2 sm:p-4 select-none ${
+      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-tb-canvas p-1.5 select-none [container-type:size] lg:p-4 ${
         dropActive ? 'ring-2 ring-inset ring-emerald-400/70' : ''
       }`}
     >
@@ -653,7 +675,13 @@ export function TacticalCanvas({
         onPointerDown={handleBackgroundPointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        className={`h-full w-full max-h-full max-w-full rounded-xl shadow-[0_20px_60px_rgba(0,0,0,0.65)] touch-none ${cursorClass}`}
+        onPointerCancel={(e) => { if (e.isPrimary) updateDrag(null); }}
+        onLostPointerCapture={(e) => { if (e.isPrimary && e.target === e.currentTarget) updateDrag(null); }}
+        onContextMenu={(e) => e.preventDefault()}
+        width={vb.w}
+        height={vb.h}
+        className={`h-auto w-[min(100cqw,calc(100cqh*var(--pitch-ratio)))] max-w-full flex-none touch-none rounded-xl shadow-[0_12px_36px_rgba(0,0,0,0.25)] ${cursorClass}`}
+        style={{ '--pitch-ratio': vb.w / vb.h } as React.CSSProperties}
       >
         <defs>
           {arrowColors.map((col) => (
@@ -843,7 +871,7 @@ export function TacticalCanvas({
             }}
             onBlur={commitTextEdit}
             placeholder="Type tactical note..."
-            className="w-48 rounded-md border border-sky-400 bg-slate-950/95 px-2.5 py-1 text-center text-sm font-semibold text-white shadow-xl outline-none"
+            className="h-11 w-48 rounded-md border border-sky-400 bg-slate-950/95 px-2.5 py-1 text-center text-base font-semibold text-white shadow-xl outline-none lg:h-auto lg:text-sm"
           />
         </div>
       )}

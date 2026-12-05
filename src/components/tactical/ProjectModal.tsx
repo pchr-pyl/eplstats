@@ -70,12 +70,12 @@ export function ProjectModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-tb-border bg-tb-panel text-tb-text shadow-2xl"
+        className="flex max-h-[86dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-tb-border bg-tb-panel text-tb-text shadow-2xl max-lg:[&_button]:min-h-11"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-tb-border bg-tb-bar px-5 py-3.5">
@@ -92,7 +92,7 @@ export function ProjectModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-5">
           {/* Create New Project + Quick Actions */}
           <form onSubmit={handleCreate} className="mb-4 flex flex-wrap gap-2">
             <input
@@ -100,7 +100,7 @@ export function ProjectModal({
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="New tactical project name..."
-              className="h-9 min-w-[200px] flex-1 rounded-lg border border-tb-border bg-tb-input px-3 text-sm text-tb-text placeholder:text-tb-muted focus:border-emerald-500 focus:outline-none"
+              className="h-11 min-w-0 flex-1 rounded-lg border border-tb-border bg-tb-input px-3 text-base text-tb-text placeholder:text-tb-muted focus:border-emerald-500 focus:outline-none lg:h-9 lg:min-w-[200px] lg:text-sm"
             />
             <button
               type="submit"

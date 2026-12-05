@@ -1,0 +1,54 @@
+.dock {
+  order: 1;
+}
+
+@media (max-width: 1023px) {
+  .inspector :is(button, select, input:not([type='checkbox']):not([type='file'])) {
+    min-height: 44px;
+  }
+
+  .inspector :is(select, input:not([type='checkbox'])) {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 512px) {
+  .mobileDock {
+    flex-direction: column;
+    gap: 0;
+    border-top: 0;
+    border-right-width: 1px;
+  }
+
+  .mobileDock > button {
+    flex: none;
+  }
+
+  .mobileDock > button > span {
+    display: none;
+  }
+
+  .mobileToolMenu {
+    inset: 0 auto auto calc(100% + 0.5rem);
+    width: min(24rem, calc(100vw - 5rem));
+    max-height: 100%;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 360px) {
+  .mobileDock {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+    align-content: start;
+  }
+}
+
+@media (min-width: 1024px), (min-width: 576px) and (orientation: landscape) and (max-height: 512px) {
+  .workspace {
+    flex-direction: row;
+  }
+
+  .dock {
+    order: 0;
+  }
+}

@@ -1,15 +1,25 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
 import { useTacticalStore } from '@/lib/tactical/store';
-import type { TacticalBootstrapData } from '@/lib/tactical/types';
+import type { PitchOrientation, TacticalBootstrapData } from '@/lib/tactical/types';
 import { ProjectModal } from './ProjectModal';
 import { RightSidebar, type SidebarTab } from './RightSidebar';
 import { SceneTimeline } from './SceneTimeline';
 import { TacticalCanvas } from './TacticalCanvas';
 import { TACTICAL_TOOLS, ToolDock } from './ToolDock';
 import { TopStudioBar } from './TopStudioBar';
+import styles from './TacticalBoardStudio.module.css';
+
+const PORTRAIT_PHONE = '(max-width: 767px) and (orientation: portrait)';
+const DESKTOP = '(min-width: 1024px)';
+
+function subscribeToViewport(callback: () => void) {
+  const queries = [window.matchMedia(PORTRAIT_PHONE), window.matchMedia(DESKTOP)];
+  queries.forEach((query) => query.addEventListener('change', callback));
+  return () => queries.forEach((query) => query.removeEventListener('change', callback));
+}
 
 export function TacticalBoardStudio({
   bootstrap,
@@ -30,6 +40,7 @@ export function TacticalBoardStudio({
   const init = useTacticalStore((s) => s.init);
   const saveCurrentProject = useTacticalStore((s) => s.saveCurrentProject);
   const setTool = useTacticalStore((s) => s.setTool);
+  const setPitchConfig = useTacticalStore((s) => s.setPitchConfig);
   const undo = useTacticalStore((s) => s.undo);
   const redo = useTacticalStore((s) => s.redo);
   const deleteSelected = useTacticalStore((s) => s.deleteSelected);
@@ -41,10 +52,20 @@ export function TacticalBoardStudio({
 
   const studioRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const desktop = useSyncExternalStore(subscribeToViewport, () => window.matchMedia(DESKTOP).matches, () => false);
+  const portraitPhone = useSyncExternalStore(subscribeToViewport, () => window.matchMedia(PORTRAIT_PHONE).matches, () => false);
+  const [sidebarOverride, setSidebarOpen] = useState<boolean | null>(null);
   const [sidebarTab, setSidebarTab] = useState<SidebarTab>('squad');
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [phoneOrientation, setPhoneOrientation] = useState<PitchOrientation | null>(null);
+  const sidebarOpen = sidebarOverride ?? desktop;
+  const orientation = portraitPhone ? phoneOrientation ?? 'vertical' : project?.pitch.orientation ?? 'horizontal';
+
+  const changeOrientation = (next: PitchOrientation) => {
+    if (portraitPhone) setPhoneOrientation(next);
+    else setPitchConfig({ orientation: next });
+  };
 
   const toggleFullscreen = useCallback(() => {
     setIsFullscreen((prev) => {
@@ -80,13 +101,6 @@ export function TacticalBoardStudio({
       awaySlug: initialAwaySlug,
     });
   }, [init, bootstrap, initialHomeSlug, initialAwaySlug]);
-
-  // Default sidebar closed on narrow mobile viewports so pitch gets full screen
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-      queueMicrotask(() => setSidebarOpen(false));
-    }
-  }, []);
 
   // Debounced auto-save to IndexedDB
   useEffect(() => {
@@ -232,7 +246,7 @@ export function TacticalBoardStudio({
         if (st.selectedIds.length > 0) {
           e.preventDefault();
           const step = e.shiftKey ? 18 : 6;
-          const isVert = st.project?.pitch.orientation === 'vertical';
+          const isVert = orientation === 'vertical';
           let dx = 0;
           let dy = 0;
           if (!isVert) {
@@ -290,6 +304,7 @@ export function TacticalBoardStudio({
     togglePlaying,
     toggleFullscreen,
     isFullscreen,
+    orientation,
     moveSelectedBy,
     captureHistory,
     showToast,
@@ -315,7 +330,7 @@ export function TacticalBoardStudio({
     <div
       ref={studioRef}
       data-tb-theme={theme}
-      className={`tb-studio flex flex-col overflow-hidden bg-tb-canvas text-tb-text transition-colors duration-150 ${
+      className={`tb-studio flex touch-manipulation flex-col overflow-hidden bg-tb-canvas text-tb-text transition-colors duration-150 ${
         isFullscreen
           ? 'fixed inset-0 z-[100] h-[100dvh] w-screen'
           : 'h-full min-h-0 w-full'
@@ -326,15 +341,18 @@ export function TacticalBoardStudio({
         svgRef={svgRef}
         sidebarOpen={sidebarOpen}
         isFullscreen={isFullscreen}
+        orientation={orientation}
+        onChangeOrientation={changeOrientation}
         onToggleFullscreen={toggleFullscreen}
-        onToggleSidebar={() => setSidebarOpen((o) => !o)}
+        onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
         onOpenProjects={() => setProjectsOpen(true)}
       />
 
       {/* Main Studio Workspace */}
-      <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
+      <div className={`${styles.workspace} relative flex min-h-0 flex-1 flex-col lg:flex-row`}>
         {/* Left Tool Dock (Horizontal bar on Mobile/Tablet, Vertical rail on Desktop) */}
         <ToolDock
+          className={styles.dock}
           onOpenStyleTab={() => {
             setSidebarTab('style');
             setSidebarOpen(true);
@@ -343,7 +361,7 @@ export function TacticalBoardStudio({
 
         {/* Center Interactive Pitch Stage */}
         <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-          <TacticalCanvas svgRef={svgRef} />
+          <TacticalCanvas svgRef={svgRef} orientation={orientation} />
         </main>
 
         {/* Right Inspector & Squad Panel (Docked on Desktop, Drawer on Tablet/Mobile) */}
@@ -351,11 +369,13 @@ export function TacticalBoardStudio({
           <>
             <div
               onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 z-30 bg-black/45 lg:hidden"
+              className="absolute inset-0 z-30 bg-black/45 lg:hidden"
             />
-            <div className="fixed top-12 right-0 bottom-0 z-40 lg:static lg:z-auto lg:h-full">
+            <div className="absolute inset-x-0 bottom-0 z-40 h-full sm:left-auto lg:static lg:z-auto">
               <RightSidebar
                 tab={sidebarTab}
+                orientation={orientation}
+                onChangeOrientation={changeOrientation}
                 onTabChange={setSidebarTab}
                 onCloseMobile={() => setSidebarOpen(false)}
               />

@@ -26,6 +26,7 @@ import {
 import { useTacticalStore } from '@/lib/tactical/store';
 import type {
   CustomFormationPreset,
+  PitchOrientation,
   PitchTheme,
   PitchView,
   PlayerRoleGroup,
@@ -34,6 +35,7 @@ import type {
   ZoneOverlay,
 } from '@/lib/tactical/types';
 import { QUICK_COLORS } from './ToolDock';
+import styles from './TacticalBoardStudio.module.css';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -43,10 +45,14 @@ const POS_FILTERS: ('ALL' | PlayerRoleGroup)[] = ['ALL', 'GK', 'DF', 'MF', 'FW']
 
 export function RightSidebar({
   tab,
+  orientation,
+  onChangeOrientation,
   onTabChange,
   onCloseMobile,
 }: {
   tab: SidebarTab;
+  orientation: PitchOrientation;
+  onChangeOrientation: (orientation: PitchOrientation) => void;
   onTabChange: (t: SidebarTab) => void;
   onCloseMobile: () => void;
 }) {
@@ -56,7 +62,7 @@ export function RightSidebar({
   if (!project) return null;
 
   return (
-    <aside className="flex h-full w-[310px] max-w-[88vw] shrink-0 flex-col border-l border-tb-border bg-tb-panel text-tb-text">
+    <aside className={`${styles.inspector} flex h-full w-full shrink-0 flex-col border-t border-tb-border bg-tb-panel text-tb-text shadow-xl sm:w-[340px] sm:border-t-0 sm:border-l lg:w-[310px] lg:shadow-none`} aria-label="Squad and tactics panel">
       {/* Tab Header */}
       <div className="flex items-center border-b border-tb-border px-2 pt-2">
         {(
@@ -78,7 +84,8 @@ export function RightSidebar({
               key={item.id}
               type="button"
               onClick={() => onTabChange(item.id)}
-              className={`flex flex-1 items-center justify-center gap-1.5 border-b-2 pb-2 text-xs font-semibold transition-colors ${
+              aria-pressed={active}
+              className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 border-b-2 pb-2 text-sm font-semibold transition-colors lg:text-xs ${
                 active
                   ? 'border-emerald-500 text-emerald-500'
                   : 'border-transparent text-tb-muted hover:text-tb-text'
@@ -94,16 +101,16 @@ export function RightSidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close sidebar"
-          className="mb-1.5 ml-1 flex h-6 w-6 items-center justify-center rounded-md text-tb-muted hover:bg-tb-hover hover:text-tb-text lg:hidden"
+          className="ml-1 flex size-11 shrink-0 items-center justify-center rounded-md text-tb-muted hover:bg-tb-hover hover:text-tb-text lg:hidden"
         >
           <X size={14} />
         </button>
       </div>
 
       {/* Tab Body */}
-      <div className="flex-1 overflow-y-auto p-3">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
         {tab === 'squad' && <SquadPanel />}
-        {tab === 'tactics' && <TacticsPanel />}
+        {tab === 'tactics' && <TacticsPanel orientation={orientation} onChangeOrientation={onChangeOrientation} />}
         {tab === 'style' && <StyleInspectorPanel />}
       </div>
     </aside>
@@ -481,7 +488,8 @@ function SquadPanel() {
       <div>
         <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold tracking-wider text-tb-muted uppercase">
           <span>Bench / Squad ({benchRoster.length})</span>
-          <span className="font-normal text-emerald-500">Drag to pitch</span>
+          <span className="font-normal text-tb-accent lg:hidden">Tap + to add</span>
+          <span className="hidden font-normal text-emerald-500 lg:inline">Drag to pitch</span>
         </div>
         <div className="flex flex-col gap-1">
           {benchRoster.length === 0 ? (
@@ -526,7 +534,8 @@ function SquadPanel() {
                     type="button"
                     onClick={() => addPlayerToPitch(side, r)}
                     title="Place on Pitch"
-                    className="rounded p-1 text-emerald-500 hover:bg-emerald-500/20"
+                    aria-label={`Place ${r.name} on pitch`}
+                    className="grid min-w-11 place-items-center rounded text-tb-accent hover:bg-emerald-500/20 lg:min-w-0 lg:p-1"
                   >
                     <Plus size={13} />
                   </button>
@@ -550,7 +559,7 @@ function SquadPanel() {
   );
 }
 
-function TacticsPanel() {
+function TacticsPanel({ orientation, onChangeOrientation }: { orientation: PitchOrientation; onChangeOrientation: (orientation: PitchOrientation) => void }) {
   const project = useTacticalStore((s) => s.project);
   const setTeamFormation = useTacticalStore((s) => s.setTeamFormation);
   const applyTacticalPhasePreset = useTacticalStore(
@@ -783,9 +792,10 @@ function TacticsPanel() {
             <button
               key={o}
               type="button"
-              onClick={() => setPitchConfig({ orientation: o })}
+              onClick={() => onChangeOrientation(o)}
+              aria-pressed={orientation === o}
               className={`rounded-md border py-1.5 text-xs font-semibold capitalize ${
-                project.pitch.orientation === o
+                orientation === o
                   ? 'border-emerald-500/70 bg-emerald-500/15 text-emerald-500'
                   : 'border-tb-border bg-tb-card text-tb-muted hover:text-tb-text'
               }`}
@@ -1116,7 +1126,7 @@ function StyleInspectorPanel() {
           <div className="mb-1 flex justify-between text-[11px] text-tb-muted">
             <span>Stroke Width</span>
             <span className="font-mono text-tb-text">
-              {drawStyle.strokeWidth.toFixed(1)} px
+              {drawStyle.strokeWidth.toFixed(2)} px
             </span>
           </div>
           <input

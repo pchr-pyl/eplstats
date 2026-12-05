@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Circle,
@@ -16,10 +17,13 @@ import {
   Type,
   Undo2,
   CircleDot,
+  Grid2X2,
   Orbit,
+  Sliders,
 } from 'lucide-react';
 import { useTacticalStore } from '@/lib/tactical/store';
 import type { DrawingTool } from '@/lib/tactical/types';
+import styles from './TacticalBoardStudio.module.css';
 
 interface ToolItem {
   id: DrawingTool;
@@ -56,8 +60,10 @@ export const QUICK_COLORS = [
 ];
 
 export function ToolDock({
+  className,
   onOpenStyleTab,
 }: {
+  className?: string;
   onOpenStyleTab: () => void;
 }) {
   const tool = useTacticalStore((s) => s.tool);
@@ -75,6 +81,17 @@ export function ToolDock({
   const redo = useTacticalStore((s) => s.redo);
   const clearDrawings = useTacticalStore((s) => s.clearDrawings);
   const deleteSelected = useTacticalStore((s) => s.deleteSelected);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const mobileDockRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!mobileDockRef.current?.contains(event.target as Node)) setToolsOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [toolsOpen]);
 
   const applyColor = (color: string) => {
     setDrawStyle({ color });
@@ -83,10 +100,62 @@ export function ToolDock({
     }
   };
 
+  const isQuickTool = tool === 'select' || tool === 'arrow';
+  const selectTool = (next: DrawingTool) => {
+    setTool(next);
+    setToolsOpen(false);
+  };
+  const clearOrDelete = selectedIds.length > 0 ? deleteSelected : clearDrawings;
+  const toolButton = 'flex min-h-11 min-w-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-tb-muted hover:bg-tb-hover disabled:opacity-35 aria-pressed:bg-tb-accent-soft aria-pressed:text-tb-accent aria-expanded:bg-tb-accent-soft aria-expanded:text-tb-accent';
+
   return (
-    <aside
+    <>
+      <div ref={mobileDockRef} className={`${className ?? ''} ${styles.mobileDock} relative z-20 flex shrink-0 items-center gap-1 border-t border-tb-border bg-tb-panel p-1.5 lg:hidden`} role="group" aria-label="Pitch tools">
+        <button type="button" aria-label="Move" aria-pressed={tool === 'select'} onClick={() => selectTool('select')} className={toolButton}>
+          <MousePointer2 size={17} /> <span>Move</span>
+        </button>
+        <button type="button" aria-label="Arrow" aria-pressed={tool === 'arrow'} onClick={() => selectTool('arrow')} className={toolButton}>
+          <ArrowUpRight size={18} /> <span>Arrow</span>
+        </button>
+        <button type="button" aria-label="All drawing tools" aria-expanded={toolsOpen} onClick={() => setToolsOpen(!toolsOpen)} className={`${toolButton} ${!isQuickTool ? 'bg-tb-accent-soft text-tb-accent' : ''}`}>
+          <Grid2X2 size={17} className="shrink-0" />
+          <span className="line-clamp-2 leading-tight">{isQuickTool ? 'Tools' : TACTICAL_TOOLS.find((item) => item.id === tool)?.label.split(' (')[0]}</span>
+        </button>
+        <button type="button" aria-label="Undo" onClick={undo} disabled={pastLen === 0} className={`${toolButton} flex-none`}>
+          <Undo2 size={18} />
+        </button>
+        <button type="button" aria-label="Redo" onClick={redo} disabled={futureLen === 0} className={`${toolButton} flex-none`}>
+          <Redo2 size={18} />
+        </button>
+        {toolsOpen && (
+          <div className={`${styles.mobileToolMenu} absolute inset-x-2 bottom-full mb-1.5 max-h-[calc(100dvh-11rem)] max-w-md overflow-y-auto overscroll-contain rounded-xl border border-tb-border bg-tb-card p-2 shadow-xl`}>
+            <div className="grid grid-cols-2 gap-1 min-[360px]:grid-cols-3">
+              {TACTICAL_TOOLS.map(({ id, label, icon: Icon }) => (
+                <button key={id} type="button" aria-pressed={tool === id} onClick={() => selectTool(id)} className={`${toolButton} justify-start text-left`}>
+                  <Icon size={16} className="shrink-0" />
+                  {label.split(' (')[0]}
+                </button>
+              ))}
+            </div>
+            <div className="mt-1 flex flex-wrap items-center border-t border-tb-border pt-1">
+              {QUICK_COLORS.slice(0, 5).map((color) => (
+                <button key={color} type="button" aria-label={`Select color ${color}`} aria-pressed={drawStyle.color.toLowerCase() === color} onClick={() => applyColor(color)} className="grid size-11 place-items-center rounded-lg aria-pressed:bg-tb-hover">
+                  <span className="size-5 rounded-full border border-tb-border" style={{ backgroundColor: color }} />
+                </button>
+              ))}
+              <button type="button" aria-label="Drawing style" onClick={() => { setToolsOpen(false); onOpenStyleTab(); }} className={toolButton}>
+                <Sliders size={17} />
+              </button>
+              <button type="button" aria-label={selectedIds.length > 0 ? 'Delete selected' : 'Clear drawings'} onClick={() => { clearOrDelete(); setToolsOpen(false); }} className={`${toolButton} text-rose-500`}>
+                <Trash2 size={17} />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+      <aside
       aria-label="Drawing Tools"
-      className="flex shrink-0 flex-row items-center gap-1 overflow-x-auto border-b border-tb-border bg-tb-panel px-2 py-1.5 lg:w-[52px] lg:flex-col lg:gap-0.5 lg:overflow-x-visible lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-1.5 lg:py-1.5"
+      className="hidden w-[52px] shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-tb-border bg-tb-panel px-1.5 py-1.5 lg:flex"
     >
       {TACTICAL_TOOLS.map((item, idx) => {
         const Icon = item.icon;
@@ -173,9 +242,7 @@ export function ToolDock({
         </button>
         <button
           type="button"
-          onClick={() =>
-            selectedIds.length > 0 ? deleteSelected() : clearDrawings()
-          }
+          onClick={clearOrDelete}
           title={
             selectedIds.length > 0
               ? 'Delete Selected (Del)'
@@ -187,6 +254,7 @@ export function ToolDock({
           <Trash2 size={15} />
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }
