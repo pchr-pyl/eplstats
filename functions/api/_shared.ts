@@ -23,7 +23,13 @@ export function authConfigured(env: Env): boolean {
 }
 
 export function json(body: unknown, status = 200): Response {
-  return Response.json(body, { status });
+  return Response.json(body, {
+    status,
+    headers: {
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
 }
 
 /** Compare via SHA-256 digests so timing does not leak length or prefix matches. */

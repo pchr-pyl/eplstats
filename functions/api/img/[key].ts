@@ -16,7 +16,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
   return new Response(value as ArrayBuffer, {
     headers: {
       'Content-Type': metadata?.contentType ?? 'application/octet-stream',
-      'Cache-Control': 'private, max-age=3600',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
     },
   });
 };
