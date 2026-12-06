@@ -128,6 +128,14 @@ Per-match PSxG is not available anywhere post-removal — don't promise it.
 - Qualifying-only Europa pages have no stats table (5 known gaps) — UI falls back.
 
 ## Refreshing the current season
+**"อัพเดตข้อมูล" ALWAYS includes the tactical step** — after scrape+build,
+backfill `data/raw/tactical/{matchId}.json` for every match in
+`data/built/*/matches.json` (date <= today) that lacks one, via
+`scripts/tactical/build_tactical.py`. This is what feeds the Territory
+Heatmap / pass network / momentum sections. Mandatory section in
+`scripts/REFRESH_RUNBOOK.md`; do not skip it even when the match refresh
+finds NOTHING_NEW.
+
 Re-scrape ALL types for every club in the in-progress season (schedule,
 shooting, keeper, misc, players, keeper-squad + league table/fixtures/
 understat) with maxAge:0 on firecrawl calls, then run build_all.py. Schedules
