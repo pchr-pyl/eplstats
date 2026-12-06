@@ -82,6 +82,11 @@ Per-match PSxG is not available anywhere post-removal — don't promise it.
 
 ## Display rules
 - **ทศนิยม 2 ตำแหน่งเท่านั้น** — all displayed decimals (per-match stats, xG, %, deltas) use exactly 2 decimal places; rounding is fine. Default `dec = 2` in `src/lib/format.ts`. Integers stay integers.
+- **สีทีมชนกัน (match views)** — home team ALWAYS keeps its own club color;
+  if home/away hues are indistinguishable (rgb distance < 88), the AWAY side
+  is swapped to the first contrasting color from `DISTINCT_PALETTE` in
+  `src/components/match/teamColors.ts` (same palette/threshold as
+  ClubsCompare's `pickedColorMap`). Never recolor the home side to fix a clash.
 
 ## Multi-club build + UI (2026-10)
 - Build: `python -X utf8 scripts/build/build_all.py [--club SLUG]` → writes

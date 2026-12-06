@@ -36,7 +36,31 @@ export interface TeamColors {
   inks: Record<TeamSide, string>;
 }
 
-/** Resolve each side's club color from the clubs index (ClubProvider ctx or explicit list). */
+// High-contrast substitutes used when home/away brand hues are indistinguishable.
+// Same palette + distance threshold as ClubsCompare's pickedColorMap.
+const DISTINCT_PALETTE = [
+  '#dc2626',
+  '#2563eb',
+  '#0d9488',
+  '#d97706',
+  '#7c3aed',
+  '#059669',
+  '#db2777',
+  '#0284c7',
+  '#ea580c',
+  '#4f46e5',
+];
+
+const COLOR_COLLISION_DIST = 88;
+
+function rgbDist(a: [number, number, number], b: [number, number, number]) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+/** Resolve each side's club color from the clubs index (ClubProvider ctx or explicit list).
+ *  Home always keeps its own club color; when the away color is too close
+ *  (rgb distance < 88), away is swapped for the first palette color that
+ *  contrasts with home. */
 export function teamColorsFor(
   homeSlug: string | null | undefined,
   awaySlug: string | null | undefined,
@@ -47,7 +71,16 @@ export function teamColorsFor(
     return c?.color || c?.brandLight || fallback;
   };
   const home = pick(homeSlug, HOME_HEX);
-  const away = pick(awaySlug, AWAY_HEX);
+  let away = pick(awaySlug, AWAY_HEX);
+  const homeRgb = hexToRgb(home);
+  const awayRgb = hexToRgb(away);
+  if (homeRgb && awayRgb && rgbDist(homeRgb, awayRgb) < COLOR_COLLISION_DIST) {
+    const alt = DISTINCT_PALETTE.find((p) => {
+      const rgb = hexToRgb(p);
+      return rgb != null && rgbDist(homeRgb, rgb) >= COLOR_COLLISION_DIST;
+    });
+    if (alt) away = alt;
+  }
   return { home, away, inks: { home: inkFor(home), away: inkFor(away) } };
 }
 
