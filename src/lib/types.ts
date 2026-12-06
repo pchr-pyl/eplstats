@@ -388,6 +388,13 @@ export interface LeagueRoundMatch {
   h2h?: string | null;
 }
 
+export interface LeagueMeeting {
+  date: string;
+  home: string;
+  away: string;
+  score: string;
+}
+
 export interface LeagueSeasonData {
   season: string;
   views: {

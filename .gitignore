@@ -58,3 +58,11 @@ scripts/scrape/failures.jsonl
 
 # tactical scraper raw HTML/JSON caches
 data/raw/tactical/_src/
+
+# local scratch / dev artifacts
+.next-dev-*.log
+.playwright-mcp/
+NUL
+tmp_*.html
+tmp_*.json
+tmp_*.js

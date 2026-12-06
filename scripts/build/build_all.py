@@ -1434,12 +1434,36 @@ def main():
         write_json(BUILT / "managers.json", load_json(mgr), compact=False)
     build_match_files(lm, CLUBS, season_filter=args.season)
     build_fotmob_files(lm, CLUBS, fotmob_details, season_filter=args.season)
+    build_analyst_files()
     print(f"done: {len(index)} clubs in index")
     if PLAYER_COMP_NAMES:
         print(f"player comp names: {sorted(PLAYER_COMP_NAMES)}")
     if STRIPPED_CC:
         print(f"opponent cc-prefixes stripped: {sorted(STRIPPED_CC)}")
     return args.season
+
+
+# ------------------------------------------------------- analyst files
+def build_analyst_files():
+    """public/data/analyst/{teams,players}-{season}.json — The Analyst (Opta)
+    PL season-to-date stats, scraped by scripts/scrape/analyst_stats.py."""
+    index = []
+    ldir = RAW / "league"
+    if not ldir.exists():
+        return
+    for sdir in sorted(ldir.iterdir()):
+        tp, pp = sdir / "analyst-team.json", sdir / "analyst-player.json"
+        if not (tp.exists() and pp.exists()):
+            continue
+        t, p = load_json(tp), load_json(pp)
+        season = sdir.name
+        write_json(PUBLIC / "analyst" / f"teams-{season}.json", t)
+        write_json(PUBLIC / "analyst" / f"players-{season}.json", p)
+        index.append({"season": season,
+                      "lastUpdated": t.get("metadata", {}).get("lastUpdated")})
+    write_json(BUILT / "analyst.json", {"seasons": index}, compact=False)
+    if index:
+        print(f"analyst: {len(index)} season(s) -> {', '.join(i['season'] for i in index)}")
 
 
 # ------------------------------------------------------- match detail files

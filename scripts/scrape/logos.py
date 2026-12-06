@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "public" / "logos"
 OUT.mkdir(parents=True, exist_ok=True)
-VER = "202610022"  # cdn.ssref.net req version (from table.json)
+VER = "202611091"  # cdn.ssref.net req version (from table.json)
 
 FOTMOB_FILE = ROOT / "tmp" / "fotmob-ids.json"
 

@@ -11,6 +11,7 @@ import type {
   ManagerStint,
   ClubIndexEntry,
   LeagueData,
+  LeagueMwData,
 } from './types';
 
 const BUILT = join(process.cwd(), 'data', 'built');
@@ -135,9 +136,26 @@ export const getClubShotsCompare = cache(
   },
 );
 
+export const getAnalystIndex = cache((): { seasons: AnalystSeason[] } => {
+  const index = readJson<{ seasons?: AnalystSeason[] }>(join(BUILT, 'analyst.json'), {});
+  return { seasons: index.seasons ?? [] };
+});
+
+export interface AnalystSeason {
+  season: string;
+  lastUpdated: string | null;
+}
+
 export const getLeagueSeason = cache((season: string) => {
   return readJson<import('./types').LeagueSeasonData | null>(
     join(process.cwd(), 'public', 'data', 'league', `${season}.json`),
     null
+  );
+});
+
+export const getLeagueMatchweeks = cache((season: string) => {
+  return readJson<LeagueMwData | null>(
+    join(process.cwd(), 'public', 'data', 'league-mw', `${season}.json`),
+    null,
   );
 });

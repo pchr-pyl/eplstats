@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useI18n } from '@/i18n/I18nContext';
 import type {
   ClubIndexEntry,
   LeagueFormMatch,
+  LeagueMeeting,
   LeagueRoundMatch,
   LeagueSeasonData,
   LeagueMwData,
@@ -169,6 +170,7 @@ export function LeagueHome({
     m: LeagueRoundMatch;
     wk: number;
   } | null>(null);
+  const closeFixture = useCallback(() => setOpenFixture(null), []);
 
   const loaded = season === initial?.season ? initial : (extra[season] ?? null);
   const data: LeagueSeasonData | null = loaded === LOAD_FAILED ? null : loaded;
@@ -1130,7 +1132,8 @@ export function LeagueHome({
           nameOf={nameOf}
           formOf={formOf}
           rowOf={rowOf}
-          onClose={() => setOpenFixture(null)}
+          venueViews={mwWeek?.views ?? data?.views}
+          onClose={closeFixture}
         />
       )}
 
@@ -1167,6 +1170,7 @@ function FixtureCard({
   nameOf,
   formOf,
   rowOf,
+  venueViews,
   onClose,
 }: {
   m: LeagueRoundMatch;
@@ -1174,6 +1178,7 @@ function FixtureCard({
   nameOf: (slug: string) => string;
   formOf: (slug: string) => LeagueFormMatch[];
   rowOf: (slug: string) => LeagueTableViewRow | undefined;
+  venueViews?: Pick<LeagueSeasonData['views'], 'home' | 'away'>;
   onClose: () => void;
 }) {
   const { t } = useI18n();
@@ -1203,8 +1208,9 @@ function FixtureCard({
     ? `${bk.date} · ${bk.time}`
     : `${formatDate(m.date)}${m.time ? ` · ${m.time}` : ''}`;
 
-  const renderTeam = (slug: string | null) => {
-    if (!slug) return null;
+  const renderTeam = (slug: string | null, venue: 'home' | 'away') => {
+    if (!slug) return <span aria-hidden="true" />;
+    const name = nameOf(slug);
     const fm = formOf(slug);
     const rec = fm.reduce(
       (a, f) => {
@@ -1214,10 +1220,18 @@ function FixtureCard({
       { W: 0, D: 0, L: 0 } as Record<'W' | 'D' | 'L', number>,
     );
     const row = rowOf(slug);
+    const record = venueViews?.[venue].find((team) => team.slug === slug);
     return (
       <div className="flex min-w-0 flex-col items-center gap-2 text-center">
-        <ClubCrest slug={slug} size={44} />
-        <div className="text-sm font-bold text-primary">{nameOf(slug)}</div>
+        <Link
+          href={`/${slug}/`}
+          aria-label={t('home.fixture.clubLink').replace('{club}', name)}
+          onNavigate={onClose}
+          className="flex max-w-full flex-col items-center gap-2 rounded-lg px-1 text-sm font-bold text-primary hover:text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          <ClubCrest slug={slug} size={44} />
+          <span>{name}</span>
+        </Link>
         {row && (
           <div className="text-xs text-muted">
             {t('home.fixture.rank')} {row.rank ?? '—'} · {row.pts ?? '—'}{' '}
@@ -1230,12 +1244,12 @@ function FixtureCard({
             <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
               {t('home.fixture.form')}
             </span>
-            <span className="flex justify-center gap-0.5">
+            <span className="flex flex-wrap justify-center gap-0.5">
               {fm.map((f, i) => (
                 <span
                   key={i}
                   title={`vs ${nameOf(f.opponent)} ${f.gf}-${f.ga}`}
-                  className={`flex h-5 w-5 items-center justify-center rounded-sm text-[10px] font-bold ${
+                  className={`flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-bold sm:h-5 sm:w-5 ${
                     RESULT_STYLE[f.result] ?? 'bg-bg-secondary text-muted'
                   }`}
                 >
@@ -1246,6 +1260,12 @@ function FixtureCard({
             <span className="text-[10px] tabular-nums text-muted">
               {rec.W}W {rec.D}D {rec.L}L
             </span>
+          </div>
+        )}
+        {!m.score && record && record.mp > 0 && record.w != null && record.d != null && record.l != null && (
+          <div className="mt-1 rounded-lg bg-bg-secondary/70 px-2 py-1.5 text-[11px] text-muted">
+            <div>{t(`home.fixture.${venue}Record`)}</div>
+            <div className="font-semibold tabular-nums text-primary">{record.w}W {record.d}D {record.l}L</div>
           </div>
         )}
       </div>
@@ -1281,9 +1301,9 @@ function FixtureCard({
           </button>
         </div>
         <div className="flex flex-col gap-5 overflow-y-auto px-4 py-5 sm:px-6">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-            {renderTeam(m.home)}
-            <div className="flex flex-col items-center gap-1 text-center">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-3">
+            {renderTeam(m.home, 'home')}
+            <div className="flex flex-col items-center gap-1 pt-5 text-center">
               {m.score ? (
                 <span className="font-display text-3xl font-bold tabular-nums text-primary">
                   {m.score}
@@ -1295,33 +1315,99 @@ function FixtureCard({
               )}
               <span className="text-xs tabular-nums text-muted">{when}</span>
             </div>
-            {renderTeam(m.away)}
+            {renderTeam(m.away, 'away')}
           </div>
-          <div className="flex flex-col gap-1 border-t border-border pt-4 text-xs text-muted">
-            {m.stadium && (
-              <div>
-                {t('home.fixture.stadium')}: {m.stadium}
-              </div>
-            )}
-            {m.referee && (
-              <div>
-                {t('matchLog.referee')}: {m.referee}
-              </div>
-            )}
-            {m.h2h && (
-              <a
-                href={m.h2h}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1 font-medium text-brand hover:underline"
-              >
-                {t('home.fixture.h2h')} <ExternalLink size={12} />
-              </a>
-            )}
-          </div>
+          {m.home && m.away && m.date && (
+            <FixtureMeetings home={m.home} away={m.away} date={m.date} nameOf={nameOf} />
+          )}
+          {(m.stadium || m.referee || m.h2h) && (
+            <div className="flex flex-col gap-1 border-t border-border pt-4 text-xs text-muted">
+              {m.stadium && (
+                <div>
+                  {t('home.fixture.stadium')}: {m.stadium}
+                </div>
+              )}
+              {m.referee && (
+                <div>
+                  {t('matchLog.referee')}: {m.referee}
+                </div>
+              )}
+              {m.h2h && (
+                <a
+                  href={m.h2h}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 font-medium text-brand hover:underline"
+                >
+                  {t('home.fixture.h2h')} <ExternalLink size={12} />
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>,
     document.body,
+  );
+}
+
+let leagueMeetingsRequest: Promise<Record<string, LeagueMeeting[]> | typeof LOAD_FAILED> | undefined;
+
+function loadLeagueMeetings() {
+  leagueMeetingsRequest ??= fetch(`${BASE_PATH}/data/league-head-to-head.json`)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Failed to load league meetings (${response.status})`);
+      return response.json() as Promise<Record<string, LeagueMeeting[]>>;
+    })
+    .catch(() => {
+      leagueMeetingsRequest = undefined;
+      return LOAD_FAILED as typeof LOAD_FAILED;
+    });
+  return leagueMeetingsRequest;
+}
+
+function FixtureMeetings({ home, away, date, nameOf }: {
+  home: string;
+  away: string;
+  date: string;
+  nameOf: (slug: string) => string;
+}) {
+  const { t } = useI18n();
+  const [archive, setArchive] = useState<Record<string, LeagueMeeting[]> | typeof LOAD_FAILED | null>(null);
+  useEffect(() => {
+    let active = true;
+    loadLeagueMeetings().then((result) => {
+      if (active) setArchive(result);
+    });
+    return () => { active = false; };
+  }, []);
+
+  const pair = [home, away].sort().join('/');
+  const meetings = archive && archive !== LOAD_FAILED
+    ? (archive[pair] ?? []).filter((match) => match.date < date).slice(0, 5)
+    : [];
+
+  return (
+    <section className="border-t border-border pt-4">
+      <h3 className="mb-2 text-xs font-bold text-primary">{t('home.fixture.recentMeetings')}</h3>
+      {archive === null ? (
+        <p role="status" className="text-xs text-muted">{t('matchLog.loading')}</p>
+      ) : archive === LOAD_FAILED ? (
+        <p role="status" className="text-xs text-muted">{t('matchLog.loadFail')}</p>
+      ) : meetings.length === 0 ? (
+        <p className="text-xs text-muted">{t('match.noH2h')}</p>
+      ) : (
+        <ul className="divide-y divide-border-light text-xs">
+          {meetings.map((match) => (
+            <li key={`${match.date}/${match.home}`} className="grid grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 py-1.5">
+              <time dateTime={match.date} className="tabular-nums text-muted">{formatDate(match.date)}</time>
+              <span className="text-right text-secondary"><span className="sr-only">{t('home.fixture.homeTeam')} </span>{nameOf(match.home)}</span>
+              <span className="rounded bg-bg-secondary px-1.5 py-0.5 font-bold tabular-nums text-primary">{match.score}</span>
+              <span className="text-secondary"><span className="sr-only">{t('home.fixture.awayTeam')} </span>{nameOf(match.away)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

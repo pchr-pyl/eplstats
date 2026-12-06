@@ -8,7 +8,8 @@
     "insights": "Insights",
     "europe": "Europe",
     "tacticalBoard": "Tactical Board",
-    "home": "All clubs"
+    "home": "All clubs",
+    "analyst": "Opta stats"
   },
   "insights": {
     "title": "League Insights",
@@ -493,7 +494,13 @@
       "stadium": "Stadium",
       "rank": "Rank",
       "form": "Form",
-      "h2h": "Head-to-head on fbref"
+      "h2h": "Head-to-head on fbref",
+      "clubLink": "View {club} club details",
+      "homeRecord": "Home record this season",
+      "awayRecord": "Away record this season",
+      "recentMeetings": "Last 5 Premier League meetings",
+      "homeTeam": "Home team",
+      "awayTeam": "Away team"
     },
     "latest": "Latest"
   },
