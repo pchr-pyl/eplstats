@@ -51,6 +51,8 @@ export interface MatchRow {
   notes: string | null;
   reportUrl?: string | null;
   matchId?: string | null;
+  /** Source-qualified detail file when the FBref report is unavailable. */
+  detailId?: string;
   xg: number | null;
   xga: number | null;
 }
@@ -380,6 +382,7 @@ export interface LeagueRoundMatch {
   away: string | null;
   score: string | null;
   matchId?: string | null;
+  detailId?: string;
   stadium?: string | null;
   referee?: string | null;
   h2h?: string | null;
@@ -542,6 +545,7 @@ export interface MatchTacticalData {
 }
 export interface MatchDetailData {
   id: string; season: string; date: string | null; kickoff: string | null;
+  kickoffUTC?: string;
   competition: string | null; round: string | null; venue: string | null;
   attendance: string | number | null; referee: string | null;
   home: MatchSide; away: MatchSide;
@@ -560,4 +564,6 @@ export interface MatchDetailData {
   h2h: { date: string; venue: string | null; gf: number | null; ga: number | null;
          home: string | null; competition: string; matchId?: string | null }[];
   reportUrl?: string;
+  source?: 'fotmob';
+  h2hUrl?: string;
 }

@@ -820,7 +820,7 @@ def build_team_stats(fm):
     }
 
 
-def build_shots(fm):
+def build_shots(fm, *, include_details=False):
     gen = fm.get("general", {})
     home_id = (gen.get("homeTeam") or {}).get("id")
     out = []
@@ -832,15 +832,19 @@ def build_shots(fm):
         # Normalize to 0..100 with y=0 attacker-left, y=100 attacker-right.
         x_norm = round(min(100.0, max(0.0, (s["x"] / 105.0) * 100.0)), 1)
         y_norm = round(min(100.0, max(0.0, ((68.0 - s["y"]) / 68.0) * 100.0)), 1)
-        out.append({
+        shot = {
             "minute": minute,
             "side": "home" if s.get("teamId") == home_id else "away",
             "player": s.get("fullName") or s.get("playerName"),
             "x": x_norm,
             "y": y_norm,
-            "xg": round(s.get("expectedGoals") or 0, 2),
+            "xg": round(s.get("expectedGoals") or 0, 3 if include_details else 2),
             "isGoal": s.get("eventType") == "Goal",
-        })
+        }
+        if include_details:
+            shot.update(result="OwnGoal" if s.get("isOwnGoal") else s.get("eventType"),
+                        situation=s.get("situation"), shotType=s.get("shotType"))
+        out.append(shot)
     out.sort(key=lambda s: (s["minute"], s["side"]))
     return out
 

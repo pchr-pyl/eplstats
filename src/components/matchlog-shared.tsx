@@ -15,7 +15,7 @@ import {
 import type { MatchRow, CompGroup, MatchlogTable, SeasonMatchlogs } from '@/lib/types';
 import { compInGroup, canonicalComp } from '@/lib/stats';
 import { useClubOptional } from './ClubProvider';
-import { MatchCard } from '@/components/MatchCard';
+import { MatchCard, matchDetailId } from '@/components/MatchCard';
 import { fmt, dash, bkkKickoff } from '@/lib/format';
 
 export type VenueFilter = 'all' | 'Home' | 'Away';
@@ -764,7 +764,7 @@ export function ScoresList({
   useEffect(() => {
     const sync = () => {
       const id = new URLSearchParams(window.location.search).get('match');
-      const i = id ? rows.findIndex((r) => r.matchId === id) : -1;
+      const i = id ? rows.findIndex((r) => r.matchId === id || r.detailId === id) : -1;
       setOpen(i >= 0 ? i : null);
       setOpenMid(i < 0 && id ? id : null);
     };
@@ -780,11 +780,13 @@ export function ScoresList({
     setOpen(i);
     setOpenMid(null);
     const url = new URL(window.location.href);
-    if (i != null && rows[i]?.matchId) url.searchParams.set('match', rows[i].matchId!);
+    const mid = i != null ? matchDetailId(rows[i]) : null;
+    if (mid) url.searchParams.set('match', mid);
     else url.searchParams.delete('match');
     window.history.pushState({}, '', url.toString());
   };
 
+  const mid = openMid ?? (open != null ? matchDetailId(rows[open]) : null);
   return (
     <ul
       ref={listRef}
@@ -965,16 +967,16 @@ export function ScoresList({
           </li>
         );
       })}
-      {(open != null && rows[open]?.matchId) || openMid ? (
+      {mid && (
         <MatchCard
-          key={openMid ?? rows[open ?? 0]?.matchId ?? ''}
-          mid={openMid ?? rows[open ?? 0]?.matchId ?? ''}
+          key={mid}
+          mid={mid}
           rows={rows}
           index={open ?? -1}
           onNavigate={(i) => openAt(i)}
           onClose={() => openAt(null)}
         />
-      ) : null}
+      )}
     </ul>
   );
 }

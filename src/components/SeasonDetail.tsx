@@ -42,7 +42,7 @@ import { CompetitionTabs } from '@/components/CompetitionTabs';
 import { LabelsBtn } from '@/components/LabelsBtn';
 import { ShareBtn } from '@/components/ShareBtn';
 import { ClubCrest } from '@/components/LeagueHome';
-import { MatchCard } from '@/components/MatchCard';
+import { MatchCard, matchDetailId } from '@/components/MatchCard';
 import { extrasFrom } from '@/lib/pace';
 
 type SortKey =
@@ -65,7 +65,7 @@ type SortDir = 'asc' | 'desc';
 interface Row {
   k: number;
   matchIdx: number;
-  matchId: string | null;
+  detailId: string | null;
   date: string;
   dateIso: string;
   comp: string;
@@ -380,7 +380,7 @@ export function SeasonDetail() {
       acc.push({
         k: acc.length + 1,
         matchIdx: idx,
-        matchId: m.matchId ?? null,
+        detailId: matchDetailId(m),
         date: formatDate(m.date),
         dateIso: m.date,
         comp: compShort(m.competition),
@@ -671,8 +671,8 @@ export function SeasonDetail() {
     { key: 'poss', label: tx('Poss', 'ครองบอล'), align: 'right' },
   ];
 
-  const activeMatch =
-    openMatchIdx != null ? played[openMatchIdx] ?? null : null;
+  const activeMatchId =
+    openMatchIdx != null ? matchDetailId(played[openMatchIdx]) : null;
 
   return (
     <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-7 px-4 pb-16 pt-6 sm:px-6 lg:px-10">
@@ -1745,7 +1745,7 @@ export function SeasonDetail() {
                     </tr>
                   ) : (
                     sortedRows.map((r) => {
-                      const clickable = !!r.matchId;
+                      const clickable = !!r.detailId;
                       return (
                         <tr
                           key={r.k}
@@ -1827,13 +1827,14 @@ export function SeasonDetail() {
         </>
       )}
 
-      {activeMatch?.matchId && openMatchIdx != null && (
+      {activeMatchId && openMatchIdx != null && (
         <MatchCard
-          mid={activeMatch.matchId}
+          key={activeMatchId}
+          mid={activeMatchId}
           rows={played}
           index={openMatchIdx}
           onNavigate={(nextIdx) => {
-            if (played[nextIdx]?.matchId) setOpenMatchIdx(nextIdx);
+            if (matchDetailId(played[nextIdx])) setOpenMatchIdx(nextIdx);
           }}
           onClose={() => setOpenMatchIdx(null)}
         />

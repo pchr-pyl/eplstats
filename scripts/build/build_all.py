@@ -56,7 +56,7 @@ def schedule_rows(md):
             yield idx, r
 
 
-def build_matches(club, league_xg):
+def build_matches(club, league_xg, fotmob_details, opponent_slugs):
     """MatchRow[] + per-season xg match stats."""
     matches = []
     xg_stats = {}  # season -> (pl_matches, matched, xgf, xga)
@@ -104,6 +104,11 @@ def build_matches(club, league_xg):
                 "xg": None, "xga": None,
             }
             if comp == "Premier League":
+                if row["venue"] in ("Home", "Away") and gfv is not None and gav is not None:
+                    opponent = opponent_slugs.get(row["opponent"])
+                    sides = ((club["slug"], opponent, gfv, gav) if row["venue"] == "Home"
+                             else (opponent, club["slug"], gav, gfv))
+                    add_fotmob_detail(row, fotmob_details.get((season, date_, *sides)), row["round"])
                 n_pl += 1
                 hit = xg_for_date(udata, uname, date_, None)
                 if hit is None:
@@ -984,7 +989,28 @@ def _understat_match_map(season, name2slug):
     return out
 
 
-def _fixture_weeks(season, clubs, name2slug):
+def load_fotmob_details():
+    details = {}
+    for path in sorted((RAW / "fotmob-matches").glob("*/*.json")):
+        detail = load_json(path)
+        home, away = detail["home"], detail["away"]
+        key = (detail["season"], detail["date"], home["slug"], away["slug"], home["score"], away["score"])
+        if key in details:
+            raise ValueError(f"Duplicate FotMob detail for {key}")
+        details[key] = detail
+    return details
+
+
+def add_fotmob_detail(row, detail, round_name):
+    if not detail or detail["round"] != round_name:
+        return
+    row["time"] = detail["kickoff"]
+    mid = row.get("matchId")
+    if not mid or not (RAW / "matches" / detail["season"] / f"{mid}.json").is_file():
+        row["detailId"] = f"fotmob-{detail['metadata']['fotmobMatchId']}"
+
+
+def _fixture_weeks(season, clubs, name2slug, fotmob_details):
     """{wk: [LeagueRoundMatch]} from league fixtures.json markdown."""
     fp = RAW / "league" / season / "fixtures.json"
     if not fp.exists():
@@ -1019,7 +1045,7 @@ def _fixture_weeks(season, clubs, name2slug):
             cell = lambda name: (strip_md(r[idx[name]])
                                  if name in idx and idx[name] < len(r) else "")
             wk_int = int(wk.strip())
-            weeks.setdefault(wk_int, []).append({
+            fixture = {
                 "date": date,
                 "time": strip_md(r[idx["Time"]]) if "Time" in idx else "",
                 "home": home, "away": away,
@@ -1027,13 +1053,17 @@ def _fixture_weeks(season, clubs, name2slug):
                 "matchId": mid_m.group(1) if mid_m else None,
                 "stadium": cell("Venue") or None,
                 "referee": cell("Referee") or None,
-                "h2h": h2h_m.group(1) if h2h_m else None})
+                "h2h": h2h_m.group(1) if h2h_m else None}
+            ft = re.fullmatch(r"(\d+)\s*[–-]\s*(\d+)", score)
+            if ft:
+                key = (season, date, home, away, *map(int, ft.groups()))
+                add_fotmob_detail(fixture, fotmob_details.get(key), f"Matchweek {wk_int}")
+            weeks.setdefault(wk_int, []).append(fixture)
     return weeks
 
 
-def _rounds(season, clubs, name2slug):
+def _rounds(weeks):
     """latest completed MW + next MW from league fixtures.json markdown."""
-    weeks = _fixture_weeks(season, clubs, name2slug)
     if not weeks:
         return {}
     played_wk = [w for w, ms in weeks.items() if all(m["score"] for m in ms)]
@@ -1044,9 +1074,8 @@ def _rounds(season, clubs, name2slug):
         "next": {"wk": nxt, "matches": weeks[nxt]} if nxt else None}
 
 
-def league_season_files(all_club_matches, league, clubs, seasons_filter=None):
+def league_season_files(all_club_matches, league, clubs, name2slug, fotmob_details, seasons_filter=None):
     """public/data/league/{season}.json — home page summary payload."""
-    name2slug = _opponent_map(clubs)
     us_name2slug = _understat_name2slug(clubs)
     for season, rows in league.items():
         if seasons_filter and season not in seasons_filter:
@@ -1166,14 +1195,14 @@ def league_season_files(all_club_matches, league, clubs, seasons_filter=None):
                                                   .get("xg") or under["gf"]),
                                    2)},
             "topScorer": top_scorer}
+        fixture_weeks = _fixture_weeks(season, clubs, name2slug, fotmob_details)
         write_json(PUBLIC / "league" / f"{season}.json", {
             "season": season, "views": views, "form": form, "next": nxt,
             "zones": zones, "zonesProjected": zones_projected,
             "summary": summary,
-            "rounds": _rounds(season, clubs, name2slug)})
+            "rounds": _rounds(fixture_weeks)})
 
         # matchweek time-slider snapshots
-        fixture_weeks = _fixture_weeks(season, clubs, name2slug)
         max_wk = 0
         club_pl = {}
         for slug in clubs_s:
@@ -1298,10 +1327,10 @@ def keepers_by_season(keepers):
     return out
 
 
-def build_club(club, league_xg):
+def build_club(club, league_xg, fotmob_details, opponent_slugs):
     slug = club["slug"]
     print(f"== {slug} ({len(club['seasons'])} seasons)")
-    matches, xg_stats = build_matches(club, league_xg)
+    matches, xg_stats = build_matches(club, league_xg, fotmob_details, opponent_slugs)
     mismatches = []
     seasons = build_seasons(club, matches, xg_stats, mismatches)
     for r in seasons:
@@ -1340,6 +1369,8 @@ def main():
     ap.add_argument("--season", help="Incremental mode: rebuild only this season's league/match/compare files (and its 20 clubs unless --club/--clubs is set)")
     args = ap.parse_args()
     CLUBS = load_clubs()
+    opponent_slugs = _opponent_map(CLUBS)
+    fotmob_details = load_fotmob_details()
     if args.club:
         targets = [CLUBS[args.club]]
     elif args.clubs:
@@ -1353,7 +1384,7 @@ def main():
     league_xg = load_league_xg(needed)
     all_matches = {}
     for club in targets:
-        all_matches[club["slug"]] = (club, build_club(club, league_xg))
+        all_matches[club["slug"]] = (club, build_club(club, league_xg, fotmob_details, opponent_slugs))
     # league.json across all clubs that have built matches
     lm = {}
     for slug, c in CLUBS.items():
@@ -1364,7 +1395,7 @@ def main():
     league = league_rows(lm)
     write_json(BUILT / "league.json", {"seasons": league})
     seasons_filter = {args.season} if args.season else None
-    league_season_files(lm, league, CLUBS, seasons_filter=seasons_filter)
+    league_season_files(lm, league, CLUBS, opponent_slugs, fotmob_details, seasons_filter=seasons_filter)
     # in-progress season: sync each club's seasons.json PL rank with the
     # aggregate-derived league rank (table.json may be stale)
     in_prog = max((s for s, rows in league.items()
@@ -1402,6 +1433,7 @@ def main():
     if mgr.exists():
         write_json(BUILT / "managers.json", load_json(mgr), compact=False)
     build_match_files(lm, CLUBS, season_filter=args.season)
+    build_fotmob_files(lm, CLUBS, fotmob_details, season_filter=args.season)
     print(f"done: {len(index)} clubs in index")
     if PLAYER_COMP_NAMES:
         print(f"player comp names: {sorted(PLAYER_COMP_NAMES)}")
@@ -1419,6 +1451,47 @@ def _norm_name(s):
 def _num_or_none(v):
     m = re.search(r"-?\d+(?:\.\d+)?", v or "")
     return float(m.group(0)) if m else None
+
+
+def match_h2h(lm, clubs, home_slug, away_slug, match_date):
+    if not home_slug or not away_slug or not match_date:
+        return []
+    opp_names = {clubs[away_slug]["name"], clubs[away_slug].get("understatName"),
+                 short_name(clubs[away_slug])}
+    seen, h2h = set(), []
+    for m in lm.get(home_slug, ({}, []))[1]:
+        if not m.get("date") or m["date"] >= match_date or m.get("opponent") not in opp_names:
+            continue
+        key = (m["date"], m["gf"], m["ga"])
+        if key in seen:
+            continue
+        seen.add(key)
+        h2h.append({"date": m["date"], "venue": m["venue"], "gf": m["gf"], "ga": m["ga"],
+                    "home": home_slug if m["venue"] == "Home" else away_slug,
+                    "competition": m["competition"], "matchId": m.get("matchId")})
+    return h2h[-5:][::-1]
+
+
+def build_fotmob_files(lm, clubs, details, season_filter=None):
+    from merge_tactical import apply_tactical
+
+    for (season, date_, home, away, gf, ga), detail in details.items():
+        if season_filter and season_filter != season:
+            continue
+        meta = detail["metadata"]
+        mid = f"fotmob-{meta['fotmobMatchId']}"
+        out = {k: v for k, v in detail.items() if k not in ("metadata", "tactical")}
+        out.update(id=mid, source="fotmob", reportUrl=meta["sourceURL"], kickoffUTC=meta["kickoffUTC"])
+        out["h2h"] = match_h2h(lm, clubs, home, away, date_)
+        for m in lm.get(home, ({}, []))[1]:
+            if m.get("detailId") != mid:
+                continue
+            url = m.get("reportUrl") or ""
+            if url.startswith("https://fbref.com/en/stathead/matchup/"):
+                out["h2hUrl"] = url
+            break
+        apply_tactical(out, detail["tactical"])
+        write_json(PUBLIC / "match" / f"{mid}.json", out)
 
 
 def build_match_files(lm, clubs, season_filter=None):
@@ -1668,29 +1741,7 @@ def build_match_files(lm, clubs, season_filter=None):
                     r["xa"] = str(hit["xa"]) if hit else ""
                     r["key_passes"] = str(hit["keyPasses"]) if hit else ""
 
-        # h2h: last 5 meetings between the two PL clubs before this date
-        h2h = []
-        if home["slug"] and away["slug"]:
-            d0 = sb.get("date") or row.get("date")
-            seen = set()
-            opp_names = {clubs[away["slug"]]["name"],
-                         clubs[away["slug"]].get("understatName"),
-                         short_name(clubs[away["slug"]])}
-            for m in lm.get(home["slug"], ({}, []))[1]:
-                if m.get("date") and d0 and m["date"] < d0 and \
-                        m.get("opponent") in opp_names:
-                    key = (m["date"], m["gf"], m["ga"])
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    h2h.append({"date": m["date"], "venue": m["venue"],
-                                "gf": m["gf"], "ga": m["ga"],
-                                "home": (home["slug"]
-                                         if m["venue"] == "Home"
-                                         else away["slug"]),
-                                "competition": m["competition"],
-                                "matchId": m.get("matchId")})
-            h2h = h2h[-5:][::-1]
+        h2h = match_h2h(lm, clubs, home["slug"], away["slug"], sb.get("date") or row.get("date"))
 
         referee = None
         for o in sb.get("officials", []):

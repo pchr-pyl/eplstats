@@ -1328,7 +1328,11 @@ export function PlayerMap({ d, edges = [], colors }: { d: MatchDetailData; edges
 
       {/* Footer note */}
       <p className="mt-4 border-t border-border/60 pt-2.5 text-[11px] leading-relaxed text-muted">
-        {hasFullTactical
+        {d.source === 'fotmob'
+          ? (th
+              ? 'ตำแหน่งบนสนามแสดงตามแผนเริ่มต้น โมเมนตัม แผนที่การยิง และสถิติผู้เล่นมาจาก FotMob'
+              : 'Positions show the starting formations. Momentum, shots, and player leaders come from FotMob.')
+          : hasFullTactical
           ? (th
               ? 'เกมรับ (Defensive actions) = แท็กเกิล + ตัดบอล + สกัดเคลียร์ + เก็บบอลคืน + ชนะการดวล · ขนาดวงกลมแทนจำนวนการจ่ายบอล และความหนาเส้นแทนจำนวนการส่งบอลสำเร็จระหว่างคู่ผู้เล่น'
               : 'Defensive actions = tackles + interceptions + clearances + recoveries + duels won · Node size reflects pass volume; edge thickness reflects completed passes between teammates.')

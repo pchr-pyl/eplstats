@@ -36,7 +36,7 @@ import {
   LOAD_FAILED,
   RESULT_STYLE,
 } from './matchlog-shared';
-import { MatchCard } from './MatchCard';
+import { MatchCard, matchDetailId } from './MatchCard';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -100,6 +100,7 @@ function roundToMatchRows(
       referee: null,
       notes: null,
       matchId: m.matchId ?? null,
+      detailId: m.detailId,
       xg: null,
       xga: null,
     };
@@ -949,7 +950,7 @@ export function LeagueHome({
                 <div className="flex flex-col divide-y divide-border-light">
                   {rd.matches.map((m, i) => {
                     const bk = bkkKickoff(m.date, m.time);
-                    const played = !!(m.matchId && m.score);
+                    const mid = m.score ? matchDetailId(m) : null;
                     const pair = parseScorePair(m.score);
                     const homeWin = pair ? pair[0] > pair[1] : false;
                     const awayWin = pair ? pair[1] > pair[0] : false;
@@ -959,12 +960,12 @@ export function LeagueHome({
                         key={i}
                         type="button"
                         aria-expanded={
-                          openFixture?.m === m ? true : played ? undefined : false
+                          openFixture?.m === m ? true : mid ? undefined : false
                         }
                         onClick={() =>
-                          played
+                          mid
                             ? setOpenMatch({
-                                mid: m.matchId!,
+                                mid,
                                 rows: roundToMatchRows(rd.matches, season, rd.wk),
                                 index: i,
                               })
@@ -1135,6 +1136,7 @@ export function LeagueHome({
 
       {openMatch && (
         <MatchCard
+          key={openMatch.mid}
           mid={openMatch.mid}
           rows={openMatch.rows}
           index={openMatch.index}
@@ -1145,12 +1147,11 @@ export function LeagueHome({
             while (
               j >= 0 &&
               j < openMatch.rows.length &&
-              !openMatch.rows[j].matchId
+              !matchDetailId(openMatch.rows[j])
             )
               j += dir;
-            const r = openMatch.rows[j];
-            if (r?.matchId)
-              setOpenMatch({ ...openMatch, mid: r.matchId, index: j });
+            const mid = matchDetailId(openMatch.rows[j]);
+            if (mid) setOpenMatch({ ...openMatch, mid, index: j });
           }}
           onClose={() => setOpenMatch(null)}
         />

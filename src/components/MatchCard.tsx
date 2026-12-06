@@ -19,6 +19,10 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 /* ---------------------------------------------------------- data loading */
 export const MATCH_FAILED = Symbol('match_failed');
 type Load = MatchDetailData | typeof MATCH_FAILED;
+
+export function matchDetailId(row?: Pick<MatchRow, 'matchId' | 'detailId'>) {
+  return row?.detailId ?? row?.matchId ?? null;
+}
 const matchCache = new Map<string, Promise<Load>>();
 
 export function loadMatch(mid: string): Promise<Load> {
@@ -603,7 +607,7 @@ export function MatchCard({
                 tab === tb ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-primary'
               }`}
             >
-              {t(`match.tab.${tb}`)}
+              {t(tb === 'playermap' && d?.source === 'fotmob' ? 'match.tab.playerPositions' : `match.tab.${tb}`)}
             </button>
           ))}
         </div>
@@ -640,10 +644,16 @@ export function MatchCard({
 
         {/* footer */}
         {d?.reportUrl && (
-          <div className="border-t border-border px-4 py-2 text-right">
+          <div className="flex flex-wrap justify-end gap-x-4 gap-y-1 border-t border-border px-4 py-2">
+            {d.h2hUrl && (
+              <a href={d.h2hUrl} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline">
+                {t('home.fixture.h2h')} <ExternalLink size={12} />
+              </a>
+            )}
             <a href={d.reportUrl} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline">
-              {t('matchLog.report')} <ExternalLink size={12} />
+              {t(d.source === 'fotmob' ? 'matchLog.fotmobReport' : 'matchLog.report')} <ExternalLink size={12} />
             </a>
           </div>
         )}
