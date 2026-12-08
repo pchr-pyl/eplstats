@@ -366,6 +366,16 @@ def main():
     else:
         jobs = RJ.build_jobs(season, clubs, target_slugs=list(dirty.keys()),
                              full=args.full, include_table=False)
+
+    if (not jobs["urls"]
+            and RJ.fixtures_need_refresh(season, clubs,
+                                         cutoff_date=args.cutoff_date)):
+        # League fixtures page lagging club schedules (fbref posts club pages
+        # first): queue league files only so stale unplayed rows refresh.
+        jobs = RJ.build_jobs(season, clubs, target_slugs=[], full=False,
+                             include_table=False, include_league=True)
+        print("  league fixtures stale (past-due rows without scores) "
+              "-> queueing league files only", flush=True)
     RJ.write_jobs_file(jobs)
 
     missing_before = RJ.find_missing_match_reports(season, clubs)

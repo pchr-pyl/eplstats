@@ -18,6 +18,11 @@ Replace `{season}` / `{n}` / `{date}` below with real values (e.g. `2026-2027`).
 
 ## Known gaps (not failures)
 - Playwright/`run.py` is blocked by fbref's Cloudflare. Use **Firecrawl** only.
+- fbref posts club schedule pages BEFORE the league fixtures page on matchdays,
+  so `data/raw/league/{season}/fixtures.json` can lag a few hours and show
+  played matches as unplayed. `refresh_jobs.fixtures_need_refresh()` detects
+  past-due scoreless rows and forces a league-only scrape even when 0 clubs
+  are dirty — do not bypass it.
 - Understat is blocked: new matches have `xg: null`. Do not fail on that.
 - Capology is out of scope for the weekly run.
 - Firecrawl may return CACHED fbref pages: always pass `maxAge: 0`, `formats: ["rawHtml"]`.

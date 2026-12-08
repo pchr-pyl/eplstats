@@ -201,6 +201,39 @@ def due_unplayed_fixtures(slug, season, cutoff_date, use_clock=True):
     return due
 
 
+def fixtures_need_refresh(season, clubs=None, cutoff_date=None):
+    """True when league fixtures.json still shows past-due matches with no
+    score. fbref posts club schedule pages before the league fixtures page,
+    so a stale fixtures.json must trigger a league re-scrape even when no
+    club is dirty — otherwise played MW scores vanish from the league
+    rounds view until the next dirty club happens to queue the league URLs.
+    """
+    del clubs  # fixtures.json is league-wide; club list not needed
+    fp = RAW / "league" / season / "fixtures.json"
+    if not fp.exists():
+        return False
+    cutoff = cutoff_date or _today_iso()
+    use_clock = cutoff_date is None
+    md = json.loads(fp.read_text(encoding="utf-8")).get("markdown", "")
+    for _h, header, rows in parse_tables(md):
+        if not header or header[0] != "Wk":
+            continue
+        idx = colmap(header)
+        if "Date" not in idx or "Score" not in idx:
+            continue
+        ti = idx.get("Time")
+        widest = max(idx["Date"], idx["Score"], ti if ti is not None else 0)
+        for r in rows:
+            if len(r) <= widest:
+                continue
+            dt = strip_md(r[idx["Date"]])[:10]
+            tm = strip_md(r[ti]) if ti is not None else ""
+            sc = strip_md(r[idx["Score"]])
+            if _is_fixture_due(dt, tm, cutoff, use_clock) and sc in ("", "—"):
+                return True
+    return False
+
+
 def detect_dirty_clubs(season, clubs=None, table_payload=None, cutoff_date=None):
     """Identify clubs needing re-scrape in `season`.
 
@@ -266,7 +299,8 @@ def detect_dirty_clubs(season, clubs=None, table_payload=None, cutoff_date=None)
     }
 
 
-def build_jobs(season, clubs=None, target_slugs=None, full=False, include_table=True):
+def build_jobs(season, clubs=None, target_slugs=None, full=False, include_table=True,
+               include_league=None):
     """Build deduplicated {urls, map, clubs, season, mode} job spec."""
     clubs = clubs if clubs is not None else load_clubs()
     pl_clubs = [c for c in clubs if season in c["seasons"]]
@@ -285,7 +319,9 @@ def build_jobs(season, clubs=None, target_slugs=None, full=False, include_table=
             urls_seen.setdefault(u, None)
             jobmap.setdefault(u, []).append(["club", c["slug"], season, t])
 
-    if selected or full:
+    if include_league is None:
+        include_league = bool(selected) or full
+    if include_league:
         for t in LEAGUE_TYPES:
             if t == "table" and not include_table:
                 continue
@@ -434,6 +470,14 @@ def main():
     else:
         jobs = build_jobs(season, clubs, target_slugs=list(dirty.keys()),
                           full=False, include_table=include_table)
+
+    if (not jobs["urls"]
+            and fixtures_need_refresh(season, clubs, cutoff_date=args.cutoff_date)):
+        # League fixtures page lagging club schedules: queue league files only.
+        jobs = build_jobs(season, clubs, target_slugs=[], full=False,
+                          include_table=include_table, include_league=True)
+        print("  league fixtures stale (past-due rows without scores) "
+              "-> queueing league files only")
 
     out = write_jobs_file(jobs, args.out)
     missing_mr = find_missing_match_reports(season, clubs)
