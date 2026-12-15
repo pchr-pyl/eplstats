@@ -5,7 +5,8 @@
  "awayTeam": "Tottenham",
  "sources": {
   "events": "whoscored:1983835",
-  "xg": null
+  "xg": "fotmob:5795534",
+  "fotmob": "https://www.fotmob.com/en-GB/matches/sunderland-vs-tottenham-hotspur/2emo7x"
  },
  "passNetwork": {
   "home": {
@@ -555,7 +556,384 @@
    "edgeMode": "directed passer->receiver"
   }
  },
- "momentum": [],
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": 0
+  },
+  {
+   "minute": 2,
+   "value": -5
+  },
+  {
+   "minute": 3,
+   "value": 5
+  },
+  {
+   "minute": 4,
+   "value": 22
+  },
+  {
+   "minute": 5,
+   "value": 3
+  },
+  {
+   "minute": 6,
+   "value": -14
+  },
+  {
+   "minute": 7,
+   "value": -41
+  },
+  {
+   "minute": 8,
+   "value": -16
+  },
+  {
+   "minute": 9,
+   "value": -16
+  },
+  {
+   "minute": 10,
+   "value": -5
+  },
+  {
+   "minute": 11,
+   "value": -5
+  },
+  {
+   "minute": 12,
+   "value": 0
+  },
+  {
+   "minute": 13,
+   "value": -5
+  },
+  {
+   "minute": 14,
+   "value": -43
+  },
+  {
+   "minute": 15,
+   "value": -65
+  },
+  {
+   "minute": 16,
+   "value": -68
+  },
+  {
+   "minute": 17,
+   "value": -35
+  },
+  {
+   "minute": 18,
+   "value": -19
+  },
+  {
+   "minute": 19,
+   "value": -16
+  },
+  {
+   "minute": 20,
+   "value": -19
+  },
+  {
+   "minute": 21,
+   "value": -30
+  },
+  {
+   "minute": 22,
+   "value": -52
+  },
+  {
+   "minute": 23,
+   "value": -27
+  },
+  {
+   "minute": 24,
+   "value": -11
+  },
+  {
+   "minute": 25,
+   "value": 11
+  },
+  {
+   "minute": 26,
+   "value": -5
+  },
+  {
+   "minute": 27,
+   "value": -27
+  },
+  {
+   "minute": 28,
+   "value": -22
+  },
+  {
+   "minute": 29,
+   "value": -57
+  },
+  {
+   "minute": 30,
+   "value": -41
+  },
+  {
+   "minute": 31,
+   "value": -73
+  },
+  {
+   "minute": 32,
+   "value": -54
+  },
+  {
+   "minute": 33,
+   "value": -54
+  },
+  {
+   "minute": 34,
+   "value": -16
+  },
+  {
+   "minute": 35,
+   "value": -100
+  },
+  {
+   "minute": 36,
+   "value": -100
+  },
+  {
+   "minute": 37,
+   "value": -100
+  },
+  {
+   "minute": 38,
+   "value": -27
+  },
+  {
+   "minute": 39,
+   "value": -60
+  },
+  {
+   "minute": 40,
+   "value": -65
+  },
+  {
+   "minute": 41,
+   "value": -92
+  },
+  {
+   "minute": 42,
+   "value": -65
+  },
+  {
+   "minute": 43,
+   "value": -54
+  },
+  {
+   "minute": 44,
+   "value": -14
+  },
+  {
+   "minute": 45,
+   "value": -41
+  },
+  {
+   "minute": 45.5,
+   "value": 69
+  },
+  {
+   "minute": 46,
+   "value": -27
+  },
+  {
+   "minute": 47,
+   "value": -27
+  },
+  {
+   "minute": 48,
+   "value": -76
+  },
+  {
+   "minute": 49,
+   "value": -46
+  },
+  {
+   "minute": 50,
+   "value": -30
+  },
+  {
+   "minute": 51,
+   "value": 3
+  },
+  {
+   "minute": 52,
+   "value": -22
+  },
+  {
+   "minute": 53,
+   "value": -38
+  },
+  {
+   "minute": 54,
+   "value": -98
+  },
+  {
+   "minute": 55,
+   "value": -76
+  },
+  {
+   "minute": 56,
+   "value": -95
+  },
+  {
+   "minute": 57,
+   "value": -30
+  },
+  {
+   "minute": 58,
+   "value": -68
+  },
+  {
+   "minute": 59,
+   "value": -54
+  },
+  {
+   "minute": 60,
+   "value": -49
+  },
+  {
+   "minute": 61,
+   "value": -27
+  },
+  {
+   "minute": 62,
+   "value": -22
+  },
+  {
+   "minute": 63,
+   "value": -22
+  },
+  {
+   "minute": 64,
+   "value": -5
+  },
+  {
+   "minute": 65,
+   "value": -5
+  },
+  {
+   "minute": 66,
+   "value": 8
+  },
+  {
+   "minute": 67,
+   "value": -8
+  },
+  {
+   "minute": 68,
+   "value": -8
+  },
+  {
+   "minute": 69,
+   "value": -16
+  },
+  {
+   "minute": 70,
+   "value": 0
+  },
+  {
+   "minute": 71,
+   "value": 0
+  },
+  {
+   "minute": 72,
+   "value": 5
+  },
+  {
+   "minute": 73,
+   "value": -76
+  },
+  {
+   "minute": 74,
+   "value": 5
+  },
+  {
+   "minute": 75,
+   "value": -16
+  },
+  {
+   "minute": 76,
+   "value": 65
+  },
+  {
+   "minute": 77,
+   "value": -49
+  },
+  {
+   "minute": 78,
+   "value": -33
+  },
+  {
+   "minute": 79,
+   "value": -33
+  },
+  {
+   "minute": 80,
+   "value": 5
+  },
+  {
+   "minute": 81,
+   "value": 5
+  },
+  {
+   "minute": 82,
+   "value": 5
+  },
+  {
+   "minute": 83,
+   "value": 3
+  },
+  {
+   "minute": 84,
+   "value": -30
+  },
+  {
+   "minute": 85,
+   "value": -30
+  },
+  {
+   "minute": 86,
+   "value": -43
+  },
+  {
+   "minute": 87,
+   "value": -27
+  },
+  {
+   "minute": 88,
+   "value": -27
+  },
+  {
+   "minute": 89,
+   "value": -33
+  },
+  {
+   "minute": 90,
+   "value": -43
+  },
+  {
+   "minute": 90.5,
+   "value": -7
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
  "territory": {
   "cols": 12,
   "rows": 8,
@@ -678,12 +1056,276 @@
    ]
   ]
  },
- "teamStats": null,
- "shots": [],
+ "teamStats": {
+  "possession": {
+   "home": 24,
+   "away": 76
+  },
+  "totalShots": {
+   "home": 7,
+   "away": 10
+  },
+  "shotsOnTarget": {
+   "home": 1,
+   "away": 4
+  },
+  "passAccuracy": {
+   "home": 72,
+   "away": 93
+  },
+  "successfulDribbles": {
+   "home": 4,
+   "away": 3
+  },
+  "touchesInOppBox": {
+   "home": 10,
+   "away": 35
+  },
+  "duelsWon": {
+   "home": 45,
+   "away": 42
+  },
+  "xg": {
+   "home": 0.71,
+   "away": 1.4
+  }
+ },
+ "shots": [
+  {
+   "minute": 4,
+   "side": "home",
+   "player": "Chemsdine Talbi",
+   "x": 90.2,
+   "y": 26.0,
+   "xg": 0.064,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 22,
+   "side": "away",
+   "player": "Omar Marmoush",
+   "x": 81.5,
+   "y": 27.5,
+   "xg": 0.019,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 25,
+   "side": "home",
+   "player": "Enzo Le Fée",
+   "x": 77.5,
+   "y": 41.8,
+   "xg": 0.067,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "FreeKick",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 26,
+   "side": "away",
+   "player": "Jan Paul van Hecke",
+   "x": 71.5,
+   "y": 55.4,
+   "xg": 0.021,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 32,
+   "side": "away",
+   "player": "Micky van de Ven",
+   "x": 80.5,
+   "y": 35.9,
+   "xg": 0.032,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 34,
+   "side": "home",
+   "player": "Noah Sadiki",
+   "x": 92.7,
+   "y": 30.0,
+   "xg": 0.046,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "FastBreak",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 35,
+   "side": "away",
+   "player": "James Maddison",
+   "x": 97.0,
+   "y": 44.5,
+   "xg": 0.508,
+   "isGoal": true,
+   "result": "Goal",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 39,
+   "side": "away",
+   "player": "Mohammed Kudus",
+   "x": 89.7,
+   "y": 74.6,
+   "xg": 0.023,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 44,
+   "side": "home",
+   "player": "Trai Hume",
+   "x": 88.3,
+   "y": 67.5,
+   "xg": 0.037,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "SetPiece",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 46,
+   "side": "home",
+   "player": "Jules Ahoka",
+   "x": 91.4,
+   "y": 52.1,
+   "xg": 0.33,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "SetPiece",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 48,
+   "side": "away",
+   "player": "Dominic Solanke",
+   "x": 91.4,
+   "y": 50.3,
+   "xg": 0.063,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "Header"
+  },
+  {
+   "minute": 54,
+   "side": "away",
+   "player": "Sandro Tonali",
+   "x": 95.8,
+   "y": 49.4,
+   "xg": 0.595,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "Header"
+  },
+  {
+   "minute": 65,
+   "side": "away",
+   "player": "James Maddison",
+   "x": 86.7,
+   "y": 12.7,
+   "xg": 0.032,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "FreeKick",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 70,
+   "side": "away",
+   "player": "James Maddison",
+   "x": 99.6,
+   "y": 0.6,
+   "xg": 0.006,
+   "isGoal": true,
+   "result": "Goal",
+   "situation": "FromCorner",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 73,
+   "side": "away",
+   "player": "Rodrigo Bentancur",
+   "x": 93.6,
+   "y": 44.6,
+   "xg": 0.096,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "FromCorner",
+   "shotType": "Header"
+  },
+  {
+   "minute": 74,
+   "side": "home",
+   "player": "Wilson Isidor",
+   "x": 94.2,
+   "y": 58.4,
+   "xg": 0.069,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "ThrowInSetPiece",
+   "shotType": "Header"
+  },
+  {
+   "minute": 83,
+   "side": "home",
+   "player": "Chris Rigg",
+   "x": 78.1,
+   "y": 52.4,
+   "xg": 0.099,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "FreeKick",
+   "shotType": "LeftFoot"
+  }
+ ],
  "leaders": {
   "home": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Jules Ahoka",
+     "value": 0.33
+    },
+    {
+     "player": "Chris Rigg",
+     "value": 0.1
+    },
+    {
+     "player": "Wilson Isidor",
+     "value": 0.07
+    }
+   ],
+   "xa": [
+    {
+     "player": "Luke O'Nien",
+     "value": 0.14
+    },
+    {
+     "player": "Nordi Mukiele",
+     "value": 0.11
+    },
+    {
+     "player": "Nilson Angulo",
+     "value": 0.05
+    }
+   ],
    "defActions": [
     {
      "player": "Luke O'Nien",
@@ -700,8 +1342,34 @@
    ]
   },
   "away": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Sandro Tonali",
+     "value": 0.59
+    },
+    {
+     "player": "James Maddison",
+     "value": 0.55
+    },
+    {
+     "player": "Rodrigo Bentancur",
+     "value": 0.1
+    }
+   ],
+   "xa": [
+    {
+     "player": "Archie Gray",
+     "value": 0.55
+    },
+    {
+     "player": "Andrew Robertson",
+     "value": 0.52
+    },
+    {
+     "player": "Sandro Tonali",
+     "value": 0.16
+    }
+   ],
    "defActions": [
     {
      "player": "Jan Paul van Hecke",

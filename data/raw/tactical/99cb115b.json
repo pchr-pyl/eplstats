@@ -5,7 +5,8 @@
  "awayTeam": "Everton",
  "sources": {
   "events": "whoscored:1983839",
-  "xg": null
+  "xg": "fotmob:5795536",
+  "fotmob": "https://www.fotmob.com/en-GB/matches/everton-vs-aston-villa/2ykmb4"
  },
  "passNetwork": {
   "home": {
@@ -480,7 +481,384 @@
    "edgeMode": "directed passer->receiver"
   }
  },
- "momentum": [],
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": -11
+  },
+  {
+   "minute": 2,
+   "value": 5
+  },
+  {
+   "minute": 3,
+   "value": -11
+  },
+  {
+   "minute": 4,
+   "value": 0
+  },
+  {
+   "minute": 5,
+   "value": -8
+  },
+  {
+   "minute": 6,
+   "value": -14
+  },
+  {
+   "minute": 7,
+   "value": -14
+  },
+  {
+   "minute": 8,
+   "value": -22
+  },
+  {
+   "minute": 9,
+   "value": 0
+  },
+  {
+   "minute": 10,
+   "value": 8
+  },
+  {
+   "minute": 11,
+   "value": 19
+  },
+  {
+   "minute": 12,
+   "value": 19
+  },
+  {
+   "minute": 13,
+   "value": 14
+  },
+  {
+   "minute": 14,
+   "value": -3
+  },
+  {
+   "minute": 15,
+   "value": -27
+  },
+  {
+   "minute": 16,
+   "value": -30
+  },
+  {
+   "minute": 17,
+   "value": -14
+  },
+  {
+   "minute": 18,
+   "value": 71
+  },
+  {
+   "minute": 19,
+   "value": 100
+  },
+  {
+   "minute": 20,
+   "value": 100
+  },
+  {
+   "minute": 21,
+   "value": 33
+  },
+  {
+   "minute": 22,
+   "value": -27
+  },
+  {
+   "minute": 23,
+   "value": -22
+  },
+  {
+   "minute": 24,
+   "value": 0
+  },
+  {
+   "minute": 25,
+   "value": -14
+  },
+  {
+   "minute": 26,
+   "value": -14
+  },
+  {
+   "minute": 27,
+   "value": -14
+  },
+  {
+   "minute": 28,
+   "value": 0
+  },
+  {
+   "minute": 29,
+   "value": -5
+  },
+  {
+   "minute": 30,
+   "value": -19
+  },
+  {
+   "minute": 31,
+   "value": 14
+  },
+  {
+   "minute": 32,
+   "value": 14
+  },
+  {
+   "minute": 33,
+   "value": 27
+  },
+  {
+   "minute": 34,
+   "value": -8
+  },
+  {
+   "minute": 35,
+   "value": 14
+  },
+  {
+   "minute": 36,
+   "value": 35
+  },
+  {
+   "minute": 37,
+   "value": 60
+  },
+  {
+   "minute": 38,
+   "value": 60
+  },
+  {
+   "minute": 39,
+   "value": 19
+  },
+  {
+   "minute": 40,
+   "value": -8
+  },
+  {
+   "minute": 41,
+   "value": -8
+  },
+  {
+   "minute": 42,
+   "value": 16
+  },
+  {
+   "minute": 43,
+   "value": 33
+  },
+  {
+   "minute": 44,
+   "value": 33
+  },
+  {
+   "minute": 45,
+   "value": 27
+  },
+  {
+   "minute": 45.5,
+   "value": -48
+  },
+  {
+   "minute": 46,
+   "value": 11
+  },
+  {
+   "minute": 47,
+   "value": 22
+  },
+  {
+   "minute": 48,
+   "value": 0
+  },
+  {
+   "minute": 49,
+   "value": -5
+  },
+  {
+   "minute": 50,
+   "value": 0
+  },
+  {
+   "minute": 51,
+   "value": -33
+  },
+  {
+   "minute": 52,
+   "value": -38
+  },
+  {
+   "minute": 53,
+   "value": -100
+  },
+  {
+   "minute": 54,
+   "value": -100
+  },
+  {
+   "minute": 55,
+   "value": -90
+  },
+  {
+   "minute": 56,
+   "value": -16
+  },
+  {
+   "minute": 57,
+   "value": 22
+  },
+  {
+   "minute": 58,
+   "value": 54
+  },
+  {
+   "minute": 59,
+   "value": 76
+  },
+  {
+   "minute": 60,
+   "value": 100
+  },
+  {
+   "minute": 61,
+   "value": 71
+  },
+  {
+   "minute": 62,
+   "value": 43
+  },
+  {
+   "minute": 63,
+   "value": 11
+  },
+  {
+   "minute": 64,
+   "value": -22
+  },
+  {
+   "minute": 65,
+   "value": -16
+  },
+  {
+   "minute": 66,
+   "value": -5
+  },
+  {
+   "minute": 67,
+   "value": 27
+  },
+  {
+   "minute": 68,
+   "value": 22
+  },
+  {
+   "minute": 69,
+   "value": 5
+  },
+  {
+   "minute": 70,
+   "value": 49
+  },
+  {
+   "minute": 71,
+   "value": 43
+  },
+  {
+   "minute": 72,
+   "value": 60
+  },
+  {
+   "minute": 73,
+   "value": 43
+  },
+  {
+   "minute": 74,
+   "value": 54
+  },
+  {
+   "minute": 75,
+   "value": 100
+  },
+  {
+   "minute": 76,
+   "value": 100
+  },
+  {
+   "minute": 77,
+   "value": 100
+  },
+  {
+   "minute": 78,
+   "value": -24
+  },
+  {
+   "minute": 79,
+   "value": -27
+  },
+  {
+   "minute": 80,
+   "value": -49
+  },
+  {
+   "minute": 81,
+   "value": -100
+  },
+  {
+   "minute": 82,
+   "value": -100
+  },
+  {
+   "minute": 83,
+   "value": -81
+  },
+  {
+   "minute": 84,
+   "value": 5
+  },
+  {
+   "minute": 85,
+   "value": -5
+  },
+  {
+   "minute": 86,
+   "value": 0
+  },
+  {
+   "minute": 87,
+   "value": -5
+  },
+  {
+   "minute": 88,
+   "value": -22
+  },
+  {
+   "minute": 89,
+   "value": -22
+  },
+  {
+   "minute": 90,
+   "value": -22
+  },
+  {
+   "minute": 90.5,
+   "value": 0
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
  "territory": {
   "cols": 12,
   "rows": 8,
@@ -603,12 +981,71 @@
    ]
   ]
  },
- "teamStats": null,
+ "teamStats": {
+  "possession": {
+   "home": 56,
+   "away": 44
+  },
+  "totalShots": {
+   "home": 14,
+   "away": 14
+  },
+  "shotsOnTarget": {
+   "home": 4,
+   "away": 3
+  },
+  "passAccuracy": {
+   "home": 84,
+   "away": 82
+  },
+  "successfulDribbles": {
+   "home": 10,
+   "away": 1
+  },
+  "touchesInOppBox": {
+   "home": 29,
+   "away": 21
+  },
+  "duelsWon": {
+   "home": 53,
+   "away": 44
+  },
+  "xg": {
+   "home": 1.66,
+   "away": 2.06
+  }
+ },
  "shots": [],
  "leaders": {
   "home": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Brian Madjo",
+     "value": 0.75
+    },
+    {
+     "player": "Johan Manzambi",
+     "value": 0.37
+    },
+    {
+     "player": "Emiliano Buendía",
+     "value": 0.19
+    }
+   ],
+   "xa": [
+    {
+     "player": "Emiliano Buendía",
+     "value": 0.46
+    },
+    {
+     "player": "John McGinn",
+     "value": 0.12
+    },
+    {
+     "player": "Johan Manzambi",
+     "value": 0.04
+    }
+   ],
    "defActions": [
     {
      "player": "Ian Maatsen",
@@ -625,8 +1062,34 @@
    ]
   },
   "away": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Thierno Barry",
+     "value": 0.86
+    },
+    {
+     "player": "Jarrad Branthwaite",
+     "value": 0.58
+    },
+    {
+     "player": "Jake O'Brien",
+     "value": 0.29
+    }
+   ],
+   "xa": [
+    {
+     "player": "Jack Grealish",
+     "value": 0.51
+    },
+    {
+     "player": "James Garner",
+     "value": 0.41
+    },
+    {
+     "player": "Vitaliy Mykolenko",
+     "value": 0.14
+    }
+   ],
    "defActions": [
     {
      "player": "Jarrad Branthwaite",

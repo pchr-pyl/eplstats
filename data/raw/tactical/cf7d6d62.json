@@ -5,7 +5,8 @@
  "awayTeam": "Newcastle",
  "sources": {
   "events": "whoscored:1983825",
-  "xg": null
+  "xg": "fotmob:5795526",
+  "fotmob": "https://www.fotmob.com/en-GB/matches/brighton-hove-albion-vs-newcastle-united/3gos5a"
  },
  "passNetwork": {
   "home": {
@@ -430,7 +431,384 @@
    "edgeMode": "directed passer->receiver"
   }
  },
- "momentum": [],
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": 11
+  },
+  {
+   "minute": 2,
+   "value": 79
+  },
+  {
+   "minute": 3,
+   "value": 87
+  },
+  {
+   "minute": 4,
+   "value": 81
+  },
+  {
+   "minute": 5,
+   "value": 27
+  },
+  {
+   "minute": 6,
+   "value": 35
+  },
+  {
+   "minute": 7,
+   "value": 8
+  },
+  {
+   "minute": 8,
+   "value": -5
+  },
+  {
+   "minute": 9,
+   "value": -16
+  },
+  {
+   "minute": 10,
+   "value": 11
+  },
+  {
+   "minute": 11,
+   "value": 33
+  },
+  {
+   "minute": 12,
+   "value": 38
+  },
+  {
+   "minute": 13,
+   "value": 43
+  },
+  {
+   "minute": 14,
+   "value": 22
+  },
+  {
+   "minute": 15,
+   "value": 11
+  },
+  {
+   "minute": 16,
+   "value": -11
+  },
+  {
+   "minute": 17,
+   "value": -22
+  },
+  {
+   "minute": 18,
+   "value": -16
+  },
+  {
+   "minute": 19,
+   "value": 0
+  },
+  {
+   "minute": 20,
+   "value": 0
+  },
+  {
+   "minute": 21,
+   "value": -5
+  },
+  {
+   "minute": 22,
+   "value": -27
+  },
+  {
+   "minute": 23,
+   "value": -35
+  },
+  {
+   "minute": 24,
+   "value": -52
+  },
+  {
+   "minute": 25,
+   "value": -33
+  },
+  {
+   "minute": 26,
+   "value": 52
+  },
+  {
+   "minute": 27,
+   "value": 79
+  },
+  {
+   "minute": 28,
+   "value": 81
+  },
+  {
+   "minute": 29,
+   "value": 27
+  },
+  {
+   "minute": 30,
+   "value": 22
+  },
+  {
+   "minute": 31,
+   "value": 54
+  },
+  {
+   "minute": 32,
+   "value": 38
+  },
+  {
+   "minute": 33,
+   "value": -76
+  },
+  {
+   "minute": 34,
+   "value": -100
+  },
+  {
+   "minute": 35,
+   "value": -98
+  },
+  {
+   "minute": 36,
+   "value": 14
+  },
+  {
+   "minute": 37,
+   "value": 8
+  },
+  {
+   "minute": 38,
+   "value": -14
+  },
+  {
+   "minute": 39,
+   "value": -16
+  },
+  {
+   "minute": 40,
+   "value": -5
+  },
+  {
+   "minute": 41,
+   "value": 0
+  },
+  {
+   "minute": 42,
+   "value": -8
+  },
+  {
+   "minute": 43,
+   "value": -24
+  },
+  {
+   "minute": 44,
+   "value": -30
+  },
+  {
+   "minute": 45,
+   "value": -46
+  },
+  {
+   "minute": 45.5,
+   "value": -18
+  },
+  {
+   "minute": 46,
+   "value": 16
+  },
+  {
+   "minute": 47,
+   "value": 27
+  },
+  {
+   "minute": 48,
+   "value": 43
+  },
+  {
+   "minute": 49,
+   "value": 27
+  },
+  {
+   "minute": 50,
+   "value": 16
+  },
+  {
+   "minute": 51,
+   "value": 0
+  },
+  {
+   "minute": 52,
+   "value": 0
+  },
+  {
+   "minute": 53,
+   "value": 5
+  },
+  {
+   "minute": 54,
+   "value": 5
+  },
+  {
+   "minute": 55,
+   "value": 5
+  },
+  {
+   "minute": 56,
+   "value": -16
+  },
+  {
+   "minute": 57,
+   "value": -16
+  },
+  {
+   "minute": 58,
+   "value": -16
+  },
+  {
+   "minute": 59,
+   "value": 16
+  },
+  {
+   "minute": 60,
+   "value": 16
+  },
+  {
+   "minute": 61,
+   "value": 27
+  },
+  {
+   "minute": 62,
+   "value": 0
+  },
+  {
+   "minute": 63,
+   "value": 100
+  },
+  {
+   "minute": 64,
+   "value": 100
+  },
+  {
+   "minute": 65,
+   "value": 100
+  },
+  {
+   "minute": 66,
+   "value": 62
+  },
+  {
+   "minute": 67,
+   "value": 60
+  },
+  {
+   "minute": 68,
+   "value": 65
+  },
+  {
+   "minute": 69,
+   "value": 68
+  },
+  {
+   "minute": 70,
+   "value": 30
+  },
+  {
+   "minute": 71,
+   "value": 30
+  },
+  {
+   "minute": 72,
+   "value": 27
+  },
+  {
+   "minute": 73,
+   "value": 33
+  },
+  {
+   "minute": 74,
+   "value": 38
+  },
+  {
+   "minute": 75,
+   "value": 38
+  },
+  {
+   "minute": 76,
+   "value": 43
+  },
+  {
+   "minute": 77,
+   "value": 35
+  },
+  {
+   "minute": 78,
+   "value": 24
+  },
+  {
+   "minute": 79,
+   "value": 3
+  },
+  {
+   "minute": 80,
+   "value": 3
+  },
+  {
+   "minute": 81,
+   "value": 33
+  },
+  {
+   "minute": 82,
+   "value": 33
+  },
+  {
+   "minute": 83,
+   "value": 49
+  },
+  {
+   "minute": 84,
+   "value": 19
+  },
+  {
+   "minute": 85,
+   "value": 11
+  },
+  {
+   "minute": 86,
+   "value": -30
+  },
+  {
+   "minute": 87,
+   "value": -30
+  },
+  {
+   "minute": 88,
+   "value": -14
+  },
+  {
+   "minute": 89,
+   "value": 19
+  },
+  {
+   "minute": 90,
+   "value": 60
+  },
+  {
+   "minute": 90.5,
+   "value": 43
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
  "territory": {
   "cols": 12,
   "rows": 8,
@@ -553,12 +931,71 @@
    ]
   ]
  },
- "teamStats": null,
+ "teamStats": {
+  "possession": {
+   "home": 65,
+   "away": 35
+  },
+  "totalShots": {
+   "home": 26,
+   "away": 6
+  },
+  "shotsOnTarget": {
+   "home": 8,
+   "away": 2
+  },
+  "passAccuracy": {
+   "home": 77,
+   "away": 59
+  },
+  "successfulDribbles": {
+   "home": 6,
+   "away": 4
+  },
+  "touchesInOppBox": {
+   "home": 35,
+   "away": 20
+  },
+  "duelsWon": {
+   "home": 59,
+   "away": 61
+  },
+  "xg": {
+   "home": 1.73,
+   "away": 1
+  }
+ },
  "shots": [],
  "leaders": {
   "home": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Georginio Rutter",
+     "value": 0.47
+    },
+    {
+     "player": "Pascal Groß",
+     "value": 0.46
+    },
+    {
+     "player": "Diego Gómez",
+     "value": 0.36
+    }
+   ],
+   "xa": [
+    {
+     "player": "Pascal Groß",
+     "value": 0.19
+    },
+    {
+     "player": "Maxim De Cuyper",
+     "value": 0.18
+    },
+    {
+     "player": "Yasin Ayari",
+     "value": 0.11
+    }
+   ],
    "defActions": [
     {
      "player": "Chema Andrés",
@@ -575,8 +1012,34 @@
    ]
   },
   "away": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Harvey Barnes",
+     "value": 0.79
+    },
+    {
+     "player": "Anthony Elanga",
+     "value": 0.12
+    },
+    {
+     "player": "Jacob Ramsey",
+     "value": 0.04
+    }
+   ],
+   "xa": [
+    {
+     "player": "Malick Thiaw",
+     "value": 0.28
+    },
+    {
+     "player": "Lewis Hall",
+     "value": 0.08
+    },
+    {
+     "player": "Harvey Barnes",
+     "value": 0.07
+    }
+   ],
    "defActions": [
     {
      "player": "Dan Burn",

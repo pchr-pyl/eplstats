@@ -5,7 +5,8 @@
  "awayTeam": "Sunderland",
  "sources": {
   "events": "whoscored:1983849",
-  "xg": null
+  "xg": "fotmob:5795541",
+  "fotmob": "https://www.fotmob.com/en-GB/matches/sunderland-vs-liverpool/2fa48t"
  },
  "passNetwork": {
   "home": {
@@ -495,7 +496,384 @@
    "edgeMode": "directed passer->receiver"
   }
  },
- "momentum": [],
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": 22
+  },
+  {
+   "minute": 2,
+   "value": 38
+  },
+  {
+   "minute": 3,
+   "value": 54
+  },
+  {
+   "minute": 4,
+   "value": 43
+  },
+  {
+   "minute": 5,
+   "value": 38
+  },
+  {
+   "minute": 6,
+   "value": 27
+  },
+  {
+   "minute": 7,
+   "value": 33
+  },
+  {
+   "minute": 8,
+   "value": 38
+  },
+  {
+   "minute": 9,
+   "value": 49
+  },
+  {
+   "minute": 10,
+   "value": 33
+  },
+  {
+   "minute": 11,
+   "value": 16
+  },
+  {
+   "minute": 12,
+   "value": -81
+  },
+  {
+   "minute": 13,
+   "value": -100
+  },
+  {
+   "minute": 14,
+   "value": -95
+  },
+  {
+   "minute": 15,
+   "value": -14
+  },
+  {
+   "minute": 16,
+   "value": 100
+  },
+  {
+   "minute": 17,
+   "value": 100
+  },
+  {
+   "minute": 18,
+   "value": 100
+  },
+  {
+   "minute": 19,
+   "value": -22
+  },
+  {
+   "minute": 20,
+   "value": 0
+  },
+  {
+   "minute": 21,
+   "value": 5
+  },
+  {
+   "minute": 22,
+   "value": -30
+  },
+  {
+   "minute": 23,
+   "value": -46
+  },
+  {
+   "minute": 24,
+   "value": -41
+  },
+  {
+   "minute": 25,
+   "value": 35
+  },
+  {
+   "minute": 26,
+   "value": 62
+  },
+  {
+   "minute": 27,
+   "value": 100
+  },
+  {
+   "minute": 28,
+   "value": 71
+  },
+  {
+   "minute": 29,
+   "value": 71
+  },
+  {
+   "minute": 30,
+   "value": 98
+  },
+  {
+   "minute": 31,
+   "value": 100
+  },
+  {
+   "minute": 32,
+   "value": 33
+  },
+  {
+   "minute": 33,
+   "value": -54
+  },
+  {
+   "minute": 34,
+   "value": -71
+  },
+  {
+   "minute": 35,
+   "value": -73
+  },
+  {
+   "minute": 36,
+   "value": -62
+  },
+  {
+   "minute": 37,
+   "value": -30
+  },
+  {
+   "minute": 38,
+   "value": -5
+  },
+  {
+   "minute": 39,
+   "value": 19
+  },
+  {
+   "minute": 40,
+   "value": -14
+  },
+  {
+   "minute": 41,
+   "value": 24
+  },
+  {
+   "minute": 42,
+   "value": 100
+  },
+  {
+   "minute": 43,
+   "value": 100
+  },
+  {
+   "minute": 44,
+   "value": 100
+  },
+  {
+   "minute": 45,
+   "value": 33
+  },
+  {
+   "minute": 45.5,
+   "value": 12
+  },
+  {
+   "minute": 46,
+   "value": -5
+  },
+  {
+   "minute": 47,
+   "value": 5
+  },
+  {
+   "minute": 48,
+   "value": 5
+  },
+  {
+   "minute": 49,
+   "value": 11
+  },
+  {
+   "minute": 50,
+   "value": -11
+  },
+  {
+   "minute": 51,
+   "value": 0
+  },
+  {
+   "minute": 52,
+   "value": 3
+  },
+  {
+   "minute": 53,
+   "value": 27
+  },
+  {
+   "minute": 54,
+   "value": 22
+  },
+  {
+   "minute": 55,
+   "value": 19
+  },
+  {
+   "minute": 56,
+   "value": 5
+  },
+  {
+   "minute": 57,
+   "value": -11
+  },
+  {
+   "minute": 58,
+   "value": -11
+  },
+  {
+   "minute": 59,
+   "value": -11
+  },
+  {
+   "minute": 60,
+   "value": 0
+  },
+  {
+   "minute": 61,
+   "value": -11
+  },
+  {
+   "minute": 62,
+   "value": -100
+  },
+  {
+   "minute": 63,
+   "value": -100
+  },
+  {
+   "minute": 64,
+   "value": -81
+  },
+  {
+   "minute": 65,
+   "value": 41
+  },
+  {
+   "minute": 66,
+   "value": 62
+  },
+  {
+   "minute": 67,
+   "value": 54
+  },
+  {
+   "minute": 68,
+   "value": 60
+  },
+  {
+   "minute": 69,
+   "value": -27
+  },
+  {
+   "minute": 70,
+   "value": -38
+  },
+  {
+   "minute": 71,
+   "value": -38
+  },
+  {
+   "minute": 72,
+   "value": 100
+  },
+  {
+   "minute": 73,
+   "value": 100
+  },
+  {
+   "minute": 74,
+   "value": 95
+  },
+  {
+   "minute": 75,
+   "value": 35
+  },
+  {
+   "minute": 76,
+   "value": 43
+  },
+  {
+   "minute": 77,
+   "value": 46
+  },
+  {
+   "minute": 78,
+   "value": 41
+  },
+  {
+   "minute": 79,
+   "value": 46
+  },
+  {
+   "minute": 80,
+   "value": 52
+  },
+  {
+   "minute": 81,
+   "value": 52
+  },
+  {
+   "minute": 82,
+   "value": 33
+  },
+  {
+   "minute": 83,
+   "value": 100
+  },
+  {
+   "minute": 84,
+   "value": 100
+  },
+  {
+   "minute": 85,
+   "value": 100
+  },
+  {
+   "minute": 86,
+   "value": 0
+  },
+  {
+   "minute": 87,
+   "value": -54
+  },
+  {
+   "minute": 88,
+   "value": -35
+  },
+  {
+   "minute": 89,
+   "value": -35
+  },
+  {
+   "minute": 90,
+   "value": 19
+  },
+  {
+   "minute": 90.5,
+   "value": 53
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
  "territory": {
   "cols": 12,
   "rows": 8,
@@ -618,12 +996,71 @@
    ]
   ]
  },
- "teamStats": null,
+ "teamStats": {
+  "possession": {
+   "home": 69,
+   "away": 31
+  },
+  "totalShots": {
+   "home": 27,
+   "away": 10
+  },
+  "shotsOnTarget": {
+   "home": 7,
+   "away": 2
+  },
+  "passAccuracy": {
+   "home": 85,
+   "away": 63
+  },
+  "successfulDribbles": {
+   "home": 15,
+   "away": 5
+  },
+  "touchesInOppBox": {
+   "home": 50,
+   "away": 23
+  },
+  "duelsWon": {
+   "home": 57,
+   "away": 46
+  },
+  "xg": {
+   "home": 2.68,
+   "away": 0.72
+  }
+ },
  "shots": [],
  "leaders": {
   "home": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Bradley Barcola",
+     "value": 0.64
+    },
+    {
+     "player": "Alexander Isak",
+     "value": 0.6
+    },
+    {
+     "player": "Jérémy Jacquet",
+     "value": 0.3
+    }
+   ],
+   "xa": [
+    {
+     "player": "Rio Ngumoha",
+     "value": 0.57
+    },
+    {
+     "player": "Dominik Szoboszlai",
+     "value": 0.31
+    },
+    {
+     "player": "Florian Wirtz",
+     "value": 0.19
+    }
+   ],
    "defActions": [
     {
      "player": "Virgil van Dijk",
@@ -640,8 +1077,34 @@
    ]
   },
   "away": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Wilson Isidor",
+     "value": 0.47
+    },
+    {
+     "player": "Noah Sadiki",
+     "value": 0.1
+    },
+    {
+     "player": "Chris Rigg",
+     "value": 0.08
+    }
+   ],
+   "xa": [
+    {
+     "player": "Chris Rigg",
+     "value": 0.2
+    },
+    {
+     "player": "Jules Ahoka",
+     "value": 0.2
+    },
+    {
+     "player": "Trai Hume",
+     "value": 0.11
+    }
+   ],
    "defActions": [
     {
      "player": "Nordi Mukiele",

@@ -5,7 +5,8 @@
  "awayTeam": "Ipswich Town",
  "sources": {
   "events": "whoscored:1983845",
-  "xg": null
+  "xg": "fotmob:5795539",
+  "fotmob": "https://www.fotmob.com/en-GB/matches/coventry-city-vs-ipswich-town/2uof5c"
  },
  "passNetwork": {
   "home": {
@@ -530,7 +531,384 @@
    "edgeMode": "directed passer->receiver"
   }
  },
- "momentum": [],
+ "momentum": [
+  {
+   "minute": 0,
+   "value": 0
+  },
+  {
+   "minute": 1,
+   "value": -5
+  },
+  {
+   "minute": 2,
+   "value": -5
+  },
+  {
+   "minute": 3,
+   "value": 0
+  },
+  {
+   "minute": 4,
+   "value": 5
+  },
+  {
+   "minute": 5,
+   "value": 24
+  },
+  {
+   "minute": 6,
+   "value": 16
+  },
+  {
+   "minute": 7,
+   "value": 11
+  },
+  {
+   "minute": 8,
+   "value": -3
+  },
+  {
+   "minute": 9,
+   "value": 54
+  },
+  {
+   "minute": 10,
+   "value": 60
+  },
+  {
+   "minute": 11,
+   "value": 65
+  },
+  {
+   "minute": 12,
+   "value": 8
+  },
+  {
+   "minute": 13,
+   "value": 52
+  },
+  {
+   "minute": 14,
+   "value": 52
+  },
+  {
+   "minute": 15,
+   "value": -22
+  },
+  {
+   "minute": 16,
+   "value": -65
+  },
+  {
+   "minute": 17,
+   "value": -92
+  },
+  {
+   "minute": 18,
+   "value": -11
+  },
+  {
+   "minute": 19,
+   "value": 8
+  },
+  {
+   "minute": 20,
+   "value": -3
+  },
+  {
+   "minute": 21,
+   "value": -35
+  },
+  {
+   "minute": 22,
+   "value": -19
+  },
+  {
+   "minute": 23,
+   "value": 76
+  },
+  {
+   "minute": 24,
+   "value": 100
+  },
+  {
+   "minute": 25,
+   "value": 100
+  },
+  {
+   "minute": 26,
+   "value": 100
+  },
+  {
+   "minute": 27,
+   "value": -16
+  },
+  {
+   "minute": 28,
+   "value": 30
+  },
+  {
+   "minute": 29,
+   "value": 38
+  },
+  {
+   "minute": 30,
+   "value": 8
+  },
+  {
+   "minute": 31,
+   "value": -3
+  },
+  {
+   "minute": 32,
+   "value": -24
+  },
+  {
+   "minute": 33,
+   "value": -3
+  },
+  {
+   "minute": 34,
+   "value": 30
+  },
+  {
+   "minute": 35,
+   "value": 57
+  },
+  {
+   "minute": 36,
+   "value": 49
+  },
+  {
+   "minute": 37,
+   "value": 16
+  },
+  {
+   "minute": 38,
+   "value": 0
+  },
+  {
+   "minute": 39,
+   "value": 71
+  },
+  {
+   "minute": 40,
+   "value": 73
+  },
+  {
+   "minute": 41,
+   "value": 65
+  },
+  {
+   "minute": 42,
+   "value": 0
+  },
+  {
+   "minute": 43,
+   "value": -3
+  },
+  {
+   "minute": 44,
+   "value": 5
+  },
+  {
+   "minute": 45,
+   "value": 11
+  },
+  {
+   "minute": 45.5,
+   "value": -35
+  },
+  {
+   "minute": 46,
+   "value": 11
+  },
+  {
+   "minute": 47,
+   "value": 11
+  },
+  {
+   "minute": 48,
+   "value": -16
+  },
+  {
+   "minute": 49,
+   "value": -33
+  },
+  {
+   "minute": 50,
+   "value": -30
+  },
+  {
+   "minute": 51,
+   "value": -3
+  },
+  {
+   "minute": 52,
+   "value": -3
+  },
+  {
+   "minute": 53,
+   "value": -22
+  },
+  {
+   "minute": 54,
+   "value": -11
+  },
+  {
+   "minute": 55,
+   "value": -16
+  },
+  {
+   "minute": 56,
+   "value": -22
+  },
+  {
+   "minute": 57,
+   "value": -43
+  },
+  {
+   "minute": 58,
+   "value": -27
+  },
+  {
+   "minute": 59,
+   "value": -11
+  },
+  {
+   "minute": 60,
+   "value": 16
+  },
+  {
+   "minute": 61,
+   "value": -100
+  },
+  {
+   "minute": 62,
+   "value": -100
+  },
+  {
+   "minute": 63,
+   "value": -100
+  },
+  {
+   "minute": 64,
+   "value": -27
+  },
+  {
+   "minute": 65,
+   "value": -8
+  },
+  {
+   "minute": 66,
+   "value": 3
+  },
+  {
+   "minute": 67,
+   "value": -30
+  },
+  {
+   "minute": 68,
+   "value": -76
+  },
+  {
+   "minute": 69,
+   "value": -60
+  },
+  {
+   "minute": 70,
+   "value": 33
+  },
+  {
+   "minute": 71,
+   "value": 81
+  },
+  {
+   "minute": 72,
+   "value": 16
+  },
+  {
+   "minute": 73,
+   "value": -49
+  },
+  {
+   "minute": 74,
+   "value": -81
+  },
+  {
+   "minute": 75,
+   "value": -11
+  },
+  {
+   "minute": 76,
+   "value": 11
+  },
+  {
+   "minute": 77,
+   "value": 54
+  },
+  {
+   "minute": 78,
+   "value": 11
+  },
+  {
+   "minute": 79,
+   "value": 16
+  },
+  {
+   "minute": 80,
+   "value": -3
+  },
+  {
+   "minute": 81,
+   "value": -100
+  },
+  {
+   "minute": 82,
+   "value": -100
+  },
+  {
+   "minute": 83,
+   "value": -100
+  },
+  {
+   "minute": 84,
+   "value": 27
+  },
+  {
+   "minute": 85,
+   "value": 27
+  },
+  {
+   "minute": 86,
+   "value": 0
+  },
+  {
+   "minute": 87,
+   "value": -3
+  },
+  {
+   "minute": 88,
+   "value": 35
+  },
+  {
+   "minute": 89,
+   "value": 35
+  },
+  {
+   "minute": 90,
+   "value": 38
+  },
+  {
+   "minute": 90.5,
+   "value": -20
+  },
+  {
+   "minute": 90.75,
+   "value": 0
+  }
+ ],
  "territory": {
   "cols": 12,
   "rows": 8,
@@ -653,12 +1031,480 @@
    ]
   ]
  },
- "teamStats": null,
- "shots": [],
+ "teamStats": {
+  "possession": {
+   "home": 46,
+   "away": 54
+  },
+  "totalShots": {
+   "home": 21,
+   "away": 13
+  },
+  "shotsOnTarget": {
+   "home": 8,
+   "away": 2
+  },
+  "passAccuracy": {
+   "home": 79,
+   "away": 80
+  },
+  "successfulDribbles": {
+   "home": 11,
+   "away": 9
+  },
+  "touchesInOppBox": {
+   "home": 30,
+   "away": 24
+  },
+  "duelsWon": {
+   "home": 69,
+   "away": 62
+  },
+  "xg": {
+   "home": 2.12,
+   "away": 1.09
+  }
+ },
+ "shots": [
+  {
+   "minute": 5,
+   "side": "home",
+   "player": "Jack Rudoni",
+   "x": 80.0,
+   "y": 46.9,
+   "xg": 0.061,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 9,
+   "side": "home",
+   "player": "Brandon Thomas-Asante",
+   "x": 87.3,
+   "y": 47.1,
+   "xg": 0.08,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 13,
+   "side": "home",
+   "player": "Jack Rudoni",
+   "x": 91.7,
+   "y": 51.9,
+   "xg": 0.066,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "ThrowInSetPiece",
+   "shotType": "Header"
+  },
+  {
+   "minute": 14,
+   "side": "home",
+   "player": "Yann Gboho",
+   "x": 76.5,
+   "y": 70.8,
+   "xg": 0.016,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 15,
+   "side": "away",
+   "player": "Emersonn",
+   "x": 94.9,
+   "y": 46.9,
+   "xg": 0.474,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "Header"
+  },
+  {
+   "minute": 17,
+   "side": "away",
+   "player": "Julio Enciso",
+   "x": 76.3,
+   "y": 74.4,
+   "xg": 0.014,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 21,
+   "side": "away",
+   "player": "Dara O'Shea",
+   "x": 89.4,
+   "y": 44.5,
+   "xg": 0.019,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "FromCorner",
+   "shotType": "Header"
+  },
+  {
+   "minute": 23,
+   "side": "home",
+   "player": "Brandon Thomas-Asante",
+   "x": 93.7,
+   "y": 50.3,
+   "xg": 0.254,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "OtherBodyParts"
+  },
+  {
+   "minute": 24,
+   "side": "home",
+   "player": "Yann Gboho",
+   "x": 98.0,
+   "y": 37.8,
+   "xg": 0.078,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 27,
+   "side": "home",
+   "player": "Victor Torp",
+   "x": 75.7,
+   "y": 51.7,
+   "xg": 0.026,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 28,
+   "side": "home",
+   "player": "Yann Gboho",
+   "x": 84.4,
+   "y": 29.2,
+   "xg": 0.037,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "FastBreak",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 30,
+   "side": "away",
+   "player": "Julio Enciso",
+   "x": 80.4,
+   "y": 46.3,
+   "xg": 0.058,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 32,
+   "side": "away",
+   "player": "Julio Enciso",
+   "x": 76.2,
+   "y": 34.7,
+   "xg": 0.024,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 34,
+   "side": "home",
+   "player": "Stephen Mfuni",
+   "x": 85.4,
+   "y": 27.7,
+   "xg": 0.052,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 35,
+   "side": "home",
+   "player": "Tatsuhiro Sakamoto",
+   "x": 81.8,
+   "y": 64.8,
+   "xg": 0.024,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 39,
+   "side": "home",
+   "player": "Brandon Thomas-Asante",
+   "x": 93.4,
+   "y": 46.2,
+   "xg": 0.234,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "Header"
+  },
+  {
+   "minute": 41,
+   "side": "away",
+   "player": "Julio Enciso",
+   "x": 74.1,
+   "y": 50.4,
+   "xg": 0.031,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 42,
+   "side": "home",
+   "player": "Brandon Thomas-Asante",
+   "x": 92.5,
+   "y": 65.9,
+   "xg": 0.21,
+   "isGoal": true,
+   "result": "Goal",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 51,
+   "side": "home",
+   "player": "Victor Torp",
+   "x": 88.5,
+   "y": 14.8,
+   "xg": 0.039,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "FreeKick",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 55,
+   "side": "away",
+   "player": "Abdul Fatawu",
+   "x": 77.3,
+   "y": 64.6,
+   "xg": 0.028,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 59,
+   "side": "home",
+   "player": "Victor Torp",
+   "x": 74.3,
+   "y": 42.3,
+   "xg": 0.014,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 61,
+   "side": "away",
+   "player": "Abdul Fatawu",
+   "x": 96.5,
+   "y": 62.0,
+   "xg": 0.09,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 67,
+   "side": "away",
+   "player": "Abdul Fatawu",
+   "x": 87.3,
+   "y": 70.8,
+   "xg": 0.051,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 68,
+   "side": "away",
+   "player": "Julio Enciso",
+   "x": 86.5,
+   "y": 50.3,
+   "xg": 0.144,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 69,
+   "side": "home",
+   "player": "Tatsuhiro Sakamoto",
+   "x": 93.7,
+   "y": 33.2,
+   "xg": 0.058,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 70,
+   "side": "home",
+   "player": "Ethan Pinnock",
+   "x": 93.9,
+   "y": 37.5,
+   "xg": 0.155,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "SetPiece",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 72,
+   "side": "away",
+   "player": "Abdul Fatawu",
+   "x": 80.5,
+   "y": 60.8,
+   "xg": 0.054,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 79,
+   "side": "home",
+   "player": "Brandon Thomas-Asante",
+   "x": 82.5,
+   "y": 44.5,
+   "xg": 0.045,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 80,
+   "side": "home",
+   "player": "Ephron Mason-Clark",
+   "x": 75.1,
+   "y": 42.7,
+   "xg": 0.038,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 81,
+   "side": "away",
+   "player": "Dara O'Shea",
+   "x": 92.6,
+   "y": 60.4,
+   "xg": 0.085,
+   "isGoal": false,
+   "result": "AttemptSaved",
+   "situation": "RegularPlay",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 88,
+   "side": "home",
+   "player": "Gustavo Hamer",
+   "x": 75.7,
+   "y": 40.0,
+   "xg": 0.053,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "FastBreak",
+   "shotType": "RightFoot"
+  },
+  {
+   "minute": 88,
+   "side": "home",
+   "player": "Jack Rudoni",
+   "x": 90.2,
+   "y": 47.1,
+   "xg": 0.042,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "RegularPlay",
+   "shotType": "Header"
+  },
+  {
+   "minute": 88,
+   "side": "home",
+   "player": "Brandon Thomas-Asante",
+   "x": 93.2,
+   "y": 52.2,
+   "xg": 0.543,
+   "isGoal": true,
+   "result": "Goal",
+   "situation": "RegularPlay",
+   "shotType": "LeftFoot"
+  },
+  {
+   "minute": 94,
+   "side": "away",
+   "player": "Zian Flemming",
+   "x": 89.6,
+   "y": 44.6,
+   "xg": 0.02,
+   "isGoal": false,
+   "result": "Miss",
+   "situation": "FromCorner",
+   "shotType": "Header"
+  }
+ ],
  "leaders": {
   "home": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Brandon Thomas-Asante",
+     "value": 1.37
+    },
+    {
+     "player": "Jack Rudoni",
+     "value": 0.17
+    },
+    {
+     "player": "Ethan Pinnock",
+     "value": 0.15
+    }
+   ],
+   "xa": [
+    {
+     "player": "Stephen Mfuni",
+     "value": 0.34
+    },
+    {
+     "player": "Victor Torp",
+     "value": 0.28
+    },
+    {
+     "player": "Tatsuhiro Sakamoto",
+     "value": 0.22
+    }
+   ],
    "defActions": [
     {
      "player": "Bobby Thomas",
@@ -675,8 +1521,34 @@
    ]
   },
   "away": {
-   "xg": [],
-   "xa": [],
+   "xg": [
+    {
+     "player": "Emersonn",
+     "value": 0.47
+    },
+    {
+     "player": "Julio Enciso",
+     "value": 0.27
+    },
+    {
+     "player": "Abdul Fatawu",
+     "value": 0.22
+    }
+   ],
+   "xa": [
+    {
+     "player": "Julio Enciso",
+     "value": 0.27
+    },
+    {
+     "player": "Abdul Fatawu",
+     "value": 0.13
+    },
+    {
+     "player": "Exequiel Palacios",
+     "value": 0.07
+    }
+   ],
    "defActions": [
     {
      "player": "Dara O'Shea",
