@@ -3,12 +3,13 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Sun, Moon, ArrowLeftRight, ChevronDown, Newspaper, Users, ClipboardList, Globe, ChartColumn } from 'lucide-react';
+import { Sun, Moon, ArrowLeftRight, ArrowUpRight, ChevronDown, Newspaper, Users, ClipboardList, Globe, ChartColumn } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nContext';
 import { useTheme } from './ThemeProvider';
 import { useClubOptional } from './ClubProvider';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const LA_LIGA_URL = 'https://laligastats.pages.dev';
 
 const SUBNAV = [
   { sub: '', key: 'overview' },
@@ -56,10 +57,23 @@ export function AppHeader({ seasonRange }: { seasonRange?: string }) {
     return norm === clean;
   };
 
+  const navWrapClass = !club
+    ? 'order-3 flex w-full items-center gap-2 min-[1440px]:order-2 min-[1440px]:w-auto'
+    : 'order-3 flex w-full items-center gap-2';
+  const navClass = !club
+    ? 'flex min-w-0 flex-1 items-center justify-start gap-1.5 overflow-x-auto pb-0.5 min-[1440px]:flex-initial min-[1440px]:justify-center min-[1440px]:gap-1 min-[1440px]:pb-0'
+    : 'flex min-w-0 flex-1 items-center justify-start gap-1.5 overflow-x-auto pb-0.5';
+  const navPillBase = !club
+    ? 'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm min-[1440px]:px-2.5'
+    : 'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm';
+  const rightClusterClass = !club
+    ? 'order-2 flex items-center gap-2 min-[1440px]:order-3'
+    : 'order-2 flex items-center gap-2';
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur-sm">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 py-3 sm:gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 py-3 sm:gap-4 min-[1440px]:gap-3">
           {/* Left: Brand / Club Title */}
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex items-center gap-2">
@@ -90,104 +104,117 @@ export function AppHeader({ seasonRange }: { seasonRange?: string }) {
           </div>
 
           {/* Center: Global Navigation with clear labels */}
-          <nav
-            aria-label="Main navigation"
-            className="order-3 flex w-full items-center justify-start gap-1.5 overflow-x-auto pb-0.5 xl:order-2 xl:w-auto xl:justify-center xl:pb-0"
-          >
-            <Link
-              href="/"
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm ${
-                isGlobalActive('/')
-                  ? 'border-brand/40 bg-brand-soft text-brand'
-                  : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
-              }`}
-            >
-              <img
-                aria-hidden
-                src={`${BASE_PATH}/epl-logo.svg`}
-                width={18}
-                height={8}
-                alt=""
-                className="epl-logo inline-block shrink-0 object-contain"
-              />
-              <span>{t('app.home')}</span>
-            </Link>
+          <div className={navWrapClass}>
+            <nav aria-label="Main navigation" className={navClass}>
+              <Link
+                href="/"
+                className={`${navPillBase} ${
+                  isGlobalActive('/')
+                    ? 'border-brand/40 bg-brand-soft text-brand'
+                    : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <img
+                  aria-hidden
+                  src={`${BASE_PATH}/epl-logo.svg`}
+                  width={18}
+                  height={8}
+                  alt=""
+                  className="epl-logo inline-block shrink-0 object-contain"
+                />
+                <span>{t('app.home')}</span>
+              </Link>
 
-            <Link
-              href="/europe/"
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm ${
-                isGlobalActive('/europe/')
-                  ? 'border-brand/40 bg-brand-soft text-brand'
-                  : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
-              }`}
-            >
-              <Globe size={15} className="shrink-0" />
-              <span>{t('app.europe')}</span>
-            </Link>
+              <Link
+                href="/europe/"
+                className={`${navPillBase} ${
+                  isGlobalActive('/europe/')
+                    ? 'border-brand/40 bg-brand-soft text-brand'
+                    : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <Globe size={15} className="shrink-0" />
+                <span>{t('app.europe')}</span>
+              </Link>
 
-            <Link
-              href="/insights/"
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm ${
-                isGlobalActive('/insights/')
-                  ? 'border-brand/40 bg-brand-soft text-brand'
-                  : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
-              }`}
-            >
-              <Newspaper size={15} className="shrink-0" />
-              <span>{t('app.insights')}</span>
-            </Link>
+              <Link
+                href="/insights/"
+                className={`${navPillBase} ${
+                  isGlobalActive('/insights/')
+                    ? 'border-brand/40 bg-brand-soft text-brand'
+                    : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <Newspaper size={15} className="shrink-0" />
+                <span>{t('app.insights')}</span>
+              </Link>
 
-            <Link
-              href="/players-compare/"
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm ${
-                isGlobalActive('/players-compare/')
-                  ? 'border-brand/40 bg-brand-soft text-brand'
-                  : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
-              }`}
-            >
-              <Users size={15} className="shrink-0" />
-              <span>{t('app.comparePlayers')}</span>
-            </Link>
+              <Link
+                href="/players-compare/"
+                className={`${navPillBase} ${
+                  isGlobalActive('/players-compare/')
+                    ? 'border-brand/40 bg-brand-soft text-brand'
+                    : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <Users size={15} className="shrink-0" />
+                <span>{t('app.comparePlayers')}</span>
+              </Link>
 
-            <Link
-              href="/clubs-compare/"
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm ${
-                isGlobalActive('/clubs-compare/')
-                  ? 'border-brand/40 bg-brand-soft text-brand'
-                  : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
-              }`}
-            >
-              <ArrowLeftRight size={15} className="shrink-0" />
-              <span>{t('app.compareClubs')}</span>
-            </Link>
+              <Link
+                href="/clubs-compare/"
+                className={`${navPillBase} ${
+                  isGlobalActive('/clubs-compare/')
+                    ? 'border-brand/40 bg-brand-soft text-brand'
+                    : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <ArrowLeftRight size={15} className="shrink-0" />
+                <span>{t('app.compareClubs')}</span>
+              </Link>
 
-            <Link
-              href="/tactical-board/"
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm ${
-                isGlobalActive('/tactical-board/')
-                  ? 'border-brand/40 bg-brand-soft text-brand'
-                  : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
-              }`}
-            >
-              <ClipboardList size={15} className="shrink-0" />
-              <span>{t('app.tacticalBoard')}</span>
-            </Link>
+              <Link
+                href="/tactical-board/"
+                className={`${navPillBase} ${
+                  isGlobalActive('/tactical-board/')
+                    ? 'border-brand/40 bg-brand-soft text-brand'
+                    : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <ClipboardList size={15} className="shrink-0" />
+                <span>{t('app.tacticalBoard')}</span>
+              </Link>
 
-            <Link
-              href="/analyst/"
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-sm ${
-                isGlobalActive('/analyst/')
-                  ? 'border-brand/40 bg-brand-soft text-brand'
-                  : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
-              }`}
-            >
-              <ChartColumn size={15} className="shrink-0" />
-              <span>{t('app.analyst')}</span>
-            </Link>
-          </nav>
+              <Link
+                href="/analyst/"
+                className={`${navPillBase} ${
+                  isGlobalActive('/analyst/')
+                    ? 'border-brand/40 bg-brand-soft text-brand'
+                    : 'border-border bg-bg-secondary text-primary hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <ChartColumn size={15} className="shrink-0" />
+                <span>{t('app.analyst')}</span>
+              </Link>
+            </nav>
 
-          {/* Right: Club Switcher + Lang + Theme */}
-          <div className="order-2 flex items-center gap-2 xl:order-3">
+            <span aria-hidden className="h-4 w-px shrink-0 bg-border sm:hidden" />
+            <LaLigaSwitchLink
+              label={t('app.laLiga')}
+              ariaLabel={t('app.laLigaSwitch')}
+              className="inline-flex px-2.5 py-1.5 text-xs sm:hidden"
+              iconSize={13}
+            />
+          </div>
+
+          {/* Right: League Switch + Club Switcher + Lang + Theme */}
+          <div className={rightClusterClass}>
+            <LaLigaSwitchLink
+              label={t('app.laLiga')}
+              ariaLabel={t('app.laLigaSwitch')}
+              className="hidden h-9 px-3 text-sm sm:inline-flex"
+              iconSize={14}
+            />
             {club && clubs.length > 1 && (
               <ClubSwitcher
                 club={club}
@@ -262,6 +289,35 @@ export function AppHeader({ seasonRange }: { seasonRange?: string }) {
         )}
       </div>
     </header>
+  );
+}
+
+function LaLigaSwitchLink({
+  label,
+  ariaLabel,
+  className,
+  iconSize,
+}: {
+  label: string;
+  ariaLabel: string;
+  className: string;
+  iconSize: number;
+}) {
+  return (
+    <a
+      href={LA_LIGA_URL}
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      className={`group shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-bg-secondary font-medium text-primary transition-colors hover:border-brand/40 hover:bg-brand-soft hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${className}`}
+    >
+      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-[#ff4b44]" />
+      <span>{label}</span>
+      <ArrowUpRight
+        size={iconSize}
+        aria-hidden
+        className="shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+      />
+    </a>
   );
 }
 

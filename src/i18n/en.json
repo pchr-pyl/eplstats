@@ -9,7 +9,9 @@
     "europe": "Europe",
     "tacticalBoard": "Tactical Board",
     "home": "All clubs",
-    "analyst": "Opta stats"
+    "analyst": "Opta stats",
+    "laLiga": "La Liga",
+    "laLigaSwitch": "Switch to La Liga Stats"
   },
   "insights": {
     "title": "League Insights",
