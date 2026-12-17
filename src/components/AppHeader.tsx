@@ -267,7 +267,7 @@ export function AppHeader({ seasonRange }: { seasonRange?: string }) {
           <nav className="flex items-center gap-2 overflow-x-auto pb-3">
             {SUBNAV.filter(({ key }) => key !== 'managers' || hasManagers).map(
               ({ sub, key }) => {
-                const href = `${base}/${sub}/`;
+                const href = sub ? `${base}/${sub}/` : `${base}/`;
                 const active = isActive(sub);
                 return (
                   <Link
