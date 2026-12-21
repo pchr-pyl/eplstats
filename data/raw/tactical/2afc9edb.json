@@ -1,0 +1,641 @@
+{
+ "matchId": "2afc9edb",
+ "date": "2026-12-20",
+ "homeTeam": "Sunderland",
+ "awayTeam": "Crystal Palace",
+ "sources": {
+  "events": "whoscored:1983719",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 62,
+   "cutoffLabel": "Minutes 0' to 62'",
+   "nodes": [
+    {
+     "player": "Kevin Danso",
+     "fullName": "Kevin Danso",
+     "number": 4,
+     "x": 36.9,
+     "y": 56.8,
+     "passes": 31,
+     "touches": 57
+    },
+    {
+     "player": "Luke O'Nien",
+     "fullName": "Luke O'Nien",
+     "number": 13,
+     "x": 44.1,
+     "y": 31.4,
+     "passes": 27,
+     "touches": 52
+    },
+    {
+     "player": "Thomas Meunier",
+     "fullName": "Thomas Meunier",
+     "number": 12,
+     "x": 50.0,
+     "y": 79.4,
+     "passes": 27,
+     "touches": 49
+    },
+    {
+     "player": "Nordi Mukiele",
+     "fullName": "Nordi Mukiele",
+     "number": 20,
+     "x": 47.9,
+     "y": 79.5,
+     "passes": 26,
+     "touches": 44
+    },
+    {
+     "player": "Reinildo Mandava",
+     "fullName": "Reinildo Mandava",
+     "number": 17,
+     "x": 52.9,
+     "y": 16.4,
+     "passes": 24,
+     "touches": 42
+    },
+    {
+     "player": "Trai Hume",
+     "fullName": "Trai Hume",
+     "number": 32,
+     "x": 62.9,
+     "y": 62.7,
+     "passes": 22,
+     "touches": 41
+    },
+    {
+     "player": "Robin Roefs",
+     "fullName": "Robin Roefs",
+     "number": 22,
+     "x": 16.3,
+     "y": 50.9,
+     "passes": 20,
+     "touches": 39
+    },
+    {
+     "player": "Jules Ahoka",
+     "fullName": "Jules Ahoka",
+     "number": 29,
+     "x": 49.6,
+     "y": 44.3,
+     "passes": 19,
+     "touches": 34
+    },
+    {
+     "player": "Habib Diarra",
+     "fullName": "Habib Diarra",
+     "number": 19,
+     "x": 63.0,
+     "y": 29.0,
+     "passes": 16,
+     "touches": 35
+    },
+    {
+     "player": "Tymur Tutierov",
+     "fullName": "Tymur Tutierov",
+     "number": 57,
+     "x": 64.1,
+     "y": 59.5,
+     "passes": 8,
+     "touches": 30
+    },
+    {
+     "player": "Nilson Angulo",
+     "fullName": "Nilson Angulo",
+     "number": 10,
+     "x": 64.9,
+     "y": 27.6,
+     "passes": 6,
+     "touches": 26
+    }
+   ],
+   "edges": [
+    {
+     "from": 20,
+     "to": 12,
+     "count": 10
+    },
+    {
+     "from": 12,
+     "to": 20,
+     "count": 8
+    },
+    {
+     "from": 17,
+     "to": 10,
+     "count": 8
+    },
+    {
+     "from": 20,
+     "to": 4,
+     "count": 7
+    },
+    {
+     "from": 4,
+     "to": 20,
+     "count": 7
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "count": 7
+    },
+    {
+     "from": 22,
+     "to": 4,
+     "count": 7
+    },
+    {
+     "from": 4,
+     "to": 22,
+     "count": 6
+    },
+    {
+     "from": 32,
+     "to": 12,
+     "count": 6
+    },
+    {
+     "from": 4,
+     "to": 13,
+     "count": 6
+    },
+    {
+     "from": 19,
+     "to": 17,
+     "count": 5
+    },
+    {
+     "from": 17,
+     "to": 19,
+     "count": 5
+    },
+    {
+     "from": 12,
+     "to": 32,
+     "count": 5
+    },
+    {
+     "from": 29,
+     "to": 17,
+     "count": 5
+    },
+    {
+     "from": 32,
+     "to": 57,
+     "count": 4
+    },
+    {
+     "from": 17,
+     "to": 13,
+     "count": 4
+    },
+    {
+     "from": 22,
+     "to": 12,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 22,
+     "count": 3
+    },
+    {
+     "from": 32,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 29,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 32,
+     "to": 17,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 12,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 45,
+   "cutoffLabel": "Minutes 0' to 45'",
+   "nodes": [
+    {
+     "player": "Chris Richards",
+     "fullName": "Chris Richards",
+     "number": 26,
+     "x": 36.7,
+     "y": 79.3,
+     "passes": 29,
+     "touches": 47
+    },
+    {
+     "player": "Jefferson Lerma",
+     "fullName": "Jefferson Lerma",
+     "number": 8,
+     "x": 36.0,
+     "y": 24.1,
+     "passes": 28,
+     "touches": 47
+    },
+    {
+     "player": "Daichi Kamada",
+     "fullName": "Daichi Kamada",
+     "number": 18,
+     "x": 43.9,
+     "y": 39.2,
+     "passes": 24,
+     "touches": 39
+    },
+    {
+     "player": "Axel Disasi",
+     "fullName": "Axel Disasi",
+     "number": 5,
+     "x": 29.7,
+     "y": 46.8,
+     "passes": 21,
+     "touches": 41
+    },
+    {
+     "player": "Óscar Mingueza",
+     "fullName": "Óscar Mingueza",
+     "number": 30,
+     "x": 47.1,
+     "y": 82.6,
+     "passes": 19,
+     "touches": 40
+    },
+    {
+     "player": "Ben Chilwell",
+     "fullName": "Ben Chilwell",
+     "number": 33,
+     "x": 45.9,
+     "y": 11.1,
+     "passes": 18,
+     "touches": 26
+    },
+    {
+     "player": "Adam Wharton",
+     "fullName": "Adam Wharton",
+     "number": 20,
+     "x": 39.8,
+     "y": 66.3,
+     "passes": 17,
+     "touches": 33
+    },
+    {
+     "player": "Dean Henderson",
+     "fullName": "Dean Henderson",
+     "number": 1,
+     "x": 12.2,
+     "y": 48.9,
+     "passes": 12,
+     "touches": 27
+    },
+    {
+     "player": "Yéremy Pino",
+     "fullName": "Yéremy Pino",
+     "number": 10,
+     "x": 58.6,
+     "y": 42.2,
+     "passes": 9,
+     "touches": 28
+    },
+    {
+     "player": "Darío Osorio",
+     "fullName": "Darío Osorio",
+     "number": 24,
+     "x": 55.4,
+     "y": 67.7,
+     "passes": 7,
+     "touches": 19
+    },
+    {
+     "player": "Jean-Philippe Mateta",
+     "fullName": "Jean-Philippe Mateta",
+     "number": 14,
+     "x": 51.0,
+     "y": 42.4,
+     "passes": 3,
+     "touches": 12
+    }
+   ],
+   "edges": [
+    {
+     "from": 26,
+     "to": 30,
+     "count": 12
+    },
+    {
+     "from": 8,
+     "to": 18,
+     "count": 7
+    },
+    {
+     "from": 5,
+     "to": 26,
+     "count": 6
+    },
+    {
+     "from": 26,
+     "to": 5,
+     "count": 6
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "count": 6
+    },
+    {
+     "from": 8,
+     "to": 33,
+     "count": 6
+    },
+    {
+     "from": 18,
+     "to": 8,
+     "count": 6
+    },
+    {
+     "from": 33,
+     "to": 8,
+     "count": 5
+    },
+    {
+     "from": 18,
+     "to": 26,
+     "count": 5
+    },
+    {
+     "from": 8,
+     "to": 5,
+     "count": 5
+    },
+    {
+     "from": 30,
+     "to": 26,
+     "count": 5
+    },
+    {
+     "from": 18,
+     "to": 33,
+     "count": 4
+    },
+    {
+     "from": 20,
+     "to": 18,
+     "count": 4
+    },
+    {
+     "from": 20,
+     "to": 26,
+     "count": 4
+    },
+    {
+     "from": 30,
+     "to": 20,
+     "count": 4
+    },
+    {
+     "from": 30,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 33,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 30,
+     "to": 24,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 5,
+     "to": 18,
+     "count": 3
+    },
+    {
+     "from": 18,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 26,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 33,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 1,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 30,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 65,
+   "away": 35
+  },
+  "grid": [
+   [
+    -0.33,
+    0.0,
+    0.17,
+    0.62,
+    0.15,
+    -0.36,
+    0.0,
+    0.12,
+    0.17,
+    -0.12,
+    0.17,
+    0.78
+   ],
+   [
+    1.0,
+    0.0,
+    0.56,
+    0.11,
+    -0.26,
+    -0.06,
+    0.18,
+    0.21,
+    -0.26,
+    -0.33,
+    -0.25,
+    -0.5
+   ],
+   [
+    0.33,
+    -1.0,
+    0.6,
+    0.33,
+    -0.14,
+    0.33,
+    0.48,
+    -0.25,
+    -0.53,
+    -0.4,
+    0.2,
+    1.0
+   ],
+   [
+    -1.0,
+    0.57,
+    1.0,
+    0.8,
+    1.0,
+    -0.17,
+    0.2,
+    -0.38,
+    -0.33,
+    -0.6,
+    -0.79,
+    -0.14
+   ],
+   [
+    0.5,
+    0.33,
+    0.62,
+    0.17,
+    0.0,
+    0.27,
+    0.33,
+    -0.45,
+    -0.2,
+    0.11,
+    -0.51,
+    -0.45
+   ],
+   [
+    0.6,
+    0.6,
+    0.45,
+    0.87,
+    0.25,
+    0.2,
+    0.73,
+    -0.24,
+    -0.31,
+    0.1,
+    -0.07,
+    -0.2
+   ],
+   [
+    -1.0,
+    0.75,
+    0.67,
+    0.0,
+    0.09,
+    0.0,
+    0.29,
+    -0.36,
+    -0.26,
+    -0.67,
+    -0.5,
+    1.0
+   ],
+   [
+    0.2,
+    0.11,
+    0.29,
+    0.37,
+    0.48,
+    0.12,
+    -0.07,
+    -0.1,
+    0.0,
+    -0.57,
+    0.0,
+    0.71
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Luke O'Nien",
+     "value": 20
+    },
+    {
+     "player": "Kevin Danso",
+     "value": 18
+    },
+    {
+     "player": "Jules Ahoka",
+     "value": 15
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Jefferson Lerma",
+     "value": 22
+    },
+    {
+     "player": "Axel Disasi",
+     "value": 21
+    },
+    {
+     "player": "Chris Richards",
+     "value": 18
+    }
+   ]
+  }
+ }
+}

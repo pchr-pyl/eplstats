@@ -1,0 +1,551 @@
+{
+ "matchId": "eaa3bba6",
+ "date": "2026-12-19",
+ "homeTeam": "Brentford",
+ "awayTeam": "Newcastle United",
+ "sources": {
+  "events": "whoscored:1983697",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 32,
+   "cutoffLabel": "Minutes 0' to 32'",
+   "nodes": [
+    {
+     "player": "Caoimhín Kelleher",
+     "fullName": "Caoimhín Kelleher",
+     "number": 1,
+     "x": 13.3,
+     "y": 50.1,
+     "passes": 15,
+     "touches": 26
+    },
+    {
+     "player": "Mamadou Sangaré",
+     "fullName": "Mamadou Sangaré",
+     "number": 18,
+     "x": 43.4,
+     "y": 58.4,
+     "passes": 14,
+     "touches": 24
+    },
+    {
+     "player": "Vitaly Janelt",
+     "fullName": "Vitaly Janelt",
+     "number": 27,
+     "x": 44.9,
+     "y": 54.7,
+     "passes": 14,
+     "touches": 22
+    },
+    {
+     "player": "Sepp van den Berg",
+     "fullName": "Sepp van den Berg",
+     "number": 4,
+     "x": 31.9,
+     "y": 31.0,
+     "passes": 12,
+     "touches": 25
+    },
+    {
+     "player": "Keane Lewis-Potter",
+     "fullName": "Keane Lewis-Potter",
+     "number": 23,
+     "x": 46.6,
+     "y": 27.5,
+     "passes": 12,
+     "touches": 23
+    },
+    {
+     "player": "Michael Kayode",
+     "fullName": "Michael Kayode",
+     "number": 33,
+     "x": 44.7,
+     "y": 82.9,
+     "passes": 11,
+     "touches": 26
+    },
+    {
+     "player": "Mikkel Damsgaard",
+     "fullName": "Mikkel Damsgaard",
+     "number": 24,
+     "x": 53.9,
+     "y": 61.8,
+     "passes": 10,
+     "touches": 22
+    },
+    {
+     "player": "Kristoffer Ajer",
+     "fullName": "Kristoffer Ajer",
+     "number": 20,
+     "x": 34.8,
+     "y": 52.4,
+     "passes": 9,
+     "touches": 21
+    },
+    {
+     "player": "Igor Thiago",
+     "fullName": "Igor Thiago",
+     "number": 9,
+     "x": 63.3,
+     "y": 29.4,
+     "passes": 6,
+     "touches": 18
+    },
+    {
+     "player": "Jaidon Anthony",
+     "fullName": "Jaidon Anthony",
+     "number": 19,
+     "x": 59.1,
+     "y": 32.6,
+     "passes": 4,
+     "touches": 17
+    },
+    {
+     "player": "Dango Ouattara",
+     "fullName": "Dango Ouattara",
+     "number": 11,
+     "x": 57.7,
+     "y": 67.2,
+     "passes": 2,
+     "touches": 9
+    }
+   ],
+   "edges": [
+    {
+     "from": 33,
+     "to": 27,
+     "count": 4
+    },
+    {
+     "from": 27,
+     "to": 24,
+     "count": 4
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 23,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 23,
+     "count": 3
+    },
+    {
+     "from": 24,
+     "to": 23,
+     "count": 3
+    },
+    {
+     "from": 23,
+     "to": 1,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 58,
+   "cutoffLabel": "Minutes 0' to 58'",
+   "nodes": [
+    {
+     "player": "Lewis Hall",
+     "fullName": "Lewis Hall",
+     "number": 3,
+     "x": 50.5,
+     "y": 28.3,
+     "passes": 26,
+     "touches": 49
+    },
+    {
+     "player": "Nico González",
+     "fullName": "Nico González",
+     "number": 6,
+     "x": 37.6,
+     "y": 47.1,
+     "passes": 25,
+     "touches": 46
+    },
+    {
+     "player": "Lukás Hornícek",
+     "fullName": "Lukás Hornícek",
+     "number": 21,
+     "x": 14.1,
+     "y": 47.6,
+     "passes": 22,
+     "touches": 41
+    },
+    {
+     "player": "Malick Thiaw",
+     "fullName": "Malick Thiaw",
+     "number": 12,
+     "x": 45.7,
+     "y": 71.3,
+     "passes": 21,
+     "touches": 42
+    },
+    {
+     "player": "Jacob Ramsey",
+     "fullName": "Jacob Ramsey",
+     "number": 41,
+     "x": 59.1,
+     "y": 42.8,
+     "passes": 20,
+     "touches": 33
+    },
+    {
+     "player": "Lewis Miley",
+     "fullName": "Lewis Miley",
+     "number": 67,
+     "x": 49.5,
+     "y": 85.0,
+     "passes": 19,
+     "touches": 36
+    },
+    {
+     "player": "Dan Burn",
+     "fullName": "Dan Burn",
+     "number": 33,
+     "x": 35.3,
+     "y": 33.0,
+     "passes": 18,
+     "touches": 48
+    },
+    {
+     "player": "Harvey Barnes",
+     "fullName": "Harvey Barnes",
+     "number": 11,
+     "x": 65.3,
+     "y": 29.3,
+     "passes": 12,
+     "touches": 31
+    },
+    {
+     "player": "Jacob Murphy",
+     "fullName": "Jacob Murphy",
+     "number": 23,
+     "x": 59.9,
+     "y": 62.9,
+     "passes": 10,
+     "touches": 34
+    },
+    {
+     "player": "Matias Fernandez-Pardo",
+     "fullName": "Matias Fernandez-Pardo",
+     "number": 20,
+     "x": 67.0,
+     "y": 38.9,
+     "passes": 6,
+     "touches": 16
+    },
+    {
+     "player": "Joelinton",
+     "fullName": "Joelinton",
+     "number": 7,
+     "x": 51.6,
+     "y": 54.0,
+     "passes": 5,
+     "touches": 31
+    }
+   ],
+   "edges": [
+    {
+     "from": 12,
+     "to": 67,
+     "count": 7
+    },
+    {
+     "from": 6,
+     "to": 41,
+     "count": 6
+    },
+    {
+     "from": 67,
+     "to": 12,
+     "count": 6
+    },
+    {
+     "from": 33,
+     "to": 3,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 33,
+     "count": 6
+    },
+    {
+     "from": 3,
+     "to": 41,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 23,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 11,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 12,
+     "count": 5
+    },
+    {
+     "from": 41,
+     "to": 11,
+     "count": 4
+    },
+    {
+     "from": 41,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 12,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 33,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 33,
+     "count": 4
+    },
+    {
+     "from": 11,
+     "to": 41,
+     "count": 3
+    },
+    {
+     "from": 41,
+     "to": 23,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 67,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 67,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 33,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 12,
+     "count": 3
+    },
+    {
+     "from": 41,
+     "to": 33,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 37,
+   "away": 63
+  },
+  "grid": [
+   [
+    -0.8,
+    -0.41,
+    -0.13,
+    0.0,
+    -0.18,
+    0.5,
+    -0.47,
+    0.29,
+    0.71,
+    0.43,
+    1.0,
+    1.0
+   ],
+   [
+    0.5,
+    -0.17,
+    -0.25,
+    -0.2,
+    -0.5,
+    -0.2,
+    -0.45,
+    -0.43,
+    -0.33,
+    -0.4,
+    0.0,
+    0.33
+   ],
+   [
+    0.0,
+    0.57,
+    0.27,
+    0.18,
+    -0.31,
+    0.33,
+    -0.4,
+    -0.4,
+    -0.07,
+    -0.09,
+    0.23,
+    -1.0
+   ],
+   [
+    0.47,
+    0.67,
+    0.14,
+    0.05,
+    -0.29,
+    -0.08,
+    0.47,
+    -0.13,
+    0.0,
+    -0.5,
+    -0.57,
+    -0.58
+   ],
+   [
+    0.5,
+    0.6,
+    0.33,
+    -0.12,
+    -0.33,
+    -0.25,
+    0.06,
+    -0.27,
+    -0.04,
+    -0.6,
+    -0.75,
+    -0.42
+   ],
+   [
+    0.33,
+    -0.06,
+    0.25,
+    0.0,
+    -0.24,
+    -0.11,
+    0.1,
+    -0.41,
+    -0.07,
+    -0.25,
+    -0.29,
+    -0.5
+   ],
+   [
+    -0.33,
+    0.17,
+    -0.56,
+    -0.36,
+    -0.31,
+    -0.06,
+    -0.2,
+    -0.57,
+    -0.33,
+    -0.5,
+    -1.0,
+    0.2
+   ],
+   [
+    0.0,
+    0.0,
+    -0.33,
+    -0.33,
+    -0.11,
+    0.1,
+    0.08,
+    -0.14,
+    0.36,
+    0.0,
+    -0.07,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Kristoffer Ajer",
+     "value": 13
+    },
+    {
+     "player": "Michael Kayode",
+     "value": 11
+    },
+    {
+     "player": "Sepp van den Berg",
+     "value": 10
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Dan Burn",
+     "value": 19
+    },
+    {
+     "player": "Sven Botman",
+     "value": 16
+    },
+    {
+     "player": "Malick Thiaw",
+     "value": 13
+    }
+   ]
+  }
+ }
+}
