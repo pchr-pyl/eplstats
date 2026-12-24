@@ -388,7 +388,6 @@ export function LeagueHome({
         <div>
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
             <span>Premier League · 2014–2027</span>
-            <span className="text-border">•</span>
             <span
               className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
                 isCurrentSeason
@@ -475,7 +474,7 @@ export function LeagueHome({
 
       {/* ----------------------------------------- Season Snapshot Strip */}
       {cards.length > 0 && (
-        <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c) => {
             const clubAccent = c.slug ? clubOf.get(c.slug)?.color : undefined;
             const valTone =
@@ -484,10 +483,12 @@ export function LeagueHome({
                 : c.tone === 'neg'
                 ? 'text-danger'
                 : 'text-primary';
+            const labelCase = c.label.includes('xG') ? '' : 'uppercase';
             return (
               <Link
                 key={c.key}
                 href={c.slug ? `/${c.slug}/` : '#'}
+                prefetch={false}
                 className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-3.5 transition-all hover:border-primary/35"
               >
                 {clubAccent && (
@@ -497,14 +498,14 @@ export function LeagueHome({
                     style={{ background: clubAccent }}
                   />
                 )}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-[11px] font-bold uppercase tracking-wider text-muted">
+                <div className="flex items-start justify-between gap-2">
+                  <span className={`min-w-0 text-[11px] font-bold leading-snug tracking-wider text-muted ${labelCase}`}>
                     {c.label}
                   </span>
                   {c.slug && <ClubCrest slug={c.slug} size={18} />}
                 </div>
-                <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                  <span className="truncate text-sm font-semibold text-primary group-hover:text-brand">
+                <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                  <span className="min-w-0 text-sm font-semibold leading-snug text-primary group-hover:text-brand">
                     {c.key === 'topScorer'
                       ? c.who ?? '—'
                       : c.slug
@@ -527,7 +528,7 @@ export function LeagueHome({
       <section className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
         {/* Tabs + Search toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-elevated px-4 py-2.5">
-          <div className="flex gap-1 overflow-x-auto">
+          <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {(['all', 'home', 'away', 'last5', 'xg'] as ViewKey[]).map((k) => (
               <button
                 key={k}
@@ -587,7 +588,7 @@ export function LeagueHome({
                 if (prev != null) setMw(prev);
               }}
               aria-label="Previous matchweek"
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-primary disabled:opacity-35 hover:bg-bg-secondary"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-primary disabled:opacity-35 hover:bg-bg-secondary"
             >
               <ChevronLeft size={13} />
             </button>
@@ -602,7 +603,7 @@ export function LeagueHome({
                 if (w != null) setMw(i === mwObj.weeks.length - 1 ? null : w);
               }}
               style={{ accentColor: 'var(--brand)' }}
-              className="h-1.5 w-full min-w-0 cursor-pointer"
+              className="h-6 w-full min-w-0 cursor-pointer"
               aria-label={t('home.rounds.mw')}
             />
             <button
@@ -617,7 +618,7 @@ export function LeagueHome({
                 }
               }}
               aria-label="Next matchweek"
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-primary disabled:opacity-35 hover:bg-bg-secondary"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-primary disabled:opacity-35 hover:bg-bg-secondary"
             >
               <ChevronRight size={13} />
             </button>
@@ -634,7 +635,7 @@ export function LeagueHome({
         ) : null}
 
         {/* Table */}
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="w-full min-w-0 border-collapse sm:min-w-[820px]">
             <thead className="bg-surface-elevated/80">
               <tr>
@@ -745,11 +746,12 @@ export function LeagueHome({
                     <td className="px-1.5 py-2.5 text-sm font-semibold sm:px-3">
                       <Link
                         href={`/${r.slug}/`}
-                        className="inline-flex max-w-full items-center gap-2 whitespace-nowrap text-primary hover:text-brand"
+                        prefetch={false}
+                        className="inline-flex min-h-6 max-w-full items-center gap-2 whitespace-nowrap text-primary hover:text-brand"
                       >
                         <ClubCrest slug={r.slug} size={19} />
                         <span className="hidden sm:inline">{nameOf(r.slug)}</span>
-                        <span className="max-w-[5rem] truncate sm:hidden">
+                        <span className="max-w-[6.5rem] truncate sm:hidden">
                           {shortOf(r.slug)}
                         </span>
                       </Link>
@@ -935,9 +937,9 @@ export function LeagueHome({
                 className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-5"
               >
                 <div className="mb-3 flex items-center justify-between gap-2 border-b border-border pb-2.5">
-                  <h3 className="font-display text-base font-bold text-primary">
+                  <h2 className="font-display text-base font-bold text-primary">
                     {rd.title} · {t('home.rounds.mw')} {rd.wk}
-                  </h3>
+                  </h2>
                   {hasPlayed ? (
                     <span className="rounded-full bg-bg-secondary px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-muted">
                       {totalRoundGoals} {tx('goals', 'ประตู')}
@@ -1083,6 +1085,7 @@ export function LeagueHome({
               <Link
                 key={c.slug}
                 href={`/${c.slug}/`}
+                prefetch={false}
                 className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-bg-secondary/35 p-3.5 transition-all hover:border-primary/40 hover:bg-surface"
               >
                 <span

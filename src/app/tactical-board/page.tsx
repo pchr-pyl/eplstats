@@ -13,6 +13,7 @@ export default function TacticalBoardPage() {
   const bootstrap = getTacticalBootstrapData();
   return (
     <div className="h-[100dvh] w-full">
+      <h1 className="sr-only">Premier League Tactical Board Studio</h1>
       <TacticalBoardStudio bootstrap={bootstrap} />
     </div>
   );

@@ -941,7 +941,7 @@ export function SquadDashboard({
                   id="squad-season"
                   value={activeSeason ?? ''}
                   onChange={(e) => handleSeasonChange(e.target.value)}
-                  className="cursor-pointer bg-transparent text-sm font-bold tabular-nums text-primary outline-none focus-visible:outline-none"
+                  className="cursor-pointer rounded bg-transparent text-sm font-bold tabular-nums text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   {seasonKeysDesc.map((s) => (
                     <option
@@ -965,8 +965,10 @@ export function SquadDashboard({
         </div>
 
         {/* Competition Tabs + Quick Section Jump Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <CompetitionTabs group={perfGroup} onChange={setPerfGroup} />
+        <div className="flex flex-col items-stretch gap-3 pt-1 lg:flex-row lg:items-center lg:justify-between">
+          <div className="w-full min-w-0 lg:flex-1">
+            <CompetitionTabs group={perfGroup} onChange={setPerfGroup} />
+          </div>
 
           <nav
             aria-label={tx('Squad sections', 'ส่วนเนื้อหาหน้าขุมกำลัง')}
@@ -1305,7 +1307,7 @@ export function SquadDashboard({
             )}
           </p>
         ) : (
-          <div className="max-h-[70vh] overflow-auto">
+          <div tabIndex={0} className="max-h-[70vh] overflow-auto">
             <table className="w-full min-w-[1160px] border-collapse">
               <thead className="sticky top-0 z-10 bg-surface-elevated">
                 <tr>
@@ -1986,7 +1988,7 @@ export function SquadDashboard({
             )}
           </p>
         ) : (
-          <div className="max-h-[70vh] overflow-auto">
+          <div tabIndex={0} className="max-h-[70vh] overflow-auto">
             <table className="w-full min-w-[960px] border-collapse">
               <thead className="sticky top-0 z-10 bg-surface-elevated">
                 <tr>

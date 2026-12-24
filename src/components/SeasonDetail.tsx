@@ -807,6 +807,7 @@ export function SeasonDetail() {
                     </span>
                   </div>
                   <div
+                    role="img"
                     className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-bg-secondary"
                     aria-label={`${totals.w}W ${totals.d}D ${totals.l}L`}
                   >
@@ -1699,7 +1700,7 @@ export function SeasonDetail() {
               </div>
             </div>
 
-            <div className="max-h-[70vh] overflow-auto">
+            <div tabIndex={0} className="max-h-[70vh] overflow-auto">
               <table className="w-full min-w-[1100px] border-collapse">
                 <thead className="sticky top-0 z-10 bg-surface-elevated">
                   <tr>

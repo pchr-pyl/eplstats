@@ -17,12 +17,67 @@ export function hexToRgb(hex: string): [number, number, number] | null {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-/** Readable text color to sit on top of `hex` (white on dark, near-black on light). */
+function srgbToLinear(c: number): number {
+  const s = c / 255;
+  return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+export function relativeLuminance(rgb: [number, number, number]): number {
+  return (
+    0.2126 * srgbToLinear(rgb[0]) +
+    0.7152 * srgbToLinear(rgb[1]) +
+    0.0722 * srgbToLinear(rgb[2])
+  );
+}
+
+export function contrastRatio(hexA: string, hexB: string): number {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  if (!a || !b) return 1;
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function rgbToHex([r, g, b]: [number, number, number]): string {
+  return `#${[r, g, b]
+    .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'))
+    .join('')}`;
+}
+
+/** Mix `hex` toward `targetHex` until it achieves >= `minRatio` against all `backgrounds`. */
+export function clampContrastHex(
+  hex: string,
+  backgrounds: string[],
+  targetHex: string,
+  minRatio = 4.6,
+): string {
+  const base = hexToRgb(hex);
+  const tgt = hexToRgb(targetHex);
+  if (!base || !tgt) return targetHex;
+  const ok = (candidate: string) =>
+    backgrounds.every((bg) => contrastRatio(candidate, bg) >= minRatio);
+  const initial = rgbToHex(base);
+  if (ok(initial)) return initial;
+  for (let i = 1; i <= 100; i += 1) {
+    const t = i / 100;
+    const candidate = rgbToHex([
+      base[0] * (1 - t) + tgt[0] * t,
+      base[1] * (1 - t) + tgt[1] * t,
+      base[2] * (1 - t) + tgt[2] * t,
+    ]);
+    if (ok(candidate)) return candidate;
+  }
+  return targetHex;
+}
+
+/** Readable WCAG text color to sit on top of `hex` (linearized luminance comparison). */
 export function inkFor(hex: string): string {
   const rgb = hexToRgb(hex);
   if (!rgb) return '#ffffff';
-  const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
-  return lum > 0.62 ? '#111827' : '#ffffff';
+  return contrastRatio(hex, '#111827') >= contrastRatio(hex, '#ffffff')
+    ? '#111827'
+    : '#ffffff';
 }
 
 /** `#rrggbb` + alpha byte — for tinted backgrounds. Returns input unchanged if not 6-hex. */

@@ -190,7 +190,7 @@ export function ToolDock({
       <div className="mx-1 h-5 w-px bg-tb-border lg:mx-0 lg:my-1 lg:h-px lg:w-7" />
 
       {/* Quick Color Swatches (compact 2-col grid on desktop rail) */}
-      <div className="flex items-center gap-1 lg:grid lg:grid-cols-2 lg:gap-1">
+      <div className="flex items-center gap-0.5 lg:grid lg:grid-cols-2 lg:gap-0.5">
         {QUICK_COLORS.slice(0, 5).map((col) => (
           <button
             key={col}
@@ -198,19 +198,24 @@ export function ToolDock({
             onClick={() => applyColor(col)}
             title={`Color ${col}`}
             aria-label={`Select color ${col}`}
-            className={`h-3.5 w-3.5 shrink-0 rounded-full border transition-transform hover:scale-110 ${
-              drawStyle.color.toLowerCase() === col.toLowerCase()
-                ? 'scale-110 border-tb-text ring-2 ring-sky-400/70'
-                : 'border-tb-border'
-            }`}
-            style={{ backgroundColor: col }}
-          />
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+          >
+            <span
+              className={`h-3.5 w-3.5 rounded-full border ${
+                drawStyle.color.toLowerCase() === col.toLowerCase()
+                  ? 'scale-110 border-tb-text ring-2 ring-sky-400/70'
+                  : 'border-tb-border'
+              }`}
+              style={{ backgroundColor: col }}
+            />
+          </button>
         ))}
         <button
           type="button"
           onClick={onOpenStyleTab}
           title="Full Style & Opacity Controls"
-          className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-tb-border bg-tb-input text-[8px] font-bold text-tb-text-2 hover:border-tb-muted"
+          aria-label={`Style controls (stroke width ${Math.round(drawStyle.strokeWidth)})`}
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-tb-border bg-tb-input text-[10px] font-bold text-tb-text-2 hover:border-tb-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
         >
           {Math.round(drawStyle.strokeWidth)}
         </button>

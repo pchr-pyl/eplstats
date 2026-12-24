@@ -2,10 +2,10 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 
@@ -28,28 +28,54 @@ function apply(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  // Match SSR default ('light') on initial hydration; read the theme applied
+  // by themeInitScript on mount without overwriting it back to 'light'.
   const [theme, setThemeState] = useState<Theme>('light');
-  const mountedRef = useRef(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem(THEME_KEY) as Theme | null;
-    if (saved === 'dark' || saved === 'light') {
-      queueMicrotask(() => setThemeState(saved));
+    let initial: Theme = 'light';
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') {
+        initial = saved;
+      } else {
+        const attr = document.documentElement.dataset.theme;
+        if (attr === 'dark' || attr === 'light') {
+          initial = attr;
+        } else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+          initial = 'dark';
+        }
+      }
+    } catch {
+      const attr = document.documentElement.dataset.theme;
+      if (attr === 'dark') initial = 'dark';
+    }
+    apply(initial);
+    queueMicrotask(() => setThemeState(initial));
+  }, []);
+
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next);
+    apply(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // storage unavailable
     }
   }, []);
 
-  useEffect(() => {
-    apply(theme);
-    if (!mountedRef.current) {
-      mountedRef.current = true;
-    } else if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(THEME_KEY, theme);
-    }
-  }, [theme]);
-
-  const setTheme = (next: Theme) => setThemeState(next);
-
-  const toggle = () => setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const toggle = useCallback(() => {
+    setThemeState((prev) => {
+      const next: Theme = prev === 'light' ? 'dark' : 'light';
+      apply(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // storage unavailable
+      }
+      return next;
+    });
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -57,7 +83,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setTheme,
       toggle,
     }),
-    [theme],
+    [theme, setTheme, toggle],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

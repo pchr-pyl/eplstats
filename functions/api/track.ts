@@ -35,7 +35,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
       'INSERT INTO pageviews (path, club, referrer, visitor, device, country, lang, theme) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
     )
       .bind(path, club, referrer, visitor, device, country, lang, theme)
-      .run(),
+      .run()
+      .catch(() => {}),
   );
   return new Response(null, { status: 204 });
 };

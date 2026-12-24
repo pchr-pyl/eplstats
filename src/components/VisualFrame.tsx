@@ -23,7 +23,7 @@ export interface VisualFrameProps {
    * 'none': no fit/scroll toggle (still provides Fullscreen + Download PNG).
    */
   fitMode?: 'table' | 'svg' | 'none';
-  /** Start fitted to screen on mobile (default true) */
+  /** Start fitted to screen on mobile (defaults to false for tables so they scroll natively) */
   defaultFit?: boolean;
   /** Extra controls placed to the left of the toolbar buttons */
   extraActions?: ReactNode;
@@ -38,11 +38,11 @@ export function VisualFrame({
   legend,
   th,
   fitMode = 'none',
-  defaultFit = true,
+  defaultFit,
   extraActions,
   className = '',
 }: VisualFrameProps) {
-  const [fit, setFit] = useState(defaultFit);
+  const [fit, setFit] = useState(defaultFit ?? fitMode !== 'table');
   const [fullscreen, setFullscreen] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState(false);

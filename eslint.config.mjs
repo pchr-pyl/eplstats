@@ -14,6 +14,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "node_modules/**",
     "*.log",
+    "tmp/**",
+    "tmp-shots/**",
+    "tmp_*.js",
+    "scripts/**",
   ]),
 ]);
 

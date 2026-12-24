@@ -84,7 +84,7 @@ export function SceneTimeline() {
           <SkipBack size={16} />
         </button>
         <button type="button" onClick={() => setExpanded(!expanded)} aria-label="Scene timeline" aria-expanded={expanded} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-tb-border bg-tb-card px-2 text-xs font-semibold hover:bg-tb-hover">
-          <span className="truncate">{activeScene.name}</span>
+          <span className="hidden truncate min-[420px]:inline">{activeScene.name}</span>
           <span className="shrink-0 tabular-nums text-tb-muted">{activeIdx + 1}/{scenes.length}</span>
           <ChevronUp size={14} className={expanded ? 'shrink-0 rotate-180' : 'shrink-0'} />
         </button>

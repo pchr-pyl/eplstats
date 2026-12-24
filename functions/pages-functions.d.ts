@@ -26,6 +26,7 @@ interface KVNamespace {
     key: string,
     type?: 'text' | 'json' | 'arrayBuffer' | 'stream',
   ): Promise<{ value: unknown; metadata: Metadata | null }>;
+  delete(key: string): Promise<void>;
 }
 
 interface EventContext<Env, P extends string, Data> {

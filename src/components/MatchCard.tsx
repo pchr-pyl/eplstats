@@ -370,7 +370,6 @@ function ShotMapTab({ d, colors }: { d: MatchDetailData; colors: TeamColors }) {
 }
 
 function PlayersTab({ d, colors }: { d: MatchDetailData; colors: TeamColors }) {
-  const { t } = useI18n();
   const [sortKey, setSortKey] = useState<string>('minutes');
   const [dir, setDir] = useState(-1);
   const render = (side: 'home' | 'away') => {

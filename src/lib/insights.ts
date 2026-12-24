@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { getClubIndex, getLeague, getMatches } from './data';
+import { getLeague, getMatches } from './data';
 import type { MatchRow } from './types';
 
 export interface FormClub {

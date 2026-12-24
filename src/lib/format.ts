@@ -9,7 +9,7 @@ export function signed(n: number | null, dec = 2): string {
   return n > 0 ? `+${s}` : s;
 }
 
-export function pct(x: number | null, dec = 0): string {
+export function pct(x: number | null, dec = 2): string {
   if (x == null || Number.isNaN(x)) return '—';
   return `${(x * 100).toFixed(dec)}%`;
 }

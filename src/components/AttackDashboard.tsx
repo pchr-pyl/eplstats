@@ -932,7 +932,7 @@ export function AttackDashboard({
           </div>
         </div>
 
-        <div className="max-h-[70vh] overflow-auto">
+        <div tabIndex={0} className="max-h-[70vh] overflow-auto">
           <table className="w-full min-w-[1080px] border-collapse">
             <thead className="sticky top-0 z-10 bg-surface-elevated">
               <tr>

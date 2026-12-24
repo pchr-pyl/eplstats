@@ -227,13 +227,30 @@ export function SeasonTable({
       case 'season':
         return (
           <div className="flex items-center gap-2 whitespace-nowrap">
-            <span className="font-semibold tabular-nums text-primary group-hover:text-brand">
-              {r.season}
-            </span>
-            {r.rank && <RankBadge rank={r.rank} />}
+            {onSelect ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(r.season);
+                }}
+                className="inline-flex items-center gap-2 rounded font-semibold tabular-nums text-primary hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+              >
+                <span>{r.season}</span>
+                {r.rank && <RankBadge rank={r.rank} />}
+              </button>
+            ) : (
+              <>
+                <span className="font-semibold tabular-nums text-primary group-hover:text-brand">
+                  {r.season}
+                </span>
+                {r.rank && <RankBadge rank={r.rank} />}
+              </>
+            )}
             {onSelect && (
               <ChevronRight
                 size={14}
+                aria-hidden
                 className="ml-auto shrink-0 text-muted opacity-0 transition-opacity group-hover:opacity-100"
               />
             )}
@@ -307,9 +324,9 @@ export function SeasonTable({
               {sortedRows.length}/{rows.length}
             </span>
           </div>
-          <h3 className="mt-0.5 font-display text-lg font-bold text-primary">
+          <h2 className="mt-0.5 font-display text-lg font-bold text-primary">
             {t('table.title')}
-          </h3>
+          </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -346,7 +363,7 @@ export function SeasonTable({
       </div>
 
       {/* Table */}
-      <div className="max-h-[70vh] overflow-auto">
+      <div tabIndex={0} className="max-h-[70vh] overflow-auto">
         <table className="w-full min-w-[1040px] border-collapse">
           <thead className="sticky top-0 z-10 bg-surface-elevated">
             <tr>
@@ -354,27 +371,35 @@ export function SeasonTable({
                 <th
                   key={col.key}
                   title={TIP[col.key]}
-                  onClick={() => toggleSort(col.key)}
-                  className={`cursor-pointer border-b border-border px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-muted transition-colors hover:bg-bg-secondary hover:text-primary ${
+                  aria-sort={
+                    sort.key === col.key
+                      ? sort.dir === 'asc'
+                        ? 'ascending'
+                        : 'descending'
+                      : 'none'
+                  }
+                  className={`border-b border-border px-2 py-2 text-[11px] font-bold uppercase tracking-wider text-muted transition-colors hover:bg-bg-secondary hover:text-primary ${
                     col.align === 'left' ? 'text-left' : 'text-right'
                   } ${sort.key === col.key ? 'text-brand' : ''}`}
                 >
-                  <div
-                    className={`flex items-center gap-1 ${
+                  <button
+                    type="button"
+                    onClick={() => toggleSort(col.key)}
+                    className={`flex w-full items-center gap-1 rounded px-1 py-1 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${
                       col.align === 'right' ? 'justify-end' : 'justify-start'
                     }`}
                   >
                     <span>{col.label}</span>
                     {sort.key === col.key ? (
                       sort.dir === 'asc' ? (
-                        <ArrowUp size={13} />
+                        <ArrowUp size={13} aria-hidden />
                       ) : (
-                        <ArrowDown size={13} />
+                        <ArrowDown size={13} aria-hidden />
                       )
                     ) : (
-                      <ArrowUpDown size={13} className="opacity-30" />
+                      <ArrowUpDown size={13} aria-hidden className="opacity-30" />
                     )}
-                  </div>
+                  </button>
                 </th>
               ))}
             </tr>

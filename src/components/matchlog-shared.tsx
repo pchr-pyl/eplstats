@@ -519,7 +519,7 @@ export function StatTable({
   const totalRow = totalsRow(view, filteredRows, t('matchLog.total'));
 
   return (
-    <div className={`${contained ? 'max-h-[560px]' : 'max-h-[72vh]'} overflow-auto`}>
+    <div tabIndex={0} className={`${contained ? 'max-h-[560px]' : 'max-h-[72vh]'} overflow-auto`}>
       <table className="w-full min-w-[760px] border-collapse">
         <thead className="sticky top-0 z-10 bg-surface-elevated/95 backdrop-blur-sm">
           <tr className="border-b border-border">
@@ -790,6 +790,7 @@ export function ScoresList({
   return (
     <ul
       ref={listRef}
+      tabIndex={contained ? 0 : undefined}
       className={`divide-y divide-border-light ${contained ? 'max-h-[560px] overflow-y-auto' : ''}`}
     >
       {rows.map((m, i) => {

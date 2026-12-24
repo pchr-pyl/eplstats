@@ -34,28 +34,39 @@ function getValue(obj: unknown, path: string): unknown {
   return current;
 }
 
-function getInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'en';
-  const saved = localStorage.getItem(LANG_KEY) as Lang | null;
-  return saved === 'th' || saved === 'en' ? saved : 'en';
-}
-
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(getInitialLang);
+  // Always start with 'en' so SSR and initial client hydration match exactly.
+  const [lang, setLangState] = useState<Lang>('en');
   const hydratedRef = useRef(false);
 
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'th' || saved === 'en') {
+        document.documentElement.lang = saved;
+        queueMicrotask(() => setLangState(saved));
+      } else {
+        document.documentElement.lang = 'en';
+      }
+    } catch {
+      document.documentElement.lang = 'en';
     }
-    if (!hydratedRef.current) {
-      hydratedRef.current = true;
-    } else if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(LANG_KEY, lang);
-    }
-  }, [lang]);
+    hydratedRef.current = true;
+  }, []);
 
-  const setLang = useCallback((next: Lang) => setLangState(next), []);
+  const setLang = useCallback((next: Lang) => {
+    setLangState(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = next;
+    }
+    if (hydratedRef.current && typeof localStorage !== 'undefined') {
+      try {
+        localStorage.setItem(LANG_KEY, next);
+      } catch {
+        // storage unavailable
+      }
+    }
+  }, []);
 
   const t = useCallback(
     (key: string) => {

@@ -616,7 +616,7 @@ export function EuropeClient({
                                     {tx('Club archive →', 'ดูประวัติทีมทั้งหมด →')}
                                   </Link>
                                 </div>
-                                <div className="max-h-72 divide-y divide-border/70 overflow-y-auto rounded-lg border border-border bg-surface text-xs">
+                                <div tabIndex={0} className="max-h-72 divide-y divide-border/70 overflow-y-auto rounded-lg border border-border bg-surface text-xs">
                                   {c.matches.map((m, idx) => {
                                     const bk =
                                       m.result == null && m.time
@@ -861,7 +861,7 @@ export function EuropeClient({
                         <td className="sticky left-0 z-10 bg-surface px-3 py-2 font-semibold text-primary">
                           <Link
                             href={`/${club.slug}/`}
-                            className="inline-flex items-center gap-2 whitespace-nowrap hover:text-brand"
+                            className="inline-flex min-h-6 items-center gap-2 whitespace-nowrap py-0.5 hover:text-brand"
                           >
                             <ClubCrest slug={club.slug} size={17} />
                             <span>{shortOf(club.slug)}</span>

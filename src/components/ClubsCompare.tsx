@@ -503,9 +503,9 @@ export function ClubsCompare({
     <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-base font-bold text-primary sm:text-lg">
+          <h2 className="font-display text-base font-bold text-primary sm:text-lg">
             {title}
-          </h3>
+          </h2>
           {extraHeader}
         </div>
       </div>
@@ -848,7 +848,7 @@ export function ClubsCompare({
                   type="button"
                   onClick={() => toggle(slug)}
                   aria-label={`Remove ${name(slug)}`}
-                  className="rounded-full p-0.5 text-muted hover:bg-surface hover:text-danger"
+                  className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full p-1 text-muted hover:bg-surface hover:text-danger focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   <X size={12} />
                 </button>
@@ -908,7 +908,8 @@ export function ClubsCompare({
                 <button
                   type="button"
                   onClick={() => setPickerQuery('')}
-                  className="text-muted hover:text-primary"
+                  aria-label="Clear search"
+                  className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full text-muted hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   <X size={13} />
                 </button>

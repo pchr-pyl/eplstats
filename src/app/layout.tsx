@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
-import { IBM_Plex_Sans_Thai_Looped, Trirong, Sarabun } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import Link from 'next/link';
+import { IBM_Plex_Sans_Thai_Looped, Trirong } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -21,12 +22,11 @@ const trirong = Trirong({
   display: 'swap',
 });
 
-const sarabun = Sarabun({
-  variable: '--font-sarabun',
-  weight: ['400', '700'],
-  subsets: ['thai', 'latin'],
-  display: 'swap',
-});
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://eplstats.pages.dev'),
@@ -36,7 +36,6 @@ export const metadata: Metadata = {
   },
   description:
     'Free Premier League analytics: season-by-season goals, xG/xGA, goalkeeping, squad wages, manager eras and match logs for every PL club since 2014.',
-  alternates: { canonical: '/' },
   openGraph: {
     siteName: 'EPL Stats',
     type: 'website',
@@ -51,8 +50,10 @@ const themeInitScript = `
   (function() {
     try {
       var theme = localStorage.getItem('mu-theme');
-      document.documentElement.dataset.theme =
-        theme === 'dark' || theme === 'light' ? theme : 'light';
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
     } catch (e) {}
   })();
 `;
@@ -66,7 +67,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className={`${ibmPlex.variable} ${trirong.variable} ${sarabun.variable} antialiased`}
+      className={`${ibmPlex.variable} ${trirong.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-bg text-primary font-body">
@@ -91,7 +92,28 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <I18nProvider>
-            {children}
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white"
+            >
+              Skip to main content
+            </a>
+            <div id="main-content" tabIndex={-1} className="outline-none">
+              {children}
+            </div>
+            <footer className="border-t border-border bg-surface/80 px-4 py-4 text-xs text-muted sm:px-6 lg:px-10">
+              <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
+                <span>EPL Stats — Premier League analytics (2014–2027) · Asia/Bangkok (UTC+7)</span>
+                <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-4">
+                  <Link href="/" className="hover:text-primary">Home</Link>
+                  <Link href="/insights/" className="hover:text-primary">Insights</Link>
+                  <Link href="/analyst/" className="hover:text-primary">Analyst</Link>
+                  <Link href="/clubs-compare/" className="hover:text-primary">Clubs Compare</Link>
+                  <Link href="/europe/" className="hover:text-primary">Europe</Link>
+                  <Link href="/tactical-board/" className="hover:text-primary">Tactical Board</Link>
+                </nav>
+              </div>
+            </footer>
             <FeedbackButton />
             <TrackView />
           </I18nProvider>

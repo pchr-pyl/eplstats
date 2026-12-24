@@ -650,7 +650,7 @@ export function InsightsClient({
               </div>
             </div>
 
-            <div className="mt-3 max-h-[420px] space-y-2 overflow-y-auto pr-1">
+            <div tabIndex={0} className="mt-3 max-h-[420px] space-y-2 overflow-y-auto pr-1">
               {sortedSplits.map((v) => (
                 <div
                   key={v.slug}
@@ -658,7 +658,7 @@ export function InsightsClient({
                 >
                   <Link
                     href={`/${v.slug}/`}
-                    className="inline-flex min-w-0 items-center gap-1.5 font-medium text-primary hover:text-brand"
+                    className="inline-flex min-h-6 min-w-0 items-center gap-1.5 py-0.5 font-medium text-primary hover:text-brand"
                   >
                     <ClubCrest slug={v.slug} size={15} />
                     <span className="truncate">{nameOf(v.slug)}</span>
@@ -709,7 +709,7 @@ export function InsightsClient({
               </h2>
             </div>
 
-            <div className="mt-3 max-h-[420px] overflow-y-auto pr-2">
+            <div tabIndex={0} className="mt-3 max-h-[420px] overflow-y-auto pr-2">
               <table className="w-full text-xs">
                 <thead className="sticky top-0 bg-surface text-[10px] uppercase tracking-wider text-muted">
                   <tr>
@@ -743,7 +743,7 @@ export function InsightsClient({
                         <td className="px-2 py-2">
                           <Link
                             href={`/${p.slug}/`}
-                            className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-brand"
+                            className="inline-flex min-h-6 items-center gap-1.5 py-0.5 font-semibold text-primary hover:text-brand"
                           >
                             <ClubCrest slug={p.slug} size={15} />
                             <span className="truncate">{nameOf(p.slug)}</span>

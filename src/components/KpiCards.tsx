@@ -254,7 +254,7 @@ export function KpiCards({
 
         <div>
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-[11px] font-bold uppercase tracking-wider text-muted">
+            <span className={`text-[11px] font-bold leading-snug tracking-wider text-muted ${kpi.label.includes('xG') ? '' : 'uppercase'}`}>
               {kpi.label}
             </span>
           </div>
@@ -266,7 +266,7 @@ export function KpiCards({
           </div>
 
           {ctx && (
-            <div className={`mt-1 truncate text-xs font-medium tabular-nums ${ctxTone}`}>
+            <div className={`mt-1 text-xs font-medium leading-snug tabular-nums ${ctxTone}`}>
               {ctx.text}
             </div>
           )}
@@ -316,8 +316,8 @@ export function KpiCards({
         </span>
       </div>
 
-      {/* Primary 8 editorial tiles (2 cols mobile, 4 cols desktop) */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {/* Primary 8 editorial tiles (1 col narrow mobile, 2 cols tablet/phablet, 4 cols desktop) */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.slice(0, 2).map(renderKpi)}
 
         {/* Last 5 matches form tile */}
@@ -327,7 +327,7 @@ export function KpiCards({
             className="absolute inset-x-0 top-0 h-[2.5px] bg-brand/60 transition-opacity group-hover:bg-brand"
           />
           <div>
-            <span className="truncate text-[11px] font-bold uppercase tracking-wider text-muted">
+            <span className="text-[11px] font-bold uppercase leading-snug tracking-wider text-muted">
               {t('kpi.last5')}
             </span>
             <div className="mt-2 flex items-baseline gap-1.5">
@@ -373,8 +373,8 @@ export function KpiCards({
       {/* Underlying xG & shots metrics row */}
       {extraKpis.length > 0 && (
         <div
-          className={`grid grid-cols-2 gap-3 ${
-            extraKpis.length >= 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'
+          className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${
+            extraKpis.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
           }`}
         >
           {extraKpis.map(renderKpi)}

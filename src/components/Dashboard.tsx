@@ -144,7 +144,6 @@ export function Dashboard() {
                     `แฟ้มข้อมูลสโมสรพรีเมียร์ลีก${seasonRangeText ? ` · ${seasonRangeText}` : ''}`,
                   )}
                 </span>
-                <span className="text-border">•</span>
                 <span className="rounded-md bg-brand-soft px-2 py-0.5 text-[10px] font-bold text-brand">
                   {t(`competitions.${group}`)}
                 </span>
@@ -153,7 +152,7 @@ export function Dashboard() {
                 </span>
               </div>
 
-              <h1 className="mt-1.5 truncate font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+              <h1 className="mt-1.5 py-0.5 font-display text-3xl font-bold leading-[1.3] tracking-tight text-primary sm:text-4xl">
                 {clubName}
               </h1>
 
@@ -184,9 +183,9 @@ export function Dashboard() {
           </nav>
         </div>
 
-        {/* Filter bar: Competition tabs + Season range */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface/70 px-3.5 py-2.5">
-          <div className="-mb-2 min-w-0 flex-1">
+        {/* Filter bar: Competition tabs on full-width row on mobile + Season range */}
+        <div className="flex flex-col items-stretch gap-3 rounded-2xl border border-border bg-surface/70 px-3.5 py-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="w-full min-w-0 lg:flex-1">
             <CompetitionTabs group={group} onChange={changeGroup} />
           </div>
 
@@ -300,6 +299,7 @@ export function Dashboard() {
 
               {/* W-D-L bar */}
               <div
+                role="img"
                 className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-bg-secondary"
                 aria-label={`${latestPulse.w}W ${latestPulse.d}D ${latestPulse.l}L`}
               >

@@ -100,6 +100,8 @@ function fmtCell(v: number | null, k: string, rows: Row[], mode: 'total' | 'rate
   return allInt ? String(Math.round(v)) : fmt(v, 2);
 }
 
+const EMPTY_ROWS: Row[] = [];
+
 function StatTable({
   rows, kind, mode, nameOf, subOf,
 }: {
@@ -138,10 +140,10 @@ function StatTable({
   };
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
+    <div tabIndex={0} className="overflow-x-auto rounded-xl border border-border">
       <table className="w-full min-w-[900px] text-sm tabular-nums">
         <thead>
-          <tr className="bg-bg-secondary text-[11px] font-bold uppercase tracking-wider text-muted">
+          <tr className="bg-bg-secondary text-[11px] font-bold tracking-wider text-muted">
             <th className="sticky left-0 z-10 bg-bg-secondary px-3 py-2 text-left">{th ? 'ชื่อ' : 'Name'}</th>
             {subOf && <th className="px-3 py-2 text-left">{th ? 'ตำแหน่ง' : 'Pos'}</th>}
             {cols.map((k) => (
@@ -186,26 +188,40 @@ export function AnalystClient({ seasons }: { seasons: AnalystSeason[] }) {
   const tx = (en: string, t_: string) => (th ? t_ : en);
   const [season, setSeason] = useState(seasons[seasons.length - 1]?.season ?? '');
   const [tab, setTab] = useState<'teams' | 'players'>('teams');
-  const [teams, setTeams] = useState<Payload | null>(null);
-  const [players, setPlayers] = useState<Payload | null>(null);
+  const [teamsEntry, setTeamsEntry] = useState<{ season: string; data: Payload | null }>({ season: '', data: null });
+  const [playersEntry, setPlayersEntry] = useState<{ season: string; data: Payload | null }>({ season: '', data: null });
   const [mode, setMode] = useState<'total' | 'rate'>('total');
 
   useEffect(() => {
     if (!season) return;
     let alive = true;
-    setTeams(null);
-    setPlayers(null);
-    fetch(`${BASE_PATH}/data/analyst/teams-${season}.json`)
+    const ctrl = new AbortController();
+    fetch(`${BASE_PATH}/data/analyst/teams-${season}.json`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => alive && setTeams(d))
-      .catch(() => alive && setTeams(null));
-    fetch(`${BASE_PATH}/data/analyst/players-${season}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => alive && setPlayers(d))
-      .catch(() => alive && setPlayers(null));
-    return () => { alive = false; };
+      .then((d) => { if (alive) setTeamsEntry({ season, data: d }); })
+      .catch(() => { if (alive && !ctrl.signal.aborted) setTeamsEntry({ season, data: null }); });
+    return () => {
+      alive = false;
+      ctrl.abort();
+    };
   }, [season]);
 
+  useEffect(() => {
+    if (!season || tab !== 'players' || playersEntry.season === season) return;
+    let alive = true;
+    const ctrl = new AbortController();
+    fetch(`${BASE_PATH}/data/analyst/players-${season}.json`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive) setPlayersEntry({ season, data: d }); })
+      .catch(() => { if (alive && !ctrl.signal.aborted) setPlayersEntry({ season, data: null }); });
+    return () => {
+      alive = false;
+      ctrl.abort();
+    };
+  }, [season, tab, playersEntry.season]);
+
+  const teams = teamsEntry.season === season ? teamsEntry.data : null;
+  const players = playersEntry.season === season ? playersEntry.data : null;
   const payload = tab === 'teams' ? teams : players;
   const cats = tab === 'teams' ? TEAM_CATS : PLAY_CATS;
   const [cat, setCat] = useState(cats[0].key);
@@ -215,16 +231,15 @@ export function AnalystClient({ seasons }: { seasons: AnalystSeason[] }) {
   const [minApps, setMinApps] = useState(0);
 
   const activeCat = cats.find((c) => c.key === cat) ?? cats[0];
+  const catKey = activeCat.key;
   const subs = activeCat.subs.filter((s) => {
-    const d = (payload as Record<string, Record<string, Row[]>> | null)?.[activeCat.key];
+    const d = (payload as Record<string, Record<string, Row[]>> | null)?.[catKey];
     return d && Array.isArray(d[s]) && d[s].length > 0;
   });
-  const activeSub = subs.includes(sub) ? sub : subs[0];
+  const activeSub = subs.includes(sub) ? sub : (subs[0] ?? '');
 
-  const rawRows = useMemo(() => {
-    const d = payload as Record<string, Record<string, Row[]>> | null;
-    return d?.[activeCat.key]?.[activeSub ?? ''] ?? [];
-  }, [payload, activeCat.key, activeSub]);
+  const d = payload as Record<string, Record<string, Row[]>> | null;
+  const rawRows = d?.[catKey]?.[activeSub] ?? EMPTY_ROWS;
 
   const rows = useMemo(() => {
     if (tab === 'teams') return rawRows;
@@ -260,14 +275,14 @@ export function AnalystClient({ seasons }: { seasons: AnalystSeason[] }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{tx('The Analyst · Opta', 'The Analyst · Opta')}</p>
-          <h2 className="mt-0.5 font-display text-xl font-bold text-primary sm:text-2xl">{tx('Premier League stats, team & player', 'สถิติ Barclay’s Premier League รายทีมและรายผู้เล่น')}</h2>
+          <h2 className="mt-0.5 font-display text-xl font-bold text-primary sm:text-2xl">{tx('Premier League stats, team & player', 'สถิติพรีเมียร์ลีก รายทีมและรายผู้เล่น')}</h2>
           <p className="mt-1 text-xs text-secondary">
             {tx('Season-to-date totals from Opta event data', 'ยอดรวมตั้งแต่ต้นฤดูกาลจากข้อมูล Opta')}
             {lastUpdated ? ` · ${tx('updated', 'อัปเดต')} ${lastUpdated.slice(0, 10)}` : ''}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-lg bg-bg-secondary p-0.5 text-xs font-bold" role="tablist">
+          <div className="flex rounded-lg bg-bg-secondary p-0.5 text-xs font-bold" role="tablist" aria-label={tx('Dataset view', 'มุมมองข้อมูล')}>
             {(['teams', 'players'] as const).map((v) => (
               <button
                 key={v}
@@ -281,11 +296,13 @@ export function AnalystClient({ seasons }: { seasons: AnalystSeason[] }) {
               </button>
             ))}
           </div>
-          <div className="flex rounded-lg bg-bg-secondary p-0.5 text-xs font-bold" role="tablist">
+          <div className="flex rounded-lg bg-bg-secondary p-0.5 text-xs font-bold" role="tablist" aria-label={tx('Stat mode', 'รูปแบบตัวเลข')}>
             {(['total', 'rate'] as const).map((v) => (
               <button
                 key={v}
                 type="button"
+                role="tab"
+                aria-selected={mode === v}
                 onClick={() => setMode(v)}
                 className={`rounded-md px-3 py-1.5 transition-colors ${mode === v ? 'bg-brand text-white' : 'text-muted hover:text-primary'}`}
               >
@@ -335,14 +352,14 @@ export function AnalystClient({ seasons }: { seasons: AnalystSeason[] }) {
 
           {tab === 'players' && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <select value={posGroup} onChange={(e) => setPosGroup(e.target.value)} className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-primary">
+              <select aria-label={tx('Filter by position', 'กรองตามตำแหน่ง')} value={posGroup} onChange={(e) => setPosGroup(e.target.value)} className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-primary">
                 <option value="">{tx('All positions', 'ทุกตำแหน่ง')}</option>
                 <option value="GK">{tx('Goalkeepers', 'ผู้รักษาประตู')}</option>
                 <option value="DEF">{tx('Defenders', 'กองหลัง')}</option>
                 <option value="MID">{tx('Midfielders', 'กองกลาง')}</option>
                 <option value="FWD">{tx('Forwards', 'กองหน้า')}</option>
               </select>
-              <select value={teamFilter} onChange={(e) => setTeamFilter(e.target.value)} className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-primary">
+              <select aria-label={tx('Filter by team', 'กรองตามทีม')} value={teamFilter} onChange={(e) => setTeamFilter(e.target.value)} className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-primary">
                 <option value="">{tx('All teams', 'ทุกทีม')}</option>
                 {teamOptions.map((o) => <option key={o} value={o}>{o}</option>)}
               </select>

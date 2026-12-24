@@ -107,8 +107,19 @@ export function TopStudioBar({
         setBoardMenuOpen(false);
       }
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setExportOpen(false);
+        setZoneOpen(false);
+        setBoardMenuOpen(false);
+      }
+    };
     document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [exportOpen, zoneOpen, boardMenuOpen]);
 
   if (!project) return null;

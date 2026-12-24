@@ -53,7 +53,12 @@ export function StartVsHistory({ data, clubs, th }: Props) {
         <div className="lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <ClubCrest slug={sel.slug} size={24} />
-            <select value={sel.slug} onChange={e => setClub(e.target.value)} className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-sm text-primary">
+            <select
+              aria-label={tx('Select club', 'เลือกสโมสร')}
+              value={sel.slug}
+              onChange={e => setClub(e.target.value)}
+              className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-sm text-primary"
+            >
               {[...data.starts].sort((a, b) => name(a.slug).localeCompare(name(b.slug))).map(s => <option key={s.slug} value={s.slug}>{name(s.slug)}</option>)}
             </select>
             {tagLabel(sel.tag, sel.since)}
@@ -76,7 +81,7 @@ export function StartVsHistory({ data, clubs, th }: Props) {
           <p className="mt-2 text-[11px] text-muted">{tx('Bar = points, right = W-D-L · goals for:against. Only seasons the club spent in the Premier League.', 'แท่ง = แต้ม ด้านขวา = ชนะ-เสมอ-แพ้ · ได้:เสีย เฉพาะฤดูกาลที่อยู่ในพรีเมียร์ลีก')}</p>
         </div>
         <div className="lg:col-span-5">
-          <div className="max-h-[440px] overflow-y-auto rounded-xl border border-border">
+          <div tabIndex={0} className="max-h-[440px] overflow-y-auto rounded-xl border border-border">
             <table className="w-full text-xs tabular-nums">
               <thead className="sticky top-0 bg-bg-secondary text-[10px] font-bold uppercase tracking-wider text-muted">
                 <tr><th className="px-2 py-1.5 text-left">{tx('Club', 'สโมสร')}</th><th className="px-2 py-1.5">{tx('Pts', 'แต้ม')}</th><th className="px-2 py-1.5">{tx('Rank', 'อันดับ')}</th><th className="px-2 py-1.5 text-left">{tx('Flag', 'สถานะ')}</th></tr>
@@ -121,7 +126,12 @@ export function ManagerTracker({ data, clubs, th }: Props) {
         </div>
         <label className="flex items-center gap-2 text-xs font-bold text-muted">
           <ClubCrest slug={sel.slug} size={20} />
-          <select value={sel.slug} onChange={e => setClub(e.target.value)} className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-sm text-primary">
+          <select
+            aria-label={tx('Select club and manager', 'เลือกสโมสรและกุนซือ')}
+            value={sel.slug}
+            onChange={e => setClub(e.target.value)}
+            className="rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-sm text-primary"
+          >
             {list.map(m => <option key={m.slug} value={m.slug}>{name(m.slug)} · {mName(m.current)} ({m.n})</option>)}
           </select>
         </label>
@@ -133,7 +143,7 @@ export function ManagerTracker({ data, clubs, th }: Props) {
         filename={`manager-tracker-${sel.slug}`}
         th={th}
         fitMode="table"
-        defaultFit
+        defaultFit={false}
       >
         <table className="w-full min-w-[600px] text-sm tabular-nums">
           <thead className="text-[10px] font-bold uppercase tracking-wider text-muted">

@@ -6,10 +6,19 @@ interface Row {
   [k: string]: unknown;
 }
 
+const TOP_LEVEL_ROUTES = new Set([
+  'clubs-compare',
+  'players-compare',
+  'insights',
+  'europe',
+  'analyst',
+  'tactical-board',
+]);
+
 function sectionOf(path: string): string {
   const segs = path.replace(/\/$/, '').split('/').filter(Boolean);
   if (segs.length === 0) return 'home';
-  if (segs[0] === 'clubs-compare') return 'clubs-compare';
+  if (TOP_LEVEL_ROUTES.has(segs[0])) return segs[0];
   return segs[1] ?? 'overview';
 }
 

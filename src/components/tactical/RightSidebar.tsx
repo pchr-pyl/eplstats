@@ -267,10 +267,12 @@ function SquadPanel() {
           </button>
         </div>
 
-        <label className="block text-[10px] font-semibold tracking-wider text-tb-muted uppercase">
+        <label htmlFor={`club-select-${side}`} className="block text-[10px] font-semibold tracking-wider text-tb-muted uppercase">
           Premier League Club (Real Squad Data)
         </label>
         <select
+          id={`club-select-${side}`}
+          aria-label={`${side === 'home' ? 'Home' : 'Away'} team club`}
           value={team.clubSlug ?? ''}
           onChange={(e) => setClub(side, e.target.value)}
           className="mt-1 h-8 w-full rounded-md border border-tb-border bg-tb-input px-2 text-xs text-tb-text focus:border-emerald-500 focus:outline-none"
@@ -343,6 +345,7 @@ function SquadPanel() {
             />
             <input
               type="text"
+              aria-label="Search squad players"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, #, pos..."
@@ -412,9 +415,10 @@ function SquadPanel() {
               className="h-7 rounded border border-tb-border bg-tb-input px-2 text-xs text-tb-text outline-none focus:border-sky-500"
             />
             <select
+              aria-label="Custom player position"
               value={customPos}
               onChange={(e) => setCustomPos(e.target.value as PlayerRoleGroup)}
-              className="h-7 rounded border border-tb-border bg-tb-input px-2 text-xs text-tb-text outline-none"
+              className="h-7 rounded border border-tb-border bg-tb-input px-2 text-xs text-tb-text outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
               <option value="GK">GK</option>
               <option value="DF">DF</option>

@@ -1,6 +1,11 @@
+import type { Metadata } from 'next';
 import { getClubIndex, getLeague, getLeagueSeason } from '@/lib/data';
 import { AppHeader } from '@/components/AppHeader';
 import { LeagueHome } from '@/components/LeagueHome';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default function Home() {
   const clubs = getClubIndex();

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
 import type { MatchRow, CompGroup } from '@/lib/types';
@@ -28,15 +28,22 @@ export function SeasonModal({
   const tx = (en: string, thText: string) => (th ? thText : en);
   const clubName = th && club.nameTh ? club.nameTh : club.name;
 
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    const lastFocused = document.activeElement as HTMLElement | null;
+    const focusTimer = requestAnimationFrame(() => closeBtnRef.current?.focus());
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
+      cancelAnimationFrame(focusTimer);
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
+      lastFocused?.focus?.();
     };
   }, [onClose]);
 
@@ -111,14 +118,13 @@ export function SeasonModal({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
                 <span>{tx('Season Breakdown', 'สรุปผลงานประจำฤดูกาล')}</span>
-                <span className="text-border">•</span>
                 <span className="rounded bg-brand-soft px-1.5 py-0.5 text-brand">
                   {t(`competitions.${group}`)}
                 </span>
               </div>
-              <h3 className="mt-0.5 truncate font-display text-lg font-bold text-primary sm:text-xl">
+              <h2 className="mt-0.5 truncate font-display text-lg font-bold text-primary sm:text-xl">
                 {clubName} · <span className="tabular-nums">{season}</span>
-              </h3>
+              </h2>
             </div>
           </div>
 
@@ -132,6 +138,7 @@ export function SeasonModal({
               <ArrowRight size={12} />
             </Link>
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-brand/40 hover:bg-brand-soft hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"

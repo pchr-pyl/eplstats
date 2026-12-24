@@ -7,6 +7,7 @@ import type { SiteStats } from '@/lib/siteStats';
 import { UsageTab } from '@/components/admin/UsageTab';
 import { AudienceTab } from '@/components/admin/AudienceTab';
 import { DataTab } from '@/components/admin/DataTab';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const TOKEN_KEY = 'eplstats_admin_token';
@@ -24,17 +25,17 @@ interface FeedbackRow {
 }
 
 const TYPE_STYLE: Record<string, string> = {
-  bug: 'bg-danger/15 text-danger',
-  idea: 'bg-success/15 text-success',
-  other: 'bg-bg-secondary text-muted',
+  bug: 'bg-danger-soft text-danger',
+  idea: 'bg-success-soft text-success',
+  other: 'bg-bg-secondary text-secondary',
 };
 
 const STATUSES = ['new', 'in-progress', 'done', 'wontfix'] as const;
 const STATUS_STYLE: Record<string, string> = {
-  new: 'bg-danger/15 text-danger',
+  new: 'bg-danger-soft text-danger',
   'in-progress': 'bg-brand-soft text-brand',
-  done: 'bg-success/15 text-success',
-  wontfix: 'bg-bg-secondary text-muted',
+  done: 'bg-success-soft text-success',
+  wontfix: 'bg-bg-secondary text-secondary',
 };
 
 function exportMarkdown(rows: FeedbackRow[], filter: string) {
@@ -52,15 +53,16 @@ function exportMarkdown(rows: FeedbackRow[], filter: string) {
     lines.push('', f.message, '', '---', '');
   }
   const blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = `feedback-export-${date}.md`;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 function authFetch(token: string, path: string) {
-  return fetch(`${BASE_PATH}${path}`, {
+  return fetchWithTimeout(`${BASE_PATH}${path}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
 }
@@ -87,7 +89,7 @@ function FeedbackImage({ token, imgKey }: { token: string; imgKey: string }) {
 
   if (!url) return null;
   return (
-    <a href={url} target="_blank" rel="noreferrer" className="mt-2 inline-block">
+    <a href={url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={url}
@@ -102,7 +104,8 @@ export default function AdminPage() {
   const [token, setToken] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [loginErr, setLoginErr] = useState(false);
+  const [loginErr, setLoginErr] = useState<string | null>(null);
+  const [statusErr, setStatusErr] = useState<string | null>(null);
   const [tab, setTab] = useState<'usage' | 'audience' | 'data' | 'feedback'>('usage');
   const [stats, setStats] = useState<Stats | null>(null);
   const [site, setSite] = useState<SiteStats | null>(null);
@@ -113,18 +116,27 @@ export default function AdminPage() {
   const setStatus = async (id: number, status: string) => {
     if (!token) return;
     const prev = feedback;
+    setStatusErr(null);
     setFeedback(
       prev?.map((f) => (f.id === id ? { ...f, status } : f)) ?? null,
     );
-    const r = await fetch(`${BASE_PATH}/api/admin/feedback`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ id, status }),
-    });
-    if (!r.ok) setFeedback(prev ?? null);
+    try {
+      const r = await fetchWithTimeout(`${BASE_PATH}/api/admin/feedback`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ id, status }),
+      });
+      if (!r.ok) {
+        setFeedback(prev ?? null);
+        setStatusErr(`Failed to update status (HTTP ${r.status}).`);
+      }
+    } catch {
+      setFeedback(prev ?? null);
+      setStatusErr('Network error while updating status — reverted.');
+    }
   };
 
   const filtered =
@@ -147,7 +159,7 @@ export default function AdminPage() {
       setStats(await s.json());
       setFeedback((await f.json()).feedback);
       // site data is public + optional — a failure must not break other tabs
-      fetch(`${BASE_PATH}/admin/site-data.json`)
+      fetchWithTimeout(`${BASE_PATH}/admin/site-data.json`)
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => d && setSite(d))
         .catch(() => {});
@@ -166,15 +178,23 @@ export default function AdminPage() {
   }, [load]);
 
   const login = async () => {
-    setLoginErr(false);
+    setLoginErr(null);
     try {
-      const r = await fetch(`${BASE_PATH}/api/admin/login`, {
+      const r = await fetchWithTimeout(`${BASE_PATH}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password }),
       });
       if (!r.ok) {
-        setLoginErr(true);
+        if (r.status === 503) {
+          setLoginErr('Admin auth is not configured on this environment (HTTP 503).');
+        } else if (r.status === 429) {
+          setLoginErr('Too many login attempts. Please wait 15 minutes and try again (HTTP 429).');
+        } else if (r.status === 401) {
+          setLoginErr('Invalid email or password.');
+        } else {
+          setLoginErr(`Sign-in failed (HTTP ${r.status}). Please try again.`);
+        }
         return;
       }
       const { token: tok } = await r.json();
@@ -182,7 +202,7 @@ export default function AdminPage() {
       setToken(tok);
       load(tok);
     } catch {
-      setLoginErr(true);
+      setLoginErr('Unable to reach server. Please check your connection and try again.');
     }
   };
 
@@ -200,28 +220,44 @@ export default function AdminPage() {
           <h1 className="mb-1 font-display text-xl font-semibold text-primary">Admin</h1>
           <p className="mb-4 text-sm text-muted">eplstats — หลังบ้าน</p>
           <div className="flex flex-col gap-3">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email"
-              autoComplete="username"
-              className="rounded-lg border border-border bg-bg px-3 py-2 text-sm text-primary focus:border-brand focus:outline-none"
-            />
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && login()}
-              placeholder="Password"
-              autoComplete="current-password"
-              className="rounded-lg border border-border bg-bg px-3 py-2 text-sm text-primary focus:border-brand focus:outline-none"
-            />
-            {loginErr && <p className="text-xs text-danger">Invalid credentials</p>}
+            <div className="flex flex-col gap-1">
+              <label htmlFor="admin-email" className="text-xs font-medium text-secondary">
+                Email
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                autoComplete="username"
+                className="rounded-lg border border-border bg-bg px-3 py-2 text-sm text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+              />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label htmlFor="admin-password" className="text-xs font-medium text-secondary">
+                Password
+              </label>
+              <input
+                id="admin-password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && login()}
+                placeholder="Password"
+                autoComplete="current-password"
+                className="rounded-lg border border-border bg-bg px-3 py-2 text-sm text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+              />
+            </div>
+            {loginErr && (
+              <p role="alert" className="text-xs text-danger">
+                {loginErr}
+              </p>
+            )}
             <button
               type="button"
               onClick={login}
-              className="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+              className="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               Sign in
             </button>
@@ -254,14 +290,17 @@ export default function AdminPage() {
         </div>
       </div>
 
-      <div className="flex gap-2">
+      <div role="tablist" aria-label="Admin sections" className="flex flex-wrap gap-2">
         {(['usage', 'audience', 'data', 'feedback'] as const).map((k) => (
           <button
             key={k}
+            id={`admin-tab-${k}`}
             type="button"
+            role="tab"
+            aria-selected={tab === k}
+            aria-controls={`admin-panel-${k}`}
             onClick={() => setTab(k)}
-            aria-pressed={tab === k}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${
               tab === k
                 ? 'bg-brand-soft text-brand'
                 : 'border border-border bg-surface text-secondary hover:text-primary'
@@ -287,14 +326,32 @@ export default function AdminPage() {
         </p>
       )}
 
-      {tab === 'usage' && stats && <UsageTab stats={stats} site={site} />}
+      {statusErr && (
+        <p role="alert" className="text-sm text-danger">
+          {statusErr}
+        </p>
+      )}
 
-      {tab === 'audience' && stats && <AudienceTab stats={stats} />}
+      {tab === 'usage' && stats && (
+        <div role="tabpanel" id="admin-panel-usage" aria-labelledby="admin-tab-usage" className="flex flex-col gap-6">
+          <UsageTab stats={stats} site={site} />
+        </div>
+      )}
 
-      {tab === 'data' && <DataTab site={site} />}
+      {tab === 'audience' && stats && (
+        <div role="tabpanel" id="admin-panel-audience" aria-labelledby="admin-tab-audience" className="flex flex-col gap-6">
+          <AudienceTab stats={stats} />
+        </div>
+      )}
+
+      {tab === 'data' && (
+        <div role="tabpanel" id="admin-panel-data" aria-labelledby="admin-tab-data" className="flex flex-col gap-6">
+          <DataTab site={site} />
+        </div>
+      )}
 
       {tab === 'feedback' && (
-        <>
+        <div role="tabpanel" id="admin-panel-feedback" aria-labelledby="admin-tab-feedback" className="flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-2">
             {['all', ...STATUSES].map((s) => {
               const n =
@@ -348,7 +405,7 @@ export default function AdminPage() {
                         value={f.status}
                         onChange={(e) => setStatus(f.id, e.target.value)}
                         aria-label="status"
-                        className={`rounded px-1.5 py-0.5 font-semibold focus:outline-none ${
+                        className={`rounded px-1.5 py-0.5 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${
                           STATUS_STYLE[f.status] ?? STATUS_STYLE.new
                         }`}
                       >
@@ -369,7 +426,7 @@ export default function AdminPage() {
               </ul>
             )}
           </section>
-        </>
+        </div>
       )}
     </main>
   );

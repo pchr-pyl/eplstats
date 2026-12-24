@@ -913,13 +913,13 @@ export function CompareDashboard() {
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
               {L('เส้นทางนัดต่อนัด', 'MATCH-BY-MATCH PACE')}
             </p>
-            <h3 className="mt-0.5 font-display text-lg font-bold text-primary sm:text-xl">
+            <h2 className="mt-0.5 font-display text-lg font-bold text-primary sm:text-xl">
               {activePaceMetric === 'pts'
                 ? t('compare.chartTitle')
                 : activePaceMetric === 'gd'
                   ? L('ผลต่างประตูสะสม', 'Cumulative goal difference')
                   : L('xG สะสม (พรีเมียร์ลีก)', 'Cumulative xG (Premier League)')}
-            </h3>
+            </h2>
           </div>
 
           <div className="inline-flex rounded-xl border border-border bg-bg-secondary p-1 text-xs font-bold">
@@ -1033,11 +1033,11 @@ export function CompareDashboard() {
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
               {L('ตารางเทียบมาตรฐาน', 'BENCHMARK COMPARISON TABLE')}
             </p>
-            <h3 className="mt-0.5 font-display text-lg font-bold text-primary">
+            <h2 className="mt-0.5 font-display text-lg font-bold text-primary">
               {scopeMode === 'aligned'
                 ? t('compare.statTitle').replace('{matchweek}', String(matchweek))
                 : L('สถิติเต็มฤดูกาล (ตามจำนวนนัดที่ลงเล่น)', 'Full-season totals (all played matches)')}
-            </h3>
+            </h2>
             {multiSelected && (
               <p className="mt-0.5 text-xs text-muted">
                 {L(

@@ -1482,7 +1482,7 @@ export function DefenseDashboard({
             </span>
           </div>
         </div>
-        <div className="max-h-[70vh] overflow-auto">
+        <div tabIndex={0} className="max-h-[70vh] overflow-auto">
           <table className="w-full min-w-[1000px] border-collapse">
             <thead className="sticky top-0 z-10 bg-surface-elevated">
               <tr>
@@ -1612,7 +1612,7 @@ export function DefenseDashboard({
             {t('defense.allCompsNote')}
           </div>
         )}
-        <div className="max-h-[70vh] overflow-auto">
+        <div tabIndex={0} className="max-h-[70vh] overflow-auto">
           <table className="w-full min-w-[900px] border-collapse">
             <thead className="sticky top-0 z-10 bg-surface-elevated">
               <tr>
