@@ -1,0 +1,701 @@
+{
+ "matchId": "6fe6a165",
+ "date": "2026-12-20",
+ "homeTeam": "Nottingham",
+ "awayTeam": "Everton",
+ "sources": {
+  "events": "whoscored:1983715",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 67,
+   "cutoffLabel": "Minutes 0' to 67'",
+   "nodes": [
+    {
+     "player": "Ibrahim Sangaré",
+     "fullName": "Ibrahim Sangaré",
+     "number": 6,
+     "x": 53.0,
+     "y": 50.0,
+     "passes": 50,
+     "touches": 69
+    },
+    {
+     "player": "Ousmane Diomande",
+     "fullName": "Ousmane Diomande",
+     "number": 2,
+     "x": 40.9,
+     "y": 22.2,
+     "passes": 47,
+     "touches": 68
+    },
+    {
+     "player": "Xaver Schlager",
+     "fullName": "Xaver Schlager",
+     "number": 21,
+     "x": 55.2,
+     "y": 63.9,
+     "passes": 36,
+     "touches": 56
+    },
+    {
+     "player": "Daniel Muñoz",
+     "fullName": "Daniel Muñoz",
+     "number": 27,
+     "x": 54.3,
+     "y": 85.5,
+     "passes": 36,
+     "touches": 61
+    },
+    {
+     "player": "Nikola Milenkovic",
+     "fullName": "Nikola Milenkovic",
+     "number": 31,
+     "x": 36.9,
+     "y": 55.3,
+     "passes": 33,
+     "touches": 55
+    },
+    {
+     "player": "Luca Netz",
+     "fullName": "Luca Netz",
+     "number": 25,
+     "x": 61.6,
+     "y": 17.2,
+     "passes": 33,
+     "touches": 48
+    },
+    {
+     "player": "Morgan Gibbs-White",
+     "fullName": "Morgan Gibbs-White",
+     "number": 10,
+     "x": 71.6,
+     "y": 38.9,
+     "passes": 29,
+     "touches": 56
+    },
+    {
+     "player": "Jair Cunha",
+     "fullName": "Jair Cunha",
+     "number": 23,
+     "x": 40.9,
+     "y": 70.5,
+     "passes": 27,
+     "touches": 53
+    },
+    {
+     "player": "Matz Sels",
+     "fullName": "Matz Sels",
+     "number": 26,
+     "x": 13.6,
+     "y": 48.6,
+     "passes": 18,
+     "touches": 35
+    },
+    {
+     "player": "Dan Ndoye",
+     "fullName": "Dan Ndoye",
+     "number": 14,
+     "x": 71.0,
+     "y": 52.3,
+     "passes": 13,
+     "touches": 34
+    },
+    {
+     "player": "Liam Delap",
+     "fullName": "Liam Delap",
+     "number": 19,
+     "x": 72.6,
+     "y": 52.4,
+     "passes": 11,
+     "touches": 34
+    }
+   ],
+   "edges": [
+    {
+     "from": 31,
+     "to": 23,
+     "count": 13
+    },
+    {
+     "from": 2,
+     "to": 25,
+     "count": 13
+    },
+    {
+     "from": 2,
+     "to": 31,
+     "count": 11
+    },
+    {
+     "from": 23,
+     "to": 27,
+     "count": 11
+    },
+    {
+     "from": 25,
+     "to": 2,
+     "count": 11
+    },
+    {
+     "from": 6,
+     "to": 21,
+     "count": 9
+    },
+    {
+     "from": 26,
+     "to": 2,
+     "count": 8
+    },
+    {
+     "from": 27,
+     "to": 6,
+     "count": 7
+    },
+    {
+     "from": 21,
+     "to": 2,
+     "count": 7
+    },
+    {
+     "from": 25,
+     "to": 6,
+     "count": 7
+    },
+    {
+     "from": 27,
+     "to": 21,
+     "count": 6
+    },
+    {
+     "from": 21,
+     "to": 6,
+     "count": 6
+    },
+    {
+     "from": 6,
+     "to": 31,
+     "count": 6
+    },
+    {
+     "from": 2,
+     "to": 6,
+     "count": 5
+    },
+    {
+     "from": 31,
+     "to": 2,
+     "count": 5
+    },
+    {
+     "from": 10,
+     "to": 19,
+     "count": 5
+    },
+    {
+     "from": 25,
+     "to": 21,
+     "count": 5
+    },
+    {
+     "from": 27,
+     "to": 23,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "count": 5
+    },
+    {
+     "from": 14,
+     "to": 10,
+     "count": 5
+    },
+    {
+     "from": 26,
+     "to": 31,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 25,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 19,
+     "count": 4
+    },
+    {
+     "from": 25,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 14,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 27,
+     "count": 4
+    },
+    {
+     "from": 31,
+     "to": 26,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 10,
+     "to": 14,
+     "count": 4
+    },
+    {
+     "from": 2,
+     "to": 10,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 31,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 23,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 21,
+     "count": 3
+    },
+    {
+     "from": 31,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 2,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 27,
+     "to": 31,
+     "count": 3
+    },
+    {
+     "from": 10,
+     "to": 25,
+     "count": 3
+    },
+    {
+     "from": 23,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 27,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 2,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 10,
+     "count": 3
+    },
+    {
+     "from": 31,
+     "to": 21,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 45,
+   "cutoffLabel": "Minutes 0' to 45'",
+   "nodes": [
+    {
+     "player": "Jarrad Branthwaite",
+     "fullName": "Jarrad Branthwaite",
+     "number": 4,
+     "x": 30.7,
+     "y": 34.0,
+     "passes": 23,
+     "touches": 43
+    },
+    {
+     "player": "James Tarkowski",
+     "fullName": "James Tarkowski",
+     "number": 6,
+     "x": 27.3,
+     "y": 65.0,
+     "passes": 17,
+     "touches": 29
+    },
+    {
+     "player": "Jordan Pickford",
+     "fullName": "Jordan Pickford",
+     "number": 1,
+     "x": 9.4,
+     "y": 47.4,
+     "passes": 16,
+     "touches": 31
+    },
+    {
+     "player": "Vitalii Mykolenko",
+     "fullName": "Vitalii Mykolenko",
+     "number": 16,
+     "x": 36.6,
+     "y": 15.5,
+     "passes": 16,
+     "touches": 38
+    },
+    {
+     "player": "James Garner",
+     "fullName": "James Garner",
+     "number": 37,
+     "x": 46.9,
+     "y": 52.2,
+     "passes": 13,
+     "touches": 27
+    },
+    {
+     "player": "Hayden Hackney",
+     "fullName": "Hayden Hackney",
+     "number": 30,
+     "x": 40.8,
+     "y": 45.5,
+     "passes": 11,
+     "touches": 30
+    },
+    {
+     "player": "Tyrique George",
+     "fullName": "Tyrique George",
+     "number": 19,
+     "x": 55.7,
+     "y": 16.8,
+     "passes": 10,
+     "touches": 18
+    },
+    {
+     "player": "Merlin Röhl",
+     "fullName": "Merlin Röhl",
+     "number": 34,
+     "x": 36.3,
+     "y": 80.7,
+     "passes": 8,
+     "touches": 22
+    },
+    {
+     "player": "Tyler Dibling",
+     "fullName": "Tyler Dibling",
+     "number": 20,
+     "x": 45.6,
+     "y": 82.9,
+     "passes": 8,
+     "touches": 13
+    },
+    {
+     "player": "Kiernan Dewsbury-Hall",
+     "fullName": "Kiernan Dewsbury-Hall",
+     "number": 8,
+     "x": 45.3,
+     "y": 35.4,
+     "passes": 8,
+     "touches": 26
+    },
+    {
+     "player": "Thierno Barry",
+     "fullName": "Thierno Barry",
+     "number": 11,
+     "x": 56.1,
+     "y": 41.6,
+     "passes": 4,
+     "touches": 14
+    }
+   ],
+   "edges": [
+    {
+     "from": 1,
+     "to": 4,
+     "count": 5
+    },
+    {
+     "from": 16,
+     "to": 4,
+     "count": 5
+    },
+    {
+     "from": 4,
+     "to": 16,
+     "count": 4
+    },
+    {
+     "from": 16,
+     "to": 19,
+     "count": 4
+    },
+    {
+     "from": 4,
+     "to": 30,
+     "count": 4
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "count": 4
+    },
+    {
+     "from": 20,
+     "to": 37,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 1,
+     "count": 4
+    },
+    {
+     "from": 19,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 37,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 30,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 11,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 34,
+     "count": 3
+    },
+    {
+     "from": 11,
+     "to": 16,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 55,
+   "away": 45
+  },
+  "grid": [
+   [
+    -1.0,
+    0.0,
+    -0.8,
+    0.06,
+    -0.37,
+    -0.45,
+    0.56,
+    0.83,
+    0.23,
+    0.0,
+    0.25,
+    0.33
+   ],
+   [
+    0.0,
+    0.4,
+    0.25,
+    0.05,
+    0.4,
+    0.41,
+    0.05,
+    0.08,
+    0.16,
+    0.09,
+    -0.6,
+    0.2
+   ],
+   [
+    0,
+    0.33,
+    -0.43,
+    0.64,
+    0.22,
+    -0.38,
+    -0.25,
+    0.08,
+    0.3,
+    -0.18,
+    0.0,
+    -0.11
+   ],
+   [
+    0.6,
+    0.67,
+    0.0,
+    0.8,
+    0.43,
+    0.38,
+    -0.11,
+    -0.12,
+    -0.27,
+    0.0,
+    -0.54,
+    -0.85
+   ],
+   [
+    0.78,
+    0.75,
+    -0.09,
+    0.38,
+    0.29,
+    -0.09,
+    -0.45,
+    0.11,
+    0.04,
+    -0.2,
+    -0.04,
+    -1.0
+   ],
+   [
+    1.0,
+    -0.33,
+    -0.17,
+    0.29,
+    -0.22,
+    -0.04,
+    -0.28,
+    0.33,
+    -0.23,
+    -0.45,
+    -0.18,
+    -0.2
+   ],
+   [
+    0,
+    -0.09,
+    -0.43,
+    -0.12,
+    -0.29,
+    -0.2,
+    -0.24,
+    -0.39,
+    -0.05,
+    -0.67,
+    -0.33,
+    0.71
+   ],
+   [
+    -1.0,
+    -0.27,
+    -0.11,
+    0.04,
+    -0.16,
+    -0.22,
+    -0.17,
+    0.0,
+    -0.2,
+    -0.09,
+    -0.09,
+    1.0
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Daniel Muñoz",
+     "value": 16
+    },
+    {
+     "player": "Ousmane Diomande",
+     "value": 13
+    },
+    {
+     "player": "Jair Cunha",
+     "value": 12
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "James Tarkowski",
+     "value": 17
+    },
+    {
+     "player": "Jarrad Branthwaite",
+     "value": 13
+    },
+    {
+     "player": "James Garner",
+     "value": 11
+    }
+   ]
+  }
+ }
+}

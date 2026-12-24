@@ -5,7 +5,8 @@
  "awayTeam": "Brighton & Hove Albion",
  "sources": {
   "events": "whoscored:2035728",
-  "xg": "fotmob:6275368"
+  "xg": "fotmob:6275368",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1419,24 +1420,6 @@
    "isGoal": false
   },
   {
-   "minute": 91,
-   "side": "home",
-   "player": "Phil Foden",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 92,
-   "side": "away",
-   "player": "Pascal Groß",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
    "minute": 92,
    "side": "home",
    "player": "Rayan Cherki",
@@ -1446,42 +1429,6 @@
    "isGoal": false
   },
   {
-   "minute": 92,
-   "side": "home",
-   "player": "Enzo Fernández",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 93,
-   "side": "away",
-   "player": "Matthew O'Riley",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 94,
-   "side": "away",
-   "player": "Maxim De Cuyper",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 94,
-   "side": "home",
-   "player": "Jérémy Doku",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
    "minute": 95,
    "side": "away",
    "player": "Yankuba Minteh",
@@ -1489,42 +1436,6 @@
    "y": 71.9,
    "xg": 0.05,
    "isGoal": false
-  },
-  {
-   "minute": 95,
-   "side": "home",
-   "player": "Mateo Kovačić",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": false
-  },
-  {
-   "minute": 96,
-   "side": "away",
-   "player": "Yasin Ayari",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": false
-  },
-  {
-   "minute": 97,
-   "side": "away",
-   "player": "Lewis Dunk",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": false
-  },
-  {
-   "minute": 97,
-   "side": "home",
-   "player": "Rayan Cherki",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
   }
  ],
  "leaders": {

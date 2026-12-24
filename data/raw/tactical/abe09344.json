@@ -5,7 +5,8 @@
  "awayTeam": "Hull City",
  "sources": {
   "events": "whoscored:2020309",
-  "xg": "fotmob:6005644"
+  "xg": "fotmob:6005644",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1346,75 +1347,12 @@
    "isGoal": false
   },
   {
-   "minute": 91,
-   "side": "home",
-   "player": "Sorba Thomas",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 92,
-   "side": "away",
-   "player": "Hidemasa Morita",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 92,
-   "side": "home",
-   "player": "Sam Gallagher",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 93,
-   "side": "away",
-   "player": "Paddy McNair",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
    "minute": 94,
    "side": "home",
    "player": "Ben Wilmot",
    "x": 91.8,
    "y": 35.9,
    "xg": 0.02,
-   "isGoal": false
-  },
-  {
-   "minute": 94,
-   "side": "home",
-   "player": "Bosun Lawal",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 95,
-   "side": "away",
-   "player": "Elliot Stroud",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 95,
-   "side": "home",
-   "player": "George Hirst",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
    "isGoal": false
   },
   {
@@ -1425,33 +1363,6 @@
    "y": 60.8,
    "xg": 0.1,
    "isGoal": false
-  },
-  {
-   "minute": 96,
-   "side": "away",
-   "player": "Liam Millar",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 97,
-   "side": "away",
-   "player": "Mohamed Belloumi",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 97,
-   "side": "home",
-   "player": "Djibril Soumaré",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
   }
  ],
  "leaders": {

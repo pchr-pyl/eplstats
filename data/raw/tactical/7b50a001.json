@@ -5,7 +5,8 @@
  "awayTeam": "Tottenham Hotspur",
  "sources": {
   "events": "whoscored:1983618",
-  "xg": "fotmob:5795487"
+  "xg": "fotmob:5795487",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1219,15 +1220,6 @@
    "y": 44.5,
    "xg": 0.02,
    "isGoal": false
-  },
-  {
-   "minute": 77,
-   "side": "home",
-   "player": "Mike Penders",
-   "x": 5.0,
-   "y": 51.8,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 82,

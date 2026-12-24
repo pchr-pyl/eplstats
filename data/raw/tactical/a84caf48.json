@@ -5,7 +5,8 @@
  "awayTeam": "Nottingham Forest",
  "sources": {
   "events": "whoscored:1983628",
-  "xg": "fotmob:5795497"
+  "xg": "fotmob:5795497",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1100,15 +1101,6 @@
    "y": 47.0,
    "xg": 0.03,
    "isGoal": false
-  },
-  {
-   "minute": 30,
-   "side": "away",
-   "player": "Nikola Milenković",
-   "x": 2.4,
-   "y": 40.9,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 33,

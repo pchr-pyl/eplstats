@@ -5,7 +5,8 @@
  "awayTeam": "Manchester United",
  "sources": {
   "events": "whoscored:1983579",
-  "xg": "fotmob:5795459"
+  "xg": "fotmob:5795459",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1518,15 +1519,6 @@
    "y": 31.6,
    "xg": 0.04,
    "isGoal": false
-  },
-  {
-   "minute": 63,
-   "side": "away",
-   "player": "Lisandro Martínez",
-   "x": 6.6,
-   "y": 50.9,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 63,

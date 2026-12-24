@@ -5,7 +5,8 @@
  "awayTeam": "Arsenal",
  "sources": {
   "events": "whoscored:2035000",
-  "xg": "fotmob:6275367"
+  "xg": "fotmob:6275367",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1190,15 +1191,6 @@
    "isGoal": false
   },
   {
-   "minute": 91,
-   "side": "home",
-   "player": "Ronan Coughlan",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
    "minute": 92,
    "side": "away",
    "player": "Eberechi Eze",
@@ -1215,78 +1207,6 @@
    "y": 55.4,
    "xg": 0.09,
    "isGoal": false
-  },
-  {
-   "minute": 92,
-   "side": "away",
-   "player": "Martin Ødegaard",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 93,
-   "side": "away",
-   "player": "Kai Havertz",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 93,
-   "side": "home",
-   "player": "Harrison Neal",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 94,
-   "side": "home",
-   "player": "Will Davies",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 95,
-   "side": "away",
-   "player": "Viktor Gyökeres",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 95,
-   "side": "home",
-   "player": "Andy Cannon",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
-  },
-  {
-   "minute": 96,
-   "side": "away",
-   "player": "Bruno Guimarães",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": false
-  },
-  {
-   "minute": 97,
-   "side": "home",
-   "player": "Conor Haughey",
-   "x": 89.5,
-   "y": 50.0,
-   "xg": 0.79,
-   "isGoal": true
   }
  ],
  "leaders": {

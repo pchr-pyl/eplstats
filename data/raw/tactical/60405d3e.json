@@ -5,7 +5,8 @@
  "awayTeam": "Manchester City",
  "sources": {
   "events": "whoscored:2029192",
-  "xg": "fotmob:6106322"
+  "xg": "fotmob:6106322",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1204,15 +1205,6 @@
    "y": 52.5,
    "xg": 0.07,
    "isGoal": false
-  },
-  {
-   "minute": 37,
-   "side": "home",
-   "player": "Castello Lukeba",
-   "x": 6.2,
-   "y": 48.9,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 39,

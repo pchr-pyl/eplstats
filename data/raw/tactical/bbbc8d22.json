@@ -5,7 +5,8 @@
  "awayTeam": "Viking",
  "sources": {
   "events": "whoscored:2029164",
-  "xg": "fotmob:6106285"
+  "xg": "fotmob:6106285",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1319,15 +1320,6 @@
    "y": 39.6,
    "xg": 0.03,
    "isGoal": false
-  },
-  {
-   "minute": 62,
-   "side": "away",
-   "player": "Henrik Heggheim",
-   "x": 6.6,
-   "y": 36.9,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 64,
