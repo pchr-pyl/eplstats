@@ -5,7 +5,8 @@
  "awayTeam": "Brighton & Hove Albion",
  "sources": {
   "events": "whoscored:1983561",
-  "xg": "fotmob:5795427"
+  "xg": "fotmob:5795427",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1307,15 +1308,6 @@
    "y": 70.0,
    "xg": 0.04,
    "isGoal": false
-  },
-  {
-   "minute": 63,
-   "side": "home",
-   "player": "João Pedro",
-   "x": 8.1,
-   "y": 34.7,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 65,

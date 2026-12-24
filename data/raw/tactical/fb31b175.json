@@ -5,7 +5,8 @@
  "awayTeam": "Ipswich Town",
  "sources": {
   "events": "whoscored:1983562",
-  "xg": "fotmob:5795432"
+  "xg": "fotmob:5795432",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1276,15 +1277,6 @@
    "y": 56.1,
    "xg": 0.04,
    "isGoal": false
-  },
-  {
-   "minute": 56,
-   "side": "away",
-   "player": "Jacob Greaves",
-   "x": 8.1,
-   "y": 45.5,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 56,

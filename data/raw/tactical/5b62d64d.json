@@ -5,7 +5,8 @@
  "awayTeam": "Manchester City",
  "sources": {
   "events": "whoscored:1983557",
-  "xg": "fotmob:5795429"
+  "xg": "fotmob:5795429",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1356,15 +1357,6 @@
    "x": 93.8,
    "y": 55.4,
    "xg": 0.16,
-   "isGoal": true
-  },
-  {
-   "minute": 56,
-   "side": "away",
-   "player": "Gianluigi Donnarumma",
-   "x": 1.7,
-   "y": 48.5,
-   "xg": 0,
    "isGoal": true
   },
   {

@@ -5,7 +5,8 @@
  "awayTeam": "Aston Villa",
  "sources": {
   "events": "whoscored:1983554",
-  "xg": "fotmob:5795369"
+  "xg": "fotmob:5795369",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1092,15 +1093,6 @@
    "y": 33.3,
    "xg": 0.05,
    "isGoal": false
-  },
-  {
-   "minute": 8,
-   "side": "away",
-   "player": "Victor Nilsson Lindelöf",
-   "x": 1.4,
-   "y": 46.0,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 8,

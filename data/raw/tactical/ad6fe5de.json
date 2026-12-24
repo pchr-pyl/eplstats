@@ -5,7 +5,8 @@
  "awayTeam": "Brighton & Hove Albion",
  "sources": {
   "events": "whoscored:1983623",
-  "xg": "fotmob:5795492"
+  "xg": "fotmob:5795492",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -879,15 +880,6 @@
    "y": 55.5,
    "xg": 0.24,
    "isGoal": false
-  },
-  {
-   "minute": 17,
-   "side": "away",
-   "player": "Pascal Groß",
-   "x": 8.6,
-   "y": 43.2,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 17,

@@ -5,7 +5,8 @@
  "awayTeam": "Crystal Palace",
  "sources": {
   "events": "whoscored:1983818",
-  "xg": "fotmob:5795519"
+  "xg": "fotmob:5795519",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1257,15 +1258,6 @@
    "y": 43.0,
    "xg": 0.09,
    "isGoal": false
-  },
-  {
-   "minute": 85,
-   "side": "away",
-   "player": "Dwight McNeil",
-   "x": 1.5,
-   "y": 50.3,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 85,

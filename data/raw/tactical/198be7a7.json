@@ -5,7 +5,8 @@
  "awayTeam": "AFC Bournemouth",
  "sources": {
   "events": "whoscored:1983584",
-  "xg": "fotmob:5795443"
+  "xg": "fotmob:5795443",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1207,15 +1208,6 @@
    "y": 60.4,
    "xg": 0.03,
    "isGoal": false
-  },
-  {
-   "minute": 35,
-   "side": "home",
-   "player": "Malick Thiaw",
-   "x": 3.8,
-   "y": 56.7,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 37,

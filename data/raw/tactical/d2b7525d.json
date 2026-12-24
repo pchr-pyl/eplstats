@@ -5,7 +5,8 @@
  "awayTeam": "AFC Bournemouth",
  "sources": {
   "events": "whoscored:1983846",
-  "xg": "fotmob:5795510"
+  "xg": "fotmob:5795510",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1191,15 +1192,6 @@
    "y": 36.3,
    "xg": 0.06,
    "isGoal": false
-  },
-  {
-   "minute": 46,
-   "side": "home",
-   "player": "Leif Davis",
-   "x": 1.8,
-   "y": 47.1,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 47,

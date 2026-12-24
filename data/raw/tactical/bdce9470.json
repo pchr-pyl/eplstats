@@ -5,7 +5,8 @@
  "awayTeam": "Luton Town",
  "sources": {
   "events": "whoscored:2020327",
-  "xg": "fotmob:6005665"
+  "xg": "fotmob:6005665",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1367,15 +1368,6 @@
    "y": 32.7,
    "xg": 0.05,
    "isGoal": false
-  },
-  {
-   "minute": 79,
-   "side": "away",
-   "player": "Hakeem Odoffin",
-   "x": 2.3,
-   "y": 52.5,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 79,

@@ -5,7 +5,8 @@
  "awayTeam": "Newcastle United",
  "sources": {
   "events": "whoscored:1983600",
-  "xg": "fotmob:5795450"
+  "xg": "fotmob:5795450",
+  "shotProcessing": "FotMob shotmap: excluded penalty shootout attempts and own-goal records"
  },
  "passNetwork": {
   "home": {
@@ -1026,15 +1027,6 @@
    "y": 23.7,
    "xg": 0.02,
    "isGoal": false
-  },
-  {
-   "minute": 32,
-   "side": "away",
-   "player": "Lewis Miley",
-   "x": 13.5,
-   "y": 53.8,
-   "xg": 0,
-   "isGoal": true
   },
   {
    "minute": 32,
