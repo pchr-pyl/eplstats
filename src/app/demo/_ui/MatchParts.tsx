@@ -250,7 +250,7 @@ export function Before({ m, colors, names }: MatchCtx) {
               const inner = (
                 <>
                   <span className="dx-games-d"><b>{day(h.date, lang)}</b></span>
-                  <span className="dx-list-main"><span className="dx-meet"><Crest slug={host.slug && map[host.slug] ? host.slug : null} size={22} />{nm(host.slug, host.name)} <b className="dx-h2hs" style={w ? colors[w as Side] : undefined}>{x}–{y}</b> {nm(guest.slug, guest.name)}<Crest slug={guest.slug && map[guest.slug] ? guest.slug : null} size={22} /></span>{h.competition && <small>{compName(h.competition, lang)}</small>}</span>
+                  <span className="dx-list-main"><span className="dx-meet"><Crest slug={host.slug && map[host.slug] ? host.slug : null} name={host.name} size={22} />{nm(host.slug, host.name)} <b className="dx-h2hs" style={w ? colors[w as Side] : undefined}>{x}–{y}</b> {nm(guest.slug, guest.name)}<Crest slug={guest.slug && map[guest.slug] ? guest.slug : null} name={guest.name} size={22} /></span>{h.competition && <small>{compName(h.competition, lang)}</small>}</span>
                 </>
               );
               return <li key={h.date}>{h.matchId ? <MatchLink id={h.matchId} className="dx-list-a">{inner}</MatchLink> : <span className="dx-list-a">{inner}</span>}</li>;

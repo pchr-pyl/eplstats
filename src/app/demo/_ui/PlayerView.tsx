@@ -268,7 +268,7 @@ function Log({ p, d }: { p: Player; d: PlayerFile }) {
               >
                 <span className="dx-log-g" aria-hidden>{Array.from({ length: l.g }, (_, k) => <i key={k} />)}</span>
                 <span className="dx-log-b" aria-hidden><i /><em>{l.min}</em></span>
-                <Crest slug={l.oppSlug} size={22} />
+                <Crest slug={l.oppSlug} name={l.opp} size={22} />
                 <small aria-hidden>{l.gf}–{l.ga}</small>
               </MatchLink>
             </li>

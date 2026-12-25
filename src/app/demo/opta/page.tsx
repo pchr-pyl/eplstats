@@ -1,5 +1,7 @@
-import { Soon } from '@/app/demo/_ui/Soon';
+import { Suspense } from 'react';
+import { Opta } from '@/app/demo/_ui/Opta';
+import { getAnalystIndex } from '@/lib/data';
 
 export default function Page() {
-  return <Soon href="/analyst/" />;
+  return <Suspense><Opta seasons={getAnalystIndex().seasons.map((s) => s.season).sort()} /></Suspense>;
 }

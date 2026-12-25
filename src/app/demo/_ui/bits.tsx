@@ -4,15 +4,17 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment, startTransition, useId, type CSSProperties, type ReactNode } from 'react';
-import { BASE, load, loadMatch, loadPlayers, useT } from '../_lib/client';
+import { load, loadMatch, loadPlayers, useT } from '../_lib/client';
+import { crestSrc } from '../_lib/crests';
 import { clubName, clubVars } from '../_lib/theme';
 import type { Club, ClubMap } from '../_lib/types';
 
-export function Crest({ slug, size = 24, className = '' }: { slug: string | null; size?: number; className?: string }) {
-  if (!slug) return <span className={`dx-nocrest ${className}`} style={{ width: size, height: size }} aria-hidden />;
+export function Crest({ slug, name, size = 24, className = '' }: { slug: string | null; /** for a club outside the registry */ name?: string | null; size?: number; className?: string }) {
+  const src = crestSrc(slug, name);
+  if (!src) return <span className={`dx-nocrest ${className}`} style={{ width: size, height: size }} aria-hidden />;
   return (
     <img
-      src={`${BASE}/logos/${slug}.png`} width={size} height={size} alt="" aria-hidden
+      src={src} width={size} height={size} alt="" aria-hidden
       className={`dx-crest ${className}`} style={{ width: size, height: size }}
     />
   );

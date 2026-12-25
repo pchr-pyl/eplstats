@@ -91,7 +91,7 @@ function Hero({ slug, data, there, small }: { slug: string; data: ClubData | nul
             {!small && next && nk && (
               <p className="dx-nextup">
                 <span>{t('Next', 'นัดต่อไป')}</span>
-                <Crest slug={next.oppSlug} size={26} />
+                <Crest slug={next.oppSlug} name={next.opp} size={26} />
                 <b>{next.oppSlug && map[next.oppSlug] ? clubName(map[next.oppSlug], lang, true) : next.opp}</b>
                 <span>{next.venue === 'Home' ? t('at home', 'เหย้า') : next.venue === 'Away' ? t('away', 'เยือน') : t('neutral ground', 'สนามกลาง')}</span>
                 <span>{fmtDate(nk.date, lang, { weekday: 'short', day: 'numeric', month: 'short' })}{nk.time ? ` ${nk.time}` : ''}</span>

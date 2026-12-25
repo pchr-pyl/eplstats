@@ -8,7 +8,7 @@ import { hasDetail } from '../../_lib/league';
 import { seasonName, useSeason } from '../../_lib/season';
 import { clubName } from '../../_lib/theme';
 import type { ClubFile, Game } from '../../_lib/types';
-import { ClubLabel, MatchLink, Notice, Tabs } from '../bits';
+import { ClubLabel, Crest, MatchLink, Notice, Tabs } from '../bits';
 import { SearchBox, Skeleton } from '../kit';
 
 export function ordinal(n: number, lang: string) {
@@ -68,7 +68,7 @@ export function tally(list: Game[]): Tally {
 export function Opponent({ m }: { m: Pick<Game, 'oppSlug' | 'opponent'> }) {
   const { map } = useSeason();
   const c = m.oppSlug ? map[m.oppSlug] : undefined;
-  return c ? <ClubLabel club={c} size={22} /> : <span className="dx-clublabel"><span className="dx-nocrest" style={{ width: 22, height: 22 }} aria-hidden /><span className="dx-trunc">{m.opponent ?? '—'}</span></span>;
+  return c ? <ClubLabel club={c} size={22} /> : <span className="dx-clublabel"><Crest slug={null} name={m.opponent} size={22} /><span className="dx-trunc">{m.opponent ?? '—'}</span></span>;
 }
 export function useOppName() {
   const { lang } = useT();

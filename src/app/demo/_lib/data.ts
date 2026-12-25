@@ -6,6 +6,7 @@ import {
   getClubIndex, getKeepers, getLeagueMatchweeks, getLeagueSeason, getManagers, getMatches, getPlayers, getSeasonRows,
   getSquad, getTeamStats,
 } from '@/lib/data';
+import { getEuropeData, type EuropeData } from '@/lib/europe';
 import type { LeagueMwData, LeagueSeasonData } from '@/lib/types';
 import { playerKey } from './key';
 import { goalsFrom, runOf, toHome } from './league';
@@ -457,4 +458,28 @@ export function getPlayerShots(season: string): PlayerShotFile {
     }
   }
   return out;
+}
+
+/** Season, then club: how many league matches have xG, so totals can be divided fairly. */
+export function xgMatches(): Record<string, Record<string, number>> {
+  const out: Record<string, Record<string, number>> = {};
+  for (const { slug } of getClubIndex())
+    for (const m of getMatches(slug)) {
+      if (m.competition !== 'Premier League' || m.xg == null || m.xga == null || m.gf == null || m.ga == null) continue;
+      const s = (out[m.season] ??= {});
+      s[slug] = (s[slug] ?? 0) + 1;
+    }
+  return out;
+}
+
+/** European record; a match keeps its id only when it has a page to open. */
+export function getEuropeFile(): EuropeData {
+  const d = getEuropeData();
+  const page = (id: string | null) => (id && existsSync(join(PUB, 'match', `${id}.json`)) ? id : null);
+  return {
+    ...d,
+    bySeason: d.bySeason.map((s) => ({
+      ...s, campaigns: s.campaigns.map((c) => ({ ...c, matches: c.matches.map((m) => ({ ...m, matchId: page(m.matchId) })) })),
+    })),
+  };
 }

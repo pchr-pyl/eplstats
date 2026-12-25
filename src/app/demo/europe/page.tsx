@@ -1,5 +1,6 @@
-import { Soon } from '@/app/demo/_ui/Soon';
+import { Suspense } from 'react';
+import { Europe } from '@/app/demo/_ui/Europe';
 
 export default function Page() {
-  return <Soon href="/europe/" />;
+  return <Suspense><Europe /></Suspense>;
 }

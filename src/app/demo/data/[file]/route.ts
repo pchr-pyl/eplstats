@@ -1,11 +1,10 @@
 import { getClubIndex, getClubShotsCompare, getLeague, getSquadCompare } from '@/lib/data';
-import { getEuropeData } from '@/lib/europe';
 import { getInsightsExtended } from '@/lib/insightsExtended';
 import { getQuadrantData } from '@/lib/quadrants';
 import { getStorylines } from '@/lib/storylines';
-import { getTacticalBootstrapData } from '@/lib/tactical/serverData';
+import { getBoardData } from '../../_lib/board';
 import {
-  allSeasons, getClubFile, getGamesFile, getPlayerFile, getPlayerLog, getPlayerShots, getSeason, plClubs, shotSeasons,
+  allSeasons, getClubFile, getEuropeFile, getGamesFile, getPlayerFile, getPlayerLog, getPlayerShots, getSeason, plClubs, shotSeasons, xgMatches,
 } from '../../_lib/data';
 
 export const dynamic = 'force-static';
@@ -16,9 +15,9 @@ const single: Record<string, () => unknown> = {
   insights: getInsightsExtended,
   quadrants: getQuadrantData,
   storylines: getStorylines,
-  europe: getEuropeData,
-  leagues: () => ({ league: getLeague(), squad: getSquadCompare(), shots: getClubShotsCompare() }),
-  board: getTacticalBootstrapData,
+  europe: getEuropeFile,
+  leagues: () => ({ league: getLeague(), squad: getSquadCompare(), shots: getClubShotsCompare(), xgN: xgMatches() }),
+  board: getBoardData,
 };
 const keyed: Record<string, { keys: () => string[]; get: (key: string) => unknown }> = {
   players: { keys: () => plClubs().map((c) => c.slug), get: getPlayerFile },

@@ -164,6 +164,33 @@ export function ClubSelect({ clubs, value, onChange, label, season }: { clubs: C
   );
 }
 
+/** Sections of one page, kept in the address; the bar stays under the club strip. */
+export function SubNav<T extends string>({ label, value, items, onChange, param = 'view' }: { label: string; value: T; items: { v: T; label: string }[]; onChange: (v: T) => void; param?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = ref.current, el = box?.querySelector<HTMLElement>('[aria-current]');
+    if (box && el) box.scrollLeft = el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2;
+  }, [value]);
+  return (
+    <nav className="dx-subnav" aria-label={label}>
+      <div ref={ref}>
+        {items.map((o) => (
+          <a key={o.v} href={`?${param}=${o.v}`} aria-current={o.v === value ? 'true' : undefined}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+              e.preventDefault();
+              onChange(o.v);
+              const bar = e.currentTarget.closest('.dx-subnav'), head = bar?.previousElementSibling as HTMLElement | null;
+              if (bar && head && bar.getBoundingClientRect().top <= 50) window.scrollTo({ top: head.offsetTop + head.offsetHeight - 48 });
+            }}>
+            {o.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 /* ---------- numbers ---------- */
 
 export interface Fact { l: ReactNode; v: ReactNode; sub?: ReactNode; tone?: 'up' | 'down' }

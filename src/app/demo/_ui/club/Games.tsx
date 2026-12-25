@@ -80,7 +80,7 @@ function NextUp({ list }: { list: Game[] }) {
   const k = kickoff(m.date, m.time);
   return (
     <p className="dx-nextup">
-      <span>{t('Next', 'นัดต่อไป')}</span><Crest slug={m.oppSlug} size={26} /><b>{name(m)}</b>
+      <span>{t('Next', 'นัดต่อไป')}</span><Crest slug={m.oppSlug} name={m.opponent} size={26} /><b>{name(m)}</b>
       <span>{VENUE(m.venue, t)}</span><span>{compName(m.competition, lang)}{m.round && !m.round.includes(m.competition) ? `, ${m.round}` : ''}</span>
       <span>{fmtDate(k.date, lang, { weekday: 'short', day: 'numeric', month: 'short' })}{k.time ? ` ${k.time}` : ''}</span>
     </p>

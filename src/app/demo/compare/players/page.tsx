@@ -1,5 +1,6 @@
-import { Soon } from '@/app/demo/_ui/Soon';
+import { Suspense } from 'react';
+import { PlayersCompare } from '@/app/demo/_ui/PlayersCompare';
 
 export default function Page() {
-  return <Soon href="/players-compare/" />;
+  return <Suspense><PlayersCompare /></Suspense>;
 }
