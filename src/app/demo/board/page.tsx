@@ -1,5 +1,6 @@
-import { Soon } from '@/app/demo/_ui/Soon';
+import { Suspense } from 'react';
+import { Board } from '@/app/demo/_ui/Board';
 
 export default function Page() {
-  return <Soon href="/tactical-board/" />;
+  return <Suspense><Board /></Suspense>;
 }

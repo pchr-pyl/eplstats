@@ -78,8 +78,11 @@ function Match({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
         <div id="stats"><TeamStats {...ctx} /></div>
         <div id="players"><PlayerTables {...ctx} /></div>
         <div id="meetings" className="dx-stack-in"><Before {...ctx} /><Around {...ctx} /></div>
-        {(m.reportUrl || m.h2hUrl) && (
+        {(m.reportUrl || m.h2hUrl || (m.home.slug && clubs[m.home.slug] && m.away.slug && clubs[m.away.slug])) && (
           <p className="dx-meet">
+            {m.home.slug && clubs[m.home.slug] && m.away.slug && clubs[m.away.slug] && (
+              <Link className="dx-btn dx-btn-solid" href={`/demo/board/?home=${m.home.slug}&away=${m.away.slug}`}>{t('Open on tactical board', 'เปิดในกระดานแท็กติก')}</Link>
+            )}
             {m.reportUrl && <a className="dx-btn" href={m.reportUrl} target="_blank" rel="noopener noreferrer">{m.source === 'fotmob' ? t('Match page on FotMob', 'หน้านัดนี้บน FotMob') : t('Match report on fbref', 'รายงานนัดนี้บน fbref')}</a>}
             {m.h2hUrl && <a className="dx-btn" href={m.h2hUrl} target="_blank" rel="noopener noreferrer">{t('Every meeting on fbref', 'การพบกันทั้งหมดบน fbref')}</a>}
           </p>
