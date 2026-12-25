@@ -1,13 +1,13 @@
-import { getClubData, plClubs } from '../../_lib/data';
-import { ClubView } from '../../_ui/ClubView';
+import { allClubs, getClubData, plClubs } from '../../_lib/data';
+import { Club } from '../../_ui/club/Club';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return plClubs().map((c) => ({ slug: c.slug }));
+  return allClubs().map((c) => ({ slug: c.slug }));
 }
 
 export default async function DemoClub({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <ClubView data={getClubData(slug)} />;
+  return <Club slug={slug} data={plClubs().some((c) => c.slug === slug) ? getClubData(slug) : null} />;
 }

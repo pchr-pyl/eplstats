@@ -4,18 +4,19 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import type { CSSProperties } from 'react';
 import { loadMatch, useFile, useSeen, useT } from '../_lib/client';
-import { playerKey } from '../_lib/key';
-import { clubName, matchColors } from '../_lib/theme';
+import { seasonName, useSeason } from '../_lib/season';
+import { clubName, matchColors, matchHex } from '../_lib/theme';
 import type { ClubMap, Goal, MatchFile, Side } from '../_lib/types';
-import { Notice, PlayerLink, clubOf } from './bits';
-import { compName } from './ClubView';
+import { Notice, clubOf } from './bits';
+import { ShareButton } from './kit';
+import { Around, Before, Events, Leaders, PlayerTables, ShotRace, TeamStats, Teams, type MatchCtx } from './MatchParts';
+import { compName } from './club/shared';
 import { Key, TacticalPitch } from './Pitch';
 import { Scoreboard } from './Scoreboard';
 
-const SIDES: Side[] = ['home', 'away'];
-
-export function MatchView({ clubs }: { clubs: ClubMap }) {
+export function MatchView() {
   const { t } = useT();
+  const { map: clubs } = useSeason();
   const raw = useSearchParams().get('id');
   const id = raw && /^[0-9a-f]{8}$/.test(raw) ? raw : null;
   const [file, retry] = useFile(id, loadMatch);
@@ -45,6 +46,7 @@ function Match({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
     const kind = goalKind(e.type);
     return kind ? [{ side: e.side, min: e.minute, player: e.player ?? '', kind }] : [];
   });
+  const ctx: MatchCtx = { m, colors, names, hex: matchHex(m.home.slug, m.away.slug, clubs) };
   const mw = /Matchweek (\d+)/.exec(m.round ?? '')?.[1];
   return (
     <>
@@ -57,15 +59,31 @@ function Match({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
           ...(mw ? [t(`Matchweek ${mw}`, `นัดที่ ${mw}`)] : m.round && !m.round.includes(m.competition) ? [m.round] : []),
           ...(m.venue ? [m.venue] : []),
           ...(m.attendance ? [t(`${m.attendance} in attendance`, `ผู้ชม ${m.attendance} คน`)] : []),
+          ...(m.referee ? [t(`Referee ${m.referee}`, `ผู้ตัดสิน ${m.referee}`)] : []),
+          seasonName(m.season),
         ]}
+        action={<ShareButton />}
       />
-      <div className="dx-wrap dx-stack">
-        <Flow m={m} colors={colors} names={names} />
-        <TacticalPitch m={m} colors={colors} names={names} />
-        <div className="dx-two">
-          <Stats m={m} colors={colors} names={names} />
-          <Performers m={m} clubs={clubs} colors={colors} names={names} />
+      <nav className="dx-subnav" aria-label={t('Parts of this match', 'หัวข้อของนัดนี้')}>
+        <div>
+          {([['flow', 'Match', 'รูปเกม'], ['pitch', 'Pitch', 'บนสนาม'], ['shots', 'Shots', 'การยิง'], ['stats', 'Team stats', 'สถิติทีม'], ['players', 'Players', 'ผู้เล่น'], ['meetings', 'Meetings', 'เคยพบกัน']] as const)
+            .filter(([k]) => k !== 'shots' || m.shots?.length || m.tactical?.shots?.length)
+            .map(([k, en, th]) => <a key={k} href={`#${k}`}>{t(en, th)}</a>)}
         </div>
+      </nav>
+      <div className="dx-wrap dx-stack">
+        <div id="flow" className="dx-stack-in"><Flow m={m} colors={colors} names={names} /><Events {...ctx} /></div>
+        <div id="pitch" className="dx-stack-in"><TacticalPitch m={m} colors={colors} names={names} /><Teams {...ctx} /><Leaders {...ctx} /></div>
+        <ShotRace {...ctx} />
+        <div id="stats"><TeamStats {...ctx} /></div>
+        <div id="players"><PlayerTables {...ctx} /></div>
+        <div id="meetings" className="dx-stack-in"><Before {...ctx} /><Around {...ctx} /></div>
+        {(m.reportUrl || m.h2hUrl) && (
+          <p className="dx-meet">
+            {m.reportUrl && <a className="dx-btn" href={m.reportUrl} target="_blank" rel="noopener noreferrer">{m.source === 'fotmob' ? t('Match page on FotMob', 'หน้านัดนี้บน FotMob') : t('Match report on fbref', 'รายงานนัดนี้บน fbref')}</a>}
+            {m.h2hUrl && <a className="dx-btn" href={m.h2hUrl} target="_blank" rel="noopener noreferrer">{t('Every meeting on fbref', 'การพบกันทั้งหมดบน fbref')}</a>}
+          </p>
+        )}
       </div>
     </>
   );
@@ -101,8 +119,11 @@ function Flow({ m, colors, names }: Ctx) {
           {evs.map((e, i) => {
             const g = goalKind(e.type);
             const x = (minute(e) / (end + 1)) * 100;
+            // labels of events close together would overprint each other
+            const next = evs.slice(i + 1).find((o) => o.side === e.side);
+            const room = next ? ((minute(next) - minute(e)) / (end + 1)) * 100 : 100;
             return (
-              <li key={i} data-side={e.side} data-edge={x > 82 ? 'r' : x < 12 ? 'l' : undefined} style={{ ...colors[e.side], left: `${x}%` }}>
+              <li key={i} data-tight={room < 5 ? 'all' : room < 20 ? 'name' : undefined} data-side={e.side} data-edge={x > 82 ? 'r' : x < 12 ? 'l' : undefined} style={{ ...colors[e.side], left: `${x}%` }}>
                 <span className={g ? 'dx-ev-goal' : 'dx-ev-red'} aria-hidden />
                 <span className="dx-ev-t"><b>{g ? e.score.replace(':', '–') : t('Red card', 'ใบแดง')}</b> <span>{e.player} {e.minute}&apos;</span></span>
               </li>
@@ -114,88 +135,6 @@ function Flow({ m, colors, names }: Ctx) {
         <Key style={colors.home}>{names.home}</Key><Key style={colors.away}>{names.away}</Key>
         <span>{mom.length ? t('Taller bars mean more pressure in that minute.', 'แท่งยิ่งสูงยิ่งกดดันในนาทีนั้น') : t('Minute-by-minute pressure is not available for this match.', 'นัดนี้ยังไม่มีข้อมูลความกดดันรายนาที')}</span>
       </p>
-    </section>
-  );
-}
-
-const STATS: [string, string, string][] = [
-  ['possession', 'Possession', 'ครองบอล'], ['shots', 'Shots', 'ยิง'], ['sot', 'On target', 'ยิงตรงกรอบ'],
-  ['corners', 'Corners', 'เตะมุม'], ['crosses', 'Crosses', 'ครอส'], ['interceptions', 'Interceptions', 'ตัดบอล'],
-  ['saves', 'Saves', 'เซฟ'], ['fouls', 'Fouls', 'ฟาวล์'], ['offsides', 'Offsides', 'ล้ำหน้า'], ['yellow', 'Yellow cards', 'ใบเหลือง'],
-];
-const n = (v: string | number | null | undefined) => (v == null || v === '' ? null : parseFloat(String(v)));
-
-function Stats({ m, colors, names }: Ctx) {
-  const { t } = useT();
-  const ref = useSeen<HTMLTableSectionElement>();
-  const rows = STATS.flatMap(([k, en, th]) => {
-    const s = m.teamStats?.[k];
-    const h = n(s?.home), a = n(s?.away);
-    return h == null || a == null ? [] : [{ k, label: t(en, th), h, a, pct: k === 'possession' }];
-  });
-  return (
-    <section>
-      <h2>{t('Team stats', 'สถิติทีม')}</h2>
-      {!rows.length ? <Notice title={t('No team stats for this match', 'นัดนี้ไม่มีสถิติทีม')} /> : (
-        <table className="dx-duel">
-          <thead><tr><th scope="col">{names.home}</th><td /><th scope="col">{names.away}</th></tr></thead>
-          <tbody ref={ref}>
-            {rows.map((r, i) => {
-              const sum = r.h + r.a || 1;
-              return (
-                <tr key={r.k} style={{ '--k': i } as CSSProperties}>
-                  <td data-lead={r.h > r.a || undefined}>{r.h}{r.pct ? '%' : ''}</td>
-                  <th scope="row">
-                    {r.label}
-                    <span className="dx-duel-bar" aria-hidden>
-                      <i style={{ ...colors.home, '--v': r.h / sum } as CSSProperties} />
-                      <i style={{ ...colors.away, '--v': r.a / sum } as CSSProperties} />
-                    </span>
-                  </th>
-                  <td data-lead={r.a > r.h || undefined}>{r.a}{r.pct ? '%' : ''}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      )}
-    </section>
-  );
-}
-
-function Performers({ m, clubs, colors, names }: Ctx & { clubs: ClubMap }) {
-  const { t } = useT();
-  const int = (v?: string) => parseInt(v ?? '', 10) || 0;
-  return (
-    <section>
-      <h2>{t('Who made the difference', 'คนสร้างความต่าง')}</h2>
-      {SIDES.map((s) => {
-        const list = (m.playerStats?.[s]?.rows ?? [])
-          .map((r) => ({ r, g: int(r.goals), a: int(r.assists), sh: int(r.shots), sot: int(r.shots_on_target) }))
-          .sort((a, b) => b.g - a.g || b.a - a.a || b.sot - a.sot || b.sh - a.sh || int(b.r.minutes) - int(a.r.minutes))
-          .slice(0, 4);
-        const slug = clubOf(clubs, m[s].slug)?.slug;
-        return (
-          <div key={s} className="dx-perf" style={colors[s]}>
-            <h3><Key style={colors[s]}>{names[s]}</Key></h3>
-            <ul className="dx-list">
-              {list.map(({ r, g, a, sh }) => {
-                const bits = [
-                  g ? t(`${g} ${g > 1 ? 'goals' : 'goal'}`, `${g} ประตู`) : null,
-                  a ? t(`${a} ${a > 1 ? 'assists' : 'assist'}`, `${a} แอสซิสต์`) : null,
-                  t(`${sh} ${sh === 1 ? 'shot' : 'shots'}`, `ยิง ${sh}`), t(`${r.minutes} min`, `${r.minutes} นาที`),
-                ].filter(Boolean).join(', ');
-                const inner = <><span className="dx-num">{r.shirtnumber || '–'}</span><span className="dx-list-main"><b className="dx-trunc">{r.player}</b><small>{bits}</small></span></>;
-                return (
-                  <li key={r.player}>
-                    {slug ? <PlayerLink club={slug} k={playerKey(r.player)} className="dx-list-a">{inner}</PlayerLink> : <span className="dx-list-a">{inner}</span>}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
     </section>
   );
 }

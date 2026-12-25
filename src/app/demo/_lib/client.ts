@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '@/i18n/I18nContext';
 import { bkkKickoff } from '@/lib/format';
-import type { MatchFile, PlayerFile } from './types';
+import type { LeagueMwData, LeagueSeasonData, SeasonMatchlogs } from '@/lib/types';
+import type {
+  ClubFile, Game, GamesFile, MatchFile, PlayerFile, PlayerLogFile, PlayerShotFile,
+} from './types';
 
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -86,7 +89,7 @@ export function useSeen<T extends Element>() {
 /* ---------- data files ---------- */
 
 const store = new Map<string, Promise<unknown>>();
-function load<T>(url: string): Promise<T> {
+export function load<T>(url: string): Promise<T> {
   let p = store.get(url) as Promise<T> | undefined;
   if (!p) {
     p = fetch(BASE + url).then((r) => {
@@ -100,6 +103,48 @@ function load<T>(url: string): Promise<T> {
 }
 export const loadMatch = (id: string) => load<MatchFile>(`/data/match/${id}.json`);
 export const loadPlayers = (club: string) => load<PlayerFile>(`/demo/data/players-${club}.json`);
+
+const demo = <T,>(name: string) => load<T>(`/demo/data/${name}.json`);
+export const loadClub = (slug: string) => demo<ClubFile>(`club-${slug}`);
+const games = new Map<string, Promise<Game[]>>();
+export function loadGames(slug: string): Promise<Game[]> {
+  let p = games.get(slug);
+  if (!p) {
+    p = demo<GamesFile>(`games-${slug}`).then((f) =>
+      f.rows.map((r) => Object.fromEntries(f.cols.map((c, i) => [c, r[i]])) as unknown as Game));
+    p.catch(() => games.delete(slug));
+    games.set(slug, p);
+  }
+  return p;
+}
+export const loadLog = (season: string) => demo<PlayerLogFile>(`plog-${season}`);
+export const loadShots = (season: string) => demo<PlayerShotFile>(`pshots-${season}`);
+export const loadDemo = demo;
+export const loadLeague = (season: string) => load<LeagueSeasonData>(`/data/league/${season}.json`);
+export const loadWeeks = (season: string) => load<LeagueMwData>(`/data/league-mw/${season}.json`);
+/** Published per-season club file; key is `slug|season`. */
+export const clubSeason = <T,>(kind: 'squad' | 'players' | 'matchlogs') => async (key: string): Promise<T> => {
+  const [slug, season] = key.split('|');
+  // many older squads were never published; the club file says which exist
+  if (kind !== 'matchlogs' && !(await loadClub(slug)).has[kind].includes(season)) return null as T;
+  return load<T>(`/data/${slug}/${kind}-${season}.json`);
+};
+export const loadMatchlogs = clubSeason<SeasonMatchlogs>('matchlogs');
+
+/** Several files at once; the result keeps the order of the keys. */
+export function useFiles<T>(keys: string[], get: (key: string) => Promise<T>): (T | null | undefined)[] {
+  const [res, setRes] = useState<Record<string, T | null>>({});
+  const id = keys.join(',');
+  useEffect(() => {
+    let live = true;
+    for (const k of id ? id.split(',') : [])
+      get(k).then((d) => live && setRes((r) => (r[k] === d ? r : { ...r, [k]: d })), () => live && setRes((r) => ({ ...r, [k]: null })));
+    return () => {
+      live = false;
+    };
+  }, [id, get]);
+  return keys.map((k) => res[k]);
+}
 
 export type Loaded<T> = { state: 'loading' } | { state: 'error' } | { state: 'ok'; data: T };
 
@@ -124,6 +169,36 @@ export function useFile<T>(key: string | null, get: (key: string) => Promise<T>)
   }, []);
   if (!key) return [{ state: 'error' }, retry];
   return [res.key === key ? res.v : { state: 'loading' }, retry];
+}
+
+/* ---------- address bar state ---------- */
+
+const EV = 'dx-url';
+const sub = (cb: () => void) => {
+  window.addEventListener('popstate', cb);
+  window.addEventListener(EV, cb);
+  return () => {
+    window.removeEventListener('popstate', cb);
+    window.removeEventListener(EV, cb);
+  };
+};
+/** Re-reads the address after a link changed it. */
+export const syncQuery = () => void window.dispatchEvent(new Event(EV));
+export function writeQuery(patch: Record<string, string | null>, push = false) {
+  const u = new URL(window.location.href);
+  for (const [k, v] of Object.entries(patch)) {
+    if (v == null || v === '') u.searchParams.delete(k);
+    else u.searchParams.set(k, v);
+  }
+  if (u.href === window.location.href) return;
+  window.history[push ? 'pushState' : 'replaceState'](null, '', u);
+  window.dispatchEvent(new Event(EV));
+}
+/** One query parameter as state. The first render uses the default, so the static page matches. */
+export function useQuery(key: string, fallback = ''): [string, (v: string, push?: boolean) => void] {
+  const v = useSyncExternalStore(sub, () => new URLSearchParams(window.location.search).get(key) ?? fallback, () => fallback);
+  const set = useCallback((x: string, push = false) => writeQuery({ [key]: x === fallback ? null : x }, push), [key, fallback]);
+  return [v, set];
 }
 
 /* ---------- dates ---------- */

@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment, startTransition, useId, type CSSProperties, type ReactNode } from 'react';
-import { BASE, loadMatch, loadPlayers, useT } from '../_lib/client';
+import { BASE, load, loadMatch, loadPlayers, useT } from '../_lib/client';
 import { clubName, clubVars } from '../_lib/theme';
 import type { Club, ClubMap } from '../_lib/types';
 
@@ -33,14 +33,14 @@ export function ClubLabel({ club, size = 24, short = true }: { club: Club | unde
 }
 
 const matchHref = (id: string) => `/demo/match/?id=${id}`;
-const playerHref = (club: string, key: string) => `/demo/player/?club=${club}&p=${key}`;
+const playerHref = (club: string, key: string, season?: string) => `/demo/player/?club=${club}&p=${key}${season ? `&season=${season}` : ''}`;
 
 /**
  * Link to a data-backed view. The file is requested on hover/focus/press and the
  * navigation waits for it (briefly), so the shared elements can morph in one step.
  */
 function DataLink({ href, warm, children, ...rest }: {
-  href: string; warm: () => Promise<unknown>; children: ReactNode; className?: string; style?: CSSProperties; 'aria-label'?: string;
+  href: string; warm: () => Promise<unknown>; children: ReactNode; className?: string; style?: CSSProperties; title?: string; 'aria-label'?: string;
 }) {
   const router = useRouter();
   const pre = () => void warm().catch(() => {});
@@ -60,16 +60,23 @@ function DataLink({ href, warm, children, ...rest }: {
     </Link>
   );
 }
-type LinkRest = { children: ReactNode; className?: string; style?: CSSProperties; 'aria-label'?: string; 'aria-current'?: 'page' };
+/** Opens a match from something that is not a link, such as a chart. */
+export function useOpenMatch() {
+  const router = useRouter();
+  return (id: string) => void Promise.race([loadMatch(id).catch(() => {}), new Promise((r) => setTimeout(r, 500))]).then(() => startTransition(() => router.push(matchHref(id))));
+}
+type LinkRest = { children: ReactNode; className?: string; style?: CSSProperties; title?: string; 'aria-label'?: string; 'aria-current'?: 'page' };
 export const MatchLink = ({ id, ...rest }: { id: string } & LinkRest) => (
   <DataLink href={matchHref(id)} warm={() => loadMatch(id)} {...rest} />
 );
-export const PlayerLink = ({ club, k, ...rest }: { club: string; k: string } & LinkRest) => (
-  <DataLink href={playerHref(club, k)} warm={() => loadPlayers(club)} {...rest} />
+/** Current-season players come from one file per club; earlier seasons from the season files. */
+export const PlayerLink = ({ club, k, season, ...rest }: { club: string; k: string; season?: string } & LinkRest) => (
+  <DataLink href={playerHref(club, k, season)} warm={() => (season ? load(`/data/${club}/players-${season}.json`) : loadPlayers(club))} {...rest} />
 );
-export const ClubLink = ({ slug, ...rest }: { slug: string } & LinkRest) => (
-  <Link href={`/demo/club/${slug}/`} {...rest} />
-);
+export const ClubLink = ({ slug, view, season, onClick, ...rest }: { slug: string; view?: string; season?: string; onClick?: () => void } & LinkRest) => {
+  const q = [view ? `view=${view}` : '', season ? `season=${season}` : ''].filter(Boolean).join('&');
+  return <Link href={`/demo/club/${slug}/${q ? `?${q}` : ''}`} onClick={onClick} {...rest} />;
+};
 
 /** Segmented control: the pill slides under the active option. */
 export function Tabs<T extends string>({ label, value, options, onChange }: {

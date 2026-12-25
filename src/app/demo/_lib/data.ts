@@ -2,11 +2,16 @@
 // normal data refresh updates the demo with no extra step. Writes nothing.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { getClubIndex, getLeagueMatchweeks, getLeagueSeason, getMatches, getPlayers } from '@/lib/data';
+import {
+  getClubIndex, getKeepers, getLeagueMatchweeks, getLeagueSeason, getManagers, getMatches, getPlayers, getSeasonRows,
+  getSquad, getTeamStats,
+} from '@/lib/data';
+import type { LeagueMwData, LeagueSeasonData } from '@/lib/types';
 import { playerKey } from './key';
+import { goalsFrom, runOf, toHome } from './league';
 import type {
-  Club, ClubData, ClubMap, ClubMatch, Goal, HomeData, Leader, LeaderKey, MatchFile, MetricStrip,
-  PctMetric, Player, PlayerFile, RoundMatch, Row, Side, ViewKey, Zone,
+  Club, ClubData, ClubFile, ClubInfo, ClubMap, ClubMatch, GamesFile, HomeData, Leader, LeaderKey, MatchFile, MetricStrip,
+  PctMetric, Player, PlayerFile, PlayerLogFile, PlayerShotFile, Side,
 } from './types';
 
 // Module-level memo: React's cache() is per render and does nothing in route handlers.
@@ -48,15 +53,6 @@ export const clubMap = cache((): ClubMap => Object.fromEntries(plClubs().map((c)
 
 type AnyRow = Record<string, unknown>;
 const num = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
-
-const row = (r: object): Row => {
-  const x = r as AnyRow;
-  return {
-    s: String(x.slug), mp: num(x.mp), w: num(x.w), d: num(x.d), l: num(x.l),
-    gf: num(x.gf), ga: num(x.ga), pts: num(x.pts),
-  };
-};
-const rows = (list: unknown): Row[] => (Array.isArray(list) ? list.map((r) => row(r as object)) : []);
 
 /* ---------- Opta (theanalyst.com) season totals ---------- */
 
@@ -126,55 +122,11 @@ const optaMerged = cache((): OptaMerged[] => {
 
 /* ---------- Home ---------- */
 
-const SCORE = /^(\d+)\s*[–-]\s*(\d+)$/;
-
-function goalsOf(id: string | null): Goal[] {
-  const f = id ? matchFile(id) : null;
-  if (!f) return [];
-  return f.events
-    .filter((e) => e.type === 'goal' || e.type === 'pen_goal' || e.type === 'own_goal')
-    .map((e) => ({
-      side: e.side,
-      min: e.minute,
-      player: e.player ?? '',
-      kind: e.type === 'pen_goal' ? 'pen' : e.type === 'own_goal' ? 'own' : 'goal',
-    }));
-}
-
-interface RawRound {
-  wk: number;
-  matches: { date: string; time: string | null; home: string; away: string; score: string | null; matchId: string | null; stadium: string | null }[];
-}
-
-function round(r: RawRound): { wk: number; matches: RoundMatch[] } {
-  return {
-    wk: r.wk,
-    matches: r.matches.map((m) => {
-      const s = SCORE.exec((m.score ?? '').trim());
-      return {
-        id: m.matchId, date: m.date, time: m.time, home: m.home, away: m.away,
-        hs: s ? +s[1] : null, as: s ? +s[2] : null, venue: m.stadium,
-        goals: goalsOf(m.matchId),
-        hasPage: !!m.matchId && existsSync(join(PUB, 'match', `${m.matchId}.json`)),
-      };
-    }),
-  };
-}
-
-const VIEWS: ViewKey[] = ['all', 'home', 'away', 'last5'];
-
 export const getHomeData = cache((): HomeData => {
   const season = getSeason();
-  const lg = getLeagueSeason(season) as unknown as {
-    views: Record<string, object[]>;
-    zones: Record<string, Zone>;
-    form: Record<string, { result: string; opponent: string; venue: string; date: string }[]>;
-    rounds: { last: RawRound | null; next: RawRound | null };
-  };
-  const mw = getLeagueMatchweeks(season) as unknown as
-    { weeks: { wk: number; views: Record<string, object[]> }[] } | null;
-  const last = lg.rounds.last ? round(lg.rounds.last) : { wk: 0, matches: [] };
-
+  const lg = getLeagueSeason(season) as unknown as LeagueSeasonData;
+  const base = toHome(lg);
+  const mw = getLeagueMatchweeks(season) as unknown as LeagueMwData | null;
   const pool = optaMerged();
   const top = (f: (p: OptaMerged) => number): Leader[] =>
     [...pool].sort((a, b) => f(b) - f(a) || a.min - b.min).slice(0, 8).filter((p) => f(p) > 0)
@@ -185,26 +137,17 @@ export const getHomeData = cache((): HomeData => {
     xg: top((p) => p.xg),
     chances: top((p) => p.chances),
   };
-
+  const page = (id: string | null) => !!id && existsSync(join(PUB, 'match', `${id}.json`));
   return {
-    season,
-    week: last.wk,
-    clubs: clubMap(),
-    views: Object.fromEntries(VIEWS.map((v) => [v, rows(lg.views[v])])) as Record<ViewKey, Row[]>,
-    weeks: (mw?.weeks ?? []).filter((w) => w.wk < last.wk).map((w) => ({
-      wk: w.wk,
-      views: Object.fromEntries(VIEWS.filter((v) => w.views[v]).map((v) => [v, rows(w.views[v])])),
-    })),
-    zones: lg.zones,
+    ...base,
+    prev: mw?.weeks.filter((w) => w.wk < base.week).at(-1)?.views.all.map((r) => r.slug) ?? null,
     form: Object.fromEntries(Object.entries(lg.form).map(([slug, list]) => {
       const ms = getMatches(slug);
-      return [slug, list.map((f) => ({
-        r: f.result,
-        id: ms.find((m) => m.date === f.date && m.competition === 'Premier League')?.matchId ?? null,
+      return [slug, base.form[slug].map((f, i) => ({
+        ...f, id: ms.find((m) => m.date === list[i].date && m.competition === 'Premier League')?.matchId ?? null,
       }))];
     })),
-    last: last.matches,
-    next: lg.rounds.next ? round(lg.rounds.next) : null,
+    last: base.last.map((m) => ({ ...m, hasPage: page(m.id), goals: m.id ? goalsFrom(matchFile(m.id)?.events) : [] })),
     leaders,
     leadersUpdated: optaPlayers()?.lastUpdated ?? null,
   };
@@ -283,15 +226,10 @@ export const getClubData = cache((slug: string): ClubData => {
   const matches = clubMatches(slug);
   const nums = shirtNumbers(slug, matches);
   const squad = getPlayers(slug).seasons[h.season]?.players ?? [];
-  const run = [
-    ...h.weeks.map((w) => ({ wk: w.wk, list: w.views.all ?? [] })),
-    { wk: h.week, list: h.views.all },
-  ].map(({ wk, list }) => {
-    const i = list.findIndex((r) => r.s === slug);
-    return { wk, rank: i + 1, pts: list[i]?.pts ?? 0 };
-  }).filter((x) => x.rank > 0);
+  const mw = getLeagueMatchweeks(h.season) as unknown as LeagueMwData | null;
+  const run = runOf(slug, mw?.weeks ?? [], h.week);
   return {
-    season: h.season, week: h.week, slug, clubs: h.clubs,
+    season: h.season, week: h.week, slug, clubs: clubMap(),
     row: h.views.all[idx], rank: idx + 1, zone: h.zones[slug] ?? null, run, matches,
     players: squad.filter((p) => (p.min ?? 0) > 0).map((p) => {
       const key = playerKey(p.player);
@@ -397,3 +335,126 @@ export const getPlayerFile = cache((slug: string): PlayerFile => {
   });
   return { season, club: slug, updated: optaPlayers()?.lastUpdated ?? null, clubs: clubMap(), players };
 });
+
+/* ---------- all seasons, all clubs ---------- */
+
+export const allSeasons = cache((): string[] =>
+  [...new Set(getClubIndex().flatMap((c) => c.seasons))].sort());
+
+export const allClubs = cache((): ClubInfo[] =>
+  getClubIndex()
+    .map((c) => ({
+      slug: c.slug, name: c.name, short: c.shortName ?? c.name, th: c.nameTh ?? c.name, color: c.color,
+      seasons: c.seasons, mgr: getManagers(c.slug).length > 0,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name)));
+
+const slugByName = cache((): Map<string, string> => {
+  const m = new Map<string, string>([["nott'ham forest", 'nottingham-forest'], ['manchester utd', 'man-utd'], ['newcastle utd', 'newcastle-united']]);
+  for (const c of getClubIndex()) {
+    m.set(c.name.toLowerCase(), c.slug);
+    if (c.shortName) m.set(c.shortName.toLowerCase(), c.slug);
+  }
+  return m;
+});
+
+const published = (slug: string, kind: string) => allSeasons().filter((s) => existsSync(join(PUB, slug, `${kind}-${s}.json`)));
+
+export const getClubFile = cache((slug: string): ClubFile => {
+  const k = getKeepers(slug);
+  const wages = Object.entries(getSquad(slug).seasons ?? {}).map(([season, s]) => ({
+    season,
+    weekly: s.summary?.grossWeekly ?? (s.players.reduce((n, p) => n + (p.weeklyGross ?? 0), 0) || null),
+    yearly: s.summary?.grossYearly ?? (s.players.reduce((n, p) => n + (p.yearlyGross ?? 0), 0) || null),
+    players: s.players.length,
+  })).sort((a, b) => a.season.localeCompare(b.season));
+  const xgIn: ClubFile['xgIn'] = {};
+  for (const m of getMatches(slug)) {
+    if (m.competition !== 'Premier League' || m.xg == null || m.xga == null || m.gf == null || m.ga == null) continue;
+    const s = (xgIn[m.season] ??= { n: 0, gf: 0, ga: 0 });
+    s.n++; s.gf += m.gf; s.ga += m.ga;
+  }
+  return {
+    slug, rows: getSeasonRows(slug), team: getTeamStats(slug), stints: getManagers(slug),
+    gk: k.perGkSeason, gkComp: k.perGkComp ?? [],
+    psxg: k.psxg.filter((p) => p.psxg != null), psxgGk: k.psxgPerGk.filter((p) => p.psxg != null),
+    wages, xgIn, has: { players: published(slug, 'players'), squad: published(slug, 'squad') },
+  };
+});
+
+const GAME_COLS = [
+  'season', 'date', 'time', 'competition', 'round', 'venue', 'result', 'gf', 'ga', 'gfPens', 'gaPens', 'opponent',
+  'possession', 'attendance', 'captain', 'formation', 'oppFormation', 'referee', 'notes', 'xg', 'xga',
+] as const;
+
+export const getGamesFile = cache((slug: string): GamesFile => ({
+  cols: [...GAME_COLS, 'id', 'oppSlug'],
+  rows: getMatches(slug).map((m) => {
+    const oppSlug = slugByName().get((m.opponent ?? '').toLowerCase()) ?? null;
+    const ha = m.venue === 'Away' ? `${oppSlug}|${slug}` : `${slug}|${oppSlug}`;
+    const id = [m.matchId, m.detailId, roundIds().get(`${m.date}|${ha}`)]
+      .find((x) => x && existsSync(join(PUB, 'match', `${x}.json`))) ?? null;
+    return [...GAME_COLS.map((c) => m[c] ?? null), id, oppSlug];
+  }),
+}));
+
+type FullMatch = MatchFile & {
+  shots?: { minute: number; side: Side; player: string; x: number; y: number; xg: number; result: string }[] | null;
+};
+
+function seasonMatchFiles(season: string): FullMatch[] {
+  const ids = new Set<string>();
+  for (const c of getClubIndex()) {
+    if (!c.seasons.includes(season)) continue;
+    for (const m of getMatches(c.slug)) {
+      const id = m.season === season ? m.matchId ?? m.detailId : null;
+      if (id) ids.add(id);
+    }
+  }
+  // read without the memo: a whole season of files is large and needed once
+  return [...ids].map((id) => read<FullMatch>(join(PUB, 'match', `${id}.json`))).filter((m): m is FullMatch => !!m)
+    .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
+}
+
+export function getPlayerLog(season: string): PlayerLogFile {
+  const out: PlayerLogFile = { season, log: {}, num: {}, matches: [] };
+  for (const f of seasonMatchFiles(season)) {
+    const i = out.matches.push([
+      f.id, f.date, f.competition, f.home.slug, f.away.slug, f.home.name, f.away.name, f.home.score, f.away.score,
+    ]) - 1;
+    for (const side of ['home', 'away'] as const) {
+      const slug = f[side].slug;
+      if (!slug) continue;
+      for (const r of f.playerStats?.[side]?.rows ?? []) {
+        const key = playerKey(r.player ?? '');
+        if (!key) continue;
+        ((out.log[slug] ??= {})[key] ??= []).push([i, parseInt(r.minutes, 10) || 0, parseInt(r.goals, 10) || 0, parseInt(r.assists, 10) || 0]);
+        const n = parseInt(r.shirtnumber, 10);
+        if (Number.isFinite(n)) (out.num[slug] ??= {})[key] = n;
+      }
+    }
+  }
+  return out;
+}
+
+/** Seasons with Understat shots in the match files. */
+export const shotSeasons = () => allSeasons().filter((s) => s >= '2014' && s < getSeason());
+
+export function getPlayerShots(season: string): PlayerShotFile {
+  const out: PlayerShotFile = { shots: {}, matches: {} };
+  for (const f of seasonMatchFiles(season)) {
+    if (!f.shots?.length) continue;
+    for (const side of ['home', 'away'] as const) {
+      const slug = f[side].slug;
+      if (slug) out.matches[slug] = (out.matches[slug] ?? 0) + 1;
+    }
+    for (const s of f.shots) {
+      const slug = f[s.side].slug;
+      if (!slug || s.result === 'OwnGoal') continue;
+      ((out.shots[slug] ??= {})[playerKey(s.player)] ??= []).push([
+        f.id, s.minute, +s.x.toFixed(3), +s.y.toFixed(3), +s.xg.toFixed(3), s.result === 'Goal' ? 1 : 0,
+      ]);
+    }
+  }
+  return out;
+}

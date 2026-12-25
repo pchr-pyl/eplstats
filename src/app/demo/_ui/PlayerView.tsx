@@ -2,19 +2,70 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useState, type CSSProperties } from 'react';
-import { fmtDate, loadPlayers, useFile, useSeen, useT } from '../_lib/client';
+import { useMemo, useState, type CSSProperties } from 'react';
+import type { PlayersSeason } from '@/lib/types';
+import { clubSeason, fmtDate, loadLog, loadPlayers, loadShots, useFile, useSeen, useT } from '../_lib/client';
+import { playerKey } from '../_lib/key';
+import { hasDetail } from '../_lib/league';
+import { seasonName, useSeason } from '../_lib/season';
 import { clubName, clubVars } from '../_lib/theme';
-import type { Player, PlayerFile } from '../_lib/types';
+import type { Player, PlayerFile, PlayerLogFile, PlayerShotFile } from '../_lib/types';
 import { ClubLink, Crest, MatchLink, Notice, PlayerLink, Roll, Shirt, Tabs, clubOf } from './bits';
+import { compName } from './club/shared';
+import { DataTable, Figure, Missing, ShareButton, type Col } from './kit';
+
+const loadSeason = clubSeason<PlayersSeason>('players');
+type Row = PlayersSeason['players'][number];
+
+/** Past seasons are put together from the season's player table, match log and shot file. */
+function past(club: string, season: string, table: PlayersSeason, log: PlayerLogFile | null, shots: PlayerShotFile | null, clubs: PlayerFile['clubs']): PlayerFile {
+  const flip = season < '2026';
+  return {
+    season, club, updated: null, clubs,
+    players: table.players.map((r): Player => {
+      const key = playerKey(r.player);
+      const pl = table.byComp?.['Premier League']?.find((x) => x.player === r.player);
+      const mine = shots?.shots[club]?.[key] ?? [];
+      return {
+        key, name: r.player, num: log?.num[club]?.[key] ?? null, pos: r.pos ?? '', nation: r.nation?.split(' ').at(-1) ?? null, age: r.age ?? null,
+        all: { mp: r.mp ?? 0, min: r.min ?? 0, gls: r.gls ?? 0, ast: r.ast ?? 0, sh: r.sh ?? null } as Player['all'],
+        pl: pl ? { apps: pl.mp ?? 0, min: pl.min ?? 0, gls: pl.gls ?? 0, ast: pl.ast ?? 0, sh: pl.sh ?? 0, sot: pl.sot ?? 0, xg: 0, xa: 0 } : null,
+        pct: [], pool: 0, group: null,
+        log: (log?.log[club]?.[key] ?? []).map(([i, min, g, a]) => {
+          const [id, date, comp, home, away, hn, an, hs, as] = log!.matches[i];
+          const h = home === club;
+          return { id, date, comp, ha: h ? 'home' as const : 'away' as const, opp: h ? an : hn, oppSlug: h ? away : home, gf: h ? hs : as, ga: h ? as : hs, min, g, a };
+        }).sort((x, y) => x.date.localeCompare(y.date)),
+        shots: mine.map(([id, min, x, y, xg, goal]) => ({ id, min, x: x * 100, y: flip ? 100 - y * 100 : y * 100, xg, goal: !!goal })),
+        shotMatches: shots?.matches[club] ?? 0,
+      };
+    }),
+  };
+}
 
 export function PlayerView() {
-  const { t } = useT();
+  const { season, latest } = useSeason();
   const q = useSearchParams();
   const rawClub = q.get('club');
   const club = rawClub && /^[a-z-]+$/.test(rawClub) ? rawClub : null;
-  const key = q.get('p');
+  return season === latest ? <Now club={club} k={q.get('p')} /> : <Then key={`${club}${season}`} club={club} k={q.get('p')} season={season} />;
+}
+function Now({ club, k }: { club: string | null; k: string | null }) {
   const [file, retry] = useFile(club, loadPlayers);
+  return <View club={club} k={k} file={file} retry={retry} />;
+}
+function Then({ club, k, season }: { club: string | null; k: string | null; season: string }) {
+  const { map } = useSeason();
+  const [table, retry] = useFile(club ? `${club}|${season}` : null, loadSeason);
+  const [log] = useFile(hasDetail(season) ? season : null, loadLog);
+  const [shots] = useFile(season >= '2014' ? season : null, loadShots);
+  const l = log.state === 'ok' ? log.data : null, s = shots.state === 'ok' ? shots.data : null;
+  const file = useMemo(() => (table.state === 'ok' && club ? { state: 'ok' as const, data: past(club, season, table.data ?? { players: [] } as unknown as PlayersSeason, l, s, map) } : table.state === 'error' ? { state: 'error' as const } : { state: 'loading' as const }), [table, l, s, club, season, map]);
+  return <View club={club} k={k} file={file} retry={retry} waiting={log.state === 'loading' && hasDetail(season)} />;
+}
+
+function View({ club, k: key, file, retry, waiting }: { club: string | null; k: string | null; file: { state: 'loading' } | { state: 'error' } | { state: 'ok'; data: PlayerFile }; retry: () => void; waiting?: boolean }) {
+  const { t } = useT();
   if (file.state === 'loading') return <div className="dx-skel" aria-busy="true"><span className="dx-sr">{t('Loading player', 'กำลังโหลดข้อมูลนักเตะ')}</span></div>;
   if (file.state === 'error')
     return (
@@ -34,17 +85,21 @@ export function PlayerView() {
   if (!p)
     return (
       <Notice
-        title={t('No minutes recorded for this player this season', 'ฤดูกาลนี้ยังไม่มีข้อมูลการลงเล่นของนักเตะคนนี้')}
+        title={t(`No minutes on record for this player in ${seasonName(d.season)}`, `ไม่มีข้อมูลการลงเล่นของนักเตะคนนี้ในฤดูกาล ${seasonName(d.season)}`)}
+        body={t('They may have been at another club, or this squad was never published. Another season can be picked at the top.', 'อาจอยู่สโมสรอื่น หรือไม่มีข้อมูลทีมชุดนี้ เลือกฤดูกาลอื่นได้ที่ด้านบน')}
         action={<Link href={`/demo/club/${d.club}/`} className="dx-btn dx-btn-solid">{t('See the squad', 'ดูนักเตะทั้งทีม')}</Link>}
       />
     );
-  return <Profile key={p.key} p={p} d={d} />;
+  return <Profile key={p.key} p={p} d={d} waiting={waiting} />;
 }
 
-function Profile({ p, d }: { p: Player; d: PlayerFile }) {
+function Profile({ p, d, waiting }: { p: Player; d: PlayerFile; waiting?: boolean }) {
   const { lang, t } = useT();
+  const { latest } = useSeason();
+  const old = d.season !== latest;
   const [scope, setScope] = useState<'all' | 'pl'>('all');
-  const club = d.clubs[d.club];
+  const { map } = useSeason();
+  const club = d.clubs[d.club] ?? map[d.club];
   const pl = scope === 'pl' && p.pl ? p.pl : null;
   const s = pl
     ? { mp: pl.apps, min: pl.min, gls: pl.gls, ast: pl.ast, sh: pl.sh as number | null }
@@ -52,7 +107,7 @@ function Profile({ p, d }: { p: Player; d: PlayerFile }) {
   const facts: [string, string | number][] = [
     [t('Goals', 'ประตู'), s.gls], [t('Assists', 'แอสซิสต์'), s.ast], [t('Matches', 'ลงเล่น'), s.mp],
     [t('Minutes', 'นาที'), s.min.toLocaleString('en-GB')], [t('Shots', 'ยิง'), s.sh ?? '—'],
-    ...(pl ? ([['xG', pl.xg.toFixed(2)], ['xA', pl.xa.toFixed(2)]] as [string, string][]) : []),
+    ...(pl && !old ? ([['xG', pl.xg.toFixed(2)], ['xA', pl.xa.toFixed(2)]] as [string, string][]) : []),
   ];
   const mates = [...d.players].sort((a, b) => b.all.min - a.all.min).slice(0, 18);
   return (
@@ -64,8 +119,9 @@ function Profile({ p, d }: { p: Player; d: PlayerFile }) {
             <ClubLink slug={d.club} className="dx-clublabel"><Crest slug={d.club} size={30} />{clubName(club, lang)}</ClubLink>
             <h1>{p.name}</h1>
             <p>
-              {[p.pos, p.nation, p.age != null ? t(`${p.age} years old`, `อายุ ${p.age} ปี`) : null].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
+              {[p.pos, p.nation, p.age != null ? t(`${p.age} years old`, `อายุ ${p.age} ปี`) : null, seasonName(d.season)].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
             </p>
+            <div className="dx-meet"><ShareButton />{d.season >= '2014' && <Link className="dx-btn" href={`/demo/compare/players/?sa=${d.season}&a=${encodeURIComponent(`${d.club}|${p.name}`)}`}>{t('Compare with someone', 'เทียบกับคนอื่น')}</Link>}</div>
             <Tabs
               label={t('Competitions', 'รายการ')} value={scope} onChange={setScope}
               options={[{ v: 'all', label: t('All competitions', 'ทุกรายการ') }, { v: 'pl', label: t('Premier League', 'พรีเมียร์ลีก'), off: !p.pl }]}
@@ -73,23 +129,33 @@ function Profile({ p, d }: { p: Player; d: PlayerFile }) {
             <dl className="dx-facts">
               {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><Roll value={v} /></dd></div>)}
             </dl>
-            {!pl && p.log.length > p.all.mp && (
+            {!pl && !old && p.log.length > p.all.mp && (
               <p>{t('Season totals do not include the latest match yet.', 'ตัวเลขรวมฤดูกาลยังไม่รวมนัดล่าสุด')}</p>
             )}
           </div>
         </div>
       </section>
       <div className="dx-wrap dx-stack">
-        <div className="dx-two">
-          <ShotMap p={p} d={d} />
-          <Profile90 p={p} />
-        </div>
-        <Log p={p} d={d} />
+        {old ? (
+          <>
+            {waiting ? <Missing>{t('Loading matches', 'กำลังโหลดข้อมูลรายนัด')}</Missing> : p.log.length ? <Log p={p} d={d} /> : <section><h2>{t('Match by match', 'ผลงานรายนัด')}</h2><Missing>{t('Match-by-match records do not exist for this season.', 'ฤดูกาลนี้ไม่มีข้อมูลรายนัด')}</Missing></section>}
+            {d.season >= '2014' ? <div className="dx-two"><ShotMap p={p} d={d} /><Splits p={p} d={d} /></div> : <Splits p={p} d={d} />}
+          </>
+        ) : (
+          <>
+            <div className="dx-two">
+              <ShotMap p={p} d={d} />
+              <Profile90 p={p} />
+            </div>
+            <Log p={p} d={d} />
+            <Splits p={p} d={d} />
+          </>
+        )}
         <section>
           <h2>{t('Team-mates', 'เพื่อนร่วมทีม')}</h2>
           <ul className="dx-mates">
             {mates.filter((x) => x.key !== p.key).map((x) => (
-              <li key={x.key}><PlayerLink club={d.club} k={x.key}><span className="dx-num">{x.num ?? '–'}</span>{x.name}</PlayerLink></li>
+              <li key={x.key}><PlayerLink club={d.club} k={x.key} season={old ? d.season : undefined}><span className="dx-num">{x.num ?? '–'}</span>{x.name}</PlayerLink></li>
             ))}
           </ul>
         </section>
@@ -210,5 +276,31 @@ function Log({ p, d }: { p: Player; d: PlayerFile }) {
         })}
       </ol>
     </section>
+  );
+}
+
+/** The season split by competition, from fbref's club tables. */
+function Splits({ p, d }: { p: Player; d: PlayerFile }) {
+  const { lang, t } = useT();
+  const [f] = useFile(`${d.club}|${d.season}`, loadSeason);
+  const table = f.state === 'ok' ? f.data : null;
+  const mine = (l: Row[] | undefined) => l?.find((r) => playerKey(r.player) === p.key);
+  const all = mine(table?.players);
+  const rows = [...Object.entries(table?.byComp ?? {}).flatMap(([c, l]) => { const r = mine(l); return r && r.mp ? [{ c, r }] : []; })];
+  type X = { c: string; r: Row };
+  const cols: Col<X>[] = [
+    { k: 'mp', h: t('Matches', 'ลงเล่น'), v: (x) => x.r.mp }, { k: 'st', h: t('Starts', 'ตัวจริง'), v: (x) => x.r.starts }, { k: 'min', h: t('Minutes', 'นาที'), v: (x) => x.r.min },
+    { k: 'g', h: t('Goals', 'ประตู'), v: (x) => x.r.gls }, { k: 'a', h: t('Assists', 'แอสซิสต์'), v: (x) => x.r.ast }, { k: 'pk', h: t('Penalties', 'จุดโทษ'), v: (x) => x.r.pk, f: (x) => (x.r.pk == null ? '—' : `${x.r.pk}/${x.r.pkatt ?? '—'}`) },
+    { k: 'sh', h: t('Shots', 'ยิง'), v: (x) => x.r.sh }, { k: 'sot', h: t('On target', 'ตรงกรอบ'), v: (x) => x.r.sot }, { k: 'sp', h: t('On target %', 'ตรงกรอบ %'), v: (x) => x.r.sotPct, dec: 2, suf: '%' },
+    { k: 'y', h: t('Yellow', 'เหลือง'), v: (x) => x.r.crdY }, { k: 'r', h: t('Red', 'แดง'), v: (x) => x.r.crdR },
+  ];
+  const total: X[] = all ? [{ c: 'All Competitions', r: all }] : [];
+  return (
+    <Figure level={2} title={t('By competition', 'แยกตามรายการ')} file={`${p.key}-${d.season}`}>
+      {f.state === 'loading' ? <Missing>{t('Loading data', 'กำลังโหลดข้อมูล')}</Missing> : !total.length ? <Missing>{t('No season table for this player.', 'ไม่มีตารางสถิติของนักเตะคนนี้')}</Missing> : (
+        <DataTable rows={[...rows, ...total]} cols={cols.filter((c) => [...rows, ...total].some((x) => c.v(x) != null))} id={(x) => x.c} head={t('Competition', 'รายการ')} name={(x) => compName(x.c, lang)} rowAttr={(x) => ({ 'data-me': x.c === 'All Competitions' ? '' : undefined })} />
+      )}
+      {!rows.length && total.length > 0 && <p className="dx-note">{t('fbref has no split by competition for this season.', 'fbref ไม่มีข้อมูลแยกรายการของฤดูกาลนี้')}</p>}
+    </Figure>
   );
 }

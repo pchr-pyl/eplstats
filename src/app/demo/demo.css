@@ -293,7 +293,7 @@ html:has(.dx) { scroll-padding-top: 72px; }
 .dx-rank-a { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding-inline: 4px; border-bottom: 1px solid var(--line); font-weight: 500; }
 .dx-rank-a b { margin-left: auto; font-family: var(--display); font-size: 25px; font-weight: 900; }
 .dx-rank-bar { position: absolute; inset: auto 0 -1px; height: 3px; background: var(--cx); transform: scaleX(var(--v)); transform-origin: left; transition: transform 620ms var(--ease); transition-delay: calc(var(--k) * 35ms); }
-.dx-rank:not([data-seen]) .dx-rank-bar { transform: scaleX(0); }
+
 
 /* ---------- next round ---------- */
 
@@ -326,7 +326,7 @@ html:has(.dx) { scroll-padding-top: 72px; }
 
 .dx-clubhero { position: relative; overflow: hidden; background: var(--c); color: var(--ci); }
 .dx-clubhero-crest { position: absolute; right: max(-40px, calc(50% - 720px)); top: 50%; translate: 0 -50%; }
-.dx-clubhero-crest img { width: clamp(180px, 31vw, 440px) !important; height: clamp(180px, 31vw, 440px) !important; }
+.dx-clubhero-crest img { width: clamp(180px, 28vw, 400px) !important; height: clamp(180px, 28vw, 400px) !important; }
 .dx-clubhero-in { position: relative; display: grid; gap: 18px; padding-block: clamp(32px, 4.5vw, 60px); }
 .dx-clubhero h1 { max-width: 8.5em; font-family: var(--display); font-size: clamp(64px, 11vw, 168px); font-weight: 900; line-height: 0.82; letter-spacing: -0.01em; text-wrap: balance; }
 .dx:lang(th) .dx-clubhero h1 { max-width: 9em; font-size: clamp(38px, 6.4vw, 92px); font-weight: 600; line-height: 1.25; }
@@ -351,6 +351,7 @@ html:has(.dx) { scroll-padding-top: 72px; }
 .dx-dot-W { --dot: var(--won); }
 .dx-dot-D, .dx-dot-none { --dot: var(--drew); }
 .dx-dot-L { --dot: var(--lost); }
+.dx-legend-res { margin-top: 30px; }
 .dx-legend-res i { width: 13px; height: 13px; border-radius: 50%; background: var(--dot); }
 .dx-tip {
   position: absolute; z-index: 5; bottom: calc(100% + 2px); left: 50%; translate: -50% 0; width: max-content; max-width: 230px;
