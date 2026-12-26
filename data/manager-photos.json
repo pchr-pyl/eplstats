@@ -319,6 +319,70 @@
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Darren Fletcher": {
+      "path": "/images/managers/darren-fletcher.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Darren_Fletcher_2017_(cropped).jpg",
+      "author": "@cfcunofficial (Chelsea Debs)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Frank Lampard": {
+      "path": "/images/managers/frank-lampard.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Frank_Lampard_2019.jpg",
+      "author": "Mehdi Bolourian",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Graham Potter": {
+      "path": "/images/managers/graham-potter.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Graham_Potter_France_v_Sweden_6.30.26-070.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Jesse Marsch": {
+      "path": "/images/managers/jesse-marsch.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jesse_Marsch_Canada_v_Qatar_18_June_2026-054_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Julen Lopetegui": {
+      "path": "/images/managers/julen-lopetegui.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Julen_Lopetegui_Canada_v_Qatar_18_June_2026-056_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Régis Le Bris": {
+      "path": "/images/managers/regis-le-bris.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Regis_Le_Bris_Leeds_v_Sunderland_30_July_2026-096_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Roberto Martínez": {
+      "path": "/images/managers/roberto-martinez.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Thomas Tuchel": {
+      "path": "/images/managers/thomas-tuchel.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Thomas_Tuchel_England_v_Ghana_23_June_2026-081.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
     }
   },
   "missing": {
@@ -356,7 +420,6 @@
     "Danny Cowley": "The English Wikipedia biography for Danny Cowley has no page image; no reusable portrait for the Huddersfield Town manager has been verified.",
     "Danny Schofield": "The exact-name biography for Danny Schofield does not identify Huddersfield Town in the retrieved introduction; the club association has not been confirmed.",
     "Darko Milanič": "The exact-name biography for Darko Milanič does not identify Leeds United in the retrieved introduction; the club association has not been confirmed.",
-    "Darren Fletcher": "The Commons record for Darren Fletcher 2017 (cropped).jpg identifies Darren Fletcher and reports CC BY-SA 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Darren Moore": "The Commons description for Darren Moore - West Bromwich Albion Manager.jpg does not contain the exact Latin-script name Darren Moore; the pictured person has not been confirmed.",
     "Darren O'Dea": "The English Wikipedia biography for Darren O'Dea has no page image; no reusable portrait for the Swansea City manager has been verified.",
     "Dave Hockaday": "The Commons file DavidHockaday@FGRFC.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
@@ -376,7 +439,6 @@
     "Felix Magath": "The Commons record for Felix Magath - Kicken mit Herz 2024 01.jpg identifies Felix Magath and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Francesco Guidolin": "The exact-name biography for Francesco Guidolin does not identify Swansea City in the retrieved introduction; the club association has not been confirmed.",
     "Frank de Boer": "The Commons record for FrankBoer.JPG identifies Frank de Boer and reports CC BY-SA 1.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Frank Lampard": "The Commons record for Frank Lampard 2019.jpg identifies Frank Lampard and reports CC BY 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Freddie Ljungberg": "The Commons file Football against poverty 2014 - Fredrik Ljungberg.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Gareth Ainsworth": "The Commons record for Lucky Wycombe Comanche With Gareth Ainsworth (cropped).jpg identifies Gareth Ainsworth and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Garry Monk": "The Commons record for Garry Monk Leeds United 2017 (cropped).jpeg does not clearly identify the original photographer in its artist metadata; attribution needs further research.",
@@ -385,7 +447,6 @@
     "Gary O'Neil": "The Commons record for GON 220826.jpg identifies Gary O'Neil and reports CC BY 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Giuseppe Sannino": "The exact-name biography for Giuseppe Sannino does not identify Watford in the retrieved introduction; the club association has not been confirmed.",
     "Graeme Jones": "The Commons record for Graeme Jones 2020.png identifies Graeme Jones and reports CC BY 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Graham Potter": "The Commons record for Graham Potter France v Sweden 6.30.26-070.jpg identifies Graham Potter and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Grant McCann": "The exact-name biography for Grant McCann does not identify Hull City in the retrieved introduction; the club association has not been confirmed.",
     "Gus Poyet": "The Commons record for Gustavo Poyet Brighton v Spurs Amex Opening 30711.jpg identifies Gus Poyet and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Guus Hiddink": "The Commons description for Guus Hiddink 2012.jpg does not contain the exact Latin-script name Guus Hiddink; the pictured person has not been confirmed.",
@@ -402,7 +463,6 @@
     "Jan Siewert": "The English Wikipedia biography for Jan Siewert has no page image; no reusable portrait for the Huddersfield Town manager has been verified.",
     "Jason Tindall": "The Commons record for Jason Tindall 2020.jpg identifies Jason Tindall and reports CC BY 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Javi Gracia": "The Commons description for Javier Gracia Carlos.jpg does not contain the exact Latin-script name Javi Gracia; the pictured person has not been confirmed.",
-    "Jesse Marsch": "The Commons record for Jesse Marsch Canada v Qatar 18 June 2026-054 (cropped).jpg identifies Jesse Marsch and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Jimmy Floyd Hasselbaink": "The Commons record for Hasselbaink luton 2023.jpg identifies Jimmy Floyd Hasselbaink and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Jimmy Shan": "The English Wikipedia biography for Jimmy Shan has no page image; no reusable portrait for the West Bromwich Albion manager has been verified.",
     "Johannes Hoff Thorup": "The English Wikipedia biography for Johannes Hoff Thorup has no page image; no reusable portrait for the Norwich City manager has been verified.",
@@ -411,7 +471,6 @@
     "John Still": "The exact-name English Wikipedia result for John Still describes Church of England bishop; it has not been matched to the Luton Town manager.",
     "Jon Stead": "The Commons record for JonStead01.JPG identifies Jon Stead and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Jon Worthington": "The English Wikipedia biography for Jon Worthington has no page image; no reusable portrait for the Huddersfield Town manager has been verified.",
-    "Julen Lopetegui": "The Commons record for Julen Lopetegui Canada v Qatar 18 June 2026-056 (cropped).jpg identifies Julen Lopetegui and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Jürgen Klopp": "The Commons record for 2022-07-21 Fußball, Männer,Freundschaftsspiel, RB Leipzig - FC Liverpool 1DX 2243 by Stepro (cropped) (cropped).jpg does not clearly identify the original photographer in its artist metadata; attribution needs further research.",
     "Keith Andrews": "The exact-name English Wikipedia lookup for Keith Andrews returns a disambiguation page; the Brentford manager and a reusable portrait remain unverified.",
     "Keith Millen": "The English Wikipedia biography for Keith Millen has no page image; no reusable portrait for the Crystal Palace manager has been verified.",
@@ -499,7 +558,6 @@
     "Robbie Stockdale": "The English Wikipedia biography for Robbie Stockdale has no page image; no reusable portrait for the Sunderland manager has been verified.",
     "Roberto De Zerbi": "The Commons description for Матч «Динамо» - «Шахтар» 0-0. 3 жовтня 2021 року — 1279025 (cropped).jpg does not contain the exact Latin-script name Roberto De Zerbi; the pictured person has not been confirmed.",
     "Roberto Di Matteo": "The Commons description for Roberto Di Matteo S04 2015 (cropped).jpg does not contain the exact Latin-script name Roberto Di Matteo; the pictured person has not been confirmed.",
-    "Roberto Martínez": "The Commons record for Roberto Martínez USMNT v Portugal Mar 31 2026-35.jpg identifies Roberto Martínez and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Ronald Koeman": "The Commons description for Матч «Динамо» - «Барселона» 0-4. 24 ноября 2020 года — 1166990 (Ronald Koeman).jpg does not contain the exact Latin-script name Ronald Koeman; the pictured person has not been confirmed.",
     "Rory Delap": "The Commons record for Rory Delap 2009.jpg identifies Rory Delap and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Roy Hodgson": "The Commons record for Genève Indoors 2014 - 20140114 - Roy Hodgson.jpg identifies Roy Hodgson and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
@@ -509,7 +567,6 @@
     "Russell Slade": "The Commons record for Russell Slade 7 May 2016.jpg identifies Russell Slade and reports CC BY-SA 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Ruud van Nistelrooy": "The Commons record for Ruud van Nistelrooy 2017.jpg identifies Ruud van Nistelrooy and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Ryan Shawcross": "The Commons record for Ryan Shawcross 2015.jpg identifies Ryan Shawcross and reports CC BY-SA 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Régis Le Bris": "The Commons record for Regis Le Bris Leeds v Sunderland 30 July 2026-096 (cropped).jpg identifies Régis Le Bris and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Rémi Garde": "The Commons file Remi Garde 2019.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Sabri Lamouchi": "The exact-name biography for Sabri Lamouchi does not identify Cardiff City, Nottingham Forest in the retrieved introduction; the club association has not been confirmed.",
     "Sam Allardyce": "The Commons image shows Sam Allardyce signing autographs for fans, but it has not been visually reviewed after the Wikimedia rate limit.",
@@ -536,7 +593,6 @@
     "Steven Schumacher": "The English Wikipedia biography for Steven Schumacher has no page image; no reusable portrait for the Stoke City manager has been verified.",
     "Thomas Christiansen": "The exact-name biography for Thomas Christiansen does not identify Leeds United in the retrieved introduction; the club association has not been confirmed.",
     "Thomas Frank": "The exact-name English Wikipedia lookup for Thomas Frank returns a disambiguation page; the Brentford, Crystal Palace, Tottenham Hotspur manager and a reusable portrait remain unverified.",
-    "Thomas Tuchel": "The Commons record for Thomas Tuchel England v Ghana 23 June 2026-081.jpg identifies Thomas Tuchel and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Tim Sherwood": "The Commons record for Sherwood 1 (cropped).jpg identifies Tim Sherwood and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Tim Walter": "The exact-name biography for Tim Walter does not identify Hull City in the retrieved introduction; the club association has not been confirmed.",
     "Tom Cleverley": "The Commons record for Tom Cleverley 2015.jpg identifies Tom Cleverley and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
