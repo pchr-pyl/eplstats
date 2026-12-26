@@ -1,0 +1,2594 @@
+[
+  {
+    "name": "Aaron Danks",
+    "sourceNames": [
+      "Aaron Danks"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Aaron Ramsey",
+    "sourceNames": [
+      "Aaron Ramsey"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Adi Viveash",
+    "sourceNames": [
+      "Adi Viveash"
+    ],
+    "clubs": [
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "Aitor Karanka",
+    "sourceNames": [
+      "Aitor Karanka"
+    ],
+    "clubs": [
+      "middlesbrough",
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Alan Curtis",
+    "sourceNames": [
+      "Alan Curtis"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Alan Irvine",
+    "sourceNames": [
+      "Alan Irvine"
+    ],
+    "clubs": [
+      "norwich-city",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Alan Pardew",
+    "sourceNames": [
+      "Alan Pardew"
+    ],
+    "clubs": [
+      "crystal-palace",
+      "newcastle-united",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Alan Sheehan",
+    "sourceNames": [
+      "Alan Sheehan"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Alessio Dionisi",
+    "sourceNames": [
+      "Alessio Dionisi"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Alex Morris",
+    "sourceNames": [
+      "Alex Morris"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Alex Neil",
+    "sourceNames": [
+      "Alex Neil"
+    ],
+    "clubs": [
+      "norwich-city",
+      "stoke-city",
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Allan Russell",
+    "sourceNames": [
+      "Allan Russell"
+    ],
+    "clubs": [
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Andoni Iraola",
+    "sourceNames": [
+      "Andoni Iraola"
+    ],
+    "clubs": [
+      "bournemouth",
+      "liverpool"
+    ]
+  },
+  {
+    "name": "Andrew Taylor",
+    "sourceNames": [
+      "Andrew Taylor"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "André Breitenreiter",
+    "sourceNames": [
+      "André Breitenreiter"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Andy Awford",
+    "sourceNames": [
+      "Andy Awford"
+    ],
+    "clubs": [
+      "luton-town"
+    ]
+  },
+  {
+    "name": "Andy Dawson",
+    "sourceNames": [
+      "Andy Dawson"
+    ],
+    "clubs": [
+      "hull-city"
+    ]
+  },
+  {
+    "name": "Andy King",
+    "sourceNames": [
+      "Andy King"
+    ],
+    "clubs": [
+      "leicester-city"
+    ]
+  },
+  {
+    "name": "Ange Postecoglou",
+    "sourceNames": [
+      "Ange Postecoglou"
+    ],
+    "clubs": [
+      "nottingham-forest",
+      "tottenham"
+    ]
+  },
+  {
+    "name": "Antonio Conte",
+    "sourceNames": [
+      "Antonio Conte"
+    ],
+    "clubs": [
+      "chelsea",
+      "tottenham"
+    ]
+  },
+  {
+    "name": "Arne Slot",
+    "sourceNames": [
+      "Arne Slot"
+    ],
+    "clubs": [
+      "liverpool"
+    ]
+  },
+  {
+    "name": "Arsène Wenger",
+    "sourceNames": [
+      "Arsène Wenger"
+    ],
+    "clubs": [
+      "arsenal"
+    ]
+  },
+  {
+    "name": "Ben Dawson",
+    "sourceNames": [
+      "Ben Dawson"
+    ],
+    "clubs": [
+      "leicester-city"
+    ]
+  },
+  {
+    "name": "Billy McKinlay",
+    "sourceNames": [
+      "Billy McKinlay"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Bob Bradley",
+    "sourceNames": [
+      "Bob Bradley"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Brendan Rodgers",
+    "sourceNames": [
+      "Brendan Rodgers"
+    ],
+    "clubs": [
+      "leicester-city",
+      "liverpool"
+    ]
+  },
+  {
+    "name": "Brian Barry-Murphy",
+    "sourceNames": [
+      "Brian Barry-Murphy"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Bruno Lage",
+    "sourceNames": [
+      "Bruno Lage"
+    ],
+    "clubs": [
+      "wolves"
+    ]
+  },
+  {
+    "name": "Bruno Saltor",
+    "sourceNames": [
+      "Bruno Saltor"
+    ],
+    "clubs": [
+      "chelsea"
+    ]
+  },
+  {
+    "name": "Bryan Klug",
+    "sourceNames": [
+      "Bryan Klug"
+    ],
+    "clubs": [
+      "ipswich-town"
+    ]
+  },
+  {
+    "name": "Calum McFarlane",
+    "sourceNames": [
+      "Calum McFarlane"
+    ],
+    "clubs": [
+      "chelsea"
+    ]
+  },
+  {
+    "name": "Carlo Ancelotti",
+    "sourceNames": [
+      "Carlo Ancelotti"
+    ],
+    "clubs": [
+      "everton"
+    ]
+  },
+  {
+    "name": "Carlos Carvalhal",
+    "sourceNames": [
+      "Carlos Carvalhal"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Carlos Corberán",
+    "sourceNames": [
+      "Carlos Corberán"
+    ],
+    "clubs": [
+      "huddersfield-town",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Charlie Daniels",
+    "sourceNames": [
+      "Charlie Daniels"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Chris Brunt",
+    "sourceNames": [
+      "Chris Brunt"
+    ],
+    "clubs": [
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Chris Coleman",
+    "sourceNames": [
+      "Chris Coleman"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Chris Hughton",
+    "sourceNames": [
+      "Chris Hughton"
+    ],
+    "clubs": [
+      "brighton",
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Chris Powell",
+    "sourceNames": [
+      "Chris Powell"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Chris Ramsey",
+    "sourceNames": [
+      "Chris Ramsey"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Chris Wilder",
+    "sourceNames": [
+      "Chris Wilder"
+    ],
+    "clubs": [
+      "middlesbrough",
+      "sheffield-united",
+      "watford"
+    ]
+  },
+  {
+    "name": "Claude Puel",
+    "sourceNames": [
+      "Claude Puel"
+    ],
+    "clubs": [
+      "leicester-city",
+      "southampton"
+    ]
+  },
+  {
+    "name": "Claudio Ranieri",
+    "sourceNames": [
+      "Claudio Ranieri"
+    ],
+    "clubs": [
+      "fulham",
+      "leicester-city",
+      "watford"
+    ]
+  },
+  {
+    "name": "Craig Liddle",
+    "sourceNames": [
+      "Craig Liddle"
+    ],
+    "clubs": [
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "Craig Shakespeare",
+    "sourceNames": [
+      "Craig Shakespeare"
+    ],
+    "clubs": [
+      "leicester-city"
+    ]
+  },
+  {
+    "name": "Cristian Stellini",
+    "sourceNames": [
+      "Cristian Stellini"
+    ],
+    "clubs": [
+      "tottenham"
+    ]
+  },
+  {
+    "name": "César Peixoto",
+    "sourceNames": [
+      "César Peixoto"
+    ],
+    "clubs": [
+      "wolves"
+    ]
+  },
+  {
+    "name": "Daniel Farke",
+    "sourceNames": [
+      "Daniel Farke"
+    ],
+    "clubs": [
+      "leeds-united",
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Danny Cowley",
+    "sourceNames": [
+      "Danny Cowley"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Danny Gabbidon",
+    "sourceNames": [
+      "Danny Gabbidon & Scott Young"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Danny Schofield",
+    "sourceNames": [
+      "Danny Schofield"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Darko Milanič",
+    "sourceNames": [
+      "Darko Milanič"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Darren Fletcher",
+    "sourceNames": [
+      "Darren Fletcher"
+    ],
+    "clubs": [
+      "man-utd"
+    ]
+  },
+  {
+    "name": "Darren Moore",
+    "sourceNames": [
+      "Darren Moore"
+    ],
+    "clubs": [
+      "huddersfield-town",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Darren O'Dea",
+    "sourceNames": [
+      "Darren O'Dea"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Dave Hockaday",
+    "sourceNames": [
+      "Dave Hockaday"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "David Moyes",
+    "sourceNames": [
+      "David Moyes"
+    ],
+    "clubs": [
+      "everton",
+      "sunderland",
+      "west-ham"
+    ]
+  },
+  {
+    "name": "David Unsworth",
+    "sourceNames": [
+      "David Unsworth"
+    ],
+    "clubs": [
+      "everton"
+    ]
+  },
+  {
+    "name": "David Wagner",
+    "sourceNames": [
+      "David Wagner"
+    ],
+    "clubs": [
+      "huddersfield-town",
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Dean Holden",
+    "sourceNames": [
+      "Dean Holden"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Dean Smith",
+    "sourceNames": [
+      "Dean Smith"
+    ],
+    "clubs": [
+      "aston-villa",
+      "brentford",
+      "leicester-city",
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Dean Whitehead",
+    "sourceNames": [
+      "Dean Whitehead"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Dick Advocaat",
+    "sourceNames": [
+      "Dick Advocaat"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Dougie Freedman",
+    "sourceNames": [
+      "Dougie Freedman"
+    ],
+    "clubs": [
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Duncan Ferguson",
+    "sourceNames": [
+      "Duncan Ferguson"
+    ],
+    "clubs": [
+      "everton"
+    ]
+  },
+  {
+    "name": "Eddie Howe",
+    "sourceNames": [
+      "Eddie Howe"
+    ],
+    "clubs": [
+      "bournemouth",
+      "newcastle-united"
+    ]
+  },
+  {
+    "name": "Eddie Niedzwiecki",
+    "sourceNames": [
+      "Eddie Niedzwiecki"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Edward Still",
+    "sourceNames": [
+      "Edward Still"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Enzo Maresca",
+    "sourceNames": [
+      "Enzo Maresca"
+    ],
+    "clubs": [
+      "chelsea",
+      "leicester-city",
+      "man-city"
+    ]
+  },
+  {
+    "name": "Eric Black",
+    "sourceNames": [
+      "Eric Black"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Eric Ramsay",
+    "sourceNames": [
+      "Eric Ramsay"
+    ],
+    "clubs": [
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Erik ten Hag",
+    "sourceNames": [
+      "Erik ten Hag"
+    ],
+    "clubs": [
+      "man-utd"
+    ]
+  },
+  {
+    "name": "Erol Bulut",
+    "sourceNames": [
+      "Erol Bulut"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Fabian Hürzeler",
+    "sourceNames": [
+      "Fabian Hürzeler"
+    ],
+    "clubs": [
+      "brighton"
+    ]
+  },
+  {
+    "name": "Felix Magath",
+    "sourceNames": [
+      "Felix Magath"
+    ],
+    "clubs": [
+      "fulham"
+    ]
+  },
+  {
+    "name": "Francesco Guidolin",
+    "sourceNames": [
+      "Francesco Guidolin"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Frank de Boer",
+    "sourceNames": [
+      "Frank de Boer"
+    ],
+    "clubs": [
+      "crystal-palace"
+    ]
+  },
+  {
+    "name": "Frank Lampard",
+    "sourceNames": [
+      "Frank Lampard"
+    ],
+    "clubs": [
+      "chelsea",
+      "coventry-city",
+      "everton"
+    ]
+  },
+  {
+    "name": "Freddie Ljungberg",
+    "sourceNames": [
+      "Freddie Ljungberg"
+    ],
+    "clubs": [
+      "arsenal"
+    ]
+  },
+  {
+    "name": "Gareth Ainsworth",
+    "sourceNames": [
+      "Gareth Ainsworth"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Garry Monk",
+    "sourceNames": [
+      "Garry Monk"
+    ],
+    "clubs": [
+      "leeds-united",
+      "middlesbrough",
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Gary Brazil",
+    "sourceNames": [
+      "Gary Brazil"
+    ],
+    "clubs": [
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Gary Megson",
+    "sourceNames": [
+      "Gary Megson"
+    ],
+    "clubs": [
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Gary O'Neil",
+    "sourceNames": [
+      "Gary O'Neil"
+    ],
+    "clubs": [
+      "bournemouth",
+      "ipswich-town",
+      "wolves"
+    ]
+  },
+  {
+    "name": "Gary Rowett",
+    "sourceNames": [
+      "Gary Rowett"
+    ],
+    "clubs": [
+      "leicester-city",
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Giuseppe Sannino",
+    "sourceNames": [
+      "Giuseppe Sannino"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Graeme Jones",
+    "sourceNames": [
+      "Graeme Jones"
+    ],
+    "clubs": [
+      "luton-town",
+      "newcastle-united"
+    ]
+  },
+  {
+    "name": "Graham Potter",
+    "sourceNames": [
+      "Graham Potter"
+    ],
+    "clubs": [
+      "brighton",
+      "chelsea",
+      "swansea-city",
+      "west-ham"
+    ]
+  },
+  {
+    "name": "Grant McCann",
+    "sourceNames": [
+      "Grant McCann"
+    ],
+    "clubs": [
+      "hull-city"
+    ]
+  },
+  {
+    "name": "Gus Poyet",
+    "sourceNames": [
+      "Gus Poyet"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Guus Hiddink",
+    "sourceNames": [
+      "Guus Hiddink"
+    ],
+    "clubs": [
+      "chelsea"
+    ]
+  },
+  {
+    "name": "Harry Redknapp",
+    "sourceNames": [
+      "Harry Redknapp"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Hayden Mullins",
+    "sourceNames": [
+      "Hayden Mullins"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Ian Holloway",
+    "sourceNames": [
+      "Ian Holloway"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Igor Tudor",
+    "sourceNames": [
+      "Igor Tudor"
+    ],
+    "clubs": [
+      "tottenham"
+    ]
+  },
+  {
+    "name": "Ivan Jurić",
+    "sourceNames": [
+      "Ivan Jurić"
+    ],
+    "clubs": [
+      "southampton"
+    ]
+  },
+  {
+    "name": "Jack Ross",
+    "sourceNames": [
+      "Jack Ross"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Jack Wilshere",
+    "sourceNames": [
+      "Jack Wilshere"
+    ],
+    "clubs": [
+      "luton-town",
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "James Collins",
+    "sourceNames": [
+      "James Collins"
+    ],
+    "clubs": [
+      "wolves"
+    ]
+  },
+  {
+    "name": "James Fowler",
+    "sourceNames": [
+      "James Fowler"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "James Morrison",
+    "sourceNames": [
+      "James Morrison"
+    ],
+    "clubs": [
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Jan Siewert",
+    "sourceNames": [
+      "Jan Siewert"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Jason Tindall",
+    "sourceNames": [
+      "Jason Tindall"
+    ],
+    "clubs": [
+      "bournemouth",
+      "newcastle-united"
+    ]
+  },
+  {
+    "name": "Javi Gracia",
+    "sourceNames": [
+      "Javi Gracia"
+    ],
+    "clubs": [
+      "leeds-united",
+      "watford"
+    ]
+  },
+  {
+    "name": "Jesse Marsch",
+    "sourceNames": [
+      "Jesse Marsch"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Jimmy Floyd Hasselbaink",
+    "sourceNames": [
+      "Jimmy Floyd Hasselbaink"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Jimmy Shan",
+    "sourceNames": [
+      "Jimmy Shan"
+    ],
+    "clubs": [
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Johannes Hoff Thorup",
+    "sourceNames": [
+      "Johannes Hoff Thorup"
+    ],
+    "clubs": [
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "John Carver",
+    "sourceNames": [
+      "John Carver"
+    ],
+    "clubs": [
+      "newcastle-united"
+    ]
+  },
+  {
+    "name": "John McGreal",
+    "sourceNames": [
+      "John McGreal"
+    ],
+    "clubs": [
+      "ipswich-town"
+    ]
+  },
+  {
+    "name": "John Still",
+    "sourceNames": [
+      "John Still"
+    ],
+    "clubs": [
+      "luton-town"
+    ]
+  },
+  {
+    "name": "Jon Stead",
+    "sourceNames": [
+      "Jon Stead"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Jon Worthington",
+    "sourceNames": [
+      "Jon Worthington"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Jonathan Woodgate",
+    "sourceNames": [
+      "Jonathan Woodgate"
+    ],
+    "clubs": [
+      "bournemouth",
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "José Mourinho",
+    "sourceNames": [
+      "José Mourinho"
+    ],
+    "clubs": [
+      "chelsea",
+      "man-utd",
+      "tottenham"
+    ]
+  },
+  {
+    "name": "Julen Lopetegui",
+    "sourceNames": [
+      "Julen Lopetegui"
+    ],
+    "clubs": [
+      "west-ham",
+      "wolves"
+    ]
+  },
+  {
+    "name": "Julien Stéphan",
+    "sourceNames": [
+      "Julien Stéphan"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Jürgen Klopp",
+    "sourceNames": [
+      "Jürgen Klopp"
+    ],
+    "clubs": [
+      "liverpool"
+    ]
+  },
+  {
+    "name": "Keith Andrews",
+    "sourceNames": [
+      "Keith Andrews"
+    ],
+    "clubs": [
+      "brentford"
+    ]
+  },
+  {
+    "name": "Keith Millen",
+    "sourceNames": [
+      "Keith Millen"
+    ],
+    "clubs": [
+      "crystal-palace"
+    ]
+  },
+  {
+    "name": "Kelvin Davis",
+    "sourceNames": [
+      "Kelvin Davis"
+    ],
+    "clubs": [
+      "southampton"
+    ]
+  },
+  {
+    "name": "Kenny Jackett",
+    "sourceNames": [
+      "Kenny Jackett"
+    ],
+    "clubs": [
+      "wolves"
+    ]
+  },
+  {
+    "name": "Kevin Bond",
+    "sourceNames": [
+      "Kevin Bond"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Kevin MacDonald",
+    "sourceNames": [
+      "Kevin MacDonald"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Kieran McKenna",
+    "sourceNames": [
+      "Kieran McKenna"
+    ],
+    "clubs": [
+      "ipswich-town"
+    ]
+  },
+  {
+    "name": "Kim Hellberg",
+    "sourceNames": [
+      "Kim Hellberg"
+    ],
+    "clubs": [
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "Kit Symons",
+    "sourceNames": [
+      "Kit Symons"
+    ],
+    "clubs": [
+      "fulham"
+    ]
+  },
+  {
+    "name": "Lee Carsley",
+    "sourceNames": [
+      "Lee Carsley"
+    ],
+    "clubs": [
+      "brentford"
+    ]
+  },
+  {
+    "name": "Lee Grant",
+    "sourceNames": [
+      "Lee Grant"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Lee Johnson",
+    "sourceNames": [
+      "Lee Johnson"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Leighton Baines",
+    "sourceNames": [
+      "Leighton Baines"
+    ],
+    "clubs": [
+      "everton"
+    ]
+  },
+  {
+    "name": "Leo Percovich",
+    "sourceNames": [
+      "Leo Percovich"
+    ],
+    "clubs": [
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "Leon Britton",
+    "sourceNames": [
+      "Leon Britton"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Leonid Slutsky",
+    "sourceNames": [
+      "Leonid Slutsky"
+    ],
+    "clubs": [
+      "hull-city"
+    ]
+  },
+  {
+    "name": "Liam Manning",
+    "sourceNames": [
+      "Liam Manning"
+    ],
+    "clubs": [
+      "huddersfield-town",
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Liam Rosenior",
+    "sourceNames": [
+      "Liam Rosenior"
+    ],
+    "clubs": [
+      "chelsea",
+      "hull-city"
+    ]
+  },
+  {
+    "name": "Louis van Gaal",
+    "sourceNames": [
+      "Louis van Gaal"
+    ],
+    "clubs": [
+      "man-utd"
+    ]
+  },
+  {
+    "name": "Luke Williams",
+    "sourceNames": [
+      "Luke Williams"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Manuel Pellegrini",
+    "sourceNames": [
+      "Manuel Pellegrini"
+    ],
+    "clubs": [
+      "man-city",
+      "west-ham"
+    ]
+  },
+  {
+    "name": "Marcelo Bielsa",
+    "sourceNames": [
+      "Marcelo Bielsa"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Marco Rose",
+    "sourceNames": [
+      "Marco Rose"
+    ],
+    "clubs": [
+      "bournemouth"
+    ]
+  },
+  {
+    "name": "Marco Silva",
+    "sourceNames": [
+      "Marco Silva"
+    ],
+    "clubs": [
+      "everton",
+      "fulham",
+      "hull-city",
+      "watford"
+    ]
+  },
+  {
+    "name": "Marinus Dijkhuizen",
+    "sourceNames": [
+      "Marinus Dijkhuizen"
+    ],
+    "clubs": [
+      "brentford"
+    ]
+  },
+  {
+    "name": "Mark Fotheringham",
+    "sourceNames": [
+      "Mark Fotheringham"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Mark Hudson",
+    "sourceNames": [
+      "Mark Hudson"
+    ],
+    "clubs": [
+      "cardiff-city",
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Mark Hughes",
+    "sourceNames": [
+      "Mark Hughes"
+    ],
+    "clubs": [
+      "southampton",
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Mark Lillis",
+    "sourceNames": [
+      "Mark Lillis"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Mark Robins",
+    "sourceNames": [
+      "Mark Robins"
+    ],
+    "clubs": [
+      "coventry-city",
+      "huddersfield-town",
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Mark Warburton",
+    "sourceNames": [
+      "Mark Warburton"
+    ],
+    "clubs": [
+      "brentford",
+      "nottingham-forest",
+      "qpr"
+    ]
+  },
+  {
+    "name": "Martin Canning",
+    "sourceNames": [
+      "Martin Canning"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Martin O'Neill",
+    "sourceNames": [
+      "Martin O'Neill"
+    ],
+    "clubs": [
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Martí Cifuentes",
+    "sourceNames": [
+      "Martí Cifuentes"
+    ],
+    "clubs": [
+      "leicester-city",
+      "qpr"
+    ]
+  },
+  {
+    "name": "Matt Bloomfield",
+    "sourceNames": [
+      "Matt Bloomfield"
+    ],
+    "clubs": [
+      "luton-town"
+    ]
+  },
+  {
+    "name": "Matt Gill",
+    "sourceNames": [
+      "Matt Gill"
+    ],
+    "clubs": [
+      "ipswich-town"
+    ]
+  },
+  {
+    "name": "Matthias Jaissle",
+    "sourceNames": [
+      "Matthias Jaissle"
+    ],
+    "clubs": [
+      "newcastle-united"
+    ]
+  },
+  {
+    "name": "Mauricio Pellegrino",
+    "sourceNames": [
+      "Mauricio Pellegrino"
+    ],
+    "clubs": [
+      "southampton"
+    ]
+  },
+  {
+    "name": "Mauricio Pochettino",
+    "sourceNames": [
+      "Mauricio Pochettino"
+    ],
+    "clubs": [
+      "chelsea",
+      "man-utd",
+      "tottenham"
+    ]
+  },
+  {
+    "name": "Maurizio Sarri",
+    "sourceNames": [
+      "Maurizio Sarri"
+    ],
+    "clubs": [
+      "chelsea"
+    ]
+  },
+  {
+    "name": "Michael Appleton",
+    "sourceNames": [
+      "Michael Appleton"
+    ],
+    "clubs": [
+      "leicester-city"
+    ]
+  },
+  {
+    "name": "Michael Beale",
+    "sourceNames": [
+      "Michael Beale"
+    ],
+    "clubs": [
+      "qpr",
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Michael Carrick",
+    "sourceNames": [
+      "Michael Carrick"
+    ],
+    "clubs": [
+      "man-utd",
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "Michael Duff",
+    "sourceNames": [
+      "Michael Duff"
+    ],
+    "clubs": [
+      "huddersfield-town",
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Michael O'Neill",
+    "sourceNames": [
+      "Michael O'Neill"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Michael Skubala",
+    "sourceNames": [
+      "Michael Skubala"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Mick Harford",
+    "sourceNames": [
+      "Mick Harford"
+    ],
+    "clubs": [
+      "luton-town"
+    ]
+  },
+  {
+    "name": "Mick McCarthy",
+    "sourceNames": [
+      "Mick McCarthy"
+    ],
+    "clubs": [
+      "cardiff-city",
+      "ipswich-town"
+    ]
+  },
+  {
+    "name": "Mike Dodds",
+    "sourceNames": [
+      "Mike Dodds"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Mike Jackson",
+    "sourceNames": [
+      "Mike Jackson"
+    ],
+    "clubs": [
+      "burnley"
+    ]
+  },
+  {
+    "name": "Mike Phelan",
+    "sourceNames": [
+      "Mike Phelan"
+    ],
+    "clubs": [
+      "hull-city",
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Mike Stowell",
+    "sourceNames": [
+      "Mike Stowell"
+    ],
+    "clubs": [
+      "leicester-city"
+    ]
+  },
+  {
+    "name": "Mikel Arteta",
+    "sourceNames": [
+      "Mikel Arteta"
+    ],
+    "clubs": [
+      "arsenal"
+    ]
+  },
+  {
+    "name": "Narcís Pèlach",
+    "sourceNames": [
+      "Narcís Pèlach"
+    ],
+    "clubs": [
+      "huddersfield-town",
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Nathan Jones",
+    "sourceNames": [
+      "Nathan Jones"
+    ],
+    "clubs": [
+      "luton-town",
+      "southampton",
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Neil Adams",
+    "sourceNames": [
+      "Neil Adams"
+    ],
+    "clubs": [
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Neil Critchley",
+    "sourceNames": [
+      "Neil Critchley"
+    ],
+    "clubs": [
+      "qpr"
+    ]
+  },
+  {
+    "name": "Neil Harris",
+    "sourceNames": [
+      "Neil Harris"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Neil Redfearn",
+    "sourceNames": [
+      "Neil Redfearn"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Neil Warnock",
+    "sourceNames": [
+      "Neil Warnock"
+    ],
+    "clubs": [
+      "cardiff-city",
+      "crystal-palace",
+      "huddersfield-town",
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "Nicky Hayen",
+    "sourceNames": [
+      "Nicky Hayen"
+    ],
+    "clubs": [
+      "burnley"
+    ]
+  },
+  {
+    "name": "Nigel Adkins",
+    "sourceNames": [
+      "Nigel Adkins"
+    ],
+    "clubs": [
+      "hull-city",
+      "sheffield-united"
+    ]
+  },
+  {
+    "name": "Nigel Clough",
+    "sourceNames": [
+      "Nigel Clough"
+    ],
+    "clubs": [
+      "sheffield-united"
+    ]
+  },
+  {
+    "name": "Nigel Pearson",
+    "sourceNames": [
+      "Nigel Pearson"
+    ],
+    "clubs": [
+      "leicester-city",
+      "watford"
+    ]
+  },
+  {
+    "name": "Nuno Espírito Santo",
+    "sourceNames": [
+      "Nuno Espírito Santo"
+    ],
+    "clubs": [
+      "nottingham-forest",
+      "tottenham",
+      "west-ham",
+      "wolves"
+    ]
+  },
+  {
+    "name": "Ole Gunnar Solskjær",
+    "sourceNames": [
+      "Ole Gunnar Solskjær"
+    ],
+    "clubs": [
+      "cardiff-city",
+      "man-utd"
+    ]
+  },
+  {
+    "name": "Oliver Glasner",
+    "sourceNames": [
+      "Oliver Glasner"
+    ],
+    "clubs": [
+      "crystal-palace",
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Omer Riza",
+    "sourceNames": [
+      "Omer Riza"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Paddy McCarthy",
+    "sourceNames": [
+      "Paddy McCarthy"
+    ],
+    "clubs": [
+      "crystal-palace"
+    ]
+  },
+  {
+    "name": "Patrick Vieira",
+    "sourceNames": [
+      "Patrick Vieira"
+    ],
+    "clubs": [
+      "crystal-palace"
+    ]
+  },
+  {
+    "name": "Paul Clement",
+    "sourceNames": [
+      "Paul Clement"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Paul Cook",
+    "sourceNames": [
+      "Paul Cook"
+    ],
+    "clubs": [
+      "ipswich-town"
+    ]
+  },
+  {
+    "name": "Paul Gallagher",
+    "sourceNames": [
+      "Paul Gallagher"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Paul Harsley",
+    "sourceNames": [
+      "Paul Harsley"
+    ],
+    "clubs": [
+      "huddersfield-town"
+    ]
+  },
+  {
+    "name": "Paul Heckingbottom",
+    "sourceNames": [
+      "Paul Heckingbottom"
+    ],
+    "clubs": [
+      "leeds-united",
+      "sheffield-united"
+    ]
+  },
+  {
+    "name": "Paul Hurst",
+    "sourceNames": [
+      "Paul Hurst"
+    ],
+    "clubs": [
+      "ipswich-town"
+    ]
+  },
+  {
+    "name": "Paul Lambert",
+    "sourceNames": [
+      "Paul Lambert"
+    ],
+    "clubs": [
+      "aston-villa",
+      "ipswich-town",
+      "stoke-city",
+      "wolves"
+    ]
+  },
+  {
+    "name": "Paul Trollope",
+    "sourceNames": [
+      "Paul Trollope"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Paul Williams",
+    "sourceNames": [
+      "Paul Williams"
+    ],
+    "clubs": [
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Paulo Pezzolano",
+    "sourceNames": [
+      "Paulo Pezzolano"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Pep Guardiola",
+    "sourceNames": [
+      "Pep Guardiola"
+    ],
+    "clubs": [
+      "man-city"
+    ]
+  },
+  {
+    "name": "Phil Parkinson",
+    "sourceNames": [
+      "Phil Parkinson"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Philippe Clement",
+    "sourceNames": [
+      "Philippe Clement"
+    ],
+    "clubs": [
+      "norwich-city"
+    ]
+  },
+  {
+    "name": "Philippe Montanier",
+    "sourceNames": [
+      "Philippe Montanier"
+    ],
+    "clubs": [
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Pierre Sage",
+    "sourceNames": [
+      "Pierre Sage"
+    ],
+    "clubs": [
+      "crystal-palace"
+    ]
+  },
+  {
+    "name": "Quique Sánchez Flores",
+    "sourceNames": [
+      "Quique Sánchez Flores"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Rafael Benítez",
+    "sourceNames": [
+      "Rafael Benítez"
+    ],
+    "clubs": [
+      "everton",
+      "newcastle-united"
+    ]
+  },
+  {
+    "name": "Ralf Rangnick",
+    "sourceNames": [
+      "Ralf Rangnick"
+    ],
+    "clubs": [
+      "man-utd"
+    ]
+  },
+  {
+    "name": "Ralph Hasenhüttl",
+    "sourceNames": [
+      "Ralph Hasenhüttl"
+    ],
+    "clubs": [
+      "southampton"
+    ]
+  },
+  {
+    "name": "Richard Beale",
+    "sourceNames": [
+      "Richard Beale"
+    ],
+    "clubs": [
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Rob Edwards",
+    "sourceNames": [
+      "Rob Edwards"
+    ],
+    "clubs": [
+      "luton-town",
+      "middlesbrough",
+      "watford",
+      "wolves"
+    ]
+  },
+  {
+    "name": "Rob Kelly",
+    "sourceNames": [
+      "Rob Kelly"
+    ],
+    "clubs": [
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Robbie Stockdale",
+    "sourceNames": [
+      "Robbie Stockdale"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Roberto De Zerbi",
+    "sourceNames": [
+      "Roberto De Zerbi"
+    ],
+    "clubs": [
+      "brighton",
+      "tottenham"
+    ]
+  },
+  {
+    "name": "Roberto Di Matteo",
+    "sourceNames": [
+      "Roberto Di Matteo"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Roberto Martínez",
+    "sourceNames": [
+      "Roberto Martínez"
+    ],
+    "clubs": [
+      "everton"
+    ]
+  },
+  {
+    "name": "Ronald Koeman",
+    "sourceNames": [
+      "Ronald Koeman"
+    ],
+    "clubs": [
+      "everton",
+      "southampton"
+    ]
+  },
+  {
+    "name": "Rory Delap",
+    "sourceNames": [
+      "Rory Delap"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Roy Hodgson",
+    "sourceNames": [
+      "Roy Hodgson"
+    ],
+    "clubs": [
+      "crystal-palace",
+      "watford"
+    ]
+  },
+  {
+    "name": "Ruben Amorim",
+    "sourceNames": [
+      "Ruben Amorim"
+    ],
+    "clubs": [
+      "man-utd"
+    ]
+  },
+  {
+    "name": "Rubén Sellés",
+    "sourceNames": [
+      "Rubén Sellés"
+    ],
+    "clubs": [
+      "hull-city",
+      "sheffield-united",
+      "southampton"
+    ]
+  },
+  {
+    "name": "Russell Martin",
+    "sourceNames": [
+      "Russell Martin"
+    ],
+    "clubs": [
+      "leicester-city",
+      "southampton",
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Russell Slade",
+    "sourceNames": [
+      "Russell Slade"
+    ],
+    "clubs": [
+      "cardiff-city",
+      "coventry-city"
+    ]
+  },
+  {
+    "name": "Ruud van Nistelrooy",
+    "sourceNames": [
+      "Ruud van Nistelrooy"
+    ],
+    "clubs": [
+      "leicester-city",
+      "man-utd"
+    ]
+  },
+  {
+    "name": "Ryan Mason",
+    "sourceNames": [
+      "Ryan Mason"
+    ],
+    "clubs": [
+      "tottenham",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Ryan Shawcross",
+    "sourceNames": [
+      "Ryan Shawcross"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Régis Le Bris",
+    "sourceNames": [
+      "Régis Le Bris"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Rémi Garde",
+    "sourceNames": [
+      "Rémi Garde"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Sabri Lamouchi",
+    "sourceNames": [
+      "Sabri Lamouchi"
+    ],
+    "clubs": [
+      "cardiff-city",
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Sam Allardyce",
+    "sourceNames": [
+      "Sam Allardyce"
+    ],
+    "clubs": [
+      "crystal-palace",
+      "everton",
+      "leeds-united",
+      "sunderland",
+      "west-brom",
+      "west-ham"
+    ]
+  },
+  {
+    "name": "Scott Marshall",
+    "sourceNames": [
+      "Scott Marshall"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Scott Parker",
+    "sourceNames": [
+      "Scott Parker"
+    ],
+    "clubs": [
+      "bournemouth",
+      "burnley",
+      "fulham"
+    ]
+  },
+  {
+    "name": "Scott Young",
+    "sourceNames": [
+      "Danny Gabbidon & Scott Young"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Sean Dyche",
+    "sourceNames": [
+      "Sean Dyche"
+    ],
+    "clubs": [
+      "burnley",
+      "everton",
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Sergej Jakirović",
+    "sourceNames": [
+      "Sergej Jakirović"
+    ],
+    "clubs": [
+      "hull-city"
+    ]
+  },
+  {
+    "name": "Shota Arveladze",
+    "sourceNames": [
+      "Shota Arveladze"
+    ],
+    "clubs": [
+      "hull-city"
+    ]
+  },
+  {
+    "name": "Simon Grayson",
+    "sourceNames": [
+      "Simon Grayson"
+    ],
+    "clubs": [
+      "sunderland"
+    ]
+  },
+  {
+    "name": "Simon Ireland",
+    "sourceNames": [
+      "Simon Ireland"
+    ],
+    "clubs": [
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Simon Rusk",
+    "sourceNames": [
+      "Simon Rusk"
+    ],
+    "clubs": [
+      "southampton"
+    ]
+  },
+  {
+    "name": "Slaven Bilić",
+    "sourceNames": [
+      "Slaven Bilić"
+    ],
+    "clubs": [
+      "watford",
+      "west-brom",
+      "west-ham"
+    ]
+  },
+  {
+    "name": "Slaviša Jokanović",
+    "sourceNames": [
+      "Slaviša Jokanović"
+    ],
+    "clubs": [
+      "fulham",
+      "sheffield-united",
+      "watford"
+    ]
+  },
+  {
+    "name": "Steve Agnew",
+    "sourceNames": [
+      "Steve Agnew"
+    ],
+    "clubs": [
+      "middlesbrough"
+    ]
+  },
+  {
+    "name": "Steve Bruce",
+    "sourceNames": [
+      "Steve Bruce"
+    ],
+    "clubs": [
+      "aston-villa",
+      "hull-city",
+      "newcastle-united",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Steve Cooper",
+    "sourceNames": [
+      "Steve Cooper"
+    ],
+    "clubs": [
+      "leicester-city",
+      "nottingham-forest",
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Steve Davis",
+    "sourceNames": [
+      "Steve Davis"
+    ],
+    "clubs": [
+      "wolves"
+    ]
+  },
+  {
+    "name": "Steve Evans",
+    "sourceNames": [
+      "Steve Evans"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Steve Holland",
+    "sourceNames": [
+      "Steve Holland"
+    ],
+    "clubs": [
+      "chelsea"
+    ]
+  },
+  {
+    "name": "Steve McClaren",
+    "sourceNames": [
+      "Steve McClaren"
+    ],
+    "clubs": [
+      "newcastle-united",
+      "qpr"
+    ]
+  },
+  {
+    "name": "Steve Morison",
+    "sourceNames": [
+      "Steve Morison"
+    ],
+    "clubs": [
+      "cardiff-city"
+    ]
+  },
+  {
+    "name": "Steven Gerrard",
+    "sourceNames": [
+      "Steven Gerrard"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Steven Pressley",
+    "sourceNames": [
+      "Steven Pressley"
+    ],
+    "clubs": [
+      "coventry-city"
+    ]
+  },
+  {
+    "name": "Steven Reid",
+    "sourceNames": [
+      "Steven Reid"
+    ],
+    "clubs": [
+      "nottingham-forest"
+    ]
+  },
+  {
+    "name": "Steven Schumacher",
+    "sourceNames": [
+      "Steven Schumacher"
+    ],
+    "clubs": [
+      "stoke-city"
+    ]
+  },
+  {
+    "name": "Thomas Christiansen",
+    "sourceNames": [
+      "Thomas Christiansen"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Thomas Frank",
+    "sourceNames": [
+      "Thomas Frank"
+    ],
+    "clubs": [
+      "brentford",
+      "crystal-palace",
+      "tottenham"
+    ]
+  },
+  {
+    "name": "Thomas Tuchel",
+    "sourceNames": [
+      "Thomas Tuchel"
+    ],
+    "clubs": [
+      "chelsea"
+    ]
+  },
+  {
+    "name": "Tim Sherwood",
+    "sourceNames": [
+      "Tim Sherwood"
+    ],
+    "clubs": [
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Tim Walter",
+    "sourceNames": [
+      "Tim Walter"
+    ],
+    "clubs": [
+      "hull-city"
+    ]
+  },
+  {
+    "name": "Tom Cleverley",
+    "sourceNames": [
+      "Tom Cleverley"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Tonda Eckert",
+    "sourceNames": [
+      "Tonda Eckert"
+    ],
+    "clubs": [
+      "southampton"
+    ]
+  },
+  {
+    "name": "Tony Mowbray",
+    "sourceNames": [
+      "Tony Mowbray"
+    ],
+    "clubs": [
+      "coventry-city",
+      "sunderland",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Tony Pulis",
+    "sourceNames": [
+      "Tony Pulis"
+    ],
+    "clubs": [
+      "crystal-palace",
+      "middlesbrough",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Unai Emery",
+    "sourceNames": [
+      "Unai Emery"
+    ],
+    "clubs": [
+      "arsenal",
+      "aston-villa"
+    ]
+  },
+  {
+    "name": "Uwe Rösler",
+    "sourceNames": [
+      "Uwe Rösler"
+    ],
+    "clubs": [
+      "leeds-united"
+    ]
+  },
+  {
+    "name": "Valérien Ismaël",
+    "sourceNames": [
+      "Valérien Ismaël"
+    ],
+    "clubs": [
+      "watford",
+      "west-brom"
+    ]
+  },
+  {
+    "name": "Vincent Kompany",
+    "sourceNames": [
+      "Vincent Kompany"
+    ],
+    "clubs": [
+      "burnley"
+    ]
+  },
+  {
+    "name": "Vladimir Ivić",
+    "sourceNames": [
+      "Vladimir Ivić"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Vítor Matos",
+    "sourceNames": [
+      "Vítor Matos"
+    ],
+    "clubs": [
+      "swansea-city"
+    ]
+  },
+  {
+    "name": "Vítor Pereira",
+    "sourceNames": [
+      "Vítor Pereira"
+    ],
+    "clubs": [
+      "nottingham-forest",
+      "wolves"
+    ]
+  },
+  {
+    "name": "Walter Mazzarri",
+    "sourceNames": [
+      "Walter Mazzarri"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Walter Zenga",
+    "sourceNames": [
+      "Walter Zenga"
+    ],
+    "clubs": [
+      "wolves"
+    ]
+  },
+  {
+    "name": "Will Still",
+    "sourceNames": [
+      "Will Still"
+    ],
+    "clubs": [
+      "southampton"
+    ]
+  },
+  {
+    "name": "Xabi Alonso",
+    "sourceNames": [
+      "Xabi Alonso"
+    ],
+    "clubs": [
+      "chelsea"
+    ]
+  },
+  {
+    "name": "Xisco Muñoz",
+    "sourceNames": [
+      "Xisco Muñoz"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  },
+  {
+    "name": "Álvaro Arbeloa",
+    "sourceNames": [
+      "Álvaro Arbeloa"
+    ],
+    "clubs": [
+      "fulham"
+    ]
+  },
+  {
+    "name": "Óscar García Junyent",
+    "sourceNames": [
+      "Óscar García Junyent"
+    ],
+    "clubs": [
+      "watford"
+    ]
+  }
+]
