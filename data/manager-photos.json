@@ -71,6 +71,30 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "changes": "Cropped and resized to 256 × 256 pixels."
+    },
+    "Antonio Conte": {
+      "path": "/images/managers/antonio-conte.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:20150616_Antonio_Conte.jpg",
+      "author": "Clément Bucco-Lechat",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Resized to fit 256 × 256 pixels with padding."
+    },
+    "José Mourinho": {
+      "path": "/images/managers/jose-mourinho.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_(1).jpg",
+      "author": "Zafer",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Resized to fit 256 × 256 pixels with padding."
+    },
+    "Sean Dyche": {
+      "path": "/images/managers/sean-dyche.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sean_Dyche_-_Toffee_TV_EFC.png",
+      "author": "Toffee TV: Everton Fan Channel",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Resized to fit 256 × 256 pixels with padding."
     }
   },
   "missing": {
@@ -93,7 +117,6 @@
     "Andy Dawson": "Photo identity and reusable licence not yet verified.",
     "Andy King": "Photo identity and reusable licence not yet verified.",
     "Ange Postecoglou": "Photo identity and reusable licence not yet verified.",
-    "Antonio Conte": "Photo identity and reusable licence not yet verified.",
     "Arne Slot": "Photo identity and reusable licence not yet verified.",
     "Ben Dawson": "Photo identity and reusable licence not yet verified.",
     "Billy McKinlay": "Photo identity and reusable licence not yet verified.",
@@ -183,7 +206,6 @@
     "Jon Stead": "Photo identity and reusable licence not yet verified.",
     "Jon Worthington": "Photo identity and reusable licence not yet verified.",
     "Jonathan Woodgate": "Photo identity and reusable licence not yet verified.",
-    "José Mourinho": "Photo identity and reusable licence not yet verified.",
     "Julen Lopetegui": "Photo identity and reusable licence not yet verified.",
     "Julien Stéphan": "Photo identity and reusable licence not yet verified.",
     "Jürgen Klopp": "Photo identity and reusable licence not yet verified.",
@@ -297,7 +319,6 @@
     "Scott Marshall": "Photo identity and reusable licence not yet verified.",
     "Scott Parker": "Photo identity and reusable licence not yet verified.",
     "Scott Young": "Photo identity and reusable licence not yet verified.",
-    "Sean Dyche": "Photo identity and reusable licence not yet verified.",
     "Sergej Jakirović": "Photo identity and reusable licence not yet verified.",
     "Shota Arveladze": "Photo identity and reusable licence not yet verified.",
     "Simon Grayson": "Photo identity and reusable licence not yet verified.",

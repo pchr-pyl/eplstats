@@ -12,7 +12,7 @@ export function ManagerPhoto({ name }: { name: string }) {
     return <figure className="dx-manager-photo" key={person}>
       {photo ? <img src={photo.path} alt={person} width={96} height={96} loading="lazy" />
         : <div className="dx-manager-photo-placeholder" role="img" aria-label={t(`No photo available for ${person}`, `ไม่มีภาพของ ${person}`)}><UserRound size={38} aria-hidden /></div>}
-      {photo && <figcaption>{t('Photo', 'ภาพ')}: <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> · {t('cropped and resized', 'ตัดและปรับขนาด')}</figcaption>}
+      {photo && <figcaption>{t('Photo', 'ภาพ')}: <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> · {photo.changes.startsWith('Resized') ? t('resized with padding', 'ปรับขนาดและเพิ่มขอบ') : t('cropped and resized', 'ตัดและปรับขนาด')}</figcaption>}
     </figure>;
   })}</div>;
 }
