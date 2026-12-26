@@ -902,3 +902,10 @@ svg:not([data-seen]) > .dx-radar-s { transform: scale(0.2); }
   .dx-tb-tdrawer[data-open] { display: block; }
   .dx-tb-x { width: 40px; height: 40px; }
 }
+
+.dx-manager-photos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
+.dx-manager-photo { margin: 0; width: 150px; max-width: 100%; text-align: left; }
+.dx-manager-photo img, .dx-manager-photo-placeholder { display: block; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; }
+.dx-manager-photo-placeholder { display: grid; place-items: center; background: var(--sunk); color: var(--ink-2); }
+.dx-manager-photo figcaption { margin-top: 5px; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; color: var(--ink-2); }
+.dx-manager-photo figcaption a { text-decoration: underline; }

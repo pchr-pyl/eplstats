@@ -14,6 +14,7 @@ import { BarChart, LineChart, type Series } from '../charts';
 import { Check, CompTabs, DASH, DataTable, Duel, Figure, Figures, Missing, Pills, Select, duelScore, n2, pc, plus, useComp, type Col, type DuelRow } from '../kit';
 import { Opponent, VENUE, WithClub, WithGames, compName, day, gameLink, rows } from './shared';
 import { section, type ViewProps } from './Section';
+import { ManagerPhoto } from './ManagerPhoto';
 
 const x100 = (v: number | null) => (v == null ? null : v * 100);
 
@@ -105,6 +106,7 @@ function Detail({ s, base }: { s: StintStat; base: number | null }) {
   const note = tags(s, t);
   return (
     <div className="dx-viewin dx-spell">
+      <ManagerPhoto name={s.stint.name} />
       <h3 className="dx-bigname">{who(s)}</h3>
       <p className="dx-lede">{fmtDate(s.stint.from, lang, { day: 'numeric', month: 'short', year: 'numeric' })} {t('to', 'ถึง')} {s.stint.to ? fmtDate(s.stint.to, lang, { day: 'numeric', month: 'short', year: 'numeric' }) : t('now', 'ปัจจุบัน')}, {tenureDuration(daysInCharge(s.stint), lang)}{note && !isCurrent(s.stint) ? ` (${note})` : ''}</p>
       <Figures items={[
@@ -164,7 +166,7 @@ function Ranking({ slug, data, min }: { slug: string; data: StintStat[]; min: nu
   const period: Col<StintStat> = { k: 'from', h: t('Period', 'ช่วงเวลา'), left: true, v: (s) => s.stint.from, f: (s) => periodShort(s.stint, lang) };
   const cols = [period, ...statCols<StintStat>(t, xg, true)];
   const name = (s: StintStat) => { const n = tags(s, t); return <>{who(s)}{n && <small className="dx-sub"> {n}</small>}</>; };
-  const more = (s: StintStat) => <><SeasonRows s={s} /><Log s={s} /></>;
+  const more = (s: StintStat) => <><ManagerPhoto name={s.stint.name} /><SeasonRows s={s} /><Log s={s} /></>;
   return (
     <Figure level={2} title={t('Ranked by points a match', 'จัดอันดับตามแต้มต่อนัด')} file={`${slug}-managers`} lede={t(`At least ${min} matches. Open a row for its seasons and matches.`, `อย่างน้อย ${min} นัด กดที่แถวเพื่อดูรายฤดูกาลและการแข่งขัน`)} side={data.some((s) => s.stint.interim) ? <Check checked={skip} onChange={setSkip}>{t('Hide caretakers', 'ซ่อนผู้จัดการทีมรักษาการ')}</Check> : undefined}>
       <DataTable rows={big} cols={cols} id={(s) => s.id} head={t('Manager', 'ผู้จัดการทีม')} name={name} initial={{ k: 'ppg', dir: 1 }} expand={more} />
@@ -192,7 +194,7 @@ function Versus({ slug, data }: { slug: string; data: StintStat[] }) {
   const cum = (s: StintStat) => { let n = 0; return s.games.map((g) => (n += g.result === 'W' ? 3 : g.result === 'D' ? 1 : 0)); };
   const ca = cum(L), cb = cum(R), n = Math.max(ca.length, cb.length);
   const opt = [...data].reverse().map((s) => ({ v: s.id, label: `${who(s)} (${periodShort(s.stint, lang)})` }));
-  const head = (s: StintStat) => <><span className="dx-duel-n">{who(s)}</span><small>{t(`${s.mp} matches`, `${s.mp} นัด`)}, {tenureDuration(daysInCharge(s.stint), lang)}, {s.w}–{s.d}–{s.l}</small></>;
+  const head = (s: StintStat) => <><ManagerPhoto name={s.stint.name} /><span className="dx-duel-n">{who(s)}</span><small>{t(`${s.mp} matches`, `${s.mp} นัด`)}, {tenureDuration(daysInCharge(s.stint), lang)}, {s.w}–{s.d}–{s.l}</small></>;
   return (
     <>
       <section>
@@ -230,7 +232,7 @@ function Several({ slug, data }: { slug: string; data: StintStat[] }) {
           <Figure labels title={m === 'ppg' ? t('Points a match', 'แต้มต่อนัด') : t('Matches won', 'อัตราชนะ')} file={`${slug}-managers-picked`} side={<Tabs label={t('Measure', 'ตัวชี้วัด')} value={m} onChange={setM} options={[{ v: 'ppg', label: t('Points', 'แต้ม') }, { v: 'win', label: t('Won %', 'ชนะ %') }]} />}>
             {(l) => <BarChart labels={l} x={list.map((s) => surname(s.stint, lang))} xFull={(i) => who(list[i])} name={t('Managers compared', 'เทียบผู้จัดการทีม')} show={(v) => (m === 'ppg' ? n2(v) : pc(v))} series={[{ k: 'v', name: m === 'ppg' ? t('Points a match', 'แต้มต่อนัด') : t('Won', 'ชนะ'), color: 'var(--cl)', v: list.map((s) => (m === 'ppg' ? ppg(s) : x100(winRate(s)))) }]} />}
           </Figure>
-          <DataTable rows={list} cols={statCols<StintStat>(t, list.some((s) => s.xgN > 0), true)} id={(s) => s.id} head={t('Manager', 'ผู้จัดการทีม')} name={who} expand={(s) => <><SeasonRows s={s} /><Log s={s} /></>} />
+          <DataTable rows={list} cols={statCols<StintStat>(t, list.some((s) => s.xgN > 0), true)} id={(s) => s.id} head={t('Manager', 'ผู้จัดการทีม')} name={who} expand={(s) => <><ManagerPhoto name={s.stint.name} /><SeasonRows s={s} /><Log s={s} /></>} />
         </div>
       )}
       <p className="dx-note">{DASH} {t('means xG was not recorded; it covers the league from 2014/15.', 'หมายถึงไม่มีข้อมูล xG ซึ่งมีเฉพาะในลีกตั้งแต่ 2014/15')}</p>
