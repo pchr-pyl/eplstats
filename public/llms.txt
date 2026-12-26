@@ -5,13 +5,14 @@
 ## Key pages
 - / - league table, fixtures, form, xG/xPTS standings
 - /clubs-compare/ - compare up to 8 clubs: points, GD, xG trends, wage bills, squad age
-- /{club}/ - club overview and season trend charts
+- /{club}/ - club season: league position by matchweek, results, players, comparison with the league
 - /{club}/attack/ - goals, xG, shots, finishing by season
 - /{club}/defense/ - goals conceded, xGA, saves, clean sheets, per-goalkeeper stats
 - /{club}/squad/ - squad wages, ages, contracts, player season stats
 - /{club}/managers/ - manager eras, records, points per match, match logs
 - /{club}/matches/ - every match result and fixture
 - /{club}/misc/ - fouls, cards, offsides per match
+- /{club}/history/ - all Premier League era seasons side by side, with trend charts
 - /{club}/compare/ - match-by-match points pace across seasons
 
 ## Club slugs

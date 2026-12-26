@@ -8,6 +8,14 @@ Run on the user's Windows PC from the repo root (`C:\Users\DELL\Desktop\EPL`).
 Use `python -X utf8` for every Python call (console is cp1252).
 Replace `{season}` / `{n}` / `{date}` below with real values (e.g. `2026-2027`).
 
+## Before anything else
+```powershell
+git fetch origin
+git pull --ff-only origin main
+```
+If the pull is refused, stop and report. The public site design lives in `src/site`; working from a
+checkout that is behind `main` can publish an older design.
+
 ## Hard rules
 - Touch ONLY: `data/raw/**`, `data/built/**`, `public/data/**`, and scratch files in `tmp/`.
   NEVER edit `src/`, `functions/`, `package*.json`, `wrangler.toml`, or `.env*`.
@@ -111,6 +119,8 @@ If anything fails: do NOT commit. Re-scrape the stale club/type (`maxAge: 0`) at
 ```powershell
 git add data public
 git commit -m "Refresh {season} data through MW{n} ({date} fixtures)"
+git fetch origin
+git rebase origin/main   # only if main moved meanwhile; then rerun the validation gate
 git push origin main
 ```
 Add the attribution lines your harness requires. Do not run `npm run deploy`.

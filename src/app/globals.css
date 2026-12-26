@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* only src is scanned for class names; data/ and public/ hold thousands of files */
+@import "tailwindcss" source("..");
 
 :root {
   --bg: #f7f7f8;
@@ -105,6 +106,12 @@
   --brand-soft: color-mix(in srgb, var(--club-brand-dark) 20%, var(--surface));
 }
 
+/* inline: these two are set on the /admin wrapper, below :root */
+@theme inline {
+  --font-body: var(--font-ibm-plex);
+  --font-display: var(--font-trirong);
+}
+
 @theme {
   --color-bg: var(--bg);
   --color-bg-secondary: var(--bg-secondary);
@@ -130,8 +137,6 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-chart-neutral: var(--chart-neutral);
-  --font-body: var(--font-ibm-plex);
-  --font-display: var(--font-trirong);
   --color-tb-canvas: var(--tb-canvas);
   --color-tb-bar: var(--tb-bar);
   --color-tb-panel: var(--tb-panel);

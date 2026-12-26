@@ -22,7 +22,7 @@ npm run build && npm run serve   # production static export on :3002
 ```bash
 python -X utf8 scripts/refresh.py              # dry run: shows the plan, validates current data
 python -X utf8 scripts/refresh.py --execute    # scrape -> build -> validate
-npm run build && npm run deploy                # deploy stays manual
+git push origin main                           # Cloudflare Pages builds and publishes main
 ```
 
 Data comes from fbref (matches, stats), Understat (xG) and Capology (estimated wages —
