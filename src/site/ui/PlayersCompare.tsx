@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import {
-  CAT_META, DEMO_METRICS, FEATURED_MATCHUPS, PIZZA_METRICS, POS_LABELS, buildDemoPool, detectArchetypes, findSimilarPlayers,
+  CAT_META, PLAYER_METRICS, FEATURED_MATCHUPS, PIZZA_METRICS, POS_LABELS, buildPlayerPool, detectArchetypes, findSimilarPlayers,
   formatDelta, formatMetricVal, profileOverlapScore, rankInPool, rawMetricVal,
-  type CatId, type DemoMetric, type DemoPlayer, type PcSeason, type PeerScope, type PosCode, type ViewMode,
+  type CatId, type PlayerMetric, type PoolPlayer, type PcSeason, type PeerScope, type PosCode, type ViewMode,
 } from '@/components/players-compare/types';
 import { load, useFile, useFiles, useMedia, useQuery, useSeen, useT, writeQuery } from '../lib/client';
 import { playerKey } from '../lib/key';
@@ -17,14 +17,14 @@ import { DASH, DataTable, Duel, Figure, HBars, Missing, Pills, SearchBox, Select
 import { Sheet } from './Sheet';
 
 /** Players of one season. Figures the source left empty stay empty instead of counting as zero. */
-const loadPool = async (season: string): Promise<DemoPlayer[]> => {
+const loadPool = async (season: string): Promise<PoolPlayer[]> => {
   const d = await load<PcSeason>(`/data/players-compare/${season}.json`);
   const at = (c: string) => d.cols.indexOf(c);
   // a column filled for only a player or two cannot be compared
   const gone = new Set(['sh', 'sot', 'pk'].filter((c) => d.rows.filter((r) => r[at(c)] == null).length > d.rows.length / 2));
   const row = new Map(d.rows.map((r) => [`${r[at('club')]}|${r[at('player')]}`, r]));
   const needs: Record<string, string[]> = { sh: ['sh90', 'sotPct', 'gSh', 'sh'], sot: ['sot90', 'sotPct', 'gSot', 'sot'], pk: ['npg90', 'npg'] };
-  return buildDemoPool(d).map((p) => {
+  return buildPlayerPool(d).map((p) => {
     const r = row.get(p.key);
     const v = { ...p.v }, tot = { ...p.tot };
     for (const [c, ks] of Object.entries(needs)) if (gone.has(c) || r?.[at(c)] == null) for (const k of ks) { if (k in v) v[k] = null; if (k in tot) tot[k] = null; }
@@ -35,11 +35,11 @@ const loadPool = async (season: string): Promise<DemoPlayer[]> => {
 type Side = 'a' | 'b';
 const START: Record<Side, [string, string]> = { a: ['2025-2026', 'man-city|Erling Haaland'], b: ['2025-2026', 'man-utd|Bruno Fernandes'] };
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const pick = (pool: DemoPlayer[], key: string): DemoPlayer | undefined => {
+const pick = (pool: PoolPlayer[], key: string): PoolPlayer | undefined => {
   const name = key.split('|')[1];
   return pool.find((p) => p.key === key) ?? pool.filter((p) => p.name === name).sort((a, b) => b.min - a.min)[0] ?? [...pool].filter((p) => p.eligible).sort((a, b) => (b.v.ga90 ?? 0) - (a.v.ga90 ?? 0))[0];
 };
-const metric = (id: string) => DEMO_METRICS.find((m) => m.id === id)!;
+const metric = (id: string) => PLAYER_METRICS.find((m) => m.id === id)!;
 const HEAD = ['gls90', 'ast90', 'ga90', 'sh90', 'sotPct', 'min'];
 
 export function PlayersCompare() {
@@ -54,7 +54,7 @@ export function PlayersCompare() {
   return <Body a={x} b={y} sa={sa} sb={sb} poolA={pa.data} poolB={pb.data} />;
 }
 
-interface Pair { a: DemoPlayer; b: DemoPlayer; sa: string; sb: string; poolA: DemoPlayer[]; poolB: DemoPlayer[] }
+interface Pair { a: PoolPlayer; b: PoolPlayer; sa: string; sb: string; poolA: PoolPlayer[]; poolB: PoolPlayer[] }
 interface Look { names: [string, string]; colors: [string, string]; scope: PeerScope }
 
 function Body(p: Pair) {
@@ -183,7 +183,7 @@ function Picker({ side, season, other, now, onClose, onPick }: { side: Side | nu
 
 /* ---------- profile against peers ---------- */
 
-type Ranked = { m: DemoMetric; a: ReturnType<typeof rankInPool>; b: ReturnType<typeof rankInPool> };
+type Ranked = { m: PlayerMetric; a: ReturnType<typeof rankInPool>; b: ReturnType<typeof rankInPool> };
 
 function Profile({ a, b, sa, sb, names, colors, scope, ranks, setScope }: Pair & Look & { ranks: Ranked[]; setScope: (v: PeerScope) => void }) {
   const { t } = useT();
@@ -193,7 +193,7 @@ function Profile({ a, b, sa, sb, names, colors, scope, ranks, setScope }: Pair &
   const both = ranks.filter((r) => r.a.pct != null && r.b.pct != null).map((r) => ({ ...r, gap: r.a.pct! - r.b.pct! })).sort((x, y) => Math.abs(y.gap) - Math.abs(x.gap));
   const lead = both[0];
   const near = [...both].reverse().slice(0, 2);
-  const peers = (p: DemoPlayer, s: string) => (scope === 'all' ? t(`outfield players in ${seasonName(s)}`, `ผู้เล่นทุกตำแหน่งใน ${seasonName(s)}`) : t(`${POS_LABELS[p.pos].en.toLowerCase()}s in ${seasonName(s)}`, `${POS_LABELS[p.pos].th}ใน ${seasonName(s)}`));
+  const peers = (p: PoolPlayer, s: string) => (scope === 'all' ? t(`outfield players in ${seasonName(s)}`, `ผู้เล่นทุกตำแหน่งใน ${seasonName(s)}`) : t(`${POS_LABELS[p.pos].en.toLowerCase()}s in ${seasonName(s)}`, `${POS_LABELS[p.pos].th}ใน ${seasonName(s)}`));
   return (
     <section>
       <div className="dx-sechead">
@@ -310,7 +310,7 @@ function LeagueMap({ a, b, sa, sb, poolA, poolB, names, colors, scope, put }: Pa
   const other = side === 'a' ? b : a;
   const near = pool.filter((p) => (p.eligible || p.key === me.key) && (scope === 'all' || p.pos === me.pos || p.key === other.key) && p.v[cur.x] != null && p.v[cur.y] != null);
   const avg = (k: string) => near.reduce((s, p) => s + p.v[k]!, 0) / (near.length || 1);
-  const fx = (d: DemoMetric) => (v: number) => (d.unit ? pc(v) : n2(v));
+  const fx = (d: PlayerMetric) => (v: number) => (d.unit ? pc(v) : n2(v));
   const shownB = sa === sb;
   const dots: Dot[] = near.map((p) => {
     const mine = side === 'a' ? 0 : 1;
@@ -344,13 +344,13 @@ function LeagueMap({ a, b, sa, sb, poolA, poolB, names, colors, scope, put }: Pa
 function AllFigures({ a, b, poolA, poolB, names, scope, mode }: Pair & Look & { mode: ViewMode }) {
   const { t } = useT();
   const [cat, setCat] = useState<'all' | CatId>('all');
-  const rows = DEMO_METRICS.filter((m) => cat === 'all' || m.cat === cat).map((m) => {
+  const rows = PLAYER_METRICS.filter((m) => cat === 'all' || m.cat === cat).map((m) => {
     const x = rawMetricVal(m, a, mode), y = rawMetricVal(m, b, mode);
     return { m, x, y, ra: rankInPool(poolA, a, m, scope), rb: rankInPool(poolB, b, m, scope), d: x == null || y == null ? null : x - y };
   });
   type R = (typeof rows)[number];
-  const label = (m: DemoMetric) => (mode === 'totals' && m.totalId ? t(m.totalEn ?? m.en, m.totalTh ?? m.th) : t(m.en, m.th));
-  const val = (r: R, p: DemoPlayer, win: boolean) => { const s = formatMetricVal(r.m, p, mode); return win ? <b className="dx-win">{s}</b> : s; };
+  const label = (m: PlayerMetric) => (mode === 'totals' && m.totalId ? t(m.totalEn ?? m.en, m.totalTh ?? m.th) : t(m.en, m.th));
+  const val = (r: R, p: PoolPlayer, win: boolean) => { const s = formatMetricVal(r.m, p, mode); return win ? <b className="dx-win">{s}</b> : s; };
   const up = (r: R) => (r.d == null || Math.abs(r.d) < 0.005 ? 0 : (r.m.lowerBetter ? r.d < 0 : r.d > 0) ? 1 : 2);
   const last = names.map((n) => n.split(' ').slice(-1 - +/\d{4}\//.test(n)).join(' '));
   const cols: Col<R>[] = [
@@ -388,12 +388,12 @@ function Career({ a, b, sa, sb, names, colors }: Pair & Look) {
   const ready = near && files.every((f) => f !== undefined);
   const solo = a.name === b.name;
   const people = solo ? [a] : [a, b];
-  const find = (p: DemoPlayer) => files.map((f) => f?.filter((x) => x.name === p.name).sort((x, y) => y.min - x.min)[0]);
+  const find = (p: PoolPlayer) => files.map((f) => f?.filter((x) => x.name === p.name).sort((x, y) => y.min - x.min)[0]);
   const path = ready ? people.map(find) : [];
   const from = Math.min(...path.map((l) => { const i = l.findIndex(Boolean); return i < 0 ? 99 : i; }));
   const to = Math.max(...path.map((l) => l.findLastIndex(Boolean)));
   const span = ready && to >= from ? all.slice(from, to + 1) : [];
-  const get = (p: DemoPlayer | undefined) => (!p ? null : k === 'ga' ? p.gls + p.ast : k === 'min' ? p.min : p.v[k] ?? null);
+  const get = (p: PoolPlayer | undefined) => (!p ? null : k === 'ga' ? p.gls + p.ast : k === 'min' ? p.min : p.v[k] ?? null);
   const labels: Record<(typeof PATH)[number], string> = { ga90: t('Goals and assists per 90', 'ประตูและแอสซิสต์ต่อ 90'), gls90: t('Goals per 90', 'ประตูต่อ 90'), ast90: t('Assists per 90', 'แอสซิสต์ต่อ 90'), ga: t('Goals and assists', 'ประตูและแอสซิสต์'), min: t('Minutes', 'นาที') };
   const jump = (i: number) => {
     const at = path.map((l) => l[from + i]);

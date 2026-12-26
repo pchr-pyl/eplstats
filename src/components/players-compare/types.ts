@@ -12,7 +12,7 @@ export type PeerScope = 'pos' | 'all';
 export type ViewMode = 'per90' | 'totals';
 export type CatId = 'scoring' | 'creation' | 'shooting' | 'avail';
 
-export interface DemoPlayer {
+export interface PoolPlayer {
   key: string;
   club: string;
   name: string;
@@ -37,7 +37,7 @@ export interface DemoPlayer {
   tot: Record<string, number | null>;
 }
 
-export interface DemoMetric {
+export interface PlayerMetric {
   id: string;
   cat: CatId;
   en: string;
@@ -55,7 +55,7 @@ export interface DemoMetric {
   totalTh?: string;
 }
 
-export const DEMO_METRICS: DemoMetric[] = [
+export const PLAYER_METRICS: PlayerMetric[] = [
   {
     id: 'gls90', cat: 'scoring', en: 'Goals / 90', th: 'ประตู / 90',
     shortEn: 'Goals', shortTh: 'ประตู', pizza: true,
@@ -125,7 +125,7 @@ export const DEMO_METRICS: DemoMetric[] = [
   },
 ];
 
-export const PIZZA_METRICS = DEMO_METRICS.filter((m) => m.pizza);
+export const PIZZA_METRICS = PLAYER_METRICS.filter((m) => m.pizza);
 
 export const CAT_META: { id: CatId; en: string; th: string; accent: string }[] = [
   { id: 'scoring', en: 'Scoring', th: 'การทำประตู', accent: '#ef4444' },
@@ -216,7 +216,7 @@ function toPosCode(raw: string): PosCode {
   return 'MF';
 }
 
-export function buildDemoPool(data: PcSeason): DemoPlayer[] {
+export function buildPlayerPool(data: PcSeason): PoolPlayer[] {
   const ix = Object.fromEntries(data.cols.map((c, i) => [c, i]));
   const n = (r: (string | number | null)[], c: string) => Number(r[ix[c]] ?? 0) || 0;
   const clubMax = new Map<string, number>();
@@ -224,7 +224,7 @@ export function buildDemoPool(data: PcSeason): DemoPlayer[] {
     const c = String(r[ix.club]);
     clubMax.set(c, Math.max(clubMax.get(c) ?? 0, n(r, 'min')));
   }
-  const out: DemoPlayer[] = [];
+  const out: PoolPlayer[] = [];
   for (const r of data.rows) {
     const posRaw = String(r[ix.pos] ?? '');
     if (posRaw.split(',')[0] === 'GK') continue;
@@ -311,9 +311,9 @@ export interface RankResult {
 }
 
 export function rankInPool(
-  pool: DemoPlayer[],
-  p: DemoPlayer,
-  m: DemoMetric,
+  pool: PoolPlayer[],
+  p: PoolPlayer,
+  m: PlayerMetric,
   scope: PeerScope = 'pos',
 ): RankResult {
   const v = p.v[m.id];
@@ -332,7 +332,7 @@ export function rankInPool(
   };
 }
 
-export function formatMetricVal(m: DemoMetric, p: DemoPlayer, mode: ViewMode): string {
+export function formatMetricVal(m: PlayerMetric, p: PoolPlayer, mode: ViewMode): string {
   const useTot = mode === 'totals' && m.totalId != null;
   const val = useTot ? p.tot[m.totalId!] : p.v[m.id];
   if (val == null || Number.isNaN(val)) return '—';
@@ -340,12 +340,12 @@ export function formatMetricVal(m: DemoMetric, p: DemoPlayer, mode: ViewMode): s
   return m.unit === '%' ? `${fmt(val, 2)}%` : fmt(val, 2);
 }
 
-export function rawMetricVal(m: DemoMetric, p: DemoPlayer, mode: ViewMode): number | null {
+export function rawMetricVal(m: PlayerMetric, p: PoolPlayer, mode: ViewMode): number | null {
   const useTot = mode === 'totals' && m.totalId != null;
   return useTot ? (p.tot[m.totalId!] ?? null) : (p.v[m.id] ?? null);
 }
 
-export function formatDelta(m: DemoMetric, diff: number | null, mode: ViewMode): string {
+export function formatDelta(m: PlayerMetric, diff: number | null, mode: ViewMode): string {
   if (diff == null || Number.isNaN(diff) || Math.abs(diff) < 0.005) return '0';
   const useTot = mode === 'totals' && m.totalId != null;
   const isInt = (useTot && m.totalInt) || (!useTot && m.int);
@@ -362,9 +362,9 @@ export interface ArchetypeBadge {
   tone: 'scoring' | 'creation' | 'shooting' | 'avail';
 }
 
-export function detectArchetypes(p: DemoPlayer, pool: DemoPlayer[]): ArchetypeBadge[] {
+export function detectArchetypes(p: PoolPlayer, pool: PoolPlayer[]): ArchetypeBadge[] {
   const pct = (id: string) => {
-    const m = DEMO_METRICS.find((x) => x.id === id);
+    const m = PLAYER_METRICS.find((x) => x.id === id);
     return m ? (rankInPool(pool, p, m, 'pos').pct ?? 0) : 0;
   };
   const out: ArchetypeBadge[] = [];
@@ -413,17 +413,17 @@ export function detectArchetypes(p: DemoPlayer, pool: DemoPlayer[]): ArchetypeBa
 
 /* ------------------------------------------------------ similar players */
 export interface SimilarMatch {
-  player: DemoPlayer;
+  player: PoolPlayer;
   similarity: number; // 0..100
 }
 
 export function findSimilarPlayers(
-  target: DemoPlayer,
-  pool: DemoPlayer[],
+  target: PoolPlayer,
+  pool: PoolPlayer[],
   excludeKeys: string[],
   limit = 5,
 ): SimilarMatch[] {
-  const vec = (p: DemoPlayer) =>
+  const vec = (p: PoolPlayer) =>
     PIZZA_METRICS.map((m) => rankInPool(pool, p, m, 'pos').pct ?? 50);
   const tv = vec(target);
   const candidates = pool.filter(
@@ -447,10 +447,10 @@ export function findSimilarPlayers(
 }
 
 export function profileOverlapScore(
-  a: DemoPlayer,
-  poolA: DemoPlayer[],
-  b: DemoPlayer,
-  poolB: DemoPlayer[],
+  a: PoolPlayer,
+  poolA: PoolPlayer[],
+  b: PoolPlayer,
+  poolB: PoolPlayer[],
   scope: PeerScope,
 ): number {
   let sumSq = 0;

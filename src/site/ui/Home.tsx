@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
-import { buildDemoPool, type PcSeason } from '@/components/players-compare/types';
+import { buildPlayerPool, type PcSeason } from '@/components/players-compare/types';
 import type { LeagueMeeting } from '@/lib/types';
 import { fmtDate, kickoff, load, loadLeague, loadMatch, loadWeeks, useFile, useSeen, useT } from '../lib/client';
 import { playerKey } from '../lib/key';
@@ -157,7 +157,7 @@ function Leaders({ data }: { data: HomeData }) {
   const boards = useMemo((): Partial<Record<Board, Leader[]>> => {
     if (data.leaders) return data.leaders;
     if (file.state !== 'ok') return {};
-    const pool = buildDemoPool(file.data);
+    const pool = buildPlayerPool(file.data);
     const top = (f: (p: (typeof pool)[number]) => number) => [...pool].sort((a, b) => f(b) - f(a) || a.min - b.min).slice(0, 8).filter((p) => f(p) > 0)
       .map((p) => ({ name: p.name, key: playerKey(p.name), club: p.club, num: null, v: f(p), apps: p.mp }));
     return { goals: top((p) => p.gls), assists: top((p) => p.ast), shots: top((p) => p.sh) };
