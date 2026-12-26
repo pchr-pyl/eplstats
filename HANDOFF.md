@@ -41,7 +41,7 @@ are unchanged; `#rank-table`, `#start-history`, `#h2h` and similar open the righ
 - The first redesign deployment is commit `6f6e3683`; it still carried `/demo` and the old components.
 
 ## Open
-- Crests for European opponents outside the 51 Premier League clubs show a plain ring. The mapping is separate
-  work in the `epl-opponent-logos` workspace; it plugs into `OPPONENTS` in `src/site/lib/crests.ts`
-  (that workspace was started when the file was `src/app/demo/_lib/crests.ts`).
+- Crests for opponents outside the 51 Premier League clubs: `data/opponent-crests.json` maps every opponent name in
+  the data to a file in `public/logos/`, read by `src/site/lib/crests.ts`; origins are in `data/opponent-crest-sources.csv`.
+  A new opponent shows a plain ring until its name is added there.
 - Understat has no xG for the newest matches; the pages say so.

@@ -64,7 +64,7 @@ export function Scoreboard({ id, home, away, date, time, line, goals, clubs, lev
     return (
       <div className={`dx-half dx-half-${side}`} style={colors[side]}>
         <div className="dx-half-in">
-          <Crest slug={club?.slug ?? null} size={120} className="dx-half-crest" />
+          <Crest slug={club?.slug ?? null} name={team.name} size={120} className="dx-half-crest" />
           <span className="dx-half-name" data-won={won || undefined}>
             {club ? <ClubLink slug={club.slug}><Words text={name} /></ClubLink> : name}
           </span>
