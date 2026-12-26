@@ -183,6 +183,22 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "changes": "Resized to fit 256 × 256 pixels with padding."
+    },
+    "David Moyes": {
+      "path": "/images/managers/david-moyes.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Moyes_2025.jpg",
+      "author": "Toffee TV",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Daniel Farke": {
+      "path": "/images/managers/daniel-farke.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Farke_Leeds_v_Sunderland_30_July_2026-085_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
     }
   },
   "missing": {
@@ -217,7 +233,6 @@
     "Craig Shakespeare": "The English Wikipedia biography for Craig Shakespeare has no page image; no reusable portrait for the Leicester City manager has been verified.",
     "Cristian Stellini": "The English Wikipedia biography for Cristian Stellini has no page image; no reusable portrait for the Tottenham Hotspur manager has been verified.",
     "César Peixoto": "The Commons record for César Peixoto, Conferência 29.ª Jornada da I Liga de Futebol 2023.png identifies César Peixoto and reports CC BY 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Daniel Farke": "The Commons record for Daniel Farke Leeds v Sunderland 30 July 2026-085 (cropped).jpg identifies Daniel Farke and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Danny Cowley": "The English Wikipedia biography for Danny Cowley has no page image; no reusable portrait for the Huddersfield Town manager has been verified.",
     "Danny Gabbidon": "The Commons record for Danny Gabbidon 04052025 (1).jpg identifies Danny Gabbidon and reports CC0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Danny Schofield": "The exact-name biography for Danny Schofield does not identify Huddersfield Town in the retrieved introduction; the club association has not been confirmed.",
@@ -226,7 +241,6 @@
     "Darren Moore": "The Commons description for Darren Moore - West Bromwich Albion Manager.jpg does not contain the exact Latin-script name Darren Moore; the pictured person has not been confirmed.",
     "Darren O'Dea": "The English Wikipedia biography for Darren O'Dea has no page image; no reusable portrait for the Swansea City manager has been verified.",
     "Dave Hockaday": "The Commons file DavidHockaday@FGRFC.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
-    "David Moyes": "The Commons record for David Moyes 2025.jpg identifies David Moyes and reports CC BY 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "David Unsworth": "The Commons record for David Unsworth 2017.png identifies David Unsworth and reports CC BY 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "David Wagner": "The exact-name English Wikipedia lookup for David Wagner returns a disambiguation page; the Huddersfield Town, Norwich City manager and a reusable portrait remain unverified.",
     "Dean Holden": "The Commons record for Dean Holden 17102026 (6).jpg identifies Dean Holden and reports CC0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
