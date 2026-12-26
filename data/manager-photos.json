@@ -383,6 +383,70 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Ralf Rangnick": {
+      "path": "/images/managers/ralf-rangnick.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-07-30_Fu%C3%9Fball%2C_M%C3%A4nner%2C_DFL-Supercup%2C_RB_Leipzig_-_FC_Bayern_M%C3%BCnchen_1DX_3148_by_Stepro_(cropped).jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Roy Hodgson": {
+      "path": "/images/managers/roy-hodgson.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_Indoors_2014_-_20140114_-_Roy_Hodgson.jpg",
+      "author": "Clément Bucco-Lechat",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Mark Hughes": {
+      "path": "/images/managers/mark-hughes.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Hughes_2015.jpg",
+      "author": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Ralph Hasenhüttl": {
+      "path": "/images/managers/ralph-hasenhuttl.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ralph_Hasenh%C3%BCttl_(2016).jpg",
+      "author": "Alexander Böhm",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Ruud van Nistelrooy": {
+      "path": "/images/managers/ruud-van-nistelrooy.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruud_van_Nistelrooy_2017.jpg",
+      "author": "Ardfern",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Steve Bruce": {
+      "path": "/images/managers/steve-bruce.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Steve_Bruce.jpg",
+      "author": "Ronnie Macdonald",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Steve McClaren": {
+      "path": "/images/managers/steve-mcclaren.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Steve_McClaren_2012_1_(cropped).jpg",
+      "author": "Thomas Rodenbücher",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
+    },
+    "Vincent Kompany": {
+      "path": "/images/managers/vincent-kompany.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Vincent_Kompany_Bayern_Munich_(cropped).jpg",
+      "author": "ManuluxWiki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels."
     }
   },
   "missing": {
@@ -498,7 +562,6 @@
     "Marinus Dijkhuizen": "The English Wikipedia biography for Marinus Dijkhuizen has no page image; no reusable portrait for the Brentford manager has been verified.",
     "Mark Fotheringham": "The exact-name English Wikipedia lookup for Mark Fotheringham returns a disambiguation page; the Huddersfield Town manager and a reusable portrait remain unverified.",
     "Mark Hudson": "The exact-name English Wikipedia lookup for Mark Hudson returns a disambiguation page; the Cardiff City, Huddersfield Town manager and a reusable portrait remain unverified.",
-    "Mark Hughes": "The Commons record for Mark Hughes 2015.jpg identifies Mark Hughes and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Mark Lillis": "The English Wikipedia biography for Mark Lillis has no page image; no reusable portrait for the Huddersfield Town manager has been verified.",
     "Mark Warburton": "The Commons record for Mark Warburton.jpg identifies Mark Warburton and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Martin Canning": "The exact-name biography for Martin Canning does not identify Sunderland in the retrieved introduction; the club association has not been confirmed.",
@@ -550,8 +613,6 @@
     "Pierre Sage": "The Commons record for Pierre Sage en 2024.jpg identifies Pierre Sage and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Quique Sánchez Flores": "The Commons file 150714 Quique Flores (cropped).jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Rafael Benítez": "The Commons record for Shahter-Reak M 2015 (2).jpg identifies Rafael Benítez and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Ralf Rangnick": "The Commons record for 2022-07-30 Fußball, Männer, DFL-Supercup, RB Leipzig - FC Bayern München 1DX 3148 by Stepro (cropped).jpg identifies Ralf Rangnick and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Ralph Hasenhüttl": "The Commons record for Ralph Hasenhüttl (2016).jpg identifies Ralph Hasenhüttl and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Richard Beale": "The exact-name English Wikipedia lookup for Richard Beale returns a disambiguation page; the West Bromwich Albion manager and a reusable portrait remain unverified.",
     "Rob Edwards": "The exact-name English Wikipedia lookup for Robert Edwards returns a disambiguation page; the Luton Town, Middlesbrough, Watford, Wolverhampton Wanderers manager and a reusable portrait remain unverified.",
     "Rob Kelly": "The English Wikipedia biography for Rob Kelly has no page image; no reusable portrait for the West Bromwich Albion manager has been verified.",
@@ -560,12 +621,10 @@
     "Roberto Di Matteo": "The Commons description for Roberto Di Matteo S04 2015 (cropped).jpg does not contain the exact Latin-script name Roberto Di Matteo; the pictured person has not been confirmed.",
     "Ronald Koeman": "The Commons description for Матч «Динамо» - «Барселона» 0-4. 24 ноября 2020 года — 1166990 (Ronald Koeman).jpg does not contain the exact Latin-script name Ronald Koeman; the pictured person has not been confirmed.",
     "Rory Delap": "The Commons record for Rory Delap 2009.jpg identifies Rory Delap and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Roy Hodgson": "The Commons record for Genève Indoors 2014 - 20140114 - Roy Hodgson.jpg identifies Roy Hodgson and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Ruben Amorim": "The Commons record for RubenAmorim4.png identifies Ruben Amorim and reports CC BY 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Rubén Sellés": "The Commons record for Rubén Sellés 2020.png identifies Rubén Sellés and reports CC BY 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Russell Martin": "The exact-name English Wikipedia lookup for Russell Martin returns a disambiguation page; the Leicester City, Southampton, Swansea City manager and a reusable portrait remain unverified.",
     "Russell Slade": "The Commons record for Russell Slade 7 May 2016.jpg identifies Russell Slade and reports CC BY-SA 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Ruud van Nistelrooy": "The Commons record for Ruud van Nistelrooy 2017.jpg identifies Ruud van Nistelrooy and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Ryan Shawcross": "The Commons record for Ryan Shawcross 2015.jpg identifies Ryan Shawcross and reports CC BY-SA 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Rémi Garde": "The Commons file Remi Garde 2019.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Sabri Lamouchi": "The exact-name biography for Sabri Lamouchi does not identify Cardiff City, Nottingham Forest in the retrieved introduction; the club association has not been confirmed.",
@@ -581,12 +640,10 @@
     "Slaven Bilić": "The Commons description for Slaven Bilić.jpg does not contain the exact Latin-script name Slaven Bilić; the pictured person has not been confirmed.",
     "Slaviša Jokanović": "The Commons record for Slaviša Jokanović 2022 (cropped).jpg identifies Slaviša Jokanović and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Steve Agnew": "The English Wikipedia biography for Steve Agnew has no page image; no reusable portrait for the Middlesbrough manager has been verified.",
-    "Steve Bruce": "The Commons record for Steve Bruce.jpg identifies Steve Bruce and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Steve Cooper": "The exact-name English Wikipedia lookup for Stephen Cooper returns a disambiguation page; the Leicester City, Nottingham Forest, Swansea City manager and a reusable portrait remain unverified.",
     "Steve Davis": "The exact-name English Wikipedia result for Steve Davis describes English snooker player (born 1957); it has not been matched to the Wolverhampton Wanderers manager.",
     "Steve Evans": "The exact-name English Wikipedia lookup for Steve Evans returns a disambiguation page; the Leeds United manager and a reusable portrait remain unverified.",
     "Steve Holland": "The exact-name English Wikipedia lookup for Steve Holland returns a disambiguation page; the Chelsea manager and a reusable portrait remain unverified.",
-    "Steve McClaren": "The Commons record for Steve McClaren 2012 1 (cropped).jpg identifies Steve McClaren and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Steve Morison": "The Commons record for MorisonNorwich.jpg identifies Steve Morison and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Steven Gerrard": "The Commons file Steven Gerrard 2018.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Steven Reid": "The exact-name biography for Steven Reid does not identify Nottingham Forest in the retrieved introduction; the club association has not been confirmed.",
@@ -601,7 +658,6 @@
     "Tony Pulis": "The Commons record for Tony pulis 2014.jpg identifies Tony Pulis and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Uwe Rösler": "The Commons record for Uwe Rösler 01.jpg identifies Uwe Rösler and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Valérien Ismaël": "The Commons description for FC RB Salzburg gegen LASK (14. Februar 2020) 50.jpg does not contain the exact Latin-script name Valérien Ismaël; the pictured person has not been confirmed.",
-    "Vincent Kompany": "The Commons record for Vincent Kompany Bayern Munich (cropped).jpg identifies Vincent Kompany and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Vladimir Ivić": "The Commons record for Vladimir Ivić (2016).png does not expose a supported Creative Commons licence and licence URL (reported licence: Public domain).",
     "Vítor Matos": "The Commons description for Vitor Matos (2024-10-23).jpg does not contain the exact Latin-script name Vítor Matos; the pictured person has not been confirmed.",
     "Vítor Pereira": "The exact-name English Wikipedia lookup for Vítor Pereira returns a disambiguation page; the Nottingham Forest, Wolverhampton Wanderers manager and a reusable portrait remain unverified.",
