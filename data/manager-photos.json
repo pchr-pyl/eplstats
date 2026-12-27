@@ -695,6 +695,94 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Chris Hughton": {
+      "path": "/images/managers/chris-hughton.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Hughton_July_2015.jpg",
+      "author": "James Boyes from UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Erik ten Hag": {
+      "path": "/images/managers/erik-ten-hag.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Erik_ten_Hag_2017_%28cropped%29.jpg",
+      "author": "Кирилл Венедиктов",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Guus Hiddink": {
+      "path": "/images/managers/guus-hiddink.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Guus_Hiddink_2012.jpg",
+      "author": "Степиньш Ольга",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Harry Redknapp": {
+      "path": "/images/managers/harry-redknapp.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Harry_Redknapp_2011_%28cropped%29.jpg",
+      "author": "James Boyes from UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Ole Gunnar Solskjær": {
+      "path": "/images/managers/ole-gunnar-solskjaer.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Ole_G_Solskjaer.jpg",
+      "author": "Stig Ove Voll",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Rafael Benítez": {
+      "path": "/images/managers/rafael-benitez.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Rafael_Ben%C3%ADtez.jpg",
+      "author": "Doha Stadium Plus Qatar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Roberto De Zerbi": {
+      "path": "/images/managers/roberto-de-zerbi.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Roberto_De_Zerbi%2C_2019_%28cropped%29.png",
+      "author": "TVSEI",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Nuno Espírito Santo": {
+      "path": "/images/managers/nuno-espirito-santo.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Nuno_Esp%C3%ADrito_Santo_%28cropped%29.jpg",
+      "author": "Carla Cortés",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Paul Lambert": {
+      "path": "/images/managers/paul-lambert.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_Lambert_1.JPG",
+      "author": "Qside",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Nigel Clough": {
+      "path": "/images/managers/nigel-clough.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Nigel_clough.jpg",
+      "author": "Smithd127",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Tony Pulis": {
+      "path": "/images/managers/tony-pulis.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Tony_pulis_2014.jpg",
+      "author": "ifcs_media",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
     }
   },
   "missing": {
@@ -721,7 +809,6 @@
     "Carlos Corberán": "The Commons image Carlos Corberán 2022.png is too dark and distant to provide a usable portrait; an alternative image has not been verified.",
     "Charlie Daniels": "The exact-name English Wikipedia result for Charlie Daniels describes American musician and songwriter (1936–2020); it has not been matched to the Watford manager.",
     "Chris Coleman": "The exact-name English Wikipedia lookup for Chris Coleman returns a disambiguation page; the Sunderland manager and a reusable portrait remain unverified.",
-    "Chris Hughton": "The Commons description for Chris Hughton July 2015.jpg does not contain the exact Latin-script name Chris Hughton; the pictured person has not been confirmed.",
     "Chris Ramsey": "The exact-name English Wikipedia lookup for Chris Ramsey returns a disambiguation page; the Queens Park Rangers manager and a reusable portrait remain unverified.",
     "Claude Puel": "The Commons description for DSC 5240 (9326334893) (Claude Puel).jpg does not contain the exact Latin-script name Claude Puel; the pictured person has not been confirmed.",
     "Craig Shakespeare": "The English Wikipedia biography for Craig Shakespeare has no page image; no reusable portrait for the Leicester City manager has been verified.",
@@ -739,7 +826,6 @@
     "Eddie Niedzwiecki": "The English Wikipedia biography for Eddie Niedzwiecki has no page image; no reusable portrait for the Stoke City manager has been verified.",
     "Eric Black": "The English Wikipedia biography for Eric Black has no page image; no reusable portrait for the Aston Villa manager has been verified.",
     "Eric Ramsay": "The exact-name English Wikipedia lookup for Eric Ramsay returns a disambiguation page; the West Bromwich Albion manager and a reusable portrait remain unverified.",
-    "Erik ten Hag": "The Commons description for Открытая тренировка «Аякса» перед матчем с «Динамо». 27 августа 2018 года — 900304 (Erik ten Hag).jpg does not contain the exact Latin-script name Erik ten Hag; the pictured person has not been confirmed.",
     "Erol Bulut": "The Commons file Erol Bulut.jpg is described as Abdullah Avcı, so the pictured identity is contradictory and has not been verified.",
     "Francesco Guidolin": "The exact-name biography for Francesco Guidolin does not identify Swansea City in the retrieved introduction; the club association has not been confirmed.",
     "Freddie Ljungberg": "The Commons file Football against poverty 2014 - Fredrik Ljungberg.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
@@ -749,8 +835,6 @@
     "Giuseppe Sannino": "The exact-name biography for Giuseppe Sannino does not identify Watford in the retrieved introduction; the club association has not been confirmed.",
     "Graeme Jones": "The Commons image is a frame from an external video; its reusable license has not yet been independently verified.",
     "Grant McCann": "The exact-name biography for Grant McCann does not identify Hull City in the retrieved introduction; the club association has not been confirmed.",
-    "Guus Hiddink": "The Commons description for Guus Hiddink 2012.jpg does not contain the exact Latin-script name Guus Hiddink; the pictured person has not been confirmed.",
-    "Harry Redknapp": "The Commons description for Harry Redknapp 2011 (cropped).jpg does not contain the exact Latin-script name Harry Redknapp; the pictured person has not been confirmed.",
     "Hayden Mullins": "The English Wikipedia biography for Hayden Mullins has no page image; no reusable portrait for the Watford manager has been verified.",
     "Ivan Jurić": "The Commons image is a frame from an external video and Wikimedia marks its license as needing review.",
     "Jack Ross": "The exact-name English Wikipedia lookup for John Ross returns a disambiguation page; the Sunderland manager and a reusable portrait remain unverified.",
@@ -815,10 +899,7 @@
     "Neil Warnock": "The Commons record for 20111023214701!Warnock with a fan during Pre-Season 2011 cropped.jpg identifies Neil Warnock and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Nicky Hayen": "The English Wikipedia biography for Nicky Hayen has no page image; no reusable portrait for the Burnley manager has been verified.",
     "Nigel Adkins": "The Commons record for Nigel Adkins - 2011 (cropped).jpg identifies Nigel Adkins and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Nigel Clough": "The Commons record for Nigel clough.jpg identifies Nigel Clough and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Nigel Pearson": "The Commons description for Nigel Pearson 2013.jpg does not contain the exact Latin-script name Nigel Pearson; the pictured person has not been confirmed.",
-    "Nuno Espírito Santo": "The Commons record for Nuno Espírito Santo (cropped).jpg identifies Nuno Espírito Santo and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Ole Gunnar Solskjær": "The Commons file Ole Gunnar Solskjaer Trondheim2011-1 crop.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Oliver Glasner": "The Commons description for 2022128173931 2022-05-08 Fussball Eintracht Frankfurt vs Borussia Mönchengladbach - Sven - 1D X MK II - 2395 - B70I8506 (cropped).jpg does not contain the exact Latin-script name Oliver Glasner; the pictured person has not been confirmed.",
     "Paddy McCarthy": "The Commons record for Paddy McCarthy Crystal Palace vs Lewes.jpg identifies Paddy McCarthy and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Paul Clement": "The exact-name English Wikipedia result for Paul Clement describes American lawyer (born 1966); it has not been matched to the Swansea City manager.",
@@ -827,17 +908,14 @@
     "Paul Harsley": "The English Wikipedia biography for Paul Harsley has no page image; no reusable portrait for the Huddersfield Town manager has been verified.",
     "Paul Heckingbottom": "The English Wikipedia biography for Paul Heckingbottom has no page image; no reusable portrait for the Leeds United, Sheffield United manager has been verified.",
     "Paul Hurst": "The English Wikipedia biography for Paul Hurst has no page image; no reusable portrait for the Ipswich Town manager has been verified.",
-    "Paul Lambert": "The Commons record for Lambert 3.JPG identifies Paul Lambert and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Paul Trollope": "The Commons description for Trollope 2016.jpg does not contain the exact Latin-script name Paul Trollope; the pictured person has not been confirmed.",
     "Paul Williams": "The exact-name English Wikipedia lookup for Paul Williams returns a disambiguation page; the Nottingham Forest manager and a reusable portrait remain unverified.",
     "Phil Parkinson": "A licensed Commons candidate was found, but background removal damaged the face and body edges; no clean replacement was verified.",
     "Quique Sánchez Flores": "The Commons file 150714 Quique Flores (cropped).jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
-    "Rafael Benítez": "The Commons record for Shahter-Reak M 2015 (2).jpg identifies Rafael Benítez and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Richard Beale": "The exact-name English Wikipedia lookup for Richard Beale returns a disambiguation page; the West Bromwich Albion manager and a reusable portrait remain unverified.",
     "Rob Edwards": "The exact-name English Wikipedia lookup for Robert Edwards returns a disambiguation page; the Luton Town, Middlesbrough, Watford, Wolverhampton Wanderers manager and a reusable portrait remain unverified.",
     "Rob Kelly": "The English Wikipedia biography for Rob Kelly has no page image; no reusable portrait for the West Bromwich Albion manager has been verified.",
     "Robbie Stockdale": "The English Wikipedia biography for Robbie Stockdale has no page image; no reusable portrait for the Sunderland manager has been verified.",
-    "Roberto De Zerbi": "The Commons description for Матч «Динамо» - «Шахтар» 0-0. 3 жовтня 2021 року — 1279025 (cropped).jpg does not contain the exact Latin-script name Roberto De Zerbi; the pictured person has not been confirmed.",
     "Roberto Di Matteo": "The Commons description for Roberto Di Matteo S04 2015 (cropped).jpg does not contain the exact Latin-script name Roberto Di Matteo; the pictured person has not been confirmed.",
     "Ronald Koeman": "The Commons description for Матч «Динамо» - «Барселона» 0-4. 24 ноября 2020 года — 1166990 (Ronald Koeman).jpg does not contain the exact Latin-script name Ronald Koeman; the pictured person has not been confirmed.",
     "Rory Delap": "The Commons record for Rory Delap 2009.jpg identifies Rory Delap and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
@@ -872,7 +950,6 @@
     "Tom Cleverley": "The Commons record for Tom Cleverley 2015.jpg identifies Tom Cleverley and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Tonda Eckert": "The Commons file Tonda Eckert 22112025 (4).jpg is CC0 but depicts him at a distance with his face too small for a clear portrait; a suitable alternative has not yet been verified.",
     "Tony Mowbray": "The Commons file Mowbray Dinamo Moscow Celts.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
-    "Tony Pulis": "The Commons record for Tony pulis 2014.jpg identifies Tony Pulis and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Uwe Rösler": "The Commons record for Uwe Rösler 01.jpg identifies Uwe Rösler and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Valérien Ismaël": "The Commons description for FC RB Salzburg gegen LASK (14. Februar 2020) 50.jpg does not contain the exact Latin-script name Valérien Ismaël; the pictured person has not been confirmed.",
     "Vladimir Ivić": "The Commons record for Vladimir Ivić (2016).png does not expose a supported Creative Commons licence and licence URL (reported licence: Public domain).",
