@@ -951,11 +951,18 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Aaron Ramsey": {
+      "path": "/images/managers/aaron-ramsey.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AAaron_Ramsey_26042025_%282%29.jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 ? 512 transparent PNG."
     }
   },
   "missing": {
     "Aaron Danks": "A correctly tagged Commons image exists, but the 201 × 260 crop leaves Danks too small to identify at the site size; no clearer solo portrait was verified.",
-    "Aaron Ramsey": "The exact-name 2025 Commons candidate visually does not match the former Wales player in Cardiff’s caretaker stint; identity remains unverified.",
     "Adi Viveash": "Commons search found Chelsea youth-match images, but their descriptions do not identify Viveash separately; identity is not confirmed.",
     "Alan Curtis": "Exact-name Commons results primarily identify the 1940s actor; no reusable portrait of Swansea coach Alan Curtis was verified.",
     "Alan Sheehan": "The Commons description for Sheehan.jpg does not contain the exact Latin-script name Alan Sheehan; the pictured person has not been confirmed.",
