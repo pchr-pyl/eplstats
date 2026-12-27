@@ -135,13 +135,13 @@
   "cut": ""
  },
  "/images/managers/chris-coleman.png": {
-  "sha": "9b5b13d0f170",
-  "x": 0.451,
-  "y": 0.134,
-  "h": 0.094,
-  "b": 0.935,
-  "px": 512,
-  "cut": ""
+  "sha": "3c105f457beb",
+  "x": 0.452,
+  "y": 0.388,
+  "h": 0.284,
+  "b": 1.0,
+  "px": 256,
+  "cut": "lr"
  },
  "/images/managers/chris-hughton.png": {
   "sha": "0eab81bdfd31",
@@ -531,13 +531,13 @@
   "cut": ""
  },
  "/images/managers/kieran-mckenna.png": {
-  "sha": "25987e36305a",
-  "x": 0.499,
-  "y": 0.19,
-  "h": 0.153,
-  "b": 0.95,
-  "px": 512,
-  "cut": ""
+  "sha": "c86d00175053",
+  "x": 0.407,
+  "y": 0.307,
+  "h": 0.305,
+  "b": 1.0,
+  "px": 256,
+  "cut": "l"
  },
  "/images/managers/lee-carsley.png": {
   "sha": "52bb066c34a7",
@@ -666,12 +666,12 @@
   "cut": ""
  },
  "/images/managers/mikel-arteta.png": {
-  "sha": "538066dcae0b",
-  "x": 0.423,
-  "y": 0.197,
-  "h": 0.165,
-  "b": 0.95,
-  "px": 512,
+  "sha": "9fec000dd775",
+  "x": 0.437,
+  "y": 0.34,
+  "h": 0.256,
+  "b": 1.0,
+  "px": 256,
   "cut": ""
  },
  "/images/managers/narcis-pelach.png": {
