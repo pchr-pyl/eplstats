@@ -207,22 +207,22 @@
   "cut": ""
  },
  "/images/managers/david-moyes.png": {
-  "sha": "1b90149d9e48",
-  "x": 0.486,
-  "y": 0.526,
-  "h": 0.654,
+  "sha": "150009230b36",
+  "x": 0.483,
+  "y": 0.598,
+  "h": 0.631,
   "b": 1.0,
-  "px": 256,
-  "cut": "r"
+  "px": 512,
+  "cut": "lr"
  },
  "/images/managers/david-unsworth.png": {
-  "sha": "972dfbe2a698",
-  "x": 0.492,
+  "sha": "9ddcb1ecdd01",
+  "x": 0.489,
   "y": 0.514,
-  "h": 0.598,
-  "b": 0.856,
-  "px": 256,
-  "cut": ""
+  "h": 0.6,
+  "b": 1.0,
+  "px": 512,
+  "cut": "lr"
  },
  "/images/managers/dean-holden.png": {
   "sha": "4e435db3333b",

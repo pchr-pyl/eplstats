@@ -174,7 +174,7 @@
       "author": "Toffee TV",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+      "changes": "Cropped and resized to 512 x 512 pixels. Background removed with MODNet; exported as transparent PNG."
     },
     "David Unsworth": {
       "path": "/images/managers/david-unsworth.png",
@@ -182,7 +182,7 @@
       "author": "Everton Football Club",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+      "changes": "Cropped and resized to 512 x 512 pixels. Background removed with MODNet; exported as transparent PNG."
     },
     "Dean Holden": {
       "path": "/images/managers/dean-holden.png",
