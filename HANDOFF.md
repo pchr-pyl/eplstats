@@ -40,6 +40,13 @@ are unchanged; `#rank-table`, `#start-history`, `#h2h` and similar open the righ
 
 - The first redesign deployment is commit `6f6e3683`; it still carried `/demo` and the old components.
 
+## Manager photos
+- `/{club}/managers/` frames every portrait by the face, using `data/manager-photo-focus.json`. After adding or replacing
+  files in `public/images/managers/`, run `scripts/build/manager_photo_focus.py` (instructions at the top of the file;
+  `--check` lists photos not measured yet). An unmeasured photo still shows, only less evenly framed.
+- A manager without a photo gets a jacket with their initials. Photo credits sit beside the large portrait and in the
+  "Photo credits" list at the foot of the page.
+
 ## Open
 - Crests for opponents outside the 51 Premier League clubs: `data/opponent-crests.json` maps every opponent name in
   the data to a file in `public/logos/`, read by `src/site/lib/crests.ts`; origins are in `data/opponent-crest-sources.csv`.

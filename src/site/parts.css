@@ -338,8 +338,6 @@ svg:not([data-seen]) > .dx-radar-s { transform: scale(0.2); }
 .dx-reigns-avg { position: absolute; inset-inline: 0; z-index: 1; border-top: 2px dashed var(--ink); pointer-events: none; }
 .dx-reigns-avg b { position: absolute; right: 0; bottom: 2px; padding-inline: 5px; background: var(--ground); font-size: 13px; }
 .dx-spell { margin-top: 30px; }
-.dx-bigname { font-family: var(--display); font-size: clamp(36px, 4.6vw, 64px); font-weight: 900; line-height: 0.95; }
-.dx:lang(th) .dx-bigname { font-size: clamp(27px, 3.2vw, 44px); font-weight: 600; line-height: 1.3; }
 .dx-duel-n { display: block; font-size: 18px; line-height: 1.25; }
 .dx-duel thead small, .dx-duel tbody th small { display: block; color: var(--ink-2); font-size: 13px; font-weight: 400; }
 @media (hover: hover) and (pointer: fine) {
@@ -903,9 +901,93 @@ svg:not([data-seen]) > .dx-radar-s { transform: scale(0.2); }
   .dx-tb-x { width: 40px; height: 40px; }
 }
 
-.dx-manager-photos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
-.dx-manager-photo { margin: 0; width: 150px; max-width: 100%; text-align: left; }
-.dx-manager-photo img, .dx-manager-photo-placeholder { display: block; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; }
-.dx-manager-photo-placeholder { display: grid; place-items: center; background: var(--sunk); color: var(--ink-2); }
-.dx-manager-photo figcaption { margin-top: 5px; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; color: var(--ink-2); }
-.dx-manager-photo figcaption a { text-decoration: underline; }
+/* ---------- managers ---------- */
+
+/* The frame sets the size. Inside it a cut-out is scaled by its face height and hung by its face centre,
+   so faces match from one photo to the next; --px caps the scale so a small file is not blown up. */
+.dx-portrait { display: flex; overflow: hidden; aspect-ratio: 1; background: var(--c); color: var(--ci); }
+.dx-portrait[data-interim] { background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--ci) 9%, transparent) 10px 20px) var(--c); }
+.dx-face { position: relative; display: block; flex: 1; min-width: 0; height: 100%; overflow: hidden; container-type: size; }
+.dx-face img {
+  --s: min(max(90cqw, min(46cqh, 62cqw) / var(--fh)), var(--px) * 1.25px);
+  position: absolute; left: 50%; max-width: none; width: var(--s); height: var(--s);
+  top: max(50cqh, min(var(--s) * var(--fy), var(--s) * var(--fh) * 0.82) + 2cqh, 100cqh - var(--s) * (var(--fb) - var(--fy)));
+  transform: translate(calc(var(--fx) * -100%), calc(var(--fy) * -100%));
+}
+/* A shoulder that stops at the edge of the source file fades out instead of ending in a hard line. */
+.dx-face img[data-cut='l'] { mask-image: linear-gradient(90deg, transparent, #000 12%); }
+.dx-face img[data-cut='r'] { mask-image: linear-gradient(270deg, transparent, #000 12%); }
+.dx-face img[data-cut='lr'] { mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+.dx-face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dx-face-head { fill: color-mix(in srgb, var(--ci) 26%, var(--c)); }
+.dx-face-neck { fill: color-mix(in srgb, var(--ci) 20%, var(--c)); }
+.dx-face-coat { fill: color-mix(in srgb, var(--ci) 34%, var(--c)); }
+.dx-face-seam { fill: none; stroke: var(--c); stroke-width: 3; }
+.dx-face text { fill: var(--ci); font-family: var(--f-score), sans-serif; font-weight: 900; font-size: 30px; }
+.dx-face + .dx-face { box-shadow: inset 2px 0 0 var(--ground); }
+
+.dx-mgr-head { margin-bottom: clamp(-52px, -3.6vw, -26px); }
+.dx-boss-sec { scroll-margin-top: 32px; }
+.dx .dx-boss-sec:focus { outline: none; }
+.dx-boss {
+  --ink: var(--on-deep); --ink-2: var(--on-deep-2); --line: #ffffff2e; --won: #5fdba3; --lost: #ff9aa6;
+  display: grid; grid-template-columns: clamp(240px, 28vw, 390px) minmax(0, 1fr); background: var(--deep); color: var(--on-deep);
+}
+.dx-boss > .dx-portrait { height: 100%; min-height: clamp(240px, 24vw, 340px); width: 100%; aspect-ratio: auto; animation: dx-fade 260ms ease; }
+.dx-boss-txt { display: grid; align-content: space-between; gap: 20px; min-width: 0; padding: clamp(24px, 2.6vw, 40px) clamp(20px, 3vw, 48px) clamp(18px, 1.8vw, 26px); }
+.dx-boss-role, .dx-boss-span { color: var(--on-deep-2); }
+.dx .dx-boss-name { margin-block: 4px 10px; font-family: var(--display); font-size: clamp(52px, 8.4vw, 124px); font-weight: 900; line-height: 0.88; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: break-word; }
+.dx .dx-boss-name[data-long] { font-size: clamp(44px, 6vw, 92px); }
+.dx:lang(th) .dx-boss-name { line-height: 1.12; }
+.dx-boss .dx-figs { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 10px clamp(20px, 2.4vw, 34px) 8px; }
+.dx-boss .dx-figs > div { border-top: 0; }
+.dx-credit { font-size: 12px; line-height: 1.45; font-weight: 400; color: var(--ink-2); overflow-wrap: anywhere; }
+.dx-credit span { display: block; }
+.dx-credit a, .dx-credits a { text-decoration: underline; text-underline-offset: 2px; }
+.dx-boss-nav { flex-wrap: nowrap; }
+.dx-boss-nav .dx-field-l, .dx-mgr-pair .dx-field-l { grid-template-columns: minmax(0, 1fr); }
+.dx-boss-nav .dx-field-l { flex: 0 1 auto; }
+.dx-boss-nav .dx-btn { flex: none; }
+.dx-boss-nav .dx-select { width: 100%; }
+
+.dx-bosses { display: grid; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); gap: 36px 20px; margin-top: 36px; }
+.dx-bosscard { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; }
+.dx-bosscard .dx-portrait { width: 100%; transition: transform 180ms var(--ease); }
+.dx-bosscard-txt { display: flex; flex-direction: column; flex: 1; width: 100%; padding-top: 12px; border-top: 5px solid transparent; }
+.dx-bosscard[aria-pressed='true'] .dx-bosscard-txt { border-top-color: var(--ink); }
+.dx-bosscard-n { font-size: 17px; line-height: 1.25; }
+.dx-bosscard-d { color: var(--ink-2); font-size: 13px; line-height: 1.45; }
+.dx-bosscard-f { display: grid; margin-top: auto; padding-top: 8px; }
+.dx-bosscard-f b { font-family: var(--display); font-size: 34px; font-weight: 900; line-height: 1; }
+.dx-bosscard small { color: var(--ink-2); font-size: 13px; font-weight: 400; }
+.dx-bosscard-r { font-size: 14px; font-weight: 500; }
+
+.dx-mgr-more { display: flex; align-items: end; gap: 16px; margin-bottom: 18px; }
+.dx-mgr-more .dx-portrait { flex: none; width: 132px; }
+.dx-mgr-more .dx-credit { max-width: 40ch; }
+.dx-duel .dx-portrait { width: min(100%, 220px); margin-bottom: 14px; }
+.dx-duel thead th:last-child .dx-portrait { margin-left: auto; }
+.dx-duel thead th:has(.dx-portrait) { vertical-align: top; }
+.dx-duel .dx-credit { margin-top: 6px; }
+.dx-credits { color: var(--ink-2); font-size: 13px; }
+.dx-credits summary { display: inline-block; padding-block: 11px; font-weight: 700; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.dx-credits ul { columns: 340px; column-gap: 40px; margin-top: 8px; }
+.dx-credits li { padding-block: 4px; break-inside: avoid; overflow-wrap: anywhere; }
+.dx-credits b { color: var(--ink); }
+
+@media (hover: hover) and (pointer: fine) { .dx-bosscard:hover .dx-bosscard-n { text-decoration: underline; text-underline-offset: 3px; } }
+@media (max-width: 1100px) { .dx-boss .dx-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .dx-boss { grid-template-columns: minmax(0, 1fr); }
+  .dx-boss > .dx-portrait { height: auto; min-height: 0; aspect-ratio: 8 / 7; }
+  .dx-boss .dx-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 20px; }
+  .dx-boss-nav .dx-field-l { flex: 1; }
+  .dx-mgr-pair .dx-field-l { flex: 1 1 60%; }
+  .dx-mgr-pair .dx-select { width: 100%; }
+  .dx-bosses { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; border-bottom: 1px solid var(--line); }
+  .dx-bosses li { border-top: 1px solid var(--line); }
+  .dx-bosscard { flex-direction: row; gap: 16px; padding-block: 12px; }
+  .dx-bosscard .dx-portrait { flex: none; width: 116px; align-self: start; }
+  .dx-bosscard-txt { width: auto; min-width: 0; min-height: 116px; padding: 0 0 0 12px; border-top: 0; border-left: 5px solid transparent; margin-left: -12px; }
+  .dx-bosscard[aria-pressed='true'] .dx-bosscard-txt { border-left-color: var(--ink); }
+}
