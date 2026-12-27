@@ -134,6 +134,15 @@
   "px": 256,
   "cut": ""
  },
+ "/images/managers/chris-coleman.png": {
+  "sha": "9b5b13d0f170",
+  "x": 0.451,
+  "y": 0.134,
+  "h": 0.094,
+  "b": 0.935,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/chris-hughton.png": {
   "sha": "0eab81bdfd31",
   "x": 0.51,
