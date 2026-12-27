@@ -29,8 +29,14 @@ for name, photo in photos.items():
         paths.add(path)
         try:
             with Image.open(image) as im:
-                if im.format != 'WEBP' or im.size != (256, 256): errors.append(f'{name}: expected 256px square WebP')
+                if im.format != 'PNG' or im.size not in ((256, 256), (512, 512)):
+                    errors.append(f'{name}: expected 256px or 512px square PNG')
+                elif 'A' not in im.getbands():
+                    errors.append(f'{name}: PNG has no alpha channel')
                 im.verify()
+            with Image.open(image) as im:
+                if 'A' in im.getbands() and im.getchannel('A').getextrema()[0] >= 255:
+                    errors.append(f'{name}: PNG is not transparent')
         except Exception as exc: errors.append(f'{name}: unreadable image: {exc}')
 for name, reason in missing.items():
     if not isinstance(reason, str) or not reason.strip(): errors.append(f'{name}: missing reason')
