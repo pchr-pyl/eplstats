@@ -530,6 +530,15 @@
   "px": 512,
   "cut": ""
  },
+ "/images/managers/kieran-mckenna.png": {
+  "sha": "25987e36305a",
+  "x": 0.499,
+  "y": 0.19,
+  "h": 0.153,
+  "b": 0.95,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/lee-carsley.png": {
   "sha": "52bb066c34a7",
   "x": 0.539,
@@ -653,6 +662,15 @@
   "y": 0.209,
   "h": 0.203,
   "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/mikel-arteta.png": {
+  "sha": "538066dcae0b",
+  "x": 0.423,
+  "y": 0.197,
+  "h": 0.165,
+  "b": 0.95,
   "px": 512,
   "cut": ""
  },
