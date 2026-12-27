@@ -125,6 +125,15 @@
   "px": 256,
   "cut": ""
  },
+ "/images/managers/chris-hughton.png": {
+  "sha": "0eab81bdfd31",
+  "x": 0.51,
+  "y": 0.392,
+  "h": 0.433,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/chris-powell.png": {
   "sha": "bde53b82f24c",
   "x": 0.3,
@@ -269,6 +278,15 @@
   "px": 512,
   "cut": ""
  },
+ "/images/managers/erik-ten-hag.png": {
+  "sha": "0a4216a36307",
+  "x": 0.527,
+  "y": 0.188,
+  "h": 0.211,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/fabian-hurzeler.png": {
   "sha": "65ad00a75127",
   "x": 0.4,
@@ -349,6 +367,24 @@
   "b": 1.0,
   "px": 256,
   "cut": "r"
+ },
+ "/images/managers/guus-hiddink.png": {
+  "sha": "1ca229b317cd",
+  "x": 0.536,
+  "y": 0.441,
+  "h": 0.484,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/harry-redknapp.png": {
+  "sha": "7f05f631995e",
+  "x": 0.499,
+  "y": 0.324,
+  "h": 0.364,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
  },
  "/images/managers/ian-holloway.png": {
   "sha": "28ebf2f1003a",
@@ -566,6 +602,33 @@
   "px": 512,
   "cut": ""
  },
+ "/images/managers/nigel-clough.png": {
+  "sha": "85276e3c8e06",
+  "x": 0.592,
+  "y": 0.265,
+  "h": 0.25,
+  "b": 0.885,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/nuno-espirito-santo.png": {
+  "sha": "7e322670a6a3",
+  "x": 0.514,
+  "y": 0.303,
+  "h": 0.343,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/ole-gunnar-solskjaer.png": {
+  "sha": "7dcb0bb3c0be",
+  "x": 0.48,
+  "y": 0.186,
+  "h": 0.153,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/omer-riza.png": {
   "sha": "03e81d93dbf2",
   "x": 0.337,
@@ -583,6 +646,15 @@
   "b": 1.0,
   "px": 256,
   "cut": "lr"
+ },
+ "/images/managers/paul-lambert.png": {
+  "sha": "11de63979c1a",
+  "x": 0.396,
+  "y": 0.193,
+  "h": 0.131,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
  },
  "/images/managers/paulo-pezzolano.png": {
   "sha": "c5b17ff491ca",
@@ -629,6 +701,15 @@
   "px": 512,
   "cut": ""
  },
+ "/images/managers/rafael-benitez.png": {
+  "sha": "b16a5d32edbf",
+  "x": 0.499,
+  "y": 0.343,
+  "h": 0.364,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/ralf-rangnick.png": {
   "sha": "3c2ad236b53f",
   "x": 0.451,
@@ -655,6 +736,15 @@
   "b": 1.0,
   "px": 256,
   "cut": "r"
+ },
+ "/images/managers/roberto-de-zerbi.png": {
+  "sha": "80db9b801ccd",
+  "x": 0.543,
+  "y": 0.496,
+  "h": 0.578,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
  },
  "/images/managers/roberto-martinez.png": {
   "sha": "fb510b43f5b9",
@@ -761,6 +851,15 @@
   "y": 0.318,
   "h": 0.315,
   "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/tony-pulis.png": {
+  "sha": "cb59ddf98b4f",
+  "x": 0.477,
+  "y": 0.333,
+  "h": 0.428,
+  "b": 0.938,
   "px": 512,
   "cut": ""
  },
