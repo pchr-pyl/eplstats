@@ -197,6 +197,15 @@
   "px": 256,
   "cut": ""
  },
+ "/images/managers/dave-hockaday.png": {
+  "sha": "e2dfb23d038c",
+  "x": 0.496,
+  "y": 0.257,
+  "h": 0.288,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/david-moyes.png": {
   "sha": "1b90149d9e48",
   "x": 0.486,
@@ -323,6 +332,15 @@
   "px": 256,
   "cut": ""
  },
+ "/images/managers/freddie-ljungberg.png": {
+  "sha": "92605ec01b02",
+  "x": 0.357,
+  "y": 0.177,
+  "h": 0.172,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/gareth-ainsworth.png": {
   "sha": "27205e633612",
   "x": 0.344,
@@ -409,6 +427,15 @@
   "x": 0.437,
   "y": 0.454,
   "h": 0.139,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/jack-wilshere.png": {
+  "sha": "2cab05df3df9",
+  "x": 0.52,
+  "y": 0.382,
+  "h": 0.337,
   "b": 0.952,
   "px": 512,
   "cut": ""
@@ -602,6 +629,42 @@
   "px": 512,
   "cut": ""
  },
+ "/images/managers/mike-stowell.png": {
+  "sha": "57adc75ad0dc",
+  "x": 0.536,
+  "y": 0.209,
+  "h": 0.203,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/narcis-pelach.png": {
+  "sha": "982ecd02d596",
+  "x": 0.494,
+  "y": 0.4,
+  "h": 0.535,
+  "b": 0.673,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/neil-warnock.png": {
+  "sha": "b0da1591d8e0",
+  "x": 0.579,
+  "y": 0.274,
+  "h": 0.271,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/nigel-adkins.png": {
+  "sha": "59e60060efd9",
+  "x": 0.553,
+  "y": 0.15,
+  "h": 0.106,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/nigel-clough.png": {
   "sha": "85276e3c8e06",
   "x": 0.592,
@@ -636,6 +699,15 @@
   "h": 0.527,
   "b": 1.0,
   "px": 256,
+  "cut": ""
+ },
+ "/images/managers/oscar-garcia-junyent.png": {
+  "sha": "2a24fd312a9e",
+  "x": 0.537,
+  "y": 0.369,
+  "h": 0.236,
+  "b": 0.825,
+  "px": 512,
   "cut": ""
  },
  "/images/managers/patrick-vieira.png": {
@@ -701,6 +773,15 @@
   "px": 512,
   "cut": ""
  },
+ "/images/managers/quique-sanchez-flores.png": {
+  "sha": "2b54aff51fde",
+  "x": 0.465,
+  "y": 0.222,
+  "h": 0.16,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/rafael-benitez.png": {
   "sha": "b16a5d32edbf",
   "x": 0.499,
@@ -737,6 +818,15 @@
   "px": 256,
   "cut": "r"
  },
+ "/images/managers/remi-garde.png": {
+  "sha": "958503a80525",
+  "x": 0.529,
+  "y": 0.36,
+  "h": 0.16,
+  "b": 0.748,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/roberto-de-zerbi.png": {
   "sha": "80db9b801ccd",
   "x": 0.543,
@@ -764,6 +854,24 @@
   "px": 256,
   "cut": ""
  },
+ "/images/managers/ruben-amorim.png": {
+  "sha": "c87937e4b888",
+  "x": 0.488,
+  "y": 0.496,
+  "h": 0.453,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/ruben-selles.png": {
+  "sha": "18e0183c6ff6",
+  "x": 0.522,
+  "y": 0.362,
+  "h": 0.361,
+  "b": 0.902,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/ruud-van-nistelrooy.png": {
   "sha": "fcb324fac996",
   "x": 0.597,
@@ -782,6 +890,15 @@
   "px": 256,
   "cut": "l"
  },
+ "/images/managers/sam-allardyce.png": {
+  "sha": "0f16d5f8f2ea",
+  "x": 0.613,
+  "y": 0.323,
+  "h": 0.33,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/sean-dyche.png": {
   "sha": "0d7fd82e5ff4",
   "x": 0.504,
@@ -789,6 +906,24 @@
   "h": 0.434,
   "b": 1.0,
   "px": 256,
+  "cut": ""
+ },
+ "/images/managers/simon-grayson.png": {
+  "sha": "404b79051145",
+  "x": 0.506,
+  "y": 0.496,
+  "h": 0.644,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/slavisa-jokanovic.png": {
+  "sha": "23105d2861fa",
+  "x": 0.403,
+  "y": 0.318,
+  "h": 0.306,
+  "b": 0.952,
+  "px": 512,
   "cut": ""
  },
  "/images/managers/steve-bruce.png": {
@@ -808,6 +943,24 @@
   "b": 1.0,
   "px": 256,
   "cut": "r"
+ },
+ "/images/managers/steve-morison.png": {
+  "sha": "967f7a818d3b",
+  "x": 0.46,
+  "y": 0.217,
+  "h": 0.184,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/steven-gerrard.png": {
+  "sha": "92262be5ac10",
+  "x": 0.478,
+  "y": 0.381,
+  "h": 0.343,
+  "b": 0.931,
+  "px": 512,
+  "cut": ""
  },
  "/images/managers/steven-pressley.png": {
   "sha": "4fe6499d9449",
@@ -854,6 +1007,15 @@
   "px": 512,
   "cut": ""
  },
+ "/images/managers/tony-mowbray.png": {
+  "sha": "7b4f2e8b786c",
+  "x": 0.393,
+  "y": 0.379,
+  "h": 0.375,
+  "b": 0.925,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/tony-pulis.png": {
   "sha": "cb59ddf98b4f",
   "x": 0.477,
@@ -872,6 +1034,15 @@
   "px": 256,
   "cut": "lr"
  },
+ "/images/managers/uwe-rosler.png": {
+  "sha": "4cb57e13f777",
+  "x": 0.496,
+  "y": 0.379,
+  "h": 0.505,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
  "/images/managers/vincent-kompany.png": {
   "sha": "8d423b1bd483",
   "x": 0.56,
@@ -880,5 +1051,23 @@
   "b": 1.0,
   "px": 256,
   "cut": "l"
+ },
+ "/images/managers/walter-mazzarri.png": {
+  "sha": "5c9e678cc29c",
+  "x": 0.45,
+  "y": 0.404,
+  "h": 0.347,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
+ },
+ "/images/managers/will-still.png": {
+  "sha": "ee54890cd704",
+  "x": 0.42,
+  "y": 0.194,
+  "h": 0.178,
+  "b": 0.952,
+  "px": 512,
+  "cut": ""
  }
 }
