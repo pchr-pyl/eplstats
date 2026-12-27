@@ -1,13 +1,5 @@
 {
   "photos": {
-    "Aaron Ramsey": {
-      "path": "/images/managers/aaron-ramsey.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3AAaron_Ramsey_26042025_%282%29.jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 ? 512 transparent PNG."
-    },
     "Aitor Karanka": {
       "path": "/images/managers/aitor-karanka.png",
       "source": "https://commons.wikimedia.org/wiki/File:Aitor_Karanka.jpg",
@@ -120,22 +112,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Chris Coleman": {
-      "path": "/images/managers/chris-coleman.png",
-      "source": "https://www.flickr.com/photos/joncandy/18744050812/",
-      "author": "Jon Candy",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "changes": "Cropped, background removed with U2NetP, and prepared as a 512 ? 512 transparent PNG; derivative shared under CC BY-SA 2.0."
-    },
-    "Chris Hughton": {
-      "path": "/images/managers/chris-hughton.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Chris_Hughton_July_2015.jpg",
-      "author": "James Boyes from UK",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
     "Chris Powell": {
       "path": "/images/managers/chris-powell.png",
       "source": "https://commons.wikimedia.org/wiki/File:Chris_Powell_18072026_(2).jpg",
@@ -191,14 +167,6 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
-    },
-    "Dave Hockaday": {
-      "path": "/images/managers/dave-hockaday.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ADavidHockaday%40FGRFC.jpg",
-      "author": "Bruce Fenn",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
     },
     "David Moyes": {
       "path": "/images/managers/david-moyes.png",
@@ -272,14 +240,6 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
     },
-    "Erik ten Hag": {
-      "path": "/images/managers/erik-ten-hag.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Erik_ten_Hag_2017_%28cropped%29.jpg",
-      "author": "Кирилл Венедиктов",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
     "Fabian Hürzeler": {
       "path": "/images/managers/fabian-hurzeler.png",
       "source": "https://commons.wikimedia.org/wiki/File:Fabian_H%C3%BCrzeler_24012026_(8).jpg",
@@ -296,14 +256,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Frank Lampard": {
-      "path": "/images/managers/frank-lampard.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Frank_Lampard_2019.jpg",
-      "author": "Mehdi Bolourian",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
-    },
     "Frank de Boer": {
       "path": "/images/managers/frank-de-boer.png",
       "source": "https://commons.wikimedia.org/wiki/File:FrankBoer.JPG",
@@ -312,13 +264,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Freddie Ljungberg": {
-      "path": "/images/managers/freddie-ljungberg.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3AFootball_against_poverty_2014_-_Fredrik_Ljungberg.jpg",
-      "author": "Ludovic Péron",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    "Frank Lampard": {
+      "path": "/images/managers/frank-lampard.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Frank_Lampard_2019.jpg",
+      "author": "Mehdi Bolourian",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Gareth Ainsworth": {
       "path": "/images/managers/gareth-ainsworth.png",
@@ -360,22 +312,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Guus Hiddink": {
-      "path": "/images/managers/guus-hiddink.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Guus_Hiddink_2012.jpg",
-      "author": "Степиньш Ольга",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
-    "Harry Redknapp": {
-      "path": "/images/managers/harry-redknapp.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Harry_Redknapp_2011_%28cropped%29.jpg",
-      "author": "James Boyes from UK",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
     "Ian Holloway": {
       "path": "/images/managers/ian-holloway.png",
       "source": "https://commons.wikimedia.org/wiki/File:Ian_Holloway_03-01-2015_1.jpg",
@@ -391,14 +327,6 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
-    },
-    "Jack Wilshere": {
-      "path": "/images/managers/jack-wilshere.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3AJack_Wilshere_2009_cropped.jpg",
-      "author": "Jonathan Ross",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
     },
     "Jesse Marsch": {
       "path": "/images/managers/jesse-marsch.png",
@@ -576,62 +504,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
     },
-    "Mike Stowell": {
-      "path": "/images/managers/mike-stowell.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3AMike_Stowell_03102026_%284%29.jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Narcís Pèlach": {
-      "path": "/images/managers/narcis-pelach.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ANarcis_Pelach.png",
-      "author": "MilesaMFC",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Neil Warnock": {
-      "path": "/images/managers/neil-warnock.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3A20111023214701%21Warnock_with_a_fan_during_Pre-Season_2011_cropped.jpg",
-      "author": "User:Pgcedave111",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Nigel Adkins": {
-      "path": "/images/managers/nigel-adkins.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ANigel_Adkins_-_2011_%28cropped%29.jpg",
-      "author": "Aztec06",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Nigel Clough": {
-      "path": "/images/managers/nigel-clough.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Nigel_clough.jpg",
-      "author": "Smithd127",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
-    "Nuno Espírito Santo": {
-      "path": "/images/managers/nuno-espirito-santo.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Nuno_Esp%C3%ADrito_Santo_%28cropped%29.jpg",
-      "author": "Carla Cortés",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
-    "Ole Gunnar Solskjær": {
-      "path": "/images/managers/ole-gunnar-solskjaer.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Ole_G_Solskjaer.jpg",
-      "author": "Stig Ove Voll",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
     "Omer Riza": {
       "path": "/images/managers/omer-riza.png",
       "source": "https://commons.wikimedia.org/wiki/File:Omer_Riza_05042025_(4).jpg",
@@ -647,14 +519,6 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
-    },
-    "Paul Lambert": {
-      "path": "/images/managers/paul-lambert.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Paul_Lambert_1.JPG",
-      "author": "Qside",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
     },
     "Paulo Pezzolano": {
       "path": "/images/managers/paulo-pezzolano.png",
@@ -696,22 +560,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
     },
-    "Quique Sánchez Flores": {
-      "path": "/images/managers/quique-sanchez-flores.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3A150714_Quique_Flores_%28cropped%29.jpg",
-      "author": "Franziska",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Rafael Benítez": {
-      "path": "/images/managers/rafael-benitez.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Rafael_Ben%C3%ADtez.jpg",
-      "author": "Doha Stadium Plus Qatar",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
     "Ralf Rangnick": {
       "path": "/images/managers/ralf-rangnick.png",
       "source": "https://commons.wikimedia.org/wiki/File:2022-07-30_Fu%C3%9Fball%2C_M%C3%A4nner%2C_DFL-Supercup%2C_RB_Leipzig_-_FC_Bayern_M%C3%BCnchen_1DX_3148_by_Stepro_(cropped).jpg",
@@ -728,14 +576,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Roberto De Zerbi": {
-      "path": "/images/managers/roberto-de-zerbi.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Roberto_De_Zerbi%2C_2019_%28cropped%29.png",
-      "author": "TVSEI",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
-    },
     "Roberto Martínez": {
       "path": "/images/managers/roberto-martinez.png",
       "source": "https://commons.wikimedia.org/wiki/File:Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg",
@@ -751,22 +591,6 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
-    },
-    "Ruben Amorim": {
-      "path": "/images/managers/ruben-amorim.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ARubenAmorim4.png",
-      "author": "Agência Lusa",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Rubén Sellés": {
-      "path": "/images/managers/ruben-selles.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ARub%C3%A9n_Sell%C3%A9s_2020.png",
-      "author": "Valencia CF",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
     },
     "Ruud van Nistelrooy": {
       "path": "/images/managers/ruud-van-nistelrooy.png",
@@ -792,22 +616,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Rémi Garde": {
-      "path": "/images/managers/remi-garde.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ARemi_Garde_2019.jpg",
-      "author": "Robin Glover",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Sam Allardyce": {
-      "path": "/images/managers/sam-allardyce.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ABig_Sam_Allardyce_signs_autographs_for_fans_October_2014.jpg",
-      "author": "Egghead06",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
     "Sean Dyche": {
       "path": "/images/managers/sean-dyche.png",
       "source": "https://commons.wikimedia.org/wiki/File:Sean_Dyche_-_Toffee_TV_EFC.png",
@@ -815,22 +623,6 @@
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
-    },
-    "Simon Grayson": {
-      "path": "/images/managers/simon-grayson.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ASimon_Grayson_%282018%29.jpg",
-      "author": "BradfordCityFC",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Slaviša Jokanović": {
-      "path": "/images/managers/slavisa-jokanovic.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ASlavi%C5%A1a_Jokanovi%C4%87_2022_%28cropped%29.jpg",
-      "author": "Екатерина Лаут",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
     },
     "Steve Bruce": {
       "path": "/images/managers/steve-bruce.png",
@@ -847,22 +639,6 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
-    },
-    "Steve Morison": {
-      "path": "/images/managers/steve-morison.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ASteve_Morison_2.png",
-      "author": "krisdwood (Flickr)",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Steven Gerrard": {
-      "path": "/images/managers/steven-gerrard.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3ASteven_Gerrard_2018.jpg",
-      "author": "Эдгар Брещанов",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
     },
     "Steven Pressley": {
       "path": "/images/managers/steven-pressley.png",
@@ -904,13 +680,101 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
     },
-    "Tony Mowbray": {
-      "path": "/images/managers/tony-mowbray.png",
-      "source": "https://commons.wikimedia.org/wiki/File%3AMowbray_Dinamo_Moscow_Celts.jpg",
-      "author": "Новикова Юлия",
+    "Unai Emery": {
+      "path": "/images/managers/unai-emery.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Unai_Emery_-_Sevilla_(cropped).jpg",
+      "author": "Aleksandr Osipov",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Vincent Kompany": {
+      "path": "/images/managers/vincent-kompany.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Vincent_Kompany_Bayern_Munich_(cropped).jpg",
+      "author": "ManuluxWiki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Chris Hughton": {
+      "path": "/images/managers/chris-hughton.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Hughton_July_2015.jpg",
+      "author": "James Boyes from UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Erik ten Hag": {
+      "path": "/images/managers/erik-ten-hag.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Erik_ten_Hag_2017_%28cropped%29.jpg",
+      "author": "Кирилл Венедиктов",
       "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Guus Hiddink": {
+      "path": "/images/managers/guus-hiddink.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Guus_Hiddink_2012.jpg",
+      "author": "Степиньш Ольга",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Harry Redknapp": {
+      "path": "/images/managers/harry-redknapp.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Harry_Redknapp_2011_%28cropped%29.jpg",
+      "author": "James Boyes from UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Ole Gunnar Solskjær": {
+      "path": "/images/managers/ole-gunnar-solskjaer.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Ole_G_Solskjaer.jpg",
+      "author": "Stig Ove Voll",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Rafael Benítez": {
+      "path": "/images/managers/rafael-benitez.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Rafael_Ben%C3%ADtez.jpg",
+      "author": "Doha Stadium Plus Qatar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Roberto De Zerbi": {
+      "path": "/images/managers/roberto-de-zerbi.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Roberto_De_Zerbi%2C_2019_%28cropped%29.png",
+      "author": "TVSEI",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Nuno Espírito Santo": {
+      "path": "/images/managers/nuno-espirito-santo.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Nuno_Esp%C3%ADrito_Santo_%28cropped%29.jpg",
+      "author": "Carla Cortés",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Paul Lambert": {
+      "path": "/images/managers/paul-lambert.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_Lambert_1.JPG",
+      "author": "Qside",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
+    },
+    "Nigel Clough": {
+      "path": "/images/managers/nigel-clough.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Nigel_clough.jpg",
+      "author": "Smithd127",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
     },
     "Tony Pulis": {
       "path": "/images/managers/tony-pulis.png",
@@ -920,13 +784,109 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "changes": "Background removed with U2NetP; subject centered in a 512 × 512 transparent PNG."
     },
-    "Unai Emery": {
-      "path": "/images/managers/unai-emery.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Unai_Emery_-_Sevilla_(cropped).jpg",
-      "author": "Aleksandr Osipov",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    "Dave Hockaday": {
+      "path": "/images/managers/dave-hockaday.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ADavidHockaday%40FGRFC.jpg",
+      "author": "Bruce Fenn",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Freddie Ljungberg": {
+      "path": "/images/managers/freddie-ljungberg.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AFootball_against_poverty_2014_-_Fredrik_Ljungberg.jpg",
+      "author": "Ludovic Péron",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Narcís Pèlach": {
+      "path": "/images/managers/narcis-pelach.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ANarcis_Pelach.png",
+      "author": "MilesaMFC",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Neil Warnock": {
+      "path": "/images/managers/neil-warnock.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3A20111023214701%21Warnock_with_a_fan_during_Pre-Season_2011_cropped.jpg",
+      "author": "User:Pgcedave111",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Nigel Adkins": {
+      "path": "/images/managers/nigel-adkins.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ANigel_Adkins_-_2011_%28cropped%29.jpg",
+      "author": "Aztec06",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Quique Sánchez Flores": {
+      "path": "/images/managers/quique-sanchez-flores.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3A150714_Quique_Flores_%28cropped%29.jpg",
+      "author": "Franziska",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Ruben Amorim": {
+      "path": "/images/managers/ruben-amorim.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARubenAmorim4.png",
+      "author": "Agência Lusa",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Rubén Sellés": {
+      "path": "/images/managers/ruben-selles.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARub%C3%A9n_Sell%C3%A9s_2020.png",
+      "author": "Valencia CF",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Rémi Garde": {
+      "path": "/images/managers/remi-garde.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARemi_Garde_2019.jpg",
+      "author": "Robin Glover",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Simon Grayson": {
+      "path": "/images/managers/simon-grayson.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASimon_Grayson_%282018%29.jpg",
+      "author": "BradfordCityFC",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Slaviša Jokanović": {
+      "path": "/images/managers/slavisa-jokanovic.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASlavi%C5%A1a_Jokanovi%C4%87_2022_%28cropped%29.jpg",
+      "author": "Екатерина Лаут",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Steven Gerrard": {
+      "path": "/images/managers/steven-gerrard.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASteven_Gerrard_2018.jpg",
+      "author": "Эдгар Брещанов",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Tony Mowbray": {
+      "path": "/images/managers/tony-mowbray.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMowbray_Dinamo_Moscow_Celts.jpg",
+      "author": "Новикова Юлия",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
     },
     "Uwe Rösler": {
       "path": "/images/managers/uwe-rosler.png",
@@ -935,14 +895,6 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
-    },
-    "Vincent Kompany": {
-      "path": "/images/managers/vincent-kompany.png",
-      "source": "https://commons.wikimedia.org/wiki/File:Vincent_Kompany_Bayern_Munich_(cropped).jpg",
-      "author": "ManuluxWiki",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Walter Mazzarri": {
       "path": "/images/managers/walter-mazzarri.png",
@@ -967,6 +919,54 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Jack Wilshere": {
+      "path": "/images/managers/jack-wilshere.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AJack_Wilshere_2009_cropped.jpg",
+      "author": "Jonathan Ross",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Sam Allardyce": {
+      "path": "/images/managers/sam-allardyce.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABig_Sam_Allardyce_signs_autographs_for_fans_October_2014.jpg",
+      "author": "Egghead06",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Mike Stowell": {
+      "path": "/images/managers/mike-stowell.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMike_Stowell_03102026_%284%29.jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Steve Morison": {
+      "path": "/images/managers/steve-morison.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASteve_Morison_2.png",
+      "author": "krisdwood (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "Background removed with U2NetP; centered in a 512 × 512 transparent PNG."
+    },
+    "Aaron Ramsey": {
+      "path": "/images/managers/aaron-ramsey.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AAaron_Ramsey_26042025_%282%29.jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 ? 512 transparent PNG."
+    },
+    "Chris Coleman": {
+      "path": "/images/managers/chris-coleman.png",
+      "source": "https://www.flickr.com/photos/joncandy/18744050812/",
+      "author": "Jon Candy",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "Cropped, background removed with U2NetP, and prepared as a 512 ? 512 transparent PNG; derivative shared under CC BY-SA 2.0."
     }
   },
   "missing": {
