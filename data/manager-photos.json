@@ -1,605 +1,707 @@
 {
   "photos": {
-    "Arsène Wenger": {
-      "path": "/images/managers/arsene-wenger.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Ars%C3%A8ne_Wenger_-_240422_192850_(cropped).jpg",
-      "author": "Barcex",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Pep Guardiola": {
-      "path": "/images/managers/pep-guardiola.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Josep_Guardiola_2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2797_(cropped).jpg",
-      "author": "Steffen Prößdorf",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Brendan Rodgers": {
-      "path": "/images/managers/brendan-rodgers.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Brendan_Rodgers_2021_(cropped).jpg",
-      "author": "Антон Зайцев",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Eddie Howe": {
-      "path": "/images/managers/eddie-howe.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Eddie_Howe_24052026_(1).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Carlo Ancelotti": {
-      "path": "/images/managers/carlo-ancelotti.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Carlo_Ancelotti_Brazil_V_Morocco_13_June_2026-47.jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Mauricio Pochettino": {
-      "path": "/images/managers/mauricio-pochettino.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Mauricio_Pochettino_USMNT_v_Belgium_Mar_28_2026-3_(cropped).jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Patrick Vieira": {
-      "path": "/images/managers/patrick-vieira.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Patrick_Vieira_NYCFC_(cropped).JPG",
-      "author": "Simon Heseltine",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Claudio Ranieri": {
-      "path": "/images/managers/claudio-ranieri.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Ranieri2023_(cropped).png",
-      "author": "Sandrino 14",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Unai Emery": {
-      "path": "/images/managers/unai-emery.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Unai_Emery_-_Sevilla_(cropped).jpg",
-      "author": "Aleksandr Osipov",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Cropped and resized to 256 × 256 pixels."
-    },
-    "Antonio Conte": {
-      "path": "/images/managers/antonio-conte.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:20150616_Antonio_Conte.jpg",
-      "author": "Clément Bucco-Lechat",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
-    },
-    "José Mourinho": {
-      "path": "/images/managers/jose-mourinho.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_(1).jpg",
-      "author": "Zafer",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
-    },
-    "Sean Dyche": {
-      "path": "/images/managers/sean-dyche.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Sean_Dyche_-_Toffee_TV_EFC.png",
-      "author": "Toffee TV: Everton Fan Channel",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
-    },
     "Aitor Karanka": {
-      "path": "/images/managers/aitor-karanka.webp",
+      "path": "/images/managers/aitor-karanka.png",
       "source": "https://commons.wikimedia.org/wiki/File:Aitor_Karanka.jpg",
       "author": "Christophe95",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Alan Irvine": {
+      "path": "/images/managers/alan-irvine.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AAlan_Irvine_10052025_%281%29.jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Alan Pardew": {
+      "path": "/images/managers/alan-pardew.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AAlanpardew.jpg",
+      "author": "Brian Minkoff-London Pixels",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
     },
     "Alessio Dionisi": {
-      "path": "/images/managers/alessio-dionisi.webp",
+      "path": "/images/managers/alessio-dionisi.png",
       "source": "https://commons.wikimedia.org/wiki/File:Alessio_Dionisi_2024.jpg",
       "author": "Pitroipa10",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
     },
     "Andoni Iraola": {
-      "path": "/images/managers/andoni-iraola.webp",
+      "path": "/images/managers/andoni-iraola.png",
       "source": "https://commons.wikimedia.org/wiki/File:Andoni_Iraola_Liverpool_FC_20261103_(3).JPG",
       "author": "User:Zafer",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
     },
     "André Breitenreiter": {
-      "path": "/images/managers/andre-breitenreiter.webp",
+      "path": "/images/managers/andre-breitenreiter.png",
       "source": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Breitenreiter.jpg",
       "author": "Thomas Rodenbücher",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Antonio Conte": {
+      "path": "/images/managers/antonio-conte.png",
+      "source": "https://commons.wikimedia.org/wiki/File:20150616_Antonio_Conte.jpg",
+      "author": "Clément Bucco-Lechat",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Arsène Wenger": {
+      "path": "/images/managers/arsene-wenger.png",
+      "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Ars%C3%A8ne_Wenger_-_240422_192850_(cropped).jpg",
+      "author": "Barcex",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Bob Bradley": {
-      "path": "/images/managers/bob-bradley.webp",
+      "path": "/images/managers/bob-bradley.png",
       "source": "https://commons.wikimedia.org/wiki/File:Bob-bradley-07-04-09.jpg",
       "author": "Wilson Wong (Wikipedia user: Longbomb )",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Brendan Rodgers": {
+      "path": "/images/managers/brendan-rodgers.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Brendan_Rodgers_2021_(cropped).jpg",
+      "author": "Антон Зайцев",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Brian Barry-Murphy": {
-      "path": "/images/managers/brian-barry-murphy.webp",
+      "path": "/images/managers/brian-barry-murphy.png",
       "source": "https://commons.wikimedia.org/wiki/File:Brian_Barry-Murphy_(cropped).jpg",
       "author": "Ingy The Wingy",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
     },
     "Bruno Lage": {
-      "path": "/images/managers/bruno-lage.webp",
+      "path": "/images/managers/bruno-lage.png",
       "source": "https://commons.wikimedia.org/wiki/File:Bruno_Lage_2024.jpg",
       "author": "Ggoncalo124",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Carlo Ancelotti": {
+      "path": "/images/managers/carlo-ancelotti.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ACarlo_Ancelotti_Brazil_V_Morocco_13_June_2026-34.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
     },
     "Chris Brunt": {
-      "path": "/images/managers/chris-brunt.webp",
+      "path": "/images/managers/chris-brunt.png",
       "source": "https://commons.wikimedia.org/wiki/File:Chris_Brunt_23-08-2015_1.png",
       "author": "https://www.flickr.com/photos/cfcunofficial/",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
     },
     "Chris Powell": {
-      "path": "/images/managers/chris-powell.webp",
+      "path": "/images/managers/chris-powell.png",
       "source": "https://commons.wikimedia.org/wiki/File:Chris_Powell_18072026_(2).jpg",
       "author": "Timmy96",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
     },
     "Chris Wilder": {
-      "path": "/images/managers/chris-wilder.webp",
+      "path": "/images/managers/chris-wilder.png",
       "source": "https://commons.wikimedia.org/wiki/File:Chris_Wilder.png",
       "author": "http://www.oufc.co.uk/",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Claudio Ranieri": {
+      "path": "/images/managers/claudio-ranieri.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Ranieri2023_(cropped).png",
+      "author": "Sandrino 14",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Craig Liddle": {
-      "path": "/images/managers/craig-liddle.webp",
+      "path": "/images/managers/craig-liddle.png",
       "source": "https://commons.wikimedia.org/wiki/File:Craig_Liddle_18_01_2012_Darlington_FC_D_Day.jpg",
       "author": "Craigy84",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Resized to fit 256 × 256 pixels with padding."
-    },
-    "David Moyes": {
-      "path": "/images/managers/david-moyes.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:David_Moyes_2025.jpg",
-      "author": "Toffee TV",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
     },
     "Daniel Farke": {
-      "path": "/images/managers/daniel-farke.webp",
+      "path": "/images/managers/daniel-farke.png",
       "source": "https://commons.wikimedia.org/wiki/File:Daniel_Farke_Leeds_v_Sunderland_30_July_2026-085_(cropped).jpg",
       "author": "Bryan Berlin",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Ryan Mason": {
-      "path": "/images/managers/ryan-mason.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Ryan_Mason_04102025_(3).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Danny Gabbidon": {
-      "path": "/images/managers/danny-gabbidon.webp",
+      "path": "/images/managers/danny-gabbidon.png",
       "source": "https://commons.wikimedia.org/wiki/File:Danny_Gabbidon_04052025_(1).jpg",
       "author": "Timmy96",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Edward Still": {
-      "path": "/images/managers/edward-still.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Edward_Still_03042026_(5).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Jonathan Woodgate": {
-      "path": "/images/managers/jonathan-woodgate.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Woodgate_12042025_(4).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Mark Robins": {
-      "path": "/images/managers/mark-robins.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Mark_Robins_20092025_(3).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Matthias Jaissle": {
-      "path": "/images/managers/matthias-jaissle.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Matthias_Jaissle_07112026_(2).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Omer Riza": {
-      "path": "/images/managers/omer-riza.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Omer_Riza_05042025_(4).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Dean Holden": {
-      "path": "/images/managers/dean-holden.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Dean_Holden_17102026_(6).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Fabian Hürzeler": {
-      "path": "/images/managers/fabian-hurzeler.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Fabian_H%C3%BCrzeler_24012026_(8).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Gary Rowett": {
-      "path": "/images/managers/gary-rowett.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Gary_Rowett.jpg",
-      "author": "Birmingham City F.C.",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Julien Stéphan": {
-      "path": "/images/managers/julien-stephan.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Julien_St%C3%A9phan_20092025_(1).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Leon Britton": {
-      "path": "/images/managers/leon-britton.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Leon_Britton.png",
-      "author": "Cazza3012",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Michael Carrick": {
-      "path": "/images/managers/michael-carrick.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Michael_Carrick_12042025_(5)_(cropped).jpg",
-      "author": "Timmy96",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Philippe Montanier": {
-      "path": "/images/managers/philippe-montanier.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Philippe_Montanier_2020_(cropped).jpg",
-      "author": "Supporterhéninois",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Steven Pressley": {
-      "path": "/images/managers/steven-pressley.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Steven_Pressley.png",
-      "author": "Stuartp1213",
-      "license": "CC0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Darren Fletcher": {
-      "path": "/images/managers/darren-fletcher.webp",
+      "path": "/images/managers/darren-fletcher.png",
       "source": "https://commons.wikimedia.org/wiki/File:Darren_Fletcher_2017_(cropped).jpg",
       "author": "@cfcunofficial (Chelsea Debs)",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Frank Lampard": {
-      "path": "/images/managers/frank-lampard.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Frank_Lampard_2019.jpg",
-      "author": "Mehdi Bolourian",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Graham Potter": {
-      "path": "/images/managers/graham-potter.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Graham_Potter_France_v_Sweden_6.30.26-070.jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Jesse Marsch": {
-      "path": "/images/managers/jesse-marsch.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Jesse_Marsch_Canada_v_Qatar_18_June_2026-054_(cropped).jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Julen Lopetegui": {
-      "path": "/images/managers/julen-lopetegui.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Julen_Lopetegui_Canada_v_Qatar_18_June_2026-056_(cropped).jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Régis Le Bris": {
-      "path": "/images/managers/regis-le-bris.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Regis_Le_Bris_Leeds_v_Sunderland_30_July_2026-096_(cropped).jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Roberto Martínez": {
-      "path": "/images/managers/roberto-martinez.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Thomas Tuchel": {
-      "path": "/images/managers/thomas-tuchel.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Thomas_Tuchel_England_v_Ghana_23_June_2026-081.jpg",
-      "author": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Ralf Rangnick": {
-      "path": "/images/managers/ralf-rangnick.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:2022-07-30_Fu%C3%9Fball%2C_M%C3%A4nner%2C_DFL-Supercup%2C_RB_Leipzig_-_FC_Bayern_M%C3%BCnchen_1DX_3148_by_Stepro_(cropped).jpg",
-      "author": "Steffen Prößdorf",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Roy Hodgson": {
-      "path": "/images/managers/roy-hodgson.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_Indoors_2014_-_20140114_-_Roy_Hodgson.jpg",
-      "author": "Clément Bucco-Lechat",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Mark Hughes": {
-      "path": "/images/managers/mark-hughes.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Mark_Hughes_2015.jpg",
-      "author": "Chensiyuan",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Ralph Hasenhüttl": {
-      "path": "/images/managers/ralph-hasenhuttl.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Ralph_Hasenh%C3%BCttl_(2016).jpg",
-      "author": "Alexander Böhm",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Ruud van Nistelrooy": {
-      "path": "/images/managers/ruud-van-nistelrooy.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Ruud_van_Nistelrooy_2017.jpg",
-      "author": "Ardfern",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Steve Bruce": {
-      "path": "/images/managers/steve-bruce.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Steve_Bruce.jpg",
-      "author": "Ronnie Macdonald",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Steve McClaren": {
-      "path": "/images/managers/steve-mcclaren.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Steve_McClaren_2012_1_(cropped).jpg",
-      "author": "Thomas Rodenbücher",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Vincent Kompany": {
-      "path": "/images/managers/vincent-kompany.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Vincent_Kompany_Bayern_Munich_(cropped).jpg",
-      "author": "ManuluxWiki",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Leighton Baines": {
-      "path": "/images/managers/leighton-baines.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Baines_Leighton_126176_(cropped).jpg",
-      "author": "Александр Осипов / Football.ua",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+    "David Moyes": {
+      "path": "/images/managers/david-moyes.png",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Moyes_2025.jpg",
+      "author": "Toffee TV",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "David Unsworth": {
-      "path": "/images/managers/david-unsworth.webp",
+      "path": "/images/managers/david-unsworth.png",
       "source": "https://commons.wikimedia.org/wiki/File:David_Unsworth_2017.png",
       "author": "Everton Football Club",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Dean Holden": {
+      "path": "/images/managers/dean-holden.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Dean_Holden_17102026_(6).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Dean Whitehead": {
-      "path": "/images/managers/dean-whitehead.webp",
+      "path": "/images/managers/dean-whitehead.png",
       "source": "https://commons.wikimedia.org/wiki/File:DeanWhitehead_crop.JPG",
       "author": "Ronnie Macdonald",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Igor Tudor": {
-      "path": "/images/managers/igor-tudor.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Dnepr-Hajduk_(1)_(cropped).jpg",
-      "author": "Илья Хохлов / Football.ua",
+    "Dick Advocaat": {
+      "path": "/images/managers/dick-advocaat.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ADick_Advocaat_%282007%29.jpg",
+      "author": "Aleksandr Melnikov for Soccer.ru",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
     },
     "Duncan Ferguson": {
-      "path": "/images/managers/duncan-ferguson.webp",
+      "path": "/images/managers/duncan-ferguson.png",
       "source": "https://commons.wikimedia.org/wiki/File:Duncan_Ferguson%2C_November_2019.jpg",
       "author": "Toffee TV : Everton Fan Channel",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Eddie Howe": {
+      "path": "/images/managers/eddie-howe.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Eddie_Howe_24052026_(1).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Edward Still": {
+      "path": "/images/managers/edward-still.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Edward_Still_03042026_(5).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Enzo Maresca": {
+      "path": "/images/managers/enzo-maresca.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AEnzo_Maresca_20042025_%282%29.jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Fabian Hürzeler": {
+      "path": "/images/managers/fabian-hurzeler.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Fabian_H%C3%BCrzeler_24012026_(8).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Felix Magath": {
-      "path": "/images/managers/felix-magath.webp",
+      "path": "/images/managers/felix-magath.png",
       "source": "https://commons.wikimedia.org/wiki/File:Felix_Magath_-_Kicken_mit_Herz_2024_01.jpg",
       "author": "Frank Schwichtenberg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Frank de Boer": {
-      "path": "/images/managers/frank-de-boer.webp",
+      "path": "/images/managers/frank-de-boer.png",
       "source": "https://commons.wikimedia.org/wiki/File:FrankBoer.JPG",
       "author": "Yulia Novikova",
       "license": "CC BY-SA 1.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
-    "Gary Brazil": {
-      "path": "/images/managers/gary-brazil.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Gary_Brazil.jpg",
-      "author": "Nick from Bristol, UK",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Gus Poyet": {
-      "path": "/images/managers/gus-poyet.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Gustavo_Poyet_Brighton_v_Spurs_Amex_Opening_30711.jpg",
-      "author": "James Boyes",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Jimmy Floyd Hasselbaink": {
-      "path": "/images/managers/jimmy-floyd-hasselbaink.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Hasselbaink_luton_2023.jpg",
-      "author": "Oscarfan123",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Ian Holloway": {
-      "path": "/images/managers/ian-holloway.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Ian_Holloway_03-01-2015_1.jpg",
-      "author": "https://www.flickr.com/photos/109430286@N06/",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Jon Stead": {
-      "path": "/images/managers/jon-stead.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:JonStead01.JPG",
-      "author": "en:user:TuborgLight",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Lee Carsley": {
-      "path": "/images/managers/lee-carsley.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Lee_Carsley.png",
-      "author": "law_keven",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
-    },
-    "Louis van Gaal": {
-      "path": "/images/managers/louis-van-gaal.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Louis_van_Gaal_2014.jpg",
-      "author": "Congres in Beeld from Eindhoven, The Netherlands",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+    "Frank Lampard": {
+      "path": "/images/managers/frank-lampard.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Frank_Lampard_2019.jpg",
+      "author": "Mehdi Bolourian",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Gareth Ainsworth": {
-      "path": "/images/managers/gareth-ainsworth.webp",
+      "path": "/images/managers/gareth-ainsworth.png",
       "source": "https://commons.wikimedia.org/wiki/File:Lucky_Wycombe_Comanche_With_Gareth_Ainsworth_(cropped).jpg",
       "author": "Comanchewwfc",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Gary Brazil": {
+      "path": "/images/managers/gary-brazil.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Gary_Brazil.jpg",
+      "author": "Nick from Bristol, UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Gary Rowett": {
+      "path": "/images/managers/gary-rowett.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Gary_Rowett.jpg",
+      "author": "Birmingham City F.C.",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Graham Potter": {
+      "path": "/images/managers/graham-potter.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Graham_Potter_France_v_Sweden_6.30.26-070.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Gus Poyet": {
+      "path": "/images/managers/gus-poyet.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavo_Poyet_Brighton_v_Spurs_Amex_Opening_30711.jpg",
+      "author": "James Boyes",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Ian Holloway": {
+      "path": "/images/managers/ian-holloway.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Ian_Holloway_03-01-2015_1.jpg",
+      "author": "https://www.flickr.com/photos/109430286@N06/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Igor Tudor": {
+      "path": "/images/managers/igor-tudor.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Dnepr-Hajduk_(1)_(cropped).jpg",
+      "author": "Илья Хохлов / Football.ua",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Jesse Marsch": {
+      "path": "/images/managers/jesse-marsch.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Jesse_Marsch_Canada_v_Qatar_18_June_2026-054_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Jimmy Floyd Hasselbaink": {
+      "path": "/images/managers/jimmy-floyd-hasselbaink.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Hasselbaink_luton_2023.jpg",
+      "author": "Oscarfan123",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Jon Stead": {
+      "path": "/images/managers/jon-stead.png",
+      "source": "https://commons.wikimedia.org/wiki/File:JonStead01.JPG",
+      "author": "en:user:TuborgLight",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Jonathan Woodgate": {
+      "path": "/images/managers/jonathan-woodgate.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Woodgate_12042025_(4).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "José Mourinho": {
+      "path": "/images/managers/jose-mourinho.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_(1).jpg",
+      "author": "Zafer",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Julen Lopetegui": {
+      "path": "/images/managers/julen-lopetegui.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Julen_Lopetegui_Canada_v_Qatar_18_June_2026-056_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Julien Stéphan": {
+      "path": "/images/managers/julien-stephan.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Julien_St%C3%A9phan_20092025_(1).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Jürgen Klopp": {
+      "path": "/images/managers/j-rgen-klopp.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3A2022-07-21_Fu%C3%9Fball%2C_M%C3%A4nner%2CFreundschaftsspiel%2C_RB_Leipzig_-_FC_Liverpool_1DX_2243_by_Stepro_%28cropped%29.jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Keith Andrews": {
+      "path": "/images/managers/keith-andrews.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AKeith_Andrews_02082025_%282%29.jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Lee Carsley": {
+      "path": "/images/managers/lee-carsley.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Lee_Carsley.png",
+      "author": "law_keven",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Leighton Baines": {
+      "path": "/images/managers/leighton-baines.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Baines_Leighton_126176_(cropped).jpg",
+      "author": "Александр Осипов / Football.ua",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Leon Britton": {
+      "path": "/images/managers/leon-britton.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Leon_Britton.png",
+      "author": "Cazza3012",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Louis van Gaal": {
+      "path": "/images/managers/louis-van-gaal.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Louis_van_Gaal_2014.jpg",
+      "author": "Congres in Beeld from Eindhoven, The Netherlands",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Marcelo Bielsa": {
-      "path": "/images/managers/marcelo-bielsa.webp",
+      "path": "/images/managers/marcelo-bielsa.png",
       "source": "https://commons.wikimedia.org/wiki/File:Marcelo_Bielsa_2018_(cropped).jpg",
       "author": "Newell's Old Boys",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Mark Hughes": {
+      "path": "/images/managers/mark-hughes.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Hughes_2015.jpg",
+      "author": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Mark Robins": {
+      "path": "/images/managers/mark-robins.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Robins_20092025_(3).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Mark Warburton": {
-      "path": "/images/managers/mark-warburton.webp",
+      "path": "/images/managers/mark-warburton.png",
       "source": "https://commons.wikimedia.org/wiki/File:Mark_Warburton.jpg",
       "author": "Jeff Anderson from Harrow, Middx",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Matthias Jaissle": {
+      "path": "/images/managers/matthias-jaissle.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Matthias_Jaissle_07112026_(2).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Mauricio Pochettino": {
+      "path": "/images/managers/mauricio-pochettino.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Mauricio_Pochettino_USMNT_v_Belgium_Mar_28_2026-3_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Michael Carrick": {
+      "path": "/images/managers/michael-carrick.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Carrick_12042025_(5)_(cropped).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     },
     "Mick Harford": {
-      "path": "/images/managers/mick-harford.webp",
+      "path": "/images/managers/mick-harford.png",
       "source": "https://commons.wikimedia.org/wiki/File:Mick_Harford.png",
       "author": "https://www.flickr.com/photos/l3nnon/",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "changes": "Cropped and resized to 256 x 256 pixels."
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Mick McCarthy": {
+      "path": "/images/managers/mick-mccarthy.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMick_McCarthy_Wolverhampton_Wanderers_Manager.jpg",
+      "author": "Danny Molyneux",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Omer Riza": {
+      "path": "/images/managers/omer-riza.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Omer_Riza_05042025_(4).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Patrick Vieira": {
+      "path": "/images/managers/patrick-vieira.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Patrick_Vieira_NYCFC_(cropped).JPG",
+      "author": "Simon Heseltine",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Paulo Pezzolano": {
+      "path": "/images/managers/paulo-pezzolano.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3APaulo_Pezzolano_26072025_%281%29_%28cropped%29.jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Pep Guardiola": {
+      "path": "/images/managers/pep-guardiola.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Josep_Guardiola_2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2797_(cropped).jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Philippe Clement": {
+      "path": "/images/managers/philippe-clement.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3APhilippe_clement-1559152779.jpg",
+      "author": "Tom Pelgrims",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Philippe Montanier": {
+      "path": "/images/managers/philippe-montanier.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Philippe_Montanier_2020_(cropped).jpg",
+      "author": "Supporterhéninois",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Pierre Sage": {
+      "path": "/images/managers/pierre-sage.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3APierre_Sage_en_2024.jpg",
+      "author": "Zz42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Ralf Rangnick": {
+      "path": "/images/managers/ralf-rangnick.png",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-07-30_Fu%C3%9Fball%2C_M%C3%A4nner%2C_DFL-Supercup%2C_RB_Leipzig_-_FC_Bayern_M%C3%BCnchen_1DX_3148_by_Stepro_(cropped).jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Ralph Hasenhüttl": {
+      "path": "/images/managers/ralph-hasenhuttl.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Ralph_Hasenh%C3%BCttl_(2016).jpg",
+      "author": "Alexander Böhm",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Roberto Martínez": {
+      "path": "/images/managers/roberto-martinez.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Roberto_Mart%C3%ADnez_USMNT_v_Portugal_Mar_31_2026-35.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Roy Hodgson": {
+      "path": "/images/managers/roy-hodgson.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_Indoors_2014_-_20140114_-_Roy_Hodgson.jpg",
+      "author": "Clément Bucco-Lechat",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Ruud van Nistelrooy": {
+      "path": "/images/managers/ruud-van-nistelrooy.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruud_van_Nistelrooy_2017.jpg",
+      "author": "Ardfern",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Ryan Mason": {
+      "path": "/images/managers/ryan-mason.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryan_Mason_04102025_(3).jpg",
+      "author": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Régis Le Bris": {
+      "path": "/images/managers/regis-le-bris.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Regis_Le_Bris_Leeds_v_Sunderland_30_July_2026-096_(cropped).jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Sean Dyche": {
+      "path": "/images/managers/sean-dyche.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Sean_Dyche_-_Toffee_TV_EFC.png",
+      "author": "Toffee TV: Everton Fan Channel",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Resized to fit 256 × 256 pixels with padding. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Steve Bruce": {
+      "path": "/images/managers/steve-bruce.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Steve_Bruce.jpg",
+      "author": "Ronnie Macdonald",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Steve McClaren": {
+      "path": "/images/managers/steve-mcclaren.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Steve_McClaren_2012_1_(cropped).jpg",
+      "author": "Thomas Rodenbücher",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Steven Pressley": {
+      "path": "/images/managers/steven-pressley.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Steven_Pressley.png",
+      "author": "Stuartp1213",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Thomas Christiansen": {
+      "path": "/images/managers/thomas-christiansen.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3AThomas_Christiansen_England_v_Panama_27_June_26-164.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Thomas Tuchel": {
+      "path": "/images/managers/thomas-tuchel.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Thomas_Tuchel_England_v_Ghana_23_June_2026-081.jpg",
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Tim Sherwood": {
+      "path": "/images/managers/tim-sherwood.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASherwood_1_%28cropped%29.jpg",
+      "author": "Brian Minkoff-London Pixels",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Tim Walter": {
+      "path": "/images/managers/tim-walter.png",
+      "source": "https://commons.wikimedia.org/wiki/File%3ATim_walter.jpg",
+      "author": "Jeollo von VfB-exklusiv.de",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Background removed with U2NetP; head-and-shoulders crop prepared as a 512 × 512 transparent PNG."
+    },
+    "Unai Emery": {
+      "path": "/images/managers/unai-emery.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Unai_Emery_-_Sevilla_(cropped).jpg",
+      "author": "Aleksandr Osipov",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped and resized to 256 × 256 pixels. Background removed with U2NetP; exported as transparent PNG."
+    },
+    "Vincent Kompany": {
+      "path": "/images/managers/vincent-kompany.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Vincent_Kompany_Bayern_Munich_(cropped).jpg",
+      "author": "ManuluxWiki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Cropped and resized to 256 x 256 pixels. Background removed with U2NetP; exported as transparent PNG."
     }
   },
   "missing": {
-    "Aaron Danks": "The English Wikipedia biography for Aaron Danks has no page image; no reusable portrait for the Aston Villa manager has been verified.",
-    "Aaron Ramsey": "The Commons description for 2022 FIFA World Cup United States 1–1 Wales - (36) (cropped).jpg does not contain the exact Latin-script name Aaron Ramsey; the pictured person has not been confirmed.",
-    "Adi Viveash": "The Commons file RobinsViveash.jpg depicts both Mark Robins and Adi Viveash; an individually identifiable portrait has not been selected.",
-    "Alan Curtis": "The exact-name English Wikipedia lookup for Alan Curtis returns a disambiguation page; the Swansea City manager and a reusable portrait remain unverified.",
-    "Alan Irvine": "The exact-name English Wikipedia lookup for Alan Irvine returns a disambiguation page; the Norwich City, West Bromwich Albion manager and a reusable portrait remain unverified.",
-    "Alan Pardew": "The Commons file Alan Pardew.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
+    "Aaron Danks": "A correctly tagged Commons image exists, but the 201 × 260 crop leaves Danks too small to identify at the site size; no clearer solo portrait was verified.",
+    "Aaron Ramsey": "The exact-name 2025 Commons candidate visually does not match the former Wales player in Cardiff’s caretaker stint; identity remains unverified.",
+    "Adi Viveash": "Commons search found Chelsea youth-match images, but their descriptions do not identify Viveash separately; identity is not confirmed.",
+    "Alan Curtis": "Exact-name Commons results primarily identify the 1940s actor; no reusable portrait of Swansea coach Alan Curtis was verified.",
     "Alan Sheehan": "The Commons description for Sheehan.jpg does not contain the exact Latin-script name Alan Sheehan; the pictured person has not been confirmed.",
     "Alex Morris": "The exact-name English Wikipedia result for Alex Morris describes English cricketer (born 1976); it has not been matched to the Stoke City manager.",
     "Alex Neil": "The exact-name English Wikipedia lookup for Alex Neil returns a disambiguation page; the Norwich City, Stoke City, Sunderland manager and a reusable portrait remain unverified.",
@@ -633,10 +735,8 @@
     "Dave Hockaday": "The Commons file DavidHockaday@FGRFC.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "David Wagner": "The exact-name English Wikipedia lookup for David Wagner returns a disambiguation page; the Huddersfield Town, Norwich City manager and a reusable portrait remain unverified.",
     "Dean Smith": "The exact-name English Wikipedia result for Dean Smith describes American basketball coach (1931–2015); it has not been matched to the Aston Villa, Brentford, Leicester City, Norwich City manager.",
-    "Dick Advocaat": "The Commons description for Dick Advocaat 2021.jpg does not contain the exact Latin-script name Dick Advocaat; the pictured person has not been confirmed.",
     "Dougie Freedman": "The English Wikipedia biography for Dougie Freedman has no page image; no reusable portrait for the Nottingham Forest manager has been verified.",
     "Eddie Niedzwiecki": "The English Wikipedia biography for Eddie Niedzwiecki has no page image; no reusable portrait for the Stoke City manager has been verified.",
-    "Enzo Maresca": "The selected Commons image is described as a crop of another photograph; the original photographer credit has not yet been verified.",
     "Eric Black": "The English Wikipedia biography for Eric Black has no page image; no reusable portrait for the Aston Villa manager has been verified.",
     "Eric Ramsay": "The exact-name English Wikipedia lookup for Eric Ramsay returns a disambiguation page; the West Bromwich Albion manager and a reusable portrait remain unverified.",
     "Erik ten Hag": "The Commons description for Открытая тренировка «Аякса» перед матчем с «Динамо». 27 августа 2018 года — 900304 (Erik ten Hag).jpg does not contain the exact Latin-script name Erik ten Hag; the pictured person has not been confirmed.",
@@ -667,8 +767,6 @@
     "John McGreal": "The English Wikipedia biography for John McGreal has no page image; no reusable portrait for the Ipswich Town manager has been verified.",
     "John Still": "The exact-name English Wikipedia result for John Still describes Church of England bishop; it has not been matched to the Luton Town manager.",
     "Jon Worthington": "The English Wikipedia biography for Jon Worthington has no page image; no reusable portrait for the Huddersfield Town manager has been verified.",
-    "Jürgen Klopp": "The Commons record for 2022-07-21 Fußball, Männer,Freundschaftsspiel, RB Leipzig - FC Liverpool 1DX 2243 by Stepro (cropped) (cropped).jpg does not clearly identify the original photographer in its artist metadata; attribution needs further research.",
-    "Keith Andrews": "The exact-name English Wikipedia lookup for Keith Andrews returns a disambiguation page; the Brentford manager and a reusable portrait remain unverified.",
     "Keith Millen": "The English Wikipedia biography for Keith Millen has no page image; no reusable portrait for the Crystal Palace manager has been verified.",
     "Kelvin Davis": "The exact-name English Wikipedia lookup for Kelvin Davis returns a disambiguation page; the Southampton manager and a reusable portrait remain unverified.",
     "Kenny Jackett": "The Commons image depicts the subject at a distance; a clearer reusable portrait is still needed.",
@@ -702,8 +800,7 @@
     "Michael Beale": "The exact-name English Wikipedia lookup for Michael Beale returns a disambiguation page; the Queens Park Rangers, Sunderland manager and a reusable portrait remain unverified.",
     "Michael Duff": "The exact-name English Wikipedia lookup for Michael Duff returns a disambiguation page; the Huddersfield Town, Swansea City manager and a reusable portrait remain unverified.",
     "Michael O'Neill": "The exact-name English Wikipedia lookup for Michael O'Neill returns a disambiguation page; the Stoke City manager and a reusable portrait remain unverified.",
-    "Michael Skubala": "The Commons description for Michael Skubala (cropped).jpeg does not contain the exact Latin-script name Michael Skubala; the pictured person has not been confirmed.",
-    "Mick McCarthy": "The Commons image depicts the subject at a distance; a clearer reusable portrait is still needed.",
+    "Michael Skubala": "A Commons file titled Michael Skubala has a description identifying Sam Allardyce; the person is not confirmed.",
     "Mike Dodds": "The English Wikipedia biography for Mike Dodds has no page image; no reusable portrait for the Sunderland manager has been verified.",
     "Mike Jackson": "The exact-name English Wikipedia lookup for Michael Jackson (disambiguation) returns a disambiguation page; the Burnley manager and a reusable portrait remain unverified.",
     "Mike Phelan": "The Commons image depicts the subject at a distance; a clearer reusable portrait is still needed.",
@@ -733,10 +830,7 @@
     "Paul Lambert": "The Commons record for Lambert 3.JPG identifies Paul Lambert and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Paul Trollope": "The Commons description for Trollope 2016.jpg does not contain the exact Latin-script name Paul Trollope; the pictured person has not been confirmed.",
     "Paul Williams": "The exact-name English Wikipedia lookup for Paul Williams returns a disambiguation page; the Nottingham Forest manager and a reusable portrait remain unverified.",
-    "Paulo Pezzolano": "The exact-name biography for Paulo Pezzolano does not identify Watford in the retrieved introduction; the club association has not been confirmed.",
-    "Phil Parkinson": "The exact-name biography for Phil Parkinson does not identify Sunderland in the retrieved introduction; the club association has not been confirmed.",
-    "Philippe Clement": "The Commons record for Philippe clement-1559152779.jpg identifies Philippe Clement and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Pierre Sage": "The Commons record for Pierre Sage en 2024.jpg identifies Pierre Sage and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
+    "Phil Parkinson": "A licensed Commons candidate was found, but background removal damaged the face and body edges; no clean replacement was verified.",
     "Quique Sánchez Flores": "The Commons file 150714 Quique Flores (cropped).jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Rafael Benítez": "The Commons record for Shahter-Reak M 2015 (2).jpg identifies Rafael Benítez and reports CC BY-SA 3.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Richard Beale": "The exact-name English Wikipedia lookup for Richard Beale returns a disambiguation page; the West Bromwich Albion manager and a reusable portrait remain unverified.",
@@ -774,10 +868,7 @@
     "Steven Gerrard": "The Commons file Steven Gerrard 2018.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
     "Steven Reid": "The exact-name biography for Steven Reid does not identify Nottingham Forest in the retrieved introduction; the club association has not been confirmed.",
     "Steven Schumacher": "The English Wikipedia biography for Steven Schumacher has no page image; no reusable portrait for the Stoke City manager has been verified.",
-    "Thomas Christiansen": "The exact-name biography for Thomas Christiansen does not identify Leeds United in the retrieved introduction; the club association has not been confirmed.",
-    "Thomas Frank": "The exact-name English Wikipedia lookup for Thomas Frank returns a disambiguation page; the Brentford, Crystal Palace, Tottenham Hotspur manager and a reusable portrait remain unverified.",
-    "Tim Sherwood": "The Commons record for Sherwood 1 (cropped).jpg identifies Tim Sherwood and reports CC BY-SA 4.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
-    "Tim Walter": "The exact-name biography for Tim Walter does not identify Hull City in the retrieved introduction; the club association has not been confirmed.",
+    "Thomas Frank": "Exact-name Commons results identify the American writer Thomas Frank, not Brentford manager Thomas Frank; no suitable portrait was verified.",
     "Tom Cleverley": "The Commons record for Tom Cleverley 2015.jpg identifies Tom Cleverley and reports CC BY 2.0, but the image has not yet been visually reviewed after the Wikimedia rate limit.",
     "Tonda Eckert": "The Commons file Tonda Eckert 22112025 (4).jpg is CC0 but depicts him at a distance with his face too small for a clear portrait; a suitable alternative has not yet been verified.",
     "Tony Mowbray": "The Commons file Mowbray Dinamo Moscow Celts.jpg has a plausible name or alias match, but its image has not been visually reviewed after the Wikimedia rate limit.",
