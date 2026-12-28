@@ -13,15 +13,17 @@ Replaces manual/agent batch-by-batch MCP scraping with a single Python script:
   Step 3: Run ONE incremental build_all.py (--season + --clubs), check_matches,
           fail-fast understat probe, and refresh.py --validate-only.
 
-Requires FIRECRAWL_API_KEY in environment or .env.local / .env (gitignored).
-Never prints or writes API keys.
+FBref scraping uses Firecrawl API v2 when FIRECRAWL_API_KEY is available in
+the environment or .env.local/.env (gitignored). Without a key, the script
+still refreshes verified Opta results and builds/validates them. Never prints
+or writes API keys.
 
 Usage:
   python -X utf8 scripts/scrape/firecrawl_refresh.py                # delta refresh + build + validate
   python -X utf8 scripts/scrape/firecrawl_refresh.py --full         # all 20 clubs
   python -X utf8 scripts/scrape/firecrawl_refresh.py --dry-run      # local check only (0 API calls)
   python -X utf8 scripts/scrape/firecrawl_refresh.py --check-only   # Step 0 only (1 API call)
-  python -X utf8 scripts/scrape/firecrawl_refresh.py --batch        # use Firecrawl /v1/batch/scrape
+  python -X utf8 scripts/scrape/firecrawl_refresh.py --batch        # use Firecrawl /v2/batch/scrape
   python -X utf8 scripts/scrape/firecrawl_refresh.py --clubs arsenal,chelsea
 """
 
@@ -106,8 +108,8 @@ class FirecrawlClient:
         }
 
     def scrape_one(self, url: str, max_retries: int = 2):
-        """POST /v1/scrape -> (resolved_url, rawHtml)."""
-        endpoint = f"{self.base_url}/v1/scrape"
+        """POST /v2/scrape -> (resolved_url, rawHtml)."""
+        endpoint = f"{self.base_url}/v2/scrape"
         payload = {"url": url, "formats": ["rawHtml"], "maxAge": 0}
         last_err = None
         for attempt in range(max_retries + 1):
@@ -152,8 +154,8 @@ class FirecrawlClient:
         raise RuntimeError(f"failed after {max_retries + 1} attempts: {last_err}")
 
     def batch_scrape(self, urls, poll_interval: float = 4.0, max_wait: int = 900):
-        """POST /v1/batch/scrape and yield (resolved_url, rawHtml) for all pages."""
-        endpoint = f"{self.base_url}/v1/batch/scrape"
+        """POST /v2/batch/scrape and yield (resolved_url, rawHtml) for all pages."""
+        endpoint = f"{self.base_url}/v2/batch/scrape"
         payload = {"urls": list(urls), "formats": ["rawHtml"], "maxAge": 0}
         resp = requests.post(endpoint, headers=self.headers, json=payload,
                              timeout=self.timeout)
@@ -163,7 +165,7 @@ class FirecrawlClient:
         job_id = body.get("id")
         if not job_id:
             raise RuntimeError(f"batch missing id: {str(body)[:200]}")
-        status_url = body.get("url") or f"{self.base_url}/v1/batch/scrape/{job_id}"
+        status_url = body.get("url") or f"{self.base_url}/v2/batch/scrape/{job_id}"
         print(f"  batch job {job_id} queued ({len(urls)} urls)", flush=True)
 
         deadline = time.monotonic() + max_wait
@@ -301,7 +303,7 @@ def main():
     ap.add_argument("--workers", type=int, default=3,
                     help="Concurrent Firecrawl scrape threads (default: 3)")
     ap.add_argument("--batch", action="store_true",
-                    help="Use Firecrawl /v1/batch/scrape endpoint")
+                    help="Use Firecrawl /v2/batch/scrape endpoint")
     ap.add_argument("--no-build", action="store_true",
                     help="Skip build_all.py, check_matches.py, and validation")
     ap.add_argument("--skip-understat", action="store_true",
@@ -336,9 +338,18 @@ def main():
 
     api_key = load_api_key()
     if not api_key:
-        print("ERROR: FIRECRAWL_API_KEY not found in environment or .env.local/.env.", file=sys.stderr)
-        print("Set it in .env.local (gitignored) or env var, or use the MCP flow in scripts/REFRESH_RUNBOOK.md.", file=sys.stderr)
-        return 2
+        print("Firecrawl key unavailable; running public Opta results fallback.", flush=True)
+        rc = run_cmd("Opta Analyst results", PY + ["scripts/scrape/refresh_opta_results.py", "--season", season])
+        if rc:
+            return rc
+        run_cmd("Retry recent FotMob details/xG", PY + ["scripts/scrape/refresh_fotmob_details.py", season])
+        if args.check_only or args.no_build:
+            print("FBref stats not refreshed (no Firecrawl API key); confirmed Opta scores are preserved.")
+            return 0
+        rc = run_cmd("Build verified results", PY + ["scripts/build/build_all.py", "--season", season])
+        if rc:
+            return rc
+        return run_cmd("Validation gate", PY + ["scripts/refresh.py", "--validate-only", "--season", season])
 
     base_url = os.environ.get("FIRECRAWL_BASE_URL", "https://api.firecrawl.dev")
     client = FirecrawlClient(api_key, base_url=base_url, rpm=args.rpm)
@@ -385,15 +396,7 @@ def main():
         return 0
 
     if not jobs["urls"] and not missing_before:
-        msg = [
-            f"# EPL refresh {season} — nothing new",
-            f"- Table MP sum {info['tableMpSum']} == built {info['builtMpSum']}, "
-            f"0 due fixtures, 0 missing match reports.",
-            f"- Elapsed: {time.monotonic() - t_start:.1f}s (1 Firecrawl request).",
-        ]
-        write_report(msg)
-        print("NOTHING NEW — stopping cleanly.")
-        return 0
+        print("No FBref changes or missing reports; verified results and missing details still get reconciled.")
 
     # Step 1: scrape dirty clubs + league fixtures/keeperadv
     print(f"\n[Step 1] Scraping {len(jobs['urls'])} unique URLs "
@@ -401,6 +404,15 @@ def main():
     urlmap = FS.load_urlmap(TMP / "fc_jobs.json")
     s1 = scrape_and_save_urls(client, jobs["urls"], urlmap, season,
                               use_batch=args.batch, workers=args.workers)
+
+    # A refreshed FBref fixtures file may have replaced the prior metadata;
+    # restore current verified finals from the independent Opta feed each run.
+    rc_opta = run_cmd("Opta Analyst result refresh",
+                      PY + ["scripts/scrape/refresh_opta_results.py", "--season", season])
+    if rc_opta:
+        return rc_opta
+    run_cmd("Retry recent FotMob details/xG",
+            PY + ["scripts/scrape/refresh_fotmob_details.py", season])
 
     # Step 2: find & scrape missing match reports straight from raw schedules
     missing_mr = RJ.find_missing_match_reports(season, clubs)

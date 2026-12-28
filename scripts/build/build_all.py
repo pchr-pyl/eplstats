@@ -56,6 +56,21 @@ def schedule_rows(md):
             yield idx, r
 
 
+def opta_results(season):
+    """Verified finished fixtures keyed by date and club slugs."""
+    path = RAW / "league" / season / "analyst-results.json"
+    if not path.exists():
+        return {}
+    out = {}
+    for match in load_json(path).get("matches", []):
+        if match.get("status") != "Played" or not match.get("ft"):
+            continue
+        key = (match.get("date"), match.get("homeSlug"), match.get("awaySlug"))
+        if all(key):
+            out[key] = match
+    return out
+
+
 def build_matches(club, league_xg, fotmob_details, opponent_slugs):
     """MatchRow[] + per-season xg match stats."""
     matches = []
@@ -68,7 +83,9 @@ def build_matches(club, league_xg, fotmob_details, opponent_slugs):
             continue
         md = load_json(p)["markdown"]
         udata = league_xg.get(season, [])
+        opta = opta_results(season)
         n_xg = n_pl = 0
+        seen_opta = set()
         for idx, r in schedule_rows(md):
             def g(name):
                 i = idx.get(name)
@@ -103,12 +120,27 @@ def build_matches(club, league_xg, fotmob_details, opponent_slugs):
                 "notes": strip_md(g("Notes")) or None,
                 "xg": None, "xga": None,
             }
+            detail = None
             if comp == "Premier League":
-                if row["venue"] in ("Home", "Away") and gfv is not None and gav is not None:
-                    opponent = opponent_slugs.get(row["opponent"])
-                    sides = ((club["slug"], opponent, gfv, gav) if row["venue"] == "Home"
-                             else (opponent, club["slug"], gav, gfv))
-                    add_fotmob_detail(row, fotmob_details.get((season, date_, *sides)), row["round"])
+                opponent = opponent_slugs.get(row["opponent"])
+                sides = ((club["slug"], opponent) if row["venue"] == "Home"
+                         else (opponent, club["slug"]))
+                verified = opta.get((date_, *sides)) if row["venue"] in ("Home", "Away") else None
+                if verified:
+                    seen_opta.add((date_, *sides))
+                    gf, ga = ((verified["ft"]["home"], verified["ft"]["away"])
+                              if row["venue"] == "Home"
+                              else (verified["ft"]["away"], verified["ft"]["home"]))
+                    row.update({"gf": gf, "ga": ga,
+                                "result": "W" if gf > ga else "L" if gf < ga else "D",
+                                "scoreSource": "Opta Analyst",
+                                "scoreSourceURL": verified.get("sourceURL"),
+                                "scoreSourceMatchId": verified.get("matchId")})
+                if row["venue"] in ("Home", "Away") and row["gf"] is not None and row["ga"] is not None:
+                    detail_key = (season, date_, *sides, row["gf"] if row["venue"] == "Home" else row["ga"],
+                                  row["ga"] if row["venue"] == "Home" else row["gf"])
+                    detail = fotmob_details.get(detail_key)
+                    add_fotmob_detail(row, detail, row["round"])
                 n_pl += 1
                 hit = xg_for_date(udata, uname, date_, None)
                 if hit is None:
@@ -120,8 +152,52 @@ def build_matches(club, league_xg, fotmob_details, opponent_slugs):
                             break
                 if hit:
                     row["xg"], row["xga"] = hit
+                    row["xgSource"] = "Understat"
+                    row["xgSourceURL"] = (load_json(RAW / "league" / season / "understat.json")
+                                           .get("metadata", {}).get("sourceURL"))
+                    n_xg += 1
+                elif detail and detail.get("home", {}).get("xg") is not None:
+                    row["xg"], row["xga"] = ((detail["home"]["xg"], detail["away"]["xg"])
+                                              if row["venue"] == "Home"
+                                              else (detail["away"]["xg"], detail["home"]["xg"]))
+                    row["xgSource"] = "FotMob"
+                    row["xgSourceURL"] = detail.get("metadata", {}).get("sourceURL")
                     n_xg += 1
             matches.append(row)
+        # Schedules sometimes omit a completed fixture entirely. Add verified
+        # Opta finals so standings and each club's latest/form rows still agree.
+        for (result_date, home_slug, away_slug), verified in opta.items():
+            if club["slug"] not in (home_slug, away_slug) or (result_date, home_slug, away_slug) in seen_opta:
+                continue
+            home_side = club["slug"] == home_slug
+            h, a = verified["ft"]["home"], verified["ft"]["away"]
+            gf, ga = (h, a) if home_side else (a, h)
+            opponent = next((c["name"] for c in CLUBS.values()
+                             if c["slug"] == (away_slug if home_side else home_slug)),
+                            away_slug if home_side else home_slug)
+            row = {"season": season, "date": result_date, "time": None,
+                   "competition": "Premier League", "round": verified.get("round"),
+                   "venue": "Home" if home_side else "Away",
+                   "result": "W" if gf > ga else "L" if gf < ga else "D",
+                   "gf": gf, "ga": ga, "gfPens": None, "gaPens": None,
+                   "opponent": opponent, "reportUrl": None, "matchId": None,
+                   "possession": None, "attendance": None, "captain": None,
+                   "formation": None, "oppFormation": None, "referee": None,
+                   "notes": None, "xg": None, "xga": None,
+                   "scoreSource": "Opta Analyst",
+                   "scoreSourceURL": verified.get("sourceURL"),
+                   "scoreSourceMatchId": verified.get("matchId")}
+            detail_key = (season, result_date, home_slug, away_slug, h, a)
+            detail = fotmob_details.get(detail_key)
+            add_fotmob_detail(row, detail, f'Matchweek {verified.get("round")}')
+            if detail and detail.get("home", {}).get("xg") is not None:
+                row["xg"], row["xga"] = ((detail["home"]["xg"], detail["away"]["xg"])
+                                          if home_side else (detail["away"]["xg"], detail["home"]["xg"]))
+                row["xgSource"] = "FotMob"
+                row["xgSourceURL"] = detail.get("metadata", {}).get("sourceURL")
+                n_xg += 1
+            matches.append(row)
+            n_pl += 1
         xg_stats[season] = (n_pl, n_xg)
         print(f"  {club['slug']} {season}: PL matches {n_pl}, "
               f"xg-matched {n_xg}")
@@ -1015,6 +1091,9 @@ def _fixture_weeks(season, clubs, name2slug, fotmob_details):
     fp = RAW / "league" / season / "fixtures.json"
     if not fp.exists():
         return {}
+    # FBref's fixtures page can remain scoreless after a match has finished.
+    # The durable independent Opta snapshot survives later FBref refreshes.
+    opta = opta_results(season)
     weeks = {}
     fid2slug = {c["fbrefId"]: c["slug"] for c in clubs.values()}
     for _h, header, rows in parse_tables(load_json(fp)["markdown"]):
@@ -1054,9 +1133,15 @@ def _fixture_weeks(season, clubs, name2slug, fotmob_details):
                 "stadium": cell("Venue") or None,
                 "referee": cell("Referee") or None,
                 "h2h": h2h_m.group(1) if h2h_m else None}
-            ft = re.fullmatch(r"(\d+)\s*[–-]\s*(\d+)", score)
-            if ft:
-                key = (season, date, home, away, *map(int, ft.groups()))
+            result = opta.get((date, home, away))
+            if result:
+                fixture["score"] = f'{result["ft"]["home"]}–{result["ft"]["away"]}'
+                fixture["scoreSource"] = "Opta Analyst"
+                fixture["scoreSourceURL"] = result.get("sourceURL")
+                fixture["scoreSourceMatchId"] = result.get("matchId")
+            score_match = re.fullmatch(r"(\d+)\s*[–-]\s*(\d+)", fixture["score"] or "")
+            if score_match:
+                key = (season, date, home, away, *map(int, score_match.groups()))
                 add_fotmob_detail(fixture, fotmob_details.get(key), f"Matchweek {wk_int}")
             weeks.setdefault(wk_int, []).append(fixture)
     return weeks

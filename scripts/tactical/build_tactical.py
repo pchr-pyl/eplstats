@@ -199,7 +199,7 @@ def ws_fixtures_map(api_key: str, season_url: str = WS_PL_2026_27_URL):
         return json.load(open(cache, encoding="utf-8"))
     html_path = SRC_DIR / "ws-season.html"
     if not (html_path.exists() and html_path.stat().st_size > 100_000):
-        endpoint = "https://api.firecrawl.dev/v1/scrape"
+        endpoint = "https://api.firecrawl.dev/v2/scrape"
         payload = {"url": season_url, "formats": ["rawHtml"],
                    "onlyMainContent": False, "maxAge": 0, "timeout": 120000}
         for attempt in range(3):
@@ -313,7 +313,7 @@ def fc_scrape(url: str, api_key: str, cache_path: Path, retries: int = 3):
     """Firecrawl rawHtml scrape with on-disk cache."""
     if cache_path.exists() and cache_path.stat().st_size > 20_000:
         return cache_path.read_text(encoding="utf-8", errors="replace")
-    endpoint = "https://api.firecrawl.dev/v1/scrape"
+    endpoint = "https://api.firecrawl.dev/v2/scrape"
     payload = {"url": url, "formats": ["rawHtml"], "onlyMainContent": False,
                "maxAge": 0, "timeout": 120000}
     last = None
@@ -503,7 +503,7 @@ def scrape_whoscored_page(ws_id: int, api_key: str) -> str:
     if html_path.exists() and html_path.stat().st_size > 100_000:
         return str(html_path)
     url = f"https://www.whoscored.com/matches/{ws_id}/live"
-    endpoint = "https://api.firecrawl.dev/v1/scrape"
+    endpoint = "https://api.firecrawl.dev/v2/scrape"
     payload = {"url": url, "formats": ["rawHtml"], "onlyMainContent": False,
                "maxAge": 0, "timeout": 120000}
     last = None

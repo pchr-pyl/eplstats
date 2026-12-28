@@ -17,21 +17,36 @@ If the pull is refused, stop and report. The public site design lives in `src/si
 checkout that is behind `main` can publish an older design.
 
 ## Hard rules
-- Touch ONLY: `data/raw/**`, `data/built/**`, `public/data/**`, and scratch files in `tmp/`.
-  NEVER edit `src/`, `functions/`, `package*.json`, `wrangler.toml`, or `.env*`.
+- Routine refresh changes only `data/raw/**`, `data/built/**`, `public/data/**`, and scratch files in `tmp/`.
+  Never edit `src/`, `functions/`, `package*.json`, `wrangler.toml`, or `.env*` during a refresh.
+- Pipeline maintenance may update `scripts/build/build_all.py`, `scripts/refresh.py`,
+  `scripts/scrape/firecrawl_refresh.py`, the Opta/FotMob refresh helpers, and this runbook when
+  needed to preserve results or repair an obsolete retrieval path.
 - NEVER delete raw files. NEVER `git push --force`. NEVER commit `tmp/`.
 - NEVER push if validation (step 5) reports any ERROR. Stop and report instead.
 - Do not retry a failing step more than twice. Then stop and report.
 - Never print or store API keys/tokens in files, commits or reports.
 
 ## Known gaps (not failures)
-- Playwright/`run.py` is blocked by fbref's Cloudflare. Use **Firecrawl** only.
+- Playwright/`run.py` is blocked by fbref's Cloudflare. Use Firecrawl API **v2** for FBref pages when a key is configured.
+- Finished Premier League scores are refreshed independently from The Analyst's public Opta API into
+  `data/raw/league/{season}/analyst-results.json`. The build overlays these verified FT scores on
+  stale or scoreless FBref fixtures and club schedules; a missing stats scrape never removes a final.
+- `FIRECRAWL_API_KEY` may be absent. In that case `firecrawl_refresh.py` still refreshes Opta,
+  retries recent FotMob detail/xG pages, builds and validates score data. FBref stats stay at their
+  last saved snapshot and are reported as a separate coverage gap.
 - fbref posts club schedule pages BEFORE the league fixtures page on matchdays,
   so `data/raw/league/{season}/fixtures.json` can lag a few hours and show
   played matches as unplayed. `refresh_jobs.fixtures_need_refresh()` detects
   past-due scoreless rows and forces a league-only scrape even when 0 clubs
   are dirty — do not bypass it.
-- Understat is blocked: new matches have `xg: null`. Do not fail on that.
+- Understat can lag: match-level xG can be missing, but this does not block a confirmed score.
+- `scripts/refresh.py --execute` calls this same v2 path, then builds, validates and merges tactical data;
+  it no longer launches the blocked Playwright scraper.
+- Tactical page retrieval in `scripts/tactical/build_tactical.py` also uses Firecrawl v2.
+- Every run refreshes the independent Opta FT overlay after any FBref fixture scrape, and retries
+  FotMob details/xG for recent confirmed matches even when no score changed. Validation fails if an
+  Opta final disagrees with either club match logs or `league-mw`; missing xG/detail pages are warnings.
 - Capology is out of scope for the weekly run.
 - Firecrawl may return CACHED fbref pages: always pass `maxAge: 0`, `formats: ["rawHtml"]`.
 - Firecrawl rate limit is ~15 requests/min: pace to ~13 req/min (or batches of 5 with ~25-30 s pause).
@@ -49,7 +64,7 @@ python -X utf8 scripts/scrape/firecrawl_refresh.py
 # Full 20-club refresh (e.g. once a week to pick up newly drawn cup fixtures)
 python -X utf8 scripts/scrape/firecrawl_refresh.py --full
 
-# Optional: let Firecrawl manage concurrency server-side via /v1/batch/scrape
+# Optional: let Firecrawl manage concurrency server-side via /v2/batch/scrape
 python -X utf8 scripts/scrape/firecrawl_refresh.py --batch
 
 # Dry run (0 API calls) or Step-0 check only (1 API call)
@@ -57,7 +72,7 @@ python -X utf8 scripts/scrape/firecrawl_refresh.py --dry-run
 python -X utf8 scripts/scrape/firecrawl_refresh.py --check-only
 ```
 
-This single script executes Steps 0–5 automatically (Step 0 table reuse, delta dirty-club
+This single script uses Firecrawl v2 and executes Steps 0–5 automatically (Step 0 table reuse, delta dirty-club
 detection, paced concurrent scraping, direct raw conversion, raw-schedule missing match
 report discovery, single incremental `build_all.py --season {season}`, `check_matches.py`,
 fail-fast Understat probe, and `refresh.py --validate-only`). If exit code is 0 and

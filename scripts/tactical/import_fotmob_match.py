@@ -63,9 +63,10 @@ def confirmed_fixtures(snapshot, names):
 
 def match_page(url):
     target = urlsplit(url)
-    if (target.scheme, target.netloc) != ("https", "www.fotmob.com") or not re.fullmatch(
-        r"/(?:en-GB/)?matches/[a-z0-9-]+/[a-z0-9]+", target.path
-    ) or target.query or target.fragment:
+    valid_page = re.fullmatch(r"/(?:en-GB/)?matches/[a-z0-9-]+/[a-z0-9]+", target.path)
+    valid_id = re.fullmatch(r"/match/\d+", target.path)
+    if ((target.scheme, target.netloc) != ("https", "www.fotmob.com")
+            or not (valid_page or valid_id) or target.query or target.fragment):
         raise ValueError("Expected a public FotMob match URL without a query or fragment")
     response = requests.get(url, headers=FM_UA, timeout=30)
     response.raise_for_status()
@@ -133,11 +134,13 @@ def normalize_match(page, url, season, week, names, confirmed):
     mid = str(general["matchId"])
     status = header["status"]
     kickoff = datetime.fromisoformat(status["utcTime"].replace("Z", "+00:00"))
+    matchweek = int(general["matchRound"])
     teams = header["teams"]
     slugs = [names[team["name"]] for team in teams]
     scores = [team["score"] for team in teams]
     key = (kickoff.date().isoformat(), *slugs, *scores)
-    if (not mid.isdecimal() or general["leagueId"] != 47 or str(general["matchRound"]) != str(week)
+    if (not mid.isdecimal() or general["leagueId"] != 47
+            or (week is not None and matchweek != int(week))
             or not status["finished"] or status["reason"]["short"] != "FT"
             or status.get("cancelled") or status.get("awarded")
             or any(type(score) is not int for score in scores)
@@ -155,7 +158,7 @@ def normalize_match(page, url, season, week, names, confirmed):
     london = kickoff.astimezone(ZoneInfo("Europe/London"))
     out = {
         "season": season, "date": london.date().isoformat(), "kickoff": london.strftime("%H:%M"),
-        "competition": "Premier League", "round": f"Matchweek {week}",
+        "competition": "Premier League", "round": f"Matchweek {matchweek}",
         "venue": (info.get("Stadium") or {}).get("name"), "attendance": info.get("Attendance"),
         "referee": (info.get("Referee") or {}).get("text"),
         "events": events, "lineups": {}, "pitch": {}, "playerStats": {},
@@ -214,10 +217,20 @@ def main():
     parser.add_argument("url", nargs="+")
     args = parser.parse_args()
     snapshot = load_json(args.opta_snapshot)
-    season, week = (snapshot["metadata"][key] for key in ("season", "matchweek"))
+    season = snapshot["metadata"]["season"]
+    week = snapshot["metadata"].get("matchweek")
     names = _opponent_map(load_clubs())
     names["AFC Bournemouth"] = names["Bournemouth"]
-    confirmed = confirmed_fixtures(snapshot, names)
+    if "matches" in snapshot:
+        confirmed = {}
+        for row in snapshot["matches"]:
+            if row.get("status") != "Played" or not row.get("ft") or not row.get("kickoffUTC"):
+                continue
+            key = (row["date"], row["homeSlug"], row["awaySlug"],
+                   row["ft"]["home"], row["ft"]["away"])
+            confirmed[key] = row["kickoffUTC"]
+    else:
+        confirmed = confirmed_fixtures(snapshot, names)
     for url in args.url:
         match = normalize_match(match_page(url), url, season, week, names, confirmed)
         mid = match["metadata"]["fotmobMatchId"]

@@ -1,12 +1,11 @@
 """Weekly data refresh orchestrator for the current Premier League season.
 
-Wraps the existing scrape + build scripts in the right order and checks the
-result. It does NOT change any existing script, and it NEVER deploys.
+Default is a DRY RUN: prints the plan and validates the data already built.
+`--execute` refreshes verified Opta results, uses Firecrawl v2 for FBref when
+configured, builds, validates, backfills available current-season tactical data,
+and merges it. Deployment remains a separate step.
 
-Default is a DRY RUN: prints the plan and runs the read-only validation on the
-data that is already built. Nothing is scraped or written until --execute.
-
-Usage (run on the machine that has Playwright + Chrome, not in a sandbox):
+Usage:
   python -X utf8 scripts/refresh.py                  # dry run: plan + validate
   python -X utf8 scripts/refresh.py --validate-only  # only validate data/built
   python -X utf8 scripts/refresh.py --execute        # scrape -> build -> validate
@@ -17,16 +16,12 @@ Safety:
   - Before --execute scrapes, a baseline (played matches + file sizes per club)
     is saved to tmp/refresh-baseline.json. After the build, validation fails if
     any club has fewer played matches than before or a built file shrank >20%.
-  - run.py --refresh keeps the old raw file when a fetch fails.
+  - Firecrawl failure keeps old raw data; the independent Opta result file remains intact.
   - Roll back a bad build with: git checkout -- data/built public/data
   - Deploy stays manual: npm run deploy
 
-KNOWN LIMIT (2026-11): the scrape steps below use run.py / Playwright, which
-fbref's Cloudflare currently blocks (see tmp/WORKSTATE.md), and Understat is
-blocked too. The REAL weekly refresh goes through firecrawl driven by an agent -
-follow scripts/REFRESH_RUNBOOK.md. The part of this script that is in daily use is
---validate-only (and --skip-scrape --execute for build + validate).
-Not covered: Capology salaries (capology_save.py).
+Not covered: Capology salaries (capology_save.py). FBref stat scraping requires a configured Firecrawl v2 key;
+the public Opta FT and FotMob retry steps still run without it.
 """
 
 import argparse
@@ -34,6 +29,7 @@ import json
 import subprocess
 import sys
 import time
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,19 +55,14 @@ def current_season(clubs):
 def steps(season, skip_scrape):
     s = []
     if not skip_scrape:
-        s += [
-            ("league scrape", PY + ["scripts/scrape/run.py", "--league",
-             "--types", "table,fixtures,keeperadv,understat",
-             "--seasons", season, "--refresh"]),
-            ("club scrape", PY + ["scripts/scrape/run.py", "--club", "all",
-             "--types", "schedule,shooting,keeper,misc,players,keeper-squad",
-             "--seasons", season, "--refresh"]),
-            ("understat match details", PY + ["scripts/scrape/understat_matches.py",
-             "--season", season]),
-            ("fbref match reports", PY + ["scripts/scrape/matches.py",
-             "--season", season]),
-        ]
-    s.append(("build", PY + ["scripts/build/build_all.py"]))
+        s.append(("Opta results + Firecrawl v2 refresh",
+                  PY + ["scripts/scrape/firecrawl_refresh.py", "--season", season,
+                        "--no-build"]))
+    s.append(("build", PY + ["scripts/build/build_all.py", "--season", season]))
+    if not skip_scrape:
+        s.append(("match consistency", PY + ["scripts/build/check_matches.py", "--season", season]))
+        s.append(("tactical backfill", PY + ["scripts/tactical/backfill_missing.py", "--season", season]))
+        s.append(("tactical merge", PY + ["scripts/build/merge_tactical.py"]))
     return s
 
 
@@ -155,6 +146,54 @@ def validate(clubs, season, baseline):
         if hi - lo > SPREAD_LIMIT:
             warns.append(f"played PL matches differ by {hi - lo} between clubs "
                          f"(min {lo}, max {hi}) - a club may be stale")
+    # Verified Opta finals are publication gates for both club pages and the
+    # homepage matchweek snapshots. Missing xG/details remain visible warnings.
+    opta_path = DATA / "raw" / "league" / season / "analyst-results.json"
+    if opta_path.exists():
+        try:
+            opta = json.loads(opta_path.read_text(encoding="utf-8")).get("matches", [])
+            club_rows = {}
+            for c in pl:
+                p = BUILT / c["slug"] / "matches.json"
+                if p.exists():
+                    for row in json.loads(p.read_text(encoding="utf-8")):
+                        if row.get("season") == season and row.get("competition") == "Premier League":
+                            club_rows[(c["slug"], row.get("date"))] = row
+            mw_path = ROOT / "public" / "data" / "league-mw" / f"{season}.json"
+            mw_rows = {}
+            if mw_path.exists():
+                for week in json.loads(mw_path.read_text(encoding="utf-8")).get("weeks", []):
+                    for row in week.get("matches", []):
+                        mw_rows[(row.get("date"), row.get("home"), row.get("away"))] = row
+            recent_cutoff = (date.today() - timedelta(days=21)).isoformat()
+            recent_missing_details = 0
+            recent_missing_xg = 0
+            for result in opta:
+                if result.get("status") != "Played" or not result.get("ft"):
+                    continue
+                date_ = result.get("date")
+                home, away = result.get("homeSlug"), result.get("awaySlug")
+                h, a = result["ft"].get("home"), result["ft"].get("away")
+                for slug, gf, ga in ((home, h, a), (away, a, h)):
+                    row = club_rows.get((slug, date_))
+                    if not row or row.get("gf") != gf or row.get("ga") != ga:
+                        errors.append(f"{slug} {date_}: built club result disagrees with Opta {h}-{a}")
+                mw = mw_rows.get((date_, home, away))
+                expected = f"{h}–{a}"
+                if not mw or mw.get("score") != expected:
+                    errors.append(f"league-mw {date_} {home}-{away}: expected Opta score {expected}")
+                elif not mw.get("detailId") and date_ >= recent_cutoff:
+                    recent_missing_details += 1
+                for slug in (home, away):
+                    row = club_rows.get((slug, date_))
+                    if row and row.get("xg") is None and date_ >= recent_cutoff:
+                        recent_missing_xg += 1
+            if recent_missing_details:
+                warns.append(f"{recent_missing_details} recent confirmed matches lack FotMob detail links; scores retained and retried next refresh")
+            if recent_missing_xg:
+                warns.append(f"{recent_missing_xg} recent club match rows lack xG after FotMob/Understat retries; scores retained")
+        except Exception as e:
+            errors.append(f"cannot validate Opta result reconciliation ({e})")
     if baseline:
         for slug, old in baseline.items():
             new = snapshot(clubs, season).get(slug)
