@@ -97,7 +97,7 @@ def find_fbref_match(match_id: str):
     for club_file in BUILT.glob("*/matches.json"):
         slug = club_file.parent.name
         for m in json.load(open(club_file, encoding="utf-8")):
-            if m.get("matchId") == match_id:
+            if m.get("matchId") == match_id or m.get("detailId") == match_id:
                 home = club_names.get(slug, slug) if m["venue"] == "Home" else m["opponent"]
                 away = m["opponent"] if m["venue"] == "Home" else club_names.get(slug, slug)
                 return {**m, "homeTeam": home, "awayTeam": away, "club": slug}
@@ -276,7 +276,8 @@ WS_PL_TEAM_PAGES = [
 # bridge (fbref "Hull City" vs WS "Hull", "Tottenham Hotspur" vs "Tottenham"...).
 WS_NAME_ALIASES = {
     "hull": "hull-city", "tottenham": "tottenham",
-    "newcastle": "newcastle-united", "west ham": "west-ham",
+    "newcastle": "newcastle-united", "nottingham": "nottingham-forest",
+    "west ham": "west-ham",
     "sheffield united": "sheffield-united", "coventry": "coventry-city",
     "manchester united": "man-utd", "manchester city": "man-city",
     "wolverhampton wanderers": "wolves", "wolverhampton": "wolves",

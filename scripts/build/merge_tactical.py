@@ -291,7 +291,39 @@ def apply_tactical(match_obj: dict[str, Any], raw_tactical: dict[str, Any] | Non
     if not raw_tactical:
         return match_obj
     tact = normalize_tactical(raw_tactical)
-    match_obj["tactical"] = tact
+    existing = match_obj.get("tactical") or {}
+    merged = {**existing, **tact}
+    # WhoScored supplies pass networks and territory; an explicitly requested
+    # WhoScored-only backfill has no FotMob momentum, team stats, shots or xG
+    # leaders. Keep those fields from the existing FotMob match payload.
+    for key in ("sources", "teamStats"):
+        old, new = existing.get(key), tact.get(key)
+        if isinstance(old, dict) or isinstance(new, dict):
+            old = old if isinstance(old, dict) else {}
+            new = new if isinstance(new, dict) else {}
+            if key == "sources":
+                old = {k: v for k, v in old.items() if v is not None}
+                new = {k: v for k, v in new.items() if v is not None}
+            merged[key] = {**old, **new}
+    old_pn, new_pn = existing.get("passNetwork"), tact.get("passNetwork")
+    if isinstance(old_pn, dict) or isinstance(new_pn, dict):
+        sides = {}
+        for side in ("home", "away"):
+            old_side = old_pn.get(side) if isinstance(old_pn, dict) else None
+            new_side = new_pn.get(side) if isinstance(new_pn, dict) else None
+            sides[side] = new_side if new_side and new_side.get("nodes") else old_side or new_side
+        merged["passNetwork"] = sides
+    old_leaders, new_leaders = existing.get("leaders"), tact.get("leaders")
+    if isinstance(old_leaders, dict) or isinstance(new_leaders, dict):
+        leaders = {}
+        for side in ("home", "away"):
+            old_side = old_leaders.get(side) if isinstance(old_leaders, dict) else None
+            new_side = new_leaders.get(side) if isinstance(new_leaders, dict) else None
+            if isinstance(old_side, dict) or isinstance(new_side, dict):
+                leaders[side] = {**(old_side if isinstance(old_side, dict) else {}),
+                                 **(new_side if isinstance(new_side, dict) else {})}
+        merged["leaders"] = leaders
+    match_obj["tactical"] = merged
 
     # Backfill top-level shots & xG when Understat wasn't available (e.g. 2026-27 / UCL)
     t_shots = tact.get("shots")

@@ -1,1 +1,3062 @@
-{"season":"2026-2027","date":"2026-12-27","kickoff":"14:00","competition":"Premier League","round":"Matchweek 17","venue":"Coventry Building Society Arena","attendance":31729,"referee":"Farai Hallam","events":[{"type":"goal","side":"away","minute":"7","sort":0,"player":"João Pedro","score":"0–1","assist":"Malo Gusto"},{"type":"yellow","side":"away","minute":"50","sort":4,"player":"Malo Gusto","score":null},{"type":"goal","side":"away","minute":"56","sort":5,"player":"João Pedro","score":"0–2","assist":"Cole Palmer"},{"type":"sub","side":"home","minute":"57","sort":6,"player":null,"score":null,"playerIn":"Brandon Thomas-Asante","playerOut":"Sidiki Cherif"},{"type":"goal","side":"away","minute":"62","sort":7,"player":"João Pedro","score":"0–3","assist":"Morgan Rogers"},{"type":"sub","side":"away","minute":"66","sort":8,"player":null,"score":null,"playerIn":"Danny Welbeck","playerOut":"João Pedro"},{"type":"sub","side":"home","minute":"74","sort":9,"player":null,"score":null,"playerIn":"Caleb Yirenkyi","playerOut":"Victor Torp"},{"type":"sub","side":"home","minute":"74","sort":10,"player":null,"score":null,"playerIn":"Jay Dasilva","playerOut":"Aurèle Amenda"},{"type":"sub","side":"home","minute":"75","sort":11,"player":null,"score":null,"playerIn":"Ephron Mason-Clark","playerOut":"Yann Gboho"},{"type":"sub","side":"away","minute":"75","sort":12,"player":null,"score":null,"playerIn":"Wesley Fofana","playerOut":"Malo Gusto"},{"type":"sub","side":"away","minute":"75","sort":13,"player":null,"score":null,"playerIn":"Roméo Lavia","playerOut":"Moisés Caicedo"},{"type":"goal","side":"home","minute":"76","sort":14,"player":"Ephron Mason-Clark","score":"1–3","assist":"Brandon Thomas-Asante"},{"type":"yellow","side":"away","minute":"81","sort":16,"player":"Maxence Lacroix","score":null},{"type":"yellow","side":"home","minute":"82","sort":17,"player":"Gustavo Hamer","score":null},{"type":"yellow","side":"away","minute":"90+1","sort":19,"player":"Roméo Lavia","score":null},{"type":"sub","side":"away","minute":"90+3","sort":20,"player":null,"score":null,"playerIn":"Valentín Barco","playerOut":"Jordan Henderson"},{"type":"sub","side":"away","minute":"90+3","sort":21,"player":null,"score":null,"playerIn":"Geovany Quenda","playerOut":"Cole Palmer"},{"type":"yellow","side":"home","minute":"90+7","sort":22,"player":"Caleb Yirenkyi","score":null}],"lineups":{"home":{"xi":[{"name":"Carl Rushworth","number":"19"},{"name":"Aurèle Amenda","number":"24"},{"name":"Bobby Thomas","number":"4"},{"name":"Ethan Pinnock","number":"2"},{"name":"Milan van Ewijk","number":"27"},{"name":"Victor Torp","number":"29"},{"name":"Gustavo Hamer","number":"38"},{"name":"Stephen Mfuni","number":"12"},{"name":"Tatsuhiro Sakamoto","number":"7"},{"name":"Yann Gboho","number":"34"},{"name":"Sidiki Cherif","number":"49"}],"bench":[{"name":"Brandon Thomas-Asante","number":"23"},{"name":"Jay Dasilva","number":"3"},{"name":"Caleb Yirenkyi","number":"8"},{"name":"Ephron Mason-Clark","number":"10"},{"name":"Daniel Bentley","number":"25"},{"name":"Joël Latibeaudiere","number":"22"},{"name":"Frank Onyeka","number":"16"},{"name":"Jack Rudoni","number":"5"},{"name":"Matt Grimes","number":"6"}]},"away":{"xi":[{"name":"Emiliano Martínez","number":"1"},{"name":"Malo Gusto","number":"27"},{"name":"Josh Acheampong","number":"34"},{"name":"Maxence Lacroix","number":"5"},{"name":"Pep Chavarría","number":"29"},{"name":"Jordan Henderson","number":"14"},{"name":"Moisés Caicedo","number":"25"},{"name":"Cole Palmer","number":"10"},{"name":"Morgan Rogers","number":"17"},{"name":"Pedro Neto","number":"7"},{"name":"João Pedro","number":"9"}],"bench":[{"name":"Danny Welbeck","number":"18"},{"name":"Wesley Fofana","number":"3"},{"name":"Roméo Lavia","number":"45"},{"name":"Valentín Barco","number":"4"},{"name":"Geovany Quenda","number":"23"},{"name":"Mike Penders","number":"39"},{"name":"Reggie Watson","number":"31"},{"name":"Estêvão","number":"41"},{"name":"Jamie Gittens","number":"11"}]}},"pitch":{"home":[{"name":"Carl Rushworth","number":"19","top":50.0,"left":5.0,"right":null},{"name":"Aurèle Amenda","number":"24","top":79.0,"left":14.6,"right":null},{"name":"Bobby Thomas","number":"4","top":50.0,"left":14.6,"right":null},{"name":"Ethan Pinnock","number":"2","top":21.0,"left":14.6,"right":null},{"name":"Milan van Ewijk","number":"27","top":87.5,"left":24.25,"right":null},{"name":"Victor Torp","number":"29","top":62.5,"left":24.25,"right":null},{"name":"Gustavo Hamer","number":"38","top":37.5,"left":24.25,"right":null},{"name":"Stephen Mfuni","number":"12","top":12.5,"left":24.25,"right":null},{"name":"Tatsuhiro Sakamoto","number":"7","top":70.0,"left":33.9,"right":null},{"name":"Yann Gboho","number":"34","top":30.0,"left":33.9,"right":null},{"name":"Sidiki Cherif","number":"49","top":50.0,"left":43.5,"right":null}],"away":[{"name":"Emiliano Martínez","number":"1","top":50.0,"left":null,"right":5.0},{"name":"Malo Gusto","number":"27","top":12.5,"left":null,"right":14.6},{"name":"Josh Acheampong","number":"34","top":37.5,"left":null,"right":14.6},{"name":"Maxence Lacroix","number":"5","top":62.5,"left":null,"right":14.6},{"name":"Pep Chavarría","number":"29","top":87.5,"left":null,"right":14.6},{"name":"Jordan Henderson","number":"14","top":30.0,"left":null,"right":24.25},{"name":"Moisés Caicedo","number":"25","top":70.0,"left":null,"right":24.25},{"name":"Cole Palmer","number":"10","top":16.3,"left":null,"right":33.9},{"name":"Morgan Rogers","number":"17","top":50.0,"left":null,"right":33.9},{"name":"Pedro Neto","number":"7","top":83.7,"left":null,"right":33.9},{"name":"João Pedro","number":"9","top":50.0,"left":null,"right":43.5}]},"playerStats":{"home":{"columns":[{"stat":"player","label":"Player"},{"stat":"minutes","label":"Min"},{"stat":"goals","label":"Gls"},{"stat":"assists","label":"Ast"},{"stat":"shots","label":"Sh"},{"stat":"shots_on_target","label":"SoT"},{"stat":"xg","label":"xG"},{"stat":"xa","label":"xA"},{"stat":"chances_created","label":"CC"},{"stat":"touches","label":"Touches"},{"stat":"interceptions","label":"Int"},{"stat":"saves","label":"Saves"}],"rows":[{"player":"Ethan Pinnock","minutes":"90","goals":"0","assists":"0","xg":"0.30","shots":"1","chances_created":"0","shots_on_target":"1","touches":"37","interceptions":"2"},{"player":"Jay Dasilva","minutes":"16","goals":"0","assists":"0","xa":"0.03","chances_created":"1","touches":"8","interceptions":"0"},{"player":"Gustavo Hamer","minutes":"90","goals":"0","assists":"0","xg":"0.01","xa":"0.25","shots":"1","chances_created":"4","shots_on_target":"0","touches":"64","interceptions":"0"},{"player":"Brandon Thomas-Asante","minutes":"33","goals":"0","assists":"1","xa":"0.12","chances_created":"1","touches":"8","interceptions":"0"},{"player":"Ephron Mason-Clark","minutes":"15","goals":"1","assists":"0","xg":"0.57","shots":"1","chances_created":"0","shots_on_target":"1","touches":"3","interceptions":"0"},{"player":"Victor Torp","minutes":"74","goals":"0","assists":"0","xg":"0.09","xa":"0.04","shots":"3","chances_created":"0","shots_on_target":"0","touches":"40","interceptions":"1"},{"player":"Yann Gboho","minutes":"75","goals":"0","assists":"0","xg":"0.13","xa":"0.26","shots":"1","chances_created":"0","shots_on_target":"1","touches":"29","interceptions":"0"},{"player":"Tatsuhiro Sakamoto","minutes":"90","goals":"0","assists":"0","chances_created":"1","touches":"22","interceptions":"1"},{"player":"Milan van Ewijk","minutes":"90","goals":"0","assists":"0","xa":"0.02","chances_created":"1","touches":"54","interceptions":"5"},{"player":"Bobby Thomas","minutes":"90","goals":"0","assists":"0","xg":"0.03","shots":"1","chances_created":"0","shots_on_target":"0","touches":"54","interceptions":"3"},{"player":"Carl Rushworth","minutes":"90","saves":"1","touches":"32","interceptions":"0"},{"player":"Aurèle Amenda","minutes":"74","goals":"0","assists":"0","xg":"0.20","xa":"0.01","shots":"3","chances_created":"1","shots_on_target":"1","touches":"30","interceptions":"1"},{"player":"Sidiki Cherif","minutes":"57","goals":"0","assists":"0","chances_created":"0","touches":"11","interceptions":"0"},{"player":"Stephen Mfuni","minutes":"90","goals":"0","assists":"0","xa":"0.57","chances_created":"1","touches":"36","interceptions":"2"},{"player":"Caleb Yirenkyi","minutes":"16","goals":"0","assists":"0","chances_created":"0","touches":"9","interceptions":"0"}]},"away":{"columns":[{"stat":"player","label":"Player"},{"stat":"minutes","label":"Min"},{"stat":"goals","label":"Gls"},{"stat":"assists","label":"Ast"},{"stat":"shots","label":"Sh"},{"stat":"shots_on_target","label":"SoT"},{"stat":"xg","label":"xG"},{"stat":"xa","label":"xA"},{"stat":"chances_created","label":"CC"},{"stat":"touches","label":"Touches"},{"stat":"interceptions","label":"Int"},{"stat":"saves","label":"Saves"}],"rows":[{"player":"Danny Welbeck","minutes":"24","goals":"0","assists":"0","xg":"0.05","xa":"0.01","shots":"1","chances_created":"0","shots_on_target":"1","touches":"13","interceptions":"0"},{"player":"Jordan Henderson","minutes":"89","goals":"0","assists":"0","xa":"0.15","chances_created":"3","touches":"95","interceptions":"1"},{"player":"Emiliano Martínez","minutes":"90","saves":"4","touches":"61","interceptions":"0"},{"player":"Pedro Neto","minutes":"90","goals":"0","assists":"0","xg":"0.31","xa":"0.06","shots":"4","chances_created":"1","shots_on_target":"0","touches":"53","interceptions":"0"},{"player":"Morgan Rogers","minutes":"90","goals":"0","assists":"1","xg":"0.06","xa":"0.20","shots":"1","chances_created":"1","shots_on_target":"0","touches":"75","interceptions":"0"},{"player":"Wesley Fofana","minutes":"15","goals":"0","assists":"0","chances_created":"0","touches":"12","interceptions":"0"},{"player":"Maxence Lacroix","minutes":"90","goals":"0","assists":"0","xa":"0.01","chances_created":"0","touches":"109","interceptions":"1"},{"player":"Pep Chavarría","minutes":"90","goals":"0","assists":"0","xa":"0.01","chances_created":"0","touches":"94","interceptions":"2"},{"player":"João Pedro","minutes":"66","goals":"3","assists":"0","xg":"1.48","xa":"0.03","shots":"4","chances_created":"0","shots_on_target":"3","touches":"34","interceptions":"0"},{"player":"Cole Palmer","minutes":"89","goals":"0","assists":"1","xg":"0.09","xa":"0.27","shots":"3","chances_created":"2","shots_on_target":"0","touches":"77","interceptions":"1"},{"player":"Moisés Caicedo","minutes":"75","goals":"0","assists":"0","xa":"0.01","chances_created":"0","touches":"89","interceptions":"2"},{"player":"Roméo Lavia","minutes":"15","goals":"0","assists":"0","chances_created":"0","touches":"15","interceptions":"0"},{"player":"Malo Gusto","minutes":"75","goals":"0","assists":"1","xa":"0.23","chances_created":"3","touches":"54","interceptions":"0"},{"player":"Valentín Barco","minutes":"1","goals":"0","assists":"0","chances_created":"0","touches":"4","interceptions":"0"},{"player":"Josh Acheampong","minutes":"90","goals":"0","assists":"0","xa":"0.01","chances_created":"0","touches":"91","interceptions":"0"},{"player":"Geovany Quenda","minutes":"1","goals":"0","assists":"0","chances_created":"0","touches":"3","interceptions":"0"}]}},"shots":[{"minute":5,"side":"home","player":"Yann Gboho","x":0.811,"y":0.625,"xg":0.134,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":7,"side":"away","player":"João Pedro","x":0.922,"y":0.522,"xg":0.475,"result":"Goal","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":8,"side":"home","player":"Victor Torp","x":0.721,"y":0.838,"xg":0.011,"result":"Miss","situation":"RegularPlay","shotType":"RightFoot"},{"minute":12,"side":"home","player":"Aurèle Amenda","x":0.929,"y":0.549,"xg":0.071,"result":"Miss","situation":"FromCorner","shotType":"Header"},{"minute":17,"side":"away","player":"Cole Palmer","x":0.852,"y":0.519,"xg":0.049,"result":"AttemptSaved","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":17,"side":"away","player":"Morgan Rogers","x":0.86,"y":0.446,"xg":0.059,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":20,"side":"away","player":"Pedro Neto","x":0.885,"y":0.388,"xg":0.055,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":24,"side":"away","player":"Cole Palmer","x":0.778,"y":0.682,"xg":0.023,"result":"AttemptSaved","situation":"SetPiece","shotType":"LeftFoot"},{"minute":26,"side":"away","player":"Pedro Neto","x":0.765,"y":0.056,"xg":0.035,"result":"Miss","situation":"FreeKick","shotType":"LeftFoot"},{"minute":28,"side":"home","player":"Bobby Thomas","x":0.892,"y":0.554,"xg":0.03,"result":"Miss","situation":"ThrowInSetPiece","shotType":"Header"},{"minute":30,"side":"home","player":"Aurèle Amenda","x":0.935,"y":0.472,"xg":0.105,"result":"Miss","situation":"FromCorner","shotType":"Header"},{"minute":47,"side":"away","player":"Cole Palmer","x":0.761,"y":0.655,"xg":0.018,"result":"AttemptSaved","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":47,"side":"home","player":"Ethan Pinnock","x":0.964,"y":0.502,"xg":0.303,"result":"AttemptSaved","situation":"SetPiece","shotType":"Header"},{"minute":50,"side":"away","player":"João Pedro","x":0.837,"y":0.584,"xg":0.041,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":54,"side":"home","player":"Victor Torp","x":0.865,"y":0.474,"xg":0.067,"result":"AttemptSaved","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":56,"side":"away","player":"João Pedro","x":0.959,"y":0.512,"xg":0.816,"result":"Goal","situation":"RegularPlay","shotType":"RightFoot"},{"minute":62,"side":"away","player":"João Pedro","x":0.911,"y":0.651,"xg":0.148,"result":"Goal","situation":"RegularPlay","shotType":"RightFoot"},{"minute":67,"side":"away","player":"Danny Welbeck","x":0.9,"y":0.719,"xg":0.049,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":71,"side":"home","player":"Victor Torp","x":0.803,"y":0.435,"xg":0.015,"result":"AttemptSaved","situation":"SetPiece","shotType":"RightFoot"},{"minute":73,"side":"home","player":"Aurèle Amenda","x":0.752,"y":0.66,"xg":0.026,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":76,"side":"home","player":"Ephron Mason-Clark","x":0.892,"y":0.529,"xg":0.574,"result":"Goal","situation":"FastBreak","shotType":"RightFoot"},{"minute":85,"side":"away","player":"Pedro Neto","x":0.868,"y":0.432,"xg":0.185,"result":"Miss","situation":"RegularPlay","shotType":"RightFoot"},{"minute":94,"side":"home","player":"Gustavo Hamer","x":0.905,"y":0.172,"xg":0.009,"result":"Miss","situation":"FromCorner","shotType":"RightFoot"},{"minute":97,"side":"away","player":"Pedro Neto","x":0.804,"y":0.572,"xg":0.031,"result":"Miss","situation":"SetPiece","shotType":"RightFoot"}],"xgFlow":[{"minute":5,"home":0.13,"away":0.0,"goal":false,"side":"home","player":"Yann Gboho"},{"minute":7,"home":0.13,"away":0.47,"goal":true,"side":"away","player":"João Pedro"},{"minute":8,"home":0.15,"away":0.47,"goal":false,"side":"home","player":"Victor Torp"},{"minute":12,"home":0.22,"away":0.47,"goal":false,"side":"home","player":"Aurèle Amenda"},{"minute":17,"home":0.22,"away":0.52,"goal":false,"side":"away","player":"Cole Palmer"},{"minute":17,"home":0.22,"away":0.58,"goal":false,"side":"away","player":"Morgan Rogers"},{"minute":20,"home":0.22,"away":0.64,"goal":false,"side":"away","player":"Pedro Neto"},{"minute":24,"home":0.22,"away":0.66,"goal":false,"side":"away","player":"Cole Palmer"},{"minute":26,"home":0.22,"away":0.7,"goal":false,"side":"away","player":"Pedro Neto"},{"minute":28,"home":0.25,"away":0.7,"goal":false,"side":"home","player":"Bobby Thomas"},{"minute":30,"home":0.35,"away":0.7,"goal":false,"side":"home","player":"Aurèle Amenda"},{"minute":47,"home":0.35,"away":0.71,"goal":false,"side":"away","player":"Cole Palmer"},{"minute":47,"home":0.65,"away":0.71,"goal":false,"side":"home","player":"Ethan Pinnock"},{"minute":50,"home":0.65,"away":0.76,"goal":false,"side":"away","player":"João Pedro"},{"minute":54,"home":0.72,"away":0.76,"goal":false,"side":"home","player":"Victor Torp"},{"minute":56,"home":0.72,"away":1.57,"goal":true,"side":"away","player":"João Pedro"},{"minute":62,"home":0.72,"away":1.72,"goal":true,"side":"away","player":"João Pedro"},{"minute":67,"home":0.72,"away":1.77,"goal":false,"side":"away","player":"Danny Welbeck"},{"minute":71,"home":0.74,"away":1.77,"goal":false,"side":"home","player":"Victor Torp"},{"minute":73,"home":0.76,"away":1.77,"goal":false,"side":"home","player":"Aurèle Amenda"},{"minute":76,"home":1.34,"away":1.77,"goal":true,"side":"home","player":"Ephron Mason-Clark"},{"minute":85,"home":1.34,"away":1.95,"goal":false,"side":"away","player":"Pedro Neto"},{"minute":94,"home":1.34,"away":1.95,"goal":false,"side":"home","player":"Gustavo Hamer"},{"minute":97,"home":1.34,"away":1.98,"goal":false,"side":"away","player":"Pedro Neto"}],"keepers":null,"teamStats":{"possession":{"home":28,"away":72},"shots":{"home":11,"away":13},"sot":{"home":4,"away":4},"xg":{"home":1.35,"away":1.99},"saves":{"home":1,"away":4},"fouls":{"home":15,"away":11},"corners":{"home":5,"away":1},"interceptions":{"home":15,"away":7},"offsides":{"home":2,"away":0},"tackles":{"home":15,"away":11},"aerials":{"home":16,"away":8},"clearances":{"home":14,"away":20},"yellow":{"home":2,"away":3},"red":{"home":0,"away":0}},"home":{"slug":"coventry-city","name":"Coventry City","score":1,"pens":null,"formation":"3-4-2-1","manager":"Frank Lampard","xg":1.35},"away":{"slug":"chelsea","name":"Chelsea","score":3,"pens":null,"formation":"4-2-3-1","manager":"Xabi Alonso","xg":1.99},"id":"fotmob-5795576","source":"fotmob","reportUrl":"https://www.fotmob.com/match/5795576","kickoffUTC":"2026-12-27T14:00:00.000Z","h2h":[{"date":"2001-03-03","venue":"Home","gf":0,"ga":0,"home":"coventry-city","competition":"Premier League","matchId":"4d984d47"},{"date":"2000-10-21","venue":"Away","gf":1,"ga":6,"home":"chelsea","competition":"Premier League","matchId":"4e2d4113"},{"date":"2000-04-12","venue":"Away","gf":1,"ga":2,"home":"chelsea","competition":"Premier League","matchId":"855a2d85"},{"date":"2000-01-04","venue":"Home","gf":2,"ga":2,"home":"coventry-city","competition":"Premier League","matchId":"18882193"},{"date":"1999-01-16","venue":"Away","gf":1,"ga":2,"home":"chelsea","competition":"Premier League","matchId":"47d3c997"}],"h2hUrl":"https://fbref.com/en/stathead/matchup/teams/f7e3dfe9/cff3d9bb/Coventry-City-vs-Chelsea-History","tactical":{"sources":{"fotmob":"https://www.fotmob.com/match/5795576"},"momentum":[{"minute":0,"value":0.0},{"minute":1,"value":0.0},{"minute":2,"value":-11.0},{"minute":3,"value":-33.0},{"minute":4,"value":-38.0},{"minute":5,"value":-14.0},{"minute":6,"value":-8.0},{"minute":7,"value":-57.0},{"minute":8,"value":-71.0},{"minute":9,"value":-46.0},{"minute":10,"value":19.0},{"minute":11,"value":19.0},{"minute":12,"value":92.0},{"minute":13,"value":76.0},{"minute":14,"value":84.0},{"minute":15,"value":3.0},{"minute":16,"value":14.0},{"minute":17,"value":-43.0},{"minute":18,"value":-62.0},{"minute":19,"value":-84.0},{"minute":20,"value":-35.0},{"minute":21,"value":-16.0},{"minute":22,"value":-11.0},{"minute":23,"value":-11.0},{"minute":24,"value":-22.0},{"minute":25,"value":-11.0},{"minute":26,"value":-16.0},{"minute":27,"value":-5.0},{"minute":28,"value":38.0},{"minute":29,"value":43.0},{"minute":30,"value":98.0},{"minute":31,"value":22.0},{"minute":32,"value":27.0},{"minute":33,"value":-43.0},{"minute":34,"value":-22.0},{"minute":35,"value":-33.0},{"minute":36,"value":-19.0},{"minute":37,"value":-14.0},{"minute":38,"value":-19.0},{"minute":39,"value":-22.0},{"minute":40,"value":-33.0},{"minute":41,"value":-33.0},{"minute":42,"value":-38.0},{"minute":43,"value":19.0},{"minute":44,"value":41.0},{"minute":45,"value":62.0},{"minute":45.5,"value":0.0},{"minute":46,"value":5.0},{"minute":47,"value":60.0},{"minute":48,"value":60.0},{"minute":49,"value":27.0},{"minute":50,"value":-49.0},{"minute":51,"value":-49.0},{"minute":52,"value":-22.0},{"minute":53,"value":0.0},{"minute":54,"value":81.0},{"minute":55,"value":73.0},{"minute":56,"value":-73.0},{"minute":57,"value":-100.0},{"minute":58,"value":-100.0},{"minute":59,"value":-5.0},{"minute":60,"value":-5.0},{"minute":61,"value":-52.0},{"minute":62,"value":-46.0},{"minute":63,"value":-46.0},{"minute":64,"value":-30.0},{"minute":65,"value":-8.0},{"minute":66,"value":-3.0},{"minute":67,"value":-16.0},{"minute":68,"value":-16.0},{"minute":69,"value":-38.0},{"minute":70,"value":-16.0},{"minute":71,"value":-5.0},{"minute":72,"value":14.0},{"minute":73,"value":30.0},{"minute":74,"value":3.0},{"minute":75,"value":-5.0},{"minute":76,"value":27.0},{"minute":77,"value":43.0},{"minute":78,"value":49.0},{"minute":79,"value":0.0},{"minute":80,"value":11.0},{"minute":81,"value":5.0},{"minute":82,"value":5.0},{"minute":83,"value":-11.0},{"minute":84,"value":-5.0},{"minute":85,"value":-60.0},{"minute":86,"value":-46.0},{"minute":87,"value":-46.0},{"minute":88,"value":-19.0},{"minute":89,"value":-5.0},{"minute":90,"value":-5.0},{"minute":90.5,"value":2.0},{"minute":90.75,"value":0.0}],"teamStats":{"possession":{"home":28.0,"away":72.0},"totalShots":{"home":11.0,"away":13.0},"shotsOnTarget":{"home":4.0,"away":4.0},"passAccuracy":{"home":72.0,"away":89.0},"successfulDribbles":{"home":3.0,"away":5.0},"touchesInOppBox":{"home":27.0,"away":18.0},"duelsWon":{"home":44.0,"away":39.0}},"shots":[{"minute":5,"side":"home","player":"Yann Gboho","x":81.1,"y":62.5,"xg":0.134,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":7,"side":"away","player":"João Pedro","x":92.2,"y":52.2,"xg":0.475,"isGoal":true,"result":"Goal","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":8,"side":"home","player":"Victor Torp","x":72.1,"y":83.8,"xg":0.011,"isGoal":false,"result":"Miss","situation":"RegularPlay","shotType":"RightFoot"},{"minute":12,"side":"home","player":"Aurèle Amenda","x":92.9,"y":54.9,"xg":0.071,"isGoal":false,"result":"Miss","situation":"FromCorner","shotType":"Header"},{"minute":17,"side":"away","player":"Cole Palmer","x":85.2,"y":51.9,"xg":0.049,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":17,"side":"away","player":"Morgan Rogers","x":86.0,"y":44.6,"xg":0.059,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":20,"side":"away","player":"Pedro Neto","x":88.5,"y":38.8,"xg":0.055,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":24,"side":"away","player":"Cole Palmer","x":77.8,"y":68.2,"xg":0.023,"isGoal":false,"result":"AttemptSaved","situation":"SetPiece","shotType":"LeftFoot"},{"minute":26,"side":"away","player":"Pedro Neto","x":76.5,"y":5.6,"xg":0.035,"isGoal":false,"result":"Miss","situation":"FreeKick","shotType":"LeftFoot"},{"minute":28,"side":"home","player":"Bobby Thomas","x":89.2,"y":55.4,"xg":0.03,"isGoal":false,"result":"Miss","situation":"ThrowInSetPiece","shotType":"Header"},{"minute":30,"side":"home","player":"Aurèle Amenda","x":93.5,"y":47.2,"xg":0.105,"isGoal":false,"result":"Miss","situation":"FromCorner","shotType":"Header"},{"minute":47,"side":"away","player":"Cole Palmer","x":76.1,"y":65.5,"xg":0.018,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":47,"side":"home","player":"Ethan Pinnock","x":96.4,"y":50.2,"xg":0.303,"isGoal":false,"result":"AttemptSaved","situation":"SetPiece","shotType":"Header"},{"minute":50,"side":"away","player":"João Pedro","x":83.7,"y":58.4,"xg":0.041,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":54,"side":"home","player":"Victor Torp","x":86.5,"y":47.4,"xg":0.067,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"LeftFoot"},{"minute":56,"side":"away","player":"João Pedro","x":95.9,"y":51.2,"xg":0.816,"isGoal":true,"result":"Goal","situation":"RegularPlay","shotType":"RightFoot"},{"minute":62,"side":"away","player":"João Pedro","x":91.1,"y":65.1,"xg":0.148,"isGoal":true,"result":"Goal","situation":"RegularPlay","shotType":"RightFoot"},{"minute":67,"side":"away","player":"Danny Welbeck","x":90.0,"y":71.9,"xg":0.049,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":71,"side":"home","player":"Victor Torp","x":80.3,"y":43.5,"xg":0.015,"isGoal":false,"result":"AttemptSaved","situation":"SetPiece","shotType":"RightFoot"},{"minute":73,"side":"home","player":"Aurèle Amenda","x":75.2,"y":66.0,"xg":0.026,"isGoal":false,"result":"AttemptSaved","situation":"RegularPlay","shotType":"RightFoot"},{"minute":76,"side":"home","player":"Ephron Mason-Clark","x":89.2,"y":52.9,"xg":0.574,"isGoal":true,"result":"Goal","situation":"FastBreak","shotType":"RightFoot"},{"minute":85,"side":"away","player":"Pedro Neto","x":86.8,"y":43.2,"xg":0.185,"isGoal":false,"result":"Miss","situation":"RegularPlay","shotType":"RightFoot"},{"minute":94,"side":"home","player":"Gustavo Hamer","x":90.5,"y":17.2,"xg":0.009,"isGoal":false,"result":"Miss","situation":"FromCorner","shotType":"RightFoot"},{"minute":97,"side":"away","player":"Pedro Neto","x":80.4,"y":57.2,"xg":0.031,"isGoal":false,"result":"Miss","situation":"SetPiece","shotType":"RightFoot"}],"leaders":{"home":{"xg":[{"player":"Ephron Mason-Clark","value":0.57},{"player":"Ethan Pinnock","value":0.3},{"player":"Aurèle Amenda","value":0.2}],"xa":[{"player":"Stephen Mfuni","value":0.57},{"player":"Yann Gboho","value":0.26},{"player":"Gustavo Hamer","value":0.25}]},"away":{"xg":[{"player":"João Pedro","value":1.48},{"player":"Pedro Neto","value":0.31},{"player":"Cole Palmer","value":0.09}],"xa":[{"player":"Cole Palmer","value":0.27},{"player":"Malo Gusto","value":0.23},{"player":"Morgan Rogers","value":0.2}]}}}}
+{
+  "season": "2026-2027",
+  "date": "2026-12-27",
+  "kickoff": "14:00",
+  "competition": "Premier League",
+  "round": "Matchweek 17",
+  "venue": "Coventry Building Society Arena",
+  "attendance": 31729,
+  "referee": "Farai Hallam",
+  "events": [
+    {
+      "type": "goal",
+      "side": "away",
+      "minute": "7",
+      "sort": 0,
+      "player": "João Pedro",
+      "score": "0–1",
+      "assist": "Malo Gusto"
+    },
+    {
+      "type": "yellow",
+      "side": "away",
+      "minute": "50",
+      "sort": 4,
+      "player": "Malo Gusto",
+      "score": null
+    },
+    {
+      "type": "goal",
+      "side": "away",
+      "minute": "56",
+      "sort": 5,
+      "player": "João Pedro",
+      "score": "0–2",
+      "assist": "Cole Palmer"
+    },
+    {
+      "type": "sub",
+      "side": "home",
+      "minute": "57",
+      "sort": 6,
+      "player": null,
+      "score": null,
+      "playerIn": "Brandon Thomas-Asante",
+      "playerOut": "Sidiki Cherif"
+    },
+    {
+      "type": "goal",
+      "side": "away",
+      "minute": "62",
+      "sort": 7,
+      "player": "João Pedro",
+      "score": "0–3",
+      "assist": "Morgan Rogers"
+    },
+    {
+      "type": "sub",
+      "side": "away",
+      "minute": "66",
+      "sort": 8,
+      "player": null,
+      "score": null,
+      "playerIn": "Danny Welbeck",
+      "playerOut": "João Pedro"
+    },
+    {
+      "type": "sub",
+      "side": "home",
+      "minute": "74",
+      "sort": 9,
+      "player": null,
+      "score": null,
+      "playerIn": "Caleb Yirenkyi",
+      "playerOut": "Victor Torp"
+    },
+    {
+      "type": "sub",
+      "side": "home",
+      "minute": "74",
+      "sort": 10,
+      "player": null,
+      "score": null,
+      "playerIn": "Jay Dasilva",
+      "playerOut": "Aurèle Amenda"
+    },
+    {
+      "type": "sub",
+      "side": "home",
+      "minute": "75",
+      "sort": 11,
+      "player": null,
+      "score": null,
+      "playerIn": "Ephron Mason-Clark",
+      "playerOut": "Yann Gboho"
+    },
+    {
+      "type": "sub",
+      "side": "away",
+      "minute": "75",
+      "sort": 12,
+      "player": null,
+      "score": null,
+      "playerIn": "Wesley Fofana",
+      "playerOut": "Malo Gusto"
+    },
+    {
+      "type": "sub",
+      "side": "away",
+      "minute": "75",
+      "sort": 13,
+      "player": null,
+      "score": null,
+      "playerIn": "Roméo Lavia",
+      "playerOut": "Moisés Caicedo"
+    },
+    {
+      "type": "goal",
+      "side": "home",
+      "minute": "76",
+      "sort": 14,
+      "player": "Ephron Mason-Clark",
+      "score": "1–3",
+      "assist": "Brandon Thomas-Asante"
+    },
+    {
+      "type": "yellow",
+      "side": "away",
+      "minute": "81",
+      "sort": 16,
+      "player": "Maxence Lacroix",
+      "score": null
+    },
+    {
+      "type": "yellow",
+      "side": "home",
+      "minute": "82",
+      "sort": 17,
+      "player": "Gustavo Hamer",
+      "score": null
+    },
+    {
+      "type": "yellow",
+      "side": "away",
+      "minute": "90+1",
+      "sort": 19,
+      "player": "Roméo Lavia",
+      "score": null
+    },
+    {
+      "type": "sub",
+      "side": "away",
+      "minute": "90+3",
+      "sort": 20,
+      "player": null,
+      "score": null,
+      "playerIn": "Valentín Barco",
+      "playerOut": "Jordan Henderson"
+    },
+    {
+      "type": "sub",
+      "side": "away",
+      "minute": "90+3",
+      "sort": 21,
+      "player": null,
+      "score": null,
+      "playerIn": "Geovany Quenda",
+      "playerOut": "Cole Palmer"
+    },
+    {
+      "type": "yellow",
+      "side": "home",
+      "minute": "90+7",
+      "sort": 22,
+      "player": "Caleb Yirenkyi",
+      "score": null
+    }
+  ],
+  "lineups": {
+    "home": {
+      "xi": [
+        {
+          "name": "Carl Rushworth",
+          "number": "19"
+        },
+        {
+          "name": "Aurèle Amenda",
+          "number": "24"
+        },
+        {
+          "name": "Bobby Thomas",
+          "number": "4"
+        },
+        {
+          "name": "Ethan Pinnock",
+          "number": "2"
+        },
+        {
+          "name": "Milan van Ewijk",
+          "number": "27"
+        },
+        {
+          "name": "Victor Torp",
+          "number": "29"
+        },
+        {
+          "name": "Gustavo Hamer",
+          "number": "38"
+        },
+        {
+          "name": "Stephen Mfuni",
+          "number": "12"
+        },
+        {
+          "name": "Tatsuhiro Sakamoto",
+          "number": "7"
+        },
+        {
+          "name": "Yann Gboho",
+          "number": "34"
+        },
+        {
+          "name": "Sidiki Cherif",
+          "number": "49"
+        }
+      ],
+      "bench": [
+        {
+          "name": "Brandon Thomas-Asante",
+          "number": "23"
+        },
+        {
+          "name": "Jay Dasilva",
+          "number": "3"
+        },
+        {
+          "name": "Caleb Yirenkyi",
+          "number": "8"
+        },
+        {
+          "name": "Ephron Mason-Clark",
+          "number": "10"
+        },
+        {
+          "name": "Daniel Bentley",
+          "number": "25"
+        },
+        {
+          "name": "Joël Latibeaudiere",
+          "number": "22"
+        },
+        {
+          "name": "Frank Onyeka",
+          "number": "16"
+        },
+        {
+          "name": "Jack Rudoni",
+          "number": "5"
+        },
+        {
+          "name": "Matt Grimes",
+          "number": "6"
+        }
+      ]
+    },
+    "away": {
+      "xi": [
+        {
+          "name": "Emiliano Martínez",
+          "number": "1"
+        },
+        {
+          "name": "Malo Gusto",
+          "number": "27"
+        },
+        {
+          "name": "Josh Acheampong",
+          "number": "34"
+        },
+        {
+          "name": "Maxence Lacroix",
+          "number": "5"
+        },
+        {
+          "name": "Pep Chavarría",
+          "number": "29"
+        },
+        {
+          "name": "Jordan Henderson",
+          "number": "14"
+        },
+        {
+          "name": "Moisés Caicedo",
+          "number": "25"
+        },
+        {
+          "name": "Cole Palmer",
+          "number": "10"
+        },
+        {
+          "name": "Morgan Rogers",
+          "number": "17"
+        },
+        {
+          "name": "Pedro Neto",
+          "number": "7"
+        },
+        {
+          "name": "João Pedro",
+          "number": "9"
+        }
+      ],
+      "bench": [
+        {
+          "name": "Danny Welbeck",
+          "number": "18"
+        },
+        {
+          "name": "Wesley Fofana",
+          "number": "3"
+        },
+        {
+          "name": "Roméo Lavia",
+          "number": "45"
+        },
+        {
+          "name": "Valentín Barco",
+          "number": "4"
+        },
+        {
+          "name": "Geovany Quenda",
+          "number": "23"
+        },
+        {
+          "name": "Mike Penders",
+          "number": "39"
+        },
+        {
+          "name": "Reggie Watson",
+          "number": "31"
+        },
+        {
+          "name": "Estêvão",
+          "number": "41"
+        },
+        {
+          "name": "Jamie Gittens",
+          "number": "11"
+        }
+      ]
+    }
+  },
+  "pitch": {
+    "home": [
+      {
+        "name": "Carl Rushworth",
+        "number": "19",
+        "top": 50.0,
+        "left": 5.0,
+        "right": null
+      },
+      {
+        "name": "Aurèle Amenda",
+        "number": "24",
+        "top": 79.0,
+        "left": 14.6,
+        "right": null
+      },
+      {
+        "name": "Bobby Thomas",
+        "number": "4",
+        "top": 50.0,
+        "left": 14.6,
+        "right": null
+      },
+      {
+        "name": "Ethan Pinnock",
+        "number": "2",
+        "top": 21.0,
+        "left": 14.6,
+        "right": null
+      },
+      {
+        "name": "Milan van Ewijk",
+        "number": "27",
+        "top": 87.5,
+        "left": 24.25,
+        "right": null
+      },
+      {
+        "name": "Victor Torp",
+        "number": "29",
+        "top": 62.5,
+        "left": 24.25,
+        "right": null
+      },
+      {
+        "name": "Gustavo Hamer",
+        "number": "38",
+        "top": 37.5,
+        "left": 24.25,
+        "right": null
+      },
+      {
+        "name": "Stephen Mfuni",
+        "number": "12",
+        "top": 12.5,
+        "left": 24.25,
+        "right": null
+      },
+      {
+        "name": "Tatsuhiro Sakamoto",
+        "number": "7",
+        "top": 70.0,
+        "left": 33.9,
+        "right": null
+      },
+      {
+        "name": "Yann Gboho",
+        "number": "34",
+        "top": 30.0,
+        "left": 33.9,
+        "right": null
+      },
+      {
+        "name": "Sidiki Cherif",
+        "number": "49",
+        "top": 50.0,
+        "left": 43.5,
+        "right": null
+      }
+    ],
+    "away": [
+      {
+        "name": "Emiliano Martínez",
+        "number": "1",
+        "top": 50.0,
+        "left": null,
+        "right": 5.0
+      },
+      {
+        "name": "Malo Gusto",
+        "number": "27",
+        "top": 12.5,
+        "left": null,
+        "right": 14.6
+      },
+      {
+        "name": "Josh Acheampong",
+        "number": "34",
+        "top": 37.5,
+        "left": null,
+        "right": 14.6
+      },
+      {
+        "name": "Maxence Lacroix",
+        "number": "5",
+        "top": 62.5,
+        "left": null,
+        "right": 14.6
+      },
+      {
+        "name": "Pep Chavarría",
+        "number": "29",
+        "top": 87.5,
+        "left": null,
+        "right": 14.6
+      },
+      {
+        "name": "Jordan Henderson",
+        "number": "14",
+        "top": 30.0,
+        "left": null,
+        "right": 24.25
+      },
+      {
+        "name": "Moisés Caicedo",
+        "number": "25",
+        "top": 70.0,
+        "left": null,
+        "right": 24.25
+      },
+      {
+        "name": "Cole Palmer",
+        "number": "10",
+        "top": 16.3,
+        "left": null,
+        "right": 33.9
+      },
+      {
+        "name": "Morgan Rogers",
+        "number": "17",
+        "top": 50.0,
+        "left": null,
+        "right": 33.9
+      },
+      {
+        "name": "Pedro Neto",
+        "number": "7",
+        "top": 83.7,
+        "left": null,
+        "right": 33.9
+      },
+      {
+        "name": "João Pedro",
+        "number": "9",
+        "top": 50.0,
+        "left": null,
+        "right": 43.5
+      }
+    ]
+  },
+  "playerStats": {
+    "home": {
+      "columns": [
+        {
+          "stat": "player",
+          "label": "Player"
+        },
+        {
+          "stat": "minutes",
+          "label": "Min"
+        },
+        {
+          "stat": "goals",
+          "label": "Gls"
+        },
+        {
+          "stat": "assists",
+          "label": "Ast"
+        },
+        {
+          "stat": "shots",
+          "label": "Sh"
+        },
+        {
+          "stat": "shots_on_target",
+          "label": "SoT"
+        },
+        {
+          "stat": "xg",
+          "label": "xG"
+        },
+        {
+          "stat": "xa",
+          "label": "xA"
+        },
+        {
+          "stat": "chances_created",
+          "label": "CC"
+        },
+        {
+          "stat": "touches",
+          "label": "Touches"
+        },
+        {
+          "stat": "interceptions",
+          "label": "Int"
+        },
+        {
+          "stat": "saves",
+          "label": "Saves"
+        }
+      ],
+      "rows": [
+        {
+          "player": "Ethan Pinnock",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.30",
+          "shots": "1",
+          "chances_created": "0",
+          "shots_on_target": "1",
+          "touches": "37",
+          "interceptions": "2"
+        },
+        {
+          "player": "Jay Dasilva",
+          "minutes": "16",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.03",
+          "chances_created": "1",
+          "touches": "8",
+          "interceptions": "0"
+        },
+        {
+          "player": "Gustavo Hamer",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.01",
+          "xa": "0.25",
+          "shots": "1",
+          "chances_created": "4",
+          "shots_on_target": "0",
+          "touches": "64",
+          "interceptions": "0"
+        },
+        {
+          "player": "Brandon Thomas-Asante",
+          "minutes": "33",
+          "goals": "0",
+          "assists": "1",
+          "xa": "0.12",
+          "chances_created": "1",
+          "touches": "8",
+          "interceptions": "0"
+        },
+        {
+          "player": "Ephron Mason-Clark",
+          "minutes": "15",
+          "goals": "1",
+          "assists": "0",
+          "xg": "0.57",
+          "shots": "1",
+          "chances_created": "0",
+          "shots_on_target": "1",
+          "touches": "3",
+          "interceptions": "0"
+        },
+        {
+          "player": "Victor Torp",
+          "minutes": "74",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.09",
+          "xa": "0.04",
+          "shots": "3",
+          "chances_created": "0",
+          "shots_on_target": "0",
+          "touches": "40",
+          "interceptions": "1"
+        },
+        {
+          "player": "Yann Gboho",
+          "minutes": "75",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.13",
+          "xa": "0.26",
+          "shots": "1",
+          "chances_created": "0",
+          "shots_on_target": "1",
+          "touches": "29",
+          "interceptions": "0"
+        },
+        {
+          "player": "Tatsuhiro Sakamoto",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "chances_created": "1",
+          "touches": "22",
+          "interceptions": "1"
+        },
+        {
+          "player": "Milan van Ewijk",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.02",
+          "chances_created": "1",
+          "touches": "54",
+          "interceptions": "5"
+        },
+        {
+          "player": "Bobby Thomas",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.03",
+          "shots": "1",
+          "chances_created": "0",
+          "shots_on_target": "0",
+          "touches": "54",
+          "interceptions": "3"
+        },
+        {
+          "player": "Carl Rushworth",
+          "minutes": "90",
+          "saves": "1",
+          "touches": "32",
+          "interceptions": "0"
+        },
+        {
+          "player": "Aurèle Amenda",
+          "minutes": "74",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.20",
+          "xa": "0.01",
+          "shots": "3",
+          "chances_created": "1",
+          "shots_on_target": "1",
+          "touches": "30",
+          "interceptions": "1"
+        },
+        {
+          "player": "Sidiki Cherif",
+          "minutes": "57",
+          "goals": "0",
+          "assists": "0",
+          "chances_created": "0",
+          "touches": "11",
+          "interceptions": "0"
+        },
+        {
+          "player": "Stephen Mfuni",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.57",
+          "chances_created": "1",
+          "touches": "36",
+          "interceptions": "2"
+        },
+        {
+          "player": "Caleb Yirenkyi",
+          "minutes": "16",
+          "goals": "0",
+          "assists": "0",
+          "chances_created": "0",
+          "touches": "9",
+          "interceptions": "0"
+        }
+      ]
+    },
+    "away": {
+      "columns": [
+        {
+          "stat": "player",
+          "label": "Player"
+        },
+        {
+          "stat": "minutes",
+          "label": "Min"
+        },
+        {
+          "stat": "goals",
+          "label": "Gls"
+        },
+        {
+          "stat": "assists",
+          "label": "Ast"
+        },
+        {
+          "stat": "shots",
+          "label": "Sh"
+        },
+        {
+          "stat": "shots_on_target",
+          "label": "SoT"
+        },
+        {
+          "stat": "xg",
+          "label": "xG"
+        },
+        {
+          "stat": "xa",
+          "label": "xA"
+        },
+        {
+          "stat": "chances_created",
+          "label": "CC"
+        },
+        {
+          "stat": "touches",
+          "label": "Touches"
+        },
+        {
+          "stat": "interceptions",
+          "label": "Int"
+        },
+        {
+          "stat": "saves",
+          "label": "Saves"
+        }
+      ],
+      "rows": [
+        {
+          "player": "Danny Welbeck",
+          "minutes": "24",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.05",
+          "xa": "0.01",
+          "shots": "1",
+          "chances_created": "0",
+          "shots_on_target": "1",
+          "touches": "13",
+          "interceptions": "0"
+        },
+        {
+          "player": "Jordan Henderson",
+          "minutes": "89",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.15",
+          "chances_created": "3",
+          "touches": "95",
+          "interceptions": "1"
+        },
+        {
+          "player": "Emiliano Martínez",
+          "minutes": "90",
+          "saves": "4",
+          "touches": "61",
+          "interceptions": "0"
+        },
+        {
+          "player": "Pedro Neto",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xg": "0.31",
+          "xa": "0.06",
+          "shots": "4",
+          "chances_created": "1",
+          "shots_on_target": "0",
+          "touches": "53",
+          "interceptions": "0"
+        },
+        {
+          "player": "Morgan Rogers",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "1",
+          "xg": "0.06",
+          "xa": "0.20",
+          "shots": "1",
+          "chances_created": "1",
+          "shots_on_target": "0",
+          "touches": "75",
+          "interceptions": "0"
+        },
+        {
+          "player": "Wesley Fofana",
+          "minutes": "15",
+          "goals": "0",
+          "assists": "0",
+          "chances_created": "0",
+          "touches": "12",
+          "interceptions": "0"
+        },
+        {
+          "player": "Maxence Lacroix",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.01",
+          "chances_created": "0",
+          "touches": "109",
+          "interceptions": "1"
+        },
+        {
+          "player": "Pep Chavarría",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.01",
+          "chances_created": "0",
+          "touches": "94",
+          "interceptions": "2"
+        },
+        {
+          "player": "João Pedro",
+          "minutes": "66",
+          "goals": "3",
+          "assists": "0",
+          "xg": "1.48",
+          "xa": "0.03",
+          "shots": "4",
+          "chances_created": "0",
+          "shots_on_target": "3",
+          "touches": "34",
+          "interceptions": "0"
+        },
+        {
+          "player": "Cole Palmer",
+          "minutes": "89",
+          "goals": "0",
+          "assists": "1",
+          "xg": "0.09",
+          "xa": "0.27",
+          "shots": "3",
+          "chances_created": "2",
+          "shots_on_target": "0",
+          "touches": "77",
+          "interceptions": "1"
+        },
+        {
+          "player": "Moisés Caicedo",
+          "minutes": "75",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.01",
+          "chances_created": "0",
+          "touches": "89",
+          "interceptions": "2"
+        },
+        {
+          "player": "Roméo Lavia",
+          "minutes": "15",
+          "goals": "0",
+          "assists": "0",
+          "chances_created": "0",
+          "touches": "15",
+          "interceptions": "0"
+        },
+        {
+          "player": "Malo Gusto",
+          "minutes": "75",
+          "goals": "0",
+          "assists": "1",
+          "xa": "0.23",
+          "chances_created": "3",
+          "touches": "54",
+          "interceptions": "0"
+        },
+        {
+          "player": "Valentín Barco",
+          "minutes": "1",
+          "goals": "0",
+          "assists": "0",
+          "chances_created": "0",
+          "touches": "4",
+          "interceptions": "0"
+        },
+        {
+          "player": "Josh Acheampong",
+          "minutes": "90",
+          "goals": "0",
+          "assists": "0",
+          "xa": "0.01",
+          "chances_created": "0",
+          "touches": "91",
+          "interceptions": "0"
+        },
+        {
+          "player": "Geovany Quenda",
+          "minutes": "1",
+          "goals": "0",
+          "assists": "0",
+          "chances_created": "0",
+          "touches": "3",
+          "interceptions": "0"
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "minute": 5,
+      "side": "home",
+      "player": "Yann Gboho",
+      "x": 0.811,
+      "y": 0.625,
+      "xg": 0.134,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 7,
+      "side": "away",
+      "player": "João Pedro",
+      "x": 0.922,
+      "y": 0.522,
+      "xg": 0.475,
+      "result": "Goal",
+      "situation": "RegularPlay",
+      "shotType": "LeftFoot"
+    },
+    {
+      "minute": 8,
+      "side": "home",
+      "player": "Victor Torp",
+      "x": 0.721,
+      "y": 0.838,
+      "xg": 0.011,
+      "result": "Miss",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 12,
+      "side": "home",
+      "player": "Aurèle Amenda",
+      "x": 0.929,
+      "y": 0.549,
+      "xg": 0.071,
+      "result": "Miss",
+      "situation": "FromCorner",
+      "shotType": "Header"
+    },
+    {
+      "minute": 17,
+      "side": "away",
+      "player": "Cole Palmer",
+      "x": 0.852,
+      "y": 0.519,
+      "xg": 0.049,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "LeftFoot"
+    },
+    {
+      "minute": 17,
+      "side": "away",
+      "player": "Morgan Rogers",
+      "x": 0.86,
+      "y": 0.446,
+      "xg": 0.059,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 20,
+      "side": "away",
+      "player": "Pedro Neto",
+      "x": 0.885,
+      "y": 0.388,
+      "xg": 0.055,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 24,
+      "side": "away",
+      "player": "Cole Palmer",
+      "x": 0.778,
+      "y": 0.682,
+      "xg": 0.023,
+      "result": "AttemptSaved",
+      "situation": "SetPiece",
+      "shotType": "LeftFoot"
+    },
+    {
+      "minute": 26,
+      "side": "away",
+      "player": "Pedro Neto",
+      "x": 0.765,
+      "y": 0.056,
+      "xg": 0.035,
+      "result": "Miss",
+      "situation": "FreeKick",
+      "shotType": "LeftFoot"
+    },
+    {
+      "minute": 28,
+      "side": "home",
+      "player": "Bobby Thomas",
+      "x": 0.892,
+      "y": 0.554,
+      "xg": 0.03,
+      "result": "Miss",
+      "situation": "ThrowInSetPiece",
+      "shotType": "Header"
+    },
+    {
+      "minute": 30,
+      "side": "home",
+      "player": "Aurèle Amenda",
+      "x": 0.935,
+      "y": 0.472,
+      "xg": 0.105,
+      "result": "Miss",
+      "situation": "FromCorner",
+      "shotType": "Header"
+    },
+    {
+      "minute": 47,
+      "side": "away",
+      "player": "Cole Palmer",
+      "x": 0.761,
+      "y": 0.655,
+      "xg": 0.018,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "LeftFoot"
+    },
+    {
+      "minute": 47,
+      "side": "home",
+      "player": "Ethan Pinnock",
+      "x": 0.964,
+      "y": 0.502,
+      "xg": 0.303,
+      "result": "AttemptSaved",
+      "situation": "SetPiece",
+      "shotType": "Header"
+    },
+    {
+      "minute": 50,
+      "side": "away",
+      "player": "João Pedro",
+      "x": 0.837,
+      "y": 0.584,
+      "xg": 0.041,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 54,
+      "side": "home",
+      "player": "Victor Torp",
+      "x": 0.865,
+      "y": 0.474,
+      "xg": 0.067,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "LeftFoot"
+    },
+    {
+      "minute": 56,
+      "side": "away",
+      "player": "João Pedro",
+      "x": 0.959,
+      "y": 0.512,
+      "xg": 0.816,
+      "result": "Goal",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 62,
+      "side": "away",
+      "player": "João Pedro",
+      "x": 0.911,
+      "y": 0.651,
+      "xg": 0.148,
+      "result": "Goal",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 67,
+      "side": "away",
+      "player": "Danny Welbeck",
+      "x": 0.9,
+      "y": 0.719,
+      "xg": 0.049,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 71,
+      "side": "home",
+      "player": "Victor Torp",
+      "x": 0.803,
+      "y": 0.435,
+      "xg": 0.015,
+      "result": "AttemptSaved",
+      "situation": "SetPiece",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 73,
+      "side": "home",
+      "player": "Aurèle Amenda",
+      "x": 0.752,
+      "y": 0.66,
+      "xg": 0.026,
+      "result": "AttemptSaved",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 76,
+      "side": "home",
+      "player": "Ephron Mason-Clark",
+      "x": 0.892,
+      "y": 0.529,
+      "xg": 0.574,
+      "result": "Goal",
+      "situation": "FastBreak",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 85,
+      "side": "away",
+      "player": "Pedro Neto",
+      "x": 0.868,
+      "y": 0.432,
+      "xg": 0.185,
+      "result": "Miss",
+      "situation": "RegularPlay",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 94,
+      "side": "home",
+      "player": "Gustavo Hamer",
+      "x": 0.905,
+      "y": 0.172,
+      "xg": 0.009,
+      "result": "Miss",
+      "situation": "FromCorner",
+      "shotType": "RightFoot"
+    },
+    {
+      "minute": 97,
+      "side": "away",
+      "player": "Pedro Neto",
+      "x": 0.804,
+      "y": 0.572,
+      "xg": 0.031,
+      "result": "Miss",
+      "situation": "SetPiece",
+      "shotType": "RightFoot"
+    }
+  ],
+  "xgFlow": [
+    {
+      "minute": 5,
+      "home": 0.13,
+      "away": 0.0,
+      "goal": false,
+      "side": "home",
+      "player": "Yann Gboho"
+    },
+    {
+      "minute": 7,
+      "home": 0.13,
+      "away": 0.47,
+      "goal": true,
+      "side": "away",
+      "player": "João Pedro"
+    },
+    {
+      "minute": 8,
+      "home": 0.15,
+      "away": 0.47,
+      "goal": false,
+      "side": "home",
+      "player": "Victor Torp"
+    },
+    {
+      "minute": 12,
+      "home": 0.22,
+      "away": 0.47,
+      "goal": false,
+      "side": "home",
+      "player": "Aurèle Amenda"
+    },
+    {
+      "minute": 17,
+      "home": 0.22,
+      "away": 0.52,
+      "goal": false,
+      "side": "away",
+      "player": "Cole Palmer"
+    },
+    {
+      "minute": 17,
+      "home": 0.22,
+      "away": 0.58,
+      "goal": false,
+      "side": "away",
+      "player": "Morgan Rogers"
+    },
+    {
+      "minute": 20,
+      "home": 0.22,
+      "away": 0.64,
+      "goal": false,
+      "side": "away",
+      "player": "Pedro Neto"
+    },
+    {
+      "minute": 24,
+      "home": 0.22,
+      "away": 0.66,
+      "goal": false,
+      "side": "away",
+      "player": "Cole Palmer"
+    },
+    {
+      "minute": 26,
+      "home": 0.22,
+      "away": 0.7,
+      "goal": false,
+      "side": "away",
+      "player": "Pedro Neto"
+    },
+    {
+      "minute": 28,
+      "home": 0.25,
+      "away": 0.7,
+      "goal": false,
+      "side": "home",
+      "player": "Bobby Thomas"
+    },
+    {
+      "minute": 30,
+      "home": 0.35,
+      "away": 0.7,
+      "goal": false,
+      "side": "home",
+      "player": "Aurèle Amenda"
+    },
+    {
+      "minute": 47,
+      "home": 0.35,
+      "away": 0.71,
+      "goal": false,
+      "side": "away",
+      "player": "Cole Palmer"
+    },
+    {
+      "minute": 47,
+      "home": 0.65,
+      "away": 0.71,
+      "goal": false,
+      "side": "home",
+      "player": "Ethan Pinnock"
+    },
+    {
+      "minute": 50,
+      "home": 0.65,
+      "away": 0.76,
+      "goal": false,
+      "side": "away",
+      "player": "João Pedro"
+    },
+    {
+      "minute": 54,
+      "home": 0.72,
+      "away": 0.76,
+      "goal": false,
+      "side": "home",
+      "player": "Victor Torp"
+    },
+    {
+      "minute": 56,
+      "home": 0.72,
+      "away": 1.57,
+      "goal": true,
+      "side": "away",
+      "player": "João Pedro"
+    },
+    {
+      "minute": 62,
+      "home": 0.72,
+      "away": 1.72,
+      "goal": true,
+      "side": "away",
+      "player": "João Pedro"
+    },
+    {
+      "minute": 67,
+      "home": 0.72,
+      "away": 1.77,
+      "goal": false,
+      "side": "away",
+      "player": "Danny Welbeck"
+    },
+    {
+      "minute": 71,
+      "home": 0.74,
+      "away": 1.77,
+      "goal": false,
+      "side": "home",
+      "player": "Victor Torp"
+    },
+    {
+      "minute": 73,
+      "home": 0.76,
+      "away": 1.77,
+      "goal": false,
+      "side": "home",
+      "player": "Aurèle Amenda"
+    },
+    {
+      "minute": 76,
+      "home": 1.34,
+      "away": 1.77,
+      "goal": true,
+      "side": "home",
+      "player": "Ephron Mason-Clark"
+    },
+    {
+      "minute": 85,
+      "home": 1.34,
+      "away": 1.95,
+      "goal": false,
+      "side": "away",
+      "player": "Pedro Neto"
+    },
+    {
+      "minute": 94,
+      "home": 1.34,
+      "away": 1.95,
+      "goal": false,
+      "side": "home",
+      "player": "Gustavo Hamer"
+    },
+    {
+      "minute": 97,
+      "home": 1.34,
+      "away": 1.98,
+      "goal": false,
+      "side": "away",
+      "player": "Pedro Neto"
+    }
+  ],
+  "keepers": null,
+  "teamStats": {
+    "possession": {
+      "home": 28,
+      "away": 72
+    },
+    "shots": {
+      "home": 11,
+      "away": 13
+    },
+    "sot": {
+      "home": 4,
+      "away": 4
+    },
+    "xg": {
+      "home": 1.35,
+      "away": 1.99
+    },
+    "saves": {
+      "home": 1,
+      "away": 4
+    },
+    "fouls": {
+      "home": 15,
+      "away": 11
+    },
+    "corners": {
+      "home": 5,
+      "away": 1
+    },
+    "interceptions": {
+      "home": 15,
+      "away": 7
+    },
+    "offsides": {
+      "home": 2,
+      "away": 0
+    },
+    "tackles": {
+      "home": 15,
+      "away": 11
+    },
+    "aerials": {
+      "home": 16,
+      "away": 8
+    },
+    "clearances": {
+      "home": 14,
+      "away": 20
+    },
+    "yellow": {
+      "home": 2,
+      "away": 3
+    },
+    "red": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "home": {
+    "slug": "coventry-city",
+    "name": "Coventry City",
+    "score": 1,
+    "pens": null,
+    "formation": "3-4-2-1",
+    "manager": "Frank Lampard",
+    "xg": 1.35
+  },
+  "away": {
+    "slug": "chelsea",
+    "name": "Chelsea",
+    "score": 3,
+    "pens": null,
+    "formation": "4-2-3-1",
+    "manager": "Xabi Alonso",
+    "xg": 1.99
+  },
+  "id": "fotmob-5795576",
+  "source": "fotmob",
+  "reportUrl": "https://www.fotmob.com/match/5795576",
+  "kickoffUTC": "2026-12-27T14:00:00.000Z",
+  "h2h": [
+    {
+      "date": "2001-03-03",
+      "venue": "Home",
+      "gf": 0,
+      "ga": 0,
+      "home": "coventry-city",
+      "competition": "Premier League",
+      "matchId": "4d984d47"
+    },
+    {
+      "date": "2000-10-21",
+      "venue": "Away",
+      "gf": 1,
+      "ga": 6,
+      "home": "chelsea",
+      "competition": "Premier League",
+      "matchId": "4e2d4113"
+    },
+    {
+      "date": "2000-04-12",
+      "venue": "Away",
+      "gf": 1,
+      "ga": 2,
+      "home": "chelsea",
+      "competition": "Premier League",
+      "matchId": "855a2d85"
+    },
+    {
+      "date": "2000-01-04",
+      "venue": "Home",
+      "gf": 2,
+      "ga": 2,
+      "home": "coventry-city",
+      "competition": "Premier League",
+      "matchId": "18882193"
+    },
+    {
+      "date": "1999-01-16",
+      "venue": "Away",
+      "gf": 1,
+      "ga": 2,
+      "home": "chelsea",
+      "competition": "Premier League",
+      "matchId": "47d3c997"
+    }
+  ],
+  "h2hUrl": "https://fbref.com/en/stathead/matchup/teams/f7e3dfe9/cff3d9bb/Coventry-City-vs-Chelsea-History",
+  "tactical": {
+    "matchId": "fotmob-5795576",
+    "date": "2026-12-27",
+    "homeTeam": "Coventry City",
+    "awayTeam": "Chelsea",
+    "sources": {
+      "events": "whoscored:1983725",
+      "fotmob": "https://www.fotmob.com/match/5795576"
+    },
+    "passNetwork": {
+      "home": {
+        "nodes": [
+          {
+            "player": "Gustavo Hamer",
+            "number": 38,
+            "x": 46.0,
+            "y": 52.2,
+            "passes": 22,
+            "fullName": "Gustavo Hamer",
+            "touches": 45
+          },
+          {
+            "player": "Victor Torp",
+            "number": 29,
+            "x": 51.6,
+            "y": 58.6,
+            "passes": 18,
+            "fullName": "Victor Torp",
+            "touches": 33
+          },
+          {
+            "player": "Bobby Thomas",
+            "number": 4,
+            "x": 31.6,
+            "y": 65.2,
+            "passes": 17,
+            "fullName": "Bobby Thomas",
+            "touches": 33
+          },
+          {
+            "player": "Milan van Ewijk",
+            "number": 27,
+            "x": 47.2,
+            "y": 86.8,
+            "passes": 16,
+            "fullName": "Milan van Ewijk",
+            "touches": 43
+          },
+          {
+            "player": "Ethan Pinnock",
+            "number": 2,
+            "x": 39.8,
+            "y": 35.8,
+            "passes": 16,
+            "fullName": "Ethan Pinnock",
+            "touches": 30
+          },
+          {
+            "player": "Stephen Mfuni",
+            "number": 12,
+            "x": 40.0,
+            "y": 15.0,
+            "passes": 13,
+            "fullName": "Stephen Mfuni",
+            "touches": 25
+          },
+          {
+            "player": "Aurèle Amenda",
+            "number": 24,
+            "x": 51.1,
+            "y": 78.4,
+            "passes": 12,
+            "fullName": "Aurèle Amenda",
+            "touches": 29
+          },
+          {
+            "player": "Carl Rushworth",
+            "number": 19,
+            "x": 16.0,
+            "y": 46.3,
+            "passes": 12,
+            "fullName": "Carl Rushworth",
+            "touches": 25
+          },
+          {
+            "player": "Yann Gboho",
+            "number": 34,
+            "x": 52.8,
+            "y": 46.1,
+            "passes": 8,
+            "fullName": "Yann Gboho",
+            "touches": 24
+          },
+          {
+            "player": "Tatsuhiro Sakamoto",
+            "number": 7,
+            "x": 58.7,
+            "y": 88.6,
+            "passes": 6,
+            "fullName": "Tatsuhiro Sakamoto",
+            "touches": 17
+          },
+          {
+            "player": "Sidiki Cherif",
+            "number": 49,
+            "x": 66.0,
+            "y": 51.5,
+            "passes": 1,
+            "fullName": "Sidiki Cherif",
+            "touches": 12
+          }
+        ],
+        "edges": [
+          {
+            "from": 4,
+            "to": 24,
+            "count": 5
+          },
+          {
+            "from": 19,
+            "to": 29,
+            "count": 5
+          },
+          {
+            "from": 2,
+            "to": 19,
+            "count": 5
+          },
+          {
+            "from": 4,
+            "to": 19,
+            "count": 4
+          },
+          {
+            "from": 2,
+            "to": 38,
+            "count": 4
+          },
+          {
+            "from": 27,
+            "to": 24,
+            "count": 4
+          },
+          {
+            "from": 24,
+            "to": 4,
+            "count": 4
+          },
+          {
+            "from": 29,
+            "to": 27,
+            "count": 3
+          },
+          {
+            "from": 7,
+            "to": 29,
+            "count": 3
+          },
+          {
+            "from": 27,
+            "to": 4,
+            "count": 3
+          },
+          {
+            "from": 38,
+            "to": 27,
+            "count": 3
+          },
+          {
+            "from": 38,
+            "to": 24,
+            "count": 3
+          },
+          {
+            "from": 38,
+            "to": 2,
+            "count": 3
+          },
+          {
+            "from": 12,
+            "to": 2,
+            "count": 3
+          },
+          {
+            "from": 12,
+            "to": 38,
+            "count": 3
+          },
+          {
+            "from": 38,
+            "to": 29,
+            "count": 3
+          },
+          {
+            "from": 29,
+            "to": 2,
+            "count": 3
+          }
+        ],
+        "cutoffMinute": 56.0,
+        "cutoffLabel": "Minutes 0' to 56'"
+      },
+      "away": {
+        "nodes": [
+          {
+            "player": "Maxence Lacroix",
+            "number": 5,
+            "x": 33.3,
+            "y": 36.5,
+            "passes": 66,
+            "fullName": "Maxence Lacroix",
+            "touches": 85
+          },
+          {
+            "player": "Josh Acheampong",
+            "number": 34,
+            "x": 38.7,
+            "y": 72.9,
+            "passes": 66,
+            "fullName": "Josh Acheampong",
+            "touches": 77
+          },
+          {
+            "player": "Pep Chavarría",
+            "number": 29,
+            "x": 43.0,
+            "y": 16.3,
+            "passes": 60,
+            "fullName": "Pep Chavarría",
+            "touches": 84
+          },
+          {
+            "player": "Moisés Caicedo",
+            "number": 25,
+            "x": 43.0,
+            "y": 41.6,
+            "passes": 57,
+            "fullName": "Moisés Caicedo",
+            "touches": 76
+          },
+          {
+            "player": "Jordan Henderson",
+            "number": 14,
+            "x": 52.0,
+            "y": 59.4,
+            "passes": 49,
+            "fullName": "Jordan Henderson",
+            "touches": 65
+          },
+          {
+            "player": "Cole Palmer",
+            "number": 10,
+            "x": 59.5,
+            "y": 59.0,
+            "passes": 39,
+            "fullName": "Cole Palmer",
+            "touches": 52
+          },
+          {
+            "player": "Malo Gusto",
+            "number": 27,
+            "x": 50.6,
+            "y": 86.2,
+            "passes": 35,
+            "fullName": "Malo Gusto",
+            "touches": 45
+          },
+          {
+            "player": "Emiliano Martínez",
+            "number": 1,
+            "x": 13.6,
+            "y": 50.7,
+            "passes": 31,
+            "fullName": "Emiliano Martínez",
+            "touches": 52
+          },
+          {
+            "player": "Morgan Rogers",
+            "number": 17,
+            "x": 53.2,
+            "y": 35.8,
+            "passes": 29,
+            "fullName": "Morgan Rogers",
+            "touches": 59
+          },
+          {
+            "player": "Pedro Neto",
+            "number": 7,
+            "x": 58.0,
+            "y": 16.8,
+            "passes": 26,
+            "fullName": "Pedro Neto",
+            "touches": 41
+          },
+          {
+            "player": "João Pedro",
+            "number": 9,
+            "x": 62.7,
+            "y": 42.6,
+            "passes": 15,
+            "fullName": "João Pedro",
+            "touches": 38
+          }
+        ],
+        "edges": [
+          {
+            "from": 5,
+            "to": 29,
+            "count": 20
+          },
+          {
+            "from": 34,
+            "to": 27,
+            "count": 18
+          },
+          {
+            "from": 5,
+            "to": 34,
+            "count": 13
+          },
+          {
+            "from": 29,
+            "to": 5,
+            "count": 12
+          },
+          {
+            "from": 29,
+            "to": 25,
+            "count": 11
+          },
+          {
+            "from": 29,
+            "to": 7,
+            "count": 11
+          },
+          {
+            "from": 34,
+            "to": 5,
+            "count": 11
+          },
+          {
+            "from": 27,
+            "to": 34,
+            "count": 11
+          },
+          {
+            "from": 25,
+            "to": 14,
+            "count": 9
+          },
+          {
+            "from": 7,
+            "to": 29,
+            "count": 9
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "count": 9
+          },
+          {
+            "from": 14,
+            "to": 25,
+            "count": 9
+          },
+          {
+            "from": 27,
+            "to": 14,
+            "count": 8
+          },
+          {
+            "from": 1,
+            "to": 34,
+            "count": 8
+          },
+          {
+            "from": 25,
+            "to": 34,
+            "count": 8
+          },
+          {
+            "from": 34,
+            "to": 1,
+            "count": 8
+          },
+          {
+            "from": 10,
+            "to": 14,
+            "count": 8
+          },
+          {
+            "from": 25,
+            "to": 29,
+            "count": 7
+          },
+          {
+            "from": 29,
+            "to": 17,
+            "count": 7
+          },
+          {
+            "from": 34,
+            "to": 14,
+            "count": 7
+          },
+          {
+            "from": 25,
+            "to": 5,
+            "count": 7
+          },
+          {
+            "from": 14,
+            "to": 34,
+            "count": 7
+          },
+          {
+            "from": 14,
+            "to": 10,
+            "count": 7
+          },
+          {
+            "from": 17,
+            "to": 9,
+            "count": 6
+          },
+          {
+            "from": 5,
+            "to": 25,
+            "count": 6
+          },
+          {
+            "from": 14,
+            "to": 5,
+            "count": 6
+          },
+          {
+            "from": 25,
+            "to": 17,
+            "count": 6
+          },
+          {
+            "from": 25,
+            "to": 10,
+            "count": 6
+          },
+          {
+            "from": 1,
+            "to": 5,
+            "count": 6
+          },
+          {
+            "from": 34,
+            "to": 25,
+            "count": 6
+          },
+          {
+            "from": 27,
+            "to": 10,
+            "count": 6
+          },
+          {
+            "from": 14,
+            "to": 27,
+            "count": 5
+          },
+          {
+            "from": 29,
+            "to": 1,
+            "count": 5
+          },
+          {
+            "from": 29,
+            "to": 10,
+            "count": 5
+          },
+          {
+            "from": 17,
+            "to": 10,
+            "count": 5
+          },
+          {
+            "from": 10,
+            "to": 17,
+            "count": 5
+          },
+          {
+            "from": 17,
+            "to": 25,
+            "count": 5
+          },
+          {
+            "from": 5,
+            "to": 10,
+            "count": 4
+          },
+          {
+            "from": 10,
+            "to": 7,
+            "count": 4
+          },
+          {
+            "from": 34,
+            "to": 10,
+            "count": 4
+          },
+          {
+            "from": 10,
+            "to": 27,
+            "count": 4
+          },
+          {
+            "from": 29,
+            "to": 9,
+            "count": 4
+          },
+          {
+            "from": 17,
+            "to": 14,
+            "count": 4
+          },
+          {
+            "from": 7,
+            "to": 17,
+            "count": 4
+          },
+          {
+            "from": 10,
+            "to": 25,
+            "count": 4
+          },
+          {
+            "from": 1,
+            "to": 25,
+            "count": 3
+          },
+          {
+            "from": 25,
+            "to": 9,
+            "count": 3
+          },
+          {
+            "from": 9,
+            "to": 25,
+            "count": 3
+          },
+          {
+            "from": 10,
+            "to": 29,
+            "count": 3
+          },
+          {
+            "from": 27,
+            "to": 9,
+            "count": 3
+          },
+          {
+            "from": 25,
+            "to": 1,
+            "count": 3
+          },
+          {
+            "from": 1,
+            "to": 14,
+            "count": 3
+          },
+          {
+            "from": 7,
+            "to": 25,
+            "count": 3
+          },
+          {
+            "from": 14,
+            "to": 7,
+            "count": 3
+          },
+          {
+            "from": 14,
+            "to": 17,
+            "count": 3
+          },
+          {
+            "from": 7,
+            "to": 9,
+            "count": 3
+          },
+          {
+            "from": 1,
+            "to": 29,
+            "count": 3
+          },
+          {
+            "from": 10,
+            "to": 34,
+            "count": 3
+          },
+          {
+            "from": 9,
+            "to": 17,
+            "count": 3
+          },
+          {
+            "from": 9,
+            "to": 14,
+            "count": 3
+          }
+        ],
+        "cutoffMinute": 65.0,
+        "cutoffLabel": "Minutes 0' to 65'"
+      }
+    },
+    "territory": {
+      "rows": 8,
+      "cols": 12,
+      "grid": [
+        [
+          0.0,
+          0.5,
+          -0.11,
+          -0.27,
+          -0.56,
+          -0.07,
+          -0.8,
+          0.09,
+          -0.57,
+          0.0,
+          -0.2,
+          1.0
+        ],
+        [
+          -1.0,
+          -0.5,
+          0.0,
+          -0.33,
+          -0.23,
+          -0.73,
+          -0.43,
+          -0.7,
+          -0.09,
+          -0.43,
+          0.11,
+          1.0
+        ],
+        [
+          1.0,
+          0.43,
+          -0.45,
+          0.08,
+          0.12,
+          -0.68,
+          -0.52,
+          -0.9,
+          -0.62,
+          -0.4,
+          0.25,
+          0.0
+        ],
+        [
+          0.5,
+          0.29,
+          0.6,
+          0.03,
+          -0.88,
+          -0.78,
+          -0.6,
+          -1.0,
+          -0.9,
+          -0.67,
+          -0.78,
+          -0.67
+        ],
+        [
+          1.0,
+          0.17,
+          1.0,
+          0.09,
+          0.17,
+          -0.28,
+          -0.62,
+          -0.62,
+          -0.73,
+          -0.75,
+          -0.52,
+          -0.47
+        ],
+        [
+          0.0,
+          0.0,
+          0.17,
+          -0.12,
+          -0.24,
+          -0.3,
+          -0.29,
+          -0.53,
+          -0.67,
+          -0.71,
+          -0.25,
+          0.0
+        ],
+        [
+          0.33,
+          0.0,
+          -0.09,
+          0.25,
+          -0.23,
+          -0.3,
+          -0.48,
+          -0.78,
+          -0.39,
+          -0.33,
+          -0.85,
+          0.0
+        ],
+        [
+          -0.33,
+          0.11,
+          -0.56,
+          -0.04,
+          -0.29,
+          -0.24,
+          -0.16,
+          -0.12,
+          0.0,
+          -0.07,
+          -0.25,
+          0.5
+        ]
+      ],
+      "fieldTilt": {
+        "home": 37.0,
+        "away": 63.0
+      }
+    },
+    "leaders": {
+      "home": {
+        "defActions": [
+          {
+            "player": "Bobby Thomas",
+            "value": 19
+          },
+          {
+            "player": "Milan van Ewijk",
+            "value": 16
+          },
+          {
+            "player": "Ethan Pinnock",
+            "value": 14
+          }
+        ],
+        "xg": [
+          {
+            "player": "Ephron Mason-Clark",
+            "value": 0.57
+          },
+          {
+            "player": "Ethan Pinnock",
+            "value": 0.3
+          },
+          {
+            "player": "Aurèle Amenda",
+            "value": 0.2
+          }
+        ],
+        "xa": [
+          {
+            "player": "Stephen Mfuni",
+            "value": 0.57
+          },
+          {
+            "player": "Yann Gboho",
+            "value": 0.26
+          },
+          {
+            "player": "Gustavo Hamer",
+            "value": 0.25
+          }
+        ]
+      },
+      "away": {
+        "defActions": [
+          {
+            "player": "Pep Chavarría",
+            "value": 19
+          },
+          {
+            "player": "Maxence Lacroix",
+            "value": 13
+          },
+          {
+            "player": "Jordan Henderson",
+            "value": 9
+          }
+        ],
+        "xg": [
+          {
+            "player": "João Pedro",
+            "value": 1.48
+          },
+          {
+            "player": "Pedro Neto",
+            "value": 0.31
+          },
+          {
+            "player": "Cole Palmer",
+            "value": 0.09
+          }
+        ],
+        "xa": [
+          {
+            "player": "Cole Palmer",
+            "value": 0.27
+          },
+          {
+            "player": "Malo Gusto",
+            "value": 0.23
+          },
+          {
+            "player": "Morgan Rogers",
+            "value": 0.2
+          }
+        ]
+      }
+    },
+    "momentum": [
+      {
+        "minute": 0,
+        "value": 0.0
+      },
+      {
+        "minute": 1,
+        "value": 0.0
+      },
+      {
+        "minute": 2,
+        "value": -11.0
+      },
+      {
+        "minute": 3,
+        "value": -33.0
+      },
+      {
+        "minute": 4,
+        "value": -38.0
+      },
+      {
+        "minute": 5,
+        "value": -14.0
+      },
+      {
+        "minute": 6,
+        "value": -8.0
+      },
+      {
+        "minute": 7,
+        "value": -57.0
+      },
+      {
+        "minute": 8,
+        "value": -71.0
+      },
+      {
+        "minute": 9,
+        "value": -46.0
+      },
+      {
+        "minute": 10,
+        "value": 19.0
+      },
+      {
+        "minute": 11,
+        "value": 19.0
+      },
+      {
+        "minute": 12,
+        "value": 92.0
+      },
+      {
+        "minute": 13,
+        "value": 76.0
+      },
+      {
+        "minute": 14,
+        "value": 84.0
+      },
+      {
+        "minute": 15,
+        "value": 3.0
+      },
+      {
+        "minute": 16,
+        "value": 14.0
+      },
+      {
+        "minute": 17,
+        "value": -43.0
+      },
+      {
+        "minute": 18,
+        "value": -62.0
+      },
+      {
+        "minute": 19,
+        "value": -84.0
+      },
+      {
+        "minute": 20,
+        "value": -35.0
+      },
+      {
+        "minute": 21,
+        "value": -16.0
+      },
+      {
+        "minute": 22,
+        "value": -11.0
+      },
+      {
+        "minute": 23,
+        "value": -11.0
+      },
+      {
+        "minute": 24,
+        "value": -22.0
+      },
+      {
+        "minute": 25,
+        "value": -11.0
+      },
+      {
+        "minute": 26,
+        "value": -16.0
+      },
+      {
+        "minute": 27,
+        "value": -5.0
+      },
+      {
+        "minute": 28,
+        "value": 38.0
+      },
+      {
+        "minute": 29,
+        "value": 43.0
+      },
+      {
+        "minute": 30,
+        "value": 98.0
+      },
+      {
+        "minute": 31,
+        "value": 22.0
+      },
+      {
+        "minute": 32,
+        "value": 27.0
+      },
+      {
+        "minute": 33,
+        "value": -43.0
+      },
+      {
+        "minute": 34,
+        "value": -22.0
+      },
+      {
+        "minute": 35,
+        "value": -33.0
+      },
+      {
+        "minute": 36,
+        "value": -19.0
+      },
+      {
+        "minute": 37,
+        "value": -14.0
+      },
+      {
+        "minute": 38,
+        "value": -19.0
+      },
+      {
+        "minute": 39,
+        "value": -22.0
+      },
+      {
+        "minute": 40,
+        "value": -33.0
+      },
+      {
+        "minute": 41,
+        "value": -33.0
+      },
+      {
+        "minute": 42,
+        "value": -38.0
+      },
+      {
+        "minute": 43,
+        "value": 19.0
+      },
+      {
+        "minute": 44,
+        "value": 41.0
+      },
+      {
+        "minute": 45,
+        "value": 62.0
+      },
+      {
+        "minute": 45.5,
+        "value": 0.0
+      },
+      {
+        "minute": 46,
+        "value": 5.0
+      },
+      {
+        "minute": 47,
+        "value": 60.0
+      },
+      {
+        "minute": 48,
+        "value": 60.0
+      },
+      {
+        "minute": 49,
+        "value": 27.0
+      },
+      {
+        "minute": 50,
+        "value": -49.0
+      },
+      {
+        "minute": 51,
+        "value": -49.0
+      },
+      {
+        "minute": 52,
+        "value": -22.0
+      },
+      {
+        "minute": 53,
+        "value": 0.0
+      },
+      {
+        "minute": 54,
+        "value": 81.0
+      },
+      {
+        "minute": 55,
+        "value": 73.0
+      },
+      {
+        "minute": 56,
+        "value": -73.0
+      },
+      {
+        "minute": 57,
+        "value": -100.0
+      },
+      {
+        "minute": 58,
+        "value": -100.0
+      },
+      {
+        "minute": 59,
+        "value": -5.0
+      },
+      {
+        "minute": 60,
+        "value": -5.0
+      },
+      {
+        "minute": 61,
+        "value": -52.0
+      },
+      {
+        "minute": 62,
+        "value": -46.0
+      },
+      {
+        "minute": 63,
+        "value": -46.0
+      },
+      {
+        "minute": 64,
+        "value": -30.0
+      },
+      {
+        "minute": 65,
+        "value": -8.0
+      },
+      {
+        "minute": 66,
+        "value": -3.0
+      },
+      {
+        "minute": 67,
+        "value": -16.0
+      },
+      {
+        "minute": 68,
+        "value": -16.0
+      },
+      {
+        "minute": 69,
+        "value": -38.0
+      },
+      {
+        "minute": 70,
+        "value": -16.0
+      },
+      {
+        "minute": 71,
+        "value": -5.0
+      },
+      {
+        "minute": 72,
+        "value": 14.0
+      },
+      {
+        "minute": 73,
+        "value": 30.0
+      },
+      {
+        "minute": 74,
+        "value": 3.0
+      },
+      {
+        "minute": 75,
+        "value": -5.0
+      },
+      {
+        "minute": 76,
+        "value": 27.0
+      },
+      {
+        "minute": 77,
+        "value": 43.0
+      },
+      {
+        "minute": 78,
+        "value": 49.0
+      },
+      {
+        "minute": 79,
+        "value": 0.0
+      },
+      {
+        "minute": 80,
+        "value": 11.0
+      },
+      {
+        "minute": 81,
+        "value": 5.0
+      },
+      {
+        "minute": 82,
+        "value": 5.0
+      },
+      {
+        "minute": 83,
+        "value": -11.0
+      },
+      {
+        "minute": 84,
+        "value": -5.0
+      },
+      {
+        "minute": 85,
+        "value": -60.0
+      },
+      {
+        "minute": 86,
+        "value": -46.0
+      },
+      {
+        "minute": 87,
+        "value": -46.0
+      },
+      {
+        "minute": 88,
+        "value": -19.0
+      },
+      {
+        "minute": 89,
+        "value": -5.0
+      },
+      {
+        "minute": 90,
+        "value": -5.0
+      },
+      {
+        "minute": 90.5,
+        "value": 2.0
+      },
+      {
+        "minute": 90.75,
+        "value": 0.0
+      }
+    ],
+    "teamStats": {
+      "possession": {
+        "home": 28.0,
+        "away": 72.0
+      },
+      "totalShots": {
+        "home": 11.0,
+        "away": 13.0
+      },
+      "shotsOnTarget": {
+        "home": 4.0,
+        "away": 4.0
+      },
+      "passAccuracy": {
+        "home": 72.0,
+        "away": 89.0
+      },
+      "successfulDribbles": {
+        "home": 3.0,
+        "away": 5.0
+      },
+      "touchesInOppBox": {
+        "home": 27.0,
+        "away": 18.0
+      },
+      "duelsWon": {
+        "home": 44.0,
+        "away": 39.0
+      }
+    },
+    "shots": [
+      {
+        "minute": 5,
+        "side": "home",
+        "player": "Yann Gboho",
+        "x": 81.1,
+        "y": 62.5,
+        "xg": 0.134,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 7,
+        "side": "away",
+        "player": "João Pedro",
+        "x": 92.2,
+        "y": 52.2,
+        "xg": 0.475,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 8,
+        "side": "home",
+        "player": "Victor Torp",
+        "x": 72.1,
+        "y": 83.8,
+        "xg": 0.011,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 12,
+        "side": "home",
+        "player": "Aurèle Amenda",
+        "x": 92.9,
+        "y": 54.9,
+        "xg": 0.071,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 17,
+        "side": "away",
+        "player": "Cole Palmer",
+        "x": 85.2,
+        "y": 51.9,
+        "xg": 0.049,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 17,
+        "side": "away",
+        "player": "Morgan Rogers",
+        "x": 86.0,
+        "y": 44.6,
+        "xg": 0.059,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 20,
+        "side": "away",
+        "player": "Pedro Neto",
+        "x": 88.5,
+        "y": 38.8,
+        "xg": 0.055,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 24,
+        "side": "away",
+        "player": "Cole Palmer",
+        "x": 77.8,
+        "y": 68.2,
+        "xg": 0.023,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "SetPiece",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 26,
+        "side": "away",
+        "player": "Pedro Neto",
+        "x": 76.5,
+        "y": 5.6,
+        "xg": 0.035,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FreeKick",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 28,
+        "side": "home",
+        "player": "Bobby Thomas",
+        "x": 89.2,
+        "y": 55.4,
+        "xg": 0.03,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "ThrowInSetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 30,
+        "side": "home",
+        "player": "Aurèle Amenda",
+        "x": 93.5,
+        "y": 47.2,
+        "xg": 0.105,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 47,
+        "side": "away",
+        "player": "Cole Palmer",
+        "x": 76.1,
+        "y": 65.5,
+        "xg": 0.018,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 47,
+        "side": "home",
+        "player": "Ethan Pinnock",
+        "x": 96.4,
+        "y": 50.2,
+        "xg": 0.303,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "SetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 50,
+        "side": "away",
+        "player": "João Pedro",
+        "x": 83.7,
+        "y": 58.4,
+        "xg": 0.041,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 54,
+        "side": "home",
+        "player": "Victor Torp",
+        "x": 86.5,
+        "y": 47.4,
+        "xg": 0.067,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 56,
+        "side": "away",
+        "player": "João Pedro",
+        "x": 95.9,
+        "y": 51.2,
+        "xg": 0.816,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 62,
+        "side": "away",
+        "player": "João Pedro",
+        "x": 91.1,
+        "y": 65.1,
+        "xg": 0.148,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 67,
+        "side": "away",
+        "player": "Danny Welbeck",
+        "x": 90.0,
+        "y": 71.9,
+        "xg": 0.049,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 71,
+        "side": "home",
+        "player": "Victor Torp",
+        "x": 80.3,
+        "y": 43.5,
+        "xg": 0.015,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "SetPiece",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 73,
+        "side": "home",
+        "player": "Aurèle Amenda",
+        "x": 75.2,
+        "y": 66.0,
+        "xg": 0.026,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 76,
+        "side": "home",
+        "player": "Ephron Mason-Clark",
+        "x": 89.2,
+        "y": 52.9,
+        "xg": 0.574,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 85,
+        "side": "away",
+        "player": "Pedro Neto",
+        "x": 86.8,
+        "y": 43.2,
+        "xg": 0.185,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 94,
+        "side": "home",
+        "player": "Gustavo Hamer",
+        "x": 90.5,
+        "y": 17.2,
+        "xg": 0.009,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 97,
+        "side": "away",
+        "player": "Pedro Neto",
+        "x": 80.4,
+        "y": 57.2,
+        "xg": 0.031,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "RightFoot"
+      }
+    ]
+  }
+}

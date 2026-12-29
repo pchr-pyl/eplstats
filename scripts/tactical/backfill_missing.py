@@ -18,17 +18,27 @@ PY = [sys.executable, "-X", "utf8"]
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--season", required=True)
+    ap.add_argument("--match", action="append", help="Only backfill this public match id (repeatable)")
     args = ap.parse_args()
     today = date.today().isoformat()
     matches = {}
     for path in (ROOT / "data" / "built").glob("*/matches.json"):
         for row in json.loads(path.read_text(encoding="utf-8")):
-            mid = row.get("matchId")
+            # Some recent Opta-confirmed fixtures have no FBref match report
+            # id yet, but do have a durable FotMob detail id. Tactical payloads
+            # use that id as their public match key and can still map to WS.
+            mid = row.get("matchId") or row.get("detailId")
             if (row.get("season") == args.season
                     and row.get("date") and row["date"] <= today and mid):
                 matches[mid] = row
+    requested = set(args.match or [])
+    unknown = requested - matches.keys()
+    if unknown:
+        print("match ids not found in built season: " + ", ".join(sorted(unknown)))
+        return 1
     missing = [mid for mid in sorted(matches)
-               if not (ROOT / "data" / "raw" / "tactical" / f"{mid}.json").exists()]
+               if (not requested or mid in requested)
+               and not (ROOT / "data" / "raw" / "tactical" / f"{mid}.json").exists()]
     failures = []
     for i, mid in enumerate(missing, 1):
         result = subprocess.run(PY + ["scripts/tactical/build_tactical.py", mid], cwd=ROOT)

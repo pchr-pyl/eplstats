@@ -102,7 +102,14 @@ function Flow({ m, colors, names }: Ctx) {
   const ref = useSeen<HTMLDivElement>();
   const mom = m.tactical?.momentum ?? [];
   const evs = m.events.filter((e) => goalKind(e.type) || e.type === 'red' || e.type === 'second_yellow');
-  const minute = (e: { sort: number }) => Math.floor(e.sort / 100) + (e.sort % 100) / 10;
+  const minute = (e: { minute: string; sort: number }) => {
+    // FotMob stores `sort` as the event's list index, while other match feeds
+    // encode a time there. Use the displayed minute when it is available.
+    const match = /^(\d+)(?:\+(\d+))?$/.exec(e.minute);
+    return match
+      ? Number(match[1]) + Number(match[2] ?? 0) / 10
+      : Math.floor(e.sort / 100) + (e.sort % 100) / 10;
+  };
   const end = Math.max(90, ...mom.map((x) => x.minute), ...evs.map(minute));
   const peak = Math.max(1, ...mom.map((x) => Math.abs(x.value)));
   return (

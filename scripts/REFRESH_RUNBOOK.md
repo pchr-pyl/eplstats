@@ -150,7 +150,8 @@ nothing was pushed). Print a 5-line summary in the final message.
 Per-match tactical JSON for new matches: `python -X utf8 scripts/tactical/build_tactical.py <fbrefMatchId>`
 → `data/raw/tactical/{fbrefMatchId}.json`. See AGENTS.md "Match tactical data" for conventions.
 
-- Scan ALL `data/built/*/matches.json` matchIds with date <= today that lack
+- Scan ALL current-season `data/built/*/matches.json` `matchId` and `detailId`
+  values with date <= today that lack
   `data/raw/tactical/{matchId}.json` — backfill gaps, not just the newest
   matchweek. FotMob 401 → script auto-falls back to WhoScored-only
   (passNetwork/territory/defActions); `--no-fotmob` forces it, re-run without
