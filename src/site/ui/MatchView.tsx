@@ -18,7 +18,9 @@ export function MatchView() {
   const { t } = useT();
   const { map: clubs } = useSeason();
   const raw = useSearchParams().get('id');
-  const id = raw && /^[0-9a-f]{8}$/.test(raw) ? raw : null;
+  // Match reports use fbref's 8-character ids and FotMob's `fotmob-N` ids.
+  // Keep the accepted formats in sync with links emitted by the homepage.
+  const id = raw && /^(?:[0-9a-f]{8}|fotmob-\d+)$/.test(raw) ? raw : null;
   const [file, retry] = useFile(id, loadMatch);
   if (file.state === 'loading') return <div className="dx-skel" aria-busy="true"><span className="dx-sr">{t('Loading match', 'กำลังโหลดข้อมูลนัด')}</span></div>;
   if (file.state === 'error')

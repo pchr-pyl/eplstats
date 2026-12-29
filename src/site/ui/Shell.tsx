@@ -68,7 +68,7 @@ function Frame({ fonts, children }: { fonts: string; children: ReactNode }) {
   // Addresses shared from the earlier design opened a match over the page with ?match=.
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('match');
-    if (id && /^[0-9a-f]{8}$/.test(id)) router.replace(`/match/?id=${id}`);
+    if (id && /^(?:[0-9a-f]{8}|fotmob-\d+)$/.test(id)) router.replace(`/match/?id=${id}`);
   }, [path, router]);
 
   const here = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.slice(0, -1)));

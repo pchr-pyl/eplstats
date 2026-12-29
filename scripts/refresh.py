@@ -26,6 +26,7 @@ the public Opta FT and FotMob retry steps still run without it.
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -188,6 +189,31 @@ def validate(clubs, season, baseline):
                     row = club_rows.get((slug, date_))
                     if row and row.get("xg") is None and date_ >= recent_cutoff:
                         recent_missing_xg += 1
+            # MatchView accepts fbref ids and FotMob detail ids. Validate the
+            # published references and their payloads here so refresh cannot
+            # publish homepage links that render the match-load fallback.
+            detail_ids = set()
+            for week in json.loads(mw_path.read_text(encoding="utf-8")).get("weeks", []):
+                for row in week.get("matches", []):
+                    detail_id = row.get("detailId") or row.get("matchId")
+                    if not detail_id:
+                        continue
+                    if not re.fullmatch(r"(?:[0-9a-f]{8}|fotmob-\d+)", detail_id):
+                        errors.append(f"league-mw match {detail_id}: unsupported match page id")
+                        continue
+                    if detail_id in detail_ids:
+                        continue
+                    detail_ids.add(detail_id)
+                    detail_path = ROOT / "public" / "data" / "match" / f"{detail_id}.json"
+                    if not detail_path.exists():
+                        errors.append(f"league-mw match {detail_id}: match page payload missing")
+                        continue
+                    try:
+                        detail = json.loads(detail_path.read_text(encoding="utf-8"))
+                        if detail.get("id") != detail_id:
+                            errors.append(f"league-mw match {detail_id}: page payload id mismatch")
+                    except Exception as e:
+                        errors.append(f"league-mw match {detail_id}: invalid page payload ({e})")
             if recent_missing_details:
                 warns.append(f"{recent_missing_details} recent confirmed matches lack FotMob detail links; scores retained and retried next refresh")
             if recent_missing_xg:
