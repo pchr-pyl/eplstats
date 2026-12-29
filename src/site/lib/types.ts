@@ -243,6 +243,7 @@ export interface MatchFile {
   h2hUrl?: string | null;
   source?: string | null;
   tactical?: {
+    sources?: Record<string, string | null> | null;
     leaders?: Record<Side, Partial<Record<'xg' | 'xa' | 'defActions', { player: string; value: number }[]>>> | null;
     teamStats?: Record<string, { home: number | null; away: number | null } | null> | null;
     passNetwork?: Record<
@@ -256,7 +257,7 @@ export interface MatchFile {
     > | null;
     momentum?: { minute: number; value: number }[] | null;
     territory?: { rows: number; cols: number; grid: number[][]; fieldTilt?: { home: number; away: number } } | null;
-    shots?: { minute: number; side: Side; player: string; x: number; y: number; xg: number | null; isGoal: boolean }[] | null;
+    shots?: { minute: number; side: Side; player: string; x: number; y: number; xg: number | null; isGoal: boolean; result?: string }[] | null;
   } | null;
 }
 export interface StatSheet { columns: { stat: string; label: string }[]; rows: Record<string, string>[] }

@@ -551,11 +551,11 @@
           "minutes": "90",
           "goals": "1",
           "assists": "0",
-          "xg": "0.95",
+          "xg": "1.21",
           "shots": "2",
           "chances_created": "1",
           "shots_on_target": "1",
-          "touches": "37",
+          "touches": "39",
           "interceptions": "0"
         },
         {
@@ -584,7 +584,7 @@
           "assists": "0",
           "xa": "0.05",
           "chances_created": "1",
-          "touches": "37",
+          "touches": "38",
           "interceptions": "3"
         },
         {
@@ -593,7 +593,7 @@
           "goals": "0",
           "assists": "1",
           "xg": "0.03",
-          "xa": "0.35",
+          "xa": "0.28",
           "shots": "1",
           "chances_created": "2",
           "shots_on_target": "0",
@@ -626,7 +626,7 @@
           "shots": "4",
           "chances_created": "2",
           "shots_on_target": "0",
-          "touches": "51",
+          "touches": "53",
           "interceptions": "1"
         },
         {
@@ -648,7 +648,7 @@
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "1",
-          "touches": "54",
+          "touches": "55",
           "interceptions": "2"
         },
         {
@@ -656,12 +656,12 @@
           "minutes": "87",
           "goals": "0",
           "assists": "0",
-          "xg": "0.09",
+          "xg": "0.07",
           "xa": "0.23",
           "shots": "2",
           "chances_created": "2",
           "shots_on_target": "1",
-          "touches": "57",
+          "touches": "58",
           "interceptions": "0"
         },
         {
@@ -679,7 +679,7 @@
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "27",
+          "touches": "28",
           "interceptions": "1"
         },
         {
@@ -692,7 +692,7 @@
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "23",
+          "touches": "22",
           "interceptions": "0"
         },
         {
@@ -762,7 +762,7 @@
           "player": "Alisson Becker",
           "minutes": "90",
           "saves": "2",
-          "touches": "22",
+          "touches": "26",
           "interceptions": "0"
         },
         {
@@ -793,12 +793,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "1.31",
-          "xa": "0.16",
+          "xg": "1.63",
+          "xa": "0.14",
           "shots": "7",
           "chances_created": "0",
           "shots_on_target": "3",
-          "touches": "45",
+          "touches": "44",
           "interceptions": "0"
         },
         {
@@ -821,7 +821,7 @@
           "shots": "4",
           "chances_created": "1",
           "shots_on_target": "2",
-          "touches": "59",
+          "touches": "62",
           "interceptions": "0"
         },
         {
@@ -844,7 +844,7 @@
           "assists": "0",
           "xa": "0.12",
           "chances_created": "1",
-          "touches": "59",
+          "touches": "64",
           "interceptions": "1"
         },
         {
@@ -852,7 +852,7 @@
           "minutes": "19",
           "goals": "0",
           "assists": "0",
-          "xg": "0.06",
+          "xg": "0.05",
           "xa": "0.11",
           "shots": "1",
           "chances_created": "1",
@@ -867,16 +867,16 @@
           "assists": "0",
           "xa": "0.09",
           "chances_created": "1",
-          "touches": "68",
+          "touches": "72",
           "interceptions": "1"
         },
         {
           "player": "Lewis Koumas",
-          "minutes": "1",
+          "minutes": "2",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "9",
+          "touches": "10",
           "interceptions": "0"
         },
         {
@@ -889,7 +889,7 @@
           "shots": "1",
           "chances_created": "2",
           "shots_on_target": "0",
-          "touches": "95",
+          "touches": "96",
           "interceptions": "2"
         },
         {
@@ -899,12 +899,12 @@
           "assists": "0",
           "xa": "0.01",
           "chances_created": "0",
-          "touches": "84",
-          "interceptions": "0"
+          "touches": "89",
+          "interceptions": "1"
         },
         {
           "player": "Víctor Muñoz",
-          "minutes": "89",
+          "minutes": "88",
           "goals": "0",
           "assists": "0",
           "xg": "0.07",
@@ -912,15 +912,15 @@
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "0",
-          "touches": "59",
-          "interceptions": "1"
+          "touches": "60",
+          "interceptions": "2"
         },
         {
           "player": "Rio Ngumoha",
           "minutes": "82",
           "goals": "0",
           "assists": "0",
-          "xg": "0.16",
+          "xg": "0.13",
           "xa": "0.95",
           "shots": "3",
           "chances_created": "3",
@@ -938,7 +938,7 @@
       "player": "Rio Ngumoha",
       "x": 0.873,
       "y": 0.628,
-      "xg": 0.076,
+      "xg": 0.044,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -960,7 +960,7 @@
       "player": "Alexander Isak",
       "x": 0.97,
       "y": 0.451,
-      "xg": 0.627,
+      "xg": 0.809,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -993,7 +993,7 @@
       "player": "Ilyas Ansah",
       "x": 0.933,
       "y": 0.438,
-      "xg": 0.074,
+      "xg": 0.065,
       "result": "AttemptSaved",
       "situation": "SetPiece",
       "shotType": "Header"
@@ -1004,7 +1004,7 @@
       "player": "Mohamed Belloumi",
       "x": 0.869,
       "y": 0.719,
-      "xg": 0.048,
+      "xg": 0.031,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1015,7 +1015,7 @@
       "player": "Alexander Isak",
       "x": 0.9,
       "y": 0.716,
-      "xg": 0.032,
+      "xg": 0.034,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1070,7 +1070,7 @@
       "player": "Alexander Isak",
       "x": 0.95,
       "y": 0.497,
-      "xg": 0.426,
+      "xg": 0.566,
       "result": "Post",
       "situation": "RegularPlay",
       "shotType": "Header"
@@ -1158,7 +1158,7 @@
       "player": "John Egan",
       "x": 0.946,
       "y": 0.446,
-      "xg": 0.451,
+      "xg": 0.717,
       "result": "Miss",
       "situation": "SetPiece",
       "shotType": "Header"
@@ -1211,9 +1211,9 @@
       "minute": 74,
       "side": "home",
       "player": "Sorba Thomas",
-      "x": 0.777,
-      "y": 0.309,
-      "xg": 0.03,
+      "x": 0.792,
+      "y": 0.302,
+      "xg": 0.029,
       "result": "Miss",
       "situation": "FastBreak",
       "shotType": "RightFoot"
@@ -1235,7 +1235,7 @@
       "player": "Alexis Mac Allister",
       "x": 0.765,
       "y": 0.499,
-      "xg": 0.045,
+      "xg": 0.047,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1257,7 +1257,7 @@
       "player": "Florian Wirtz",
       "x": 0.794,
       "y": 0.501,
-      "xg": 0.056,
+      "xg": 0.05,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1279,7 +1279,7 @@
       "player": "Alexander Isak",
       "x": 0.915,
       "y": 0.531,
-      "xg": 0.05,
+      "xg": 0.046,
       "result": "Miss",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -1289,7 +1289,7 @@
     {
       "minute": 5,
       "home": 0.0,
-      "away": 0.08,
+      "away": 0.04,
       "goal": false,
       "side": "away",
       "player": "Rio Ngumoha"
@@ -1297,7 +1297,7 @@
     {
       "minute": 6,
       "home": 0.0,
-      "away": 0.13,
+      "away": 0.1,
       "goal": false,
       "side": "away",
       "player": "Joseph Gomez"
@@ -1305,7 +1305,7 @@
     {
       "minute": 7,
       "home": 0.0,
-      "away": 0.76,
+      "away": 0.91,
       "goal": false,
       "side": "away",
       "player": "Alexander Isak"
@@ -1313,7 +1313,7 @@
     {
       "minute": 11,
       "home": 0.0,
-      "away": 0.78,
+      "away": 0.93,
       "goal": false,
       "side": "away",
       "player": "Dominik Szoboszlai"
@@ -1321,7 +1321,7 @@
     {
       "minute": 18,
       "home": 0.0,
-      "away": 0.98,
+      "away": 1.13,
       "goal": false,
       "side": "away",
       "player": "Dominik Szoboszlai"
@@ -1329,215 +1329,215 @@
     {
       "minute": 20,
       "home": 0.07,
-      "away": 0.98,
+      "away": 1.13,
       "goal": false,
       "side": "home",
       "player": "Ilyas Ansah"
     },
     {
       "minute": 21,
-      "home": 0.12,
-      "away": 0.98,
+      "home": 0.1,
+      "away": 1.13,
       "goal": false,
       "side": "home",
       "player": "Mohamed Belloumi"
     },
     {
       "minute": 22,
-      "home": 0.12,
-      "away": 1.01,
+      "home": 0.1,
+      "away": 1.16,
       "goal": false,
       "side": "away",
       "player": "Alexander Isak"
     },
     {
       "minute": 24,
-      "home": 0.22,
-      "away": 1.01,
+      "home": 0.2,
+      "away": 1.16,
       "goal": false,
       "side": "home",
       "player": "Lucas Gourna-Douath"
     },
     {
       "minute": 27,
-      "home": 0.22,
-      "away": 1.06,
+      "home": 0.2,
+      "away": 1.21,
       "goal": false,
       "side": "away",
       "player": "Alexander Isak"
     },
     {
       "minute": 30,
-      "home": 0.22,
-      "away": 1.11,
+      "home": 0.2,
+      "away": 1.26,
       "goal": false,
       "side": "away",
       "player": "Rio Ngumoha"
     },
     {
       "minute": 37,
-      "home": 0.23,
-      "away": 1.11,
+      "home": 0.21,
+      "away": 1.26,
       "goal": false,
       "side": "home",
       "player": "Lucas Gourna-Douath"
     },
     {
       "minute": 39,
-      "home": 0.23,
-      "away": 1.53,
+      "home": 0.21,
+      "away": 1.83,
       "goal": false,
       "side": "away",
       "player": "Alexander Isak"
     },
     {
       "minute": 40,
-      "home": 0.23,
-      "away": 1.62,
+      "home": 0.21,
+      "away": 1.91,
       "goal": false,
       "side": "away",
       "player": "Alexander Isak"
     },
     {
       "minute": 40,
-      "home": 0.23,
-      "away": 1.66,
+      "home": 0.21,
+      "away": 1.95,
       "goal": false,
       "side": "away",
       "player": "Alexander Isak"
     },
     {
       "minute": 46,
-      "home": 0.23,
-      "away": 1.93,
+      "home": 0.21,
+      "away": 2.22,
       "goal": true,
       "side": "away",
       "player": "Alexis Mac Allister"
     },
     {
       "minute": 51,
-      "home": 0.25,
-      "away": 1.93,
+      "home": 0.22,
+      "away": 2.22,
       "goal": false,
       "side": "home",
       "player": "Brooke Norton-Cuffy"
     },
     {
       "minute": 53,
-      "home": 0.29,
-      "away": 1.93,
+      "home": 0.27,
+      "away": 2.22,
       "goal": false,
       "side": "home",
       "player": "Mohamed Belloumi"
     },
     {
       "minute": 60,
-      "home": 0.79,
-      "away": 1.93,
+      "home": 0.76,
+      "away": 2.22,
       "goal": true,
       "side": "home",
       "player": "John Egan"
     },
     {
       "minute": 63,
-      "home": 0.83,
-      "away": 1.93,
+      "home": 0.8,
+      "away": 2.22,
       "goal": false,
       "side": "home",
       "player": "Lucas Gourna-Douath"
     },
     {
       "minute": 63,
-      "home": 1.28,
-      "away": 1.93,
+      "home": 1.52,
+      "away": 2.22,
       "goal": false,
       "side": "home",
       "player": "John Egan"
     },
     {
       "minute": 67,
-      "home": 1.28,
-      "away": 1.97,
+      "home": 1.52,
+      "away": 2.26,
       "goal": false,
       "side": "away",
       "player": "Rio Ngumoha"
     },
     {
       "minute": 68,
-      "home": 1.29,
-      "away": 1.97,
+      "home": 1.53,
+      "away": 2.26,
       "goal": false,
       "side": "home",
       "player": "Lucas Gourna-Douath"
     },
     {
       "minute": 70,
-      "home": 1.29,
-      "away": 2.13,
+      "home": 1.53,
+      "away": 2.43,
       "goal": false,
       "side": "away",
       "player": "Alexis Mac Allister"
     },
     {
       "minute": 73,
-      "home": 1.29,
-      "away": 2.21,
+      "home": 1.53,
+      "away": 2.5,
       "goal": false,
       "side": "away",
       "player": "Víctor Muñoz"
     },
     {
       "minute": 74,
-      "home": 1.32,
-      "away": 2.21,
+      "home": 1.56,
+      "away": 2.5,
       "goal": false,
       "side": "home",
       "player": "Sorba Thomas"
     },
     {
       "minute": 78,
-      "home": 1.32,
-      "away": 2.34,
+      "home": 1.56,
+      "away": 2.63,
       "goal": false,
       "side": "away",
       "player": "Dominik Szoboszlai"
     },
     {
       "minute": 81,
-      "home": 1.32,
-      "away": 2.39,
+      "home": 1.56,
+      "away": 2.68,
       "goal": false,
       "side": "away",
       "player": "Alexis Mac Allister"
     },
     {
       "minute": 84,
-      "home": 1.32,
-      "away": 2.48,
+      "home": 1.56,
+      "away": 2.77,
       "goal": false,
       "side": "away",
       "player": "Alexis Mac Allister"
     },
     {
       "minute": 88,
-      "home": 1.32,
-      "away": 2.53,
+      "home": 1.56,
+      "away": 2.82,
       "goal": false,
       "side": "away",
       "player": "Florian Wirtz"
     },
     {
       "minute": 95,
-      "home": 1.32,
-      "away": 2.58,
+      "home": 1.56,
+      "away": 2.87,
       "goal": false,
       "side": "away",
       "player": "Trey Nyoni"
     },
     {
       "minute": 95,
-      "home": 1.32,
-      "away": 2.63,
+      "home": 1.56,
+      "away": 2.91,
       "goal": false,
       "side": "away",
       "player": "Alexander Isak"
@@ -1546,8 +1546,8 @@
   "keepers": null,
   "teamStats": {
     "possession": {
-      "home": 32,
-      "away": 68
+      "home": 31,
+      "away": 69
     },
     "shots": {
       "home": 11,
@@ -1558,8 +1558,8 @@
       "away": 7
     },
     "xg": {
-      "home": 1.32,
-      "away": 2.63
+      "home": 1.56,
+      "away": 2.91
     },
     "saves": {
       "home": 6,
@@ -1575,7 +1575,7 @@
     },
     "interceptions": {
       "home": 9,
-      "away": 6
+      "away": 8
     },
     "offsides": {
       "home": 5,
@@ -1583,11 +1583,11 @@
     },
     "tackles": {
       "home": 20,
-      "away": 11
+      "away": 12
     },
     "aerials": {
       "home": 12,
-      "away": 14
+      "away": 19
     },
     "clearances": {
       "home": 35,
@@ -1609,7 +1609,7 @@
     "pens": null,
     "formation": "4-3-3",
     "manager": "Sergej Jakirović",
-    "xg": 1.32
+    "xg": 1.56
   },
   "away": {
     "slug": "liverpool",
@@ -1618,7 +1618,7 @@
     "pens": null,
     "formation": "4-2-3-1",
     "manager": "Andoni Iraola",
-    "xg": 2.63
+    "xg": 2.91
   },
   "id": "fotmob-5795580",
   "source": "fotmob",
@@ -1673,14 +1673,898 @@
   ],
   "h2hUrl": "https://fbref.com/en/stathead/matchup/teams/bd8769d1/822bd0ba/Hull-City-vs-Liverpool-History",
   "tactical": {
+    "sources": {
+      "fotmob": "https://www.fotmob.com/matches/liverpool-vs-hull-city/2ha38a",
+      "events": "whoscored:1983640"
+    },
+    "momentum": [
+      {
+        "minute": 0,
+        "value": 0.0
+      },
+      {
+        "minute": 1,
+        "value": -5.0
+      },
+      {
+        "minute": 2,
+        "value": -22.0
+      },
+      {
+        "minute": 3,
+        "value": -22.0
+      },
+      {
+        "minute": 4,
+        "value": -49.0
+      },
+      {
+        "minute": 5,
+        "value": -87.0
+      },
+      {
+        "minute": 6,
+        "value": -100.0
+      },
+      {
+        "minute": 7,
+        "value": -100.0
+      },
+      {
+        "minute": 8,
+        "value": -100.0
+      },
+      {
+        "minute": 9,
+        "value": -73.0
+      },
+      {
+        "minute": 10,
+        "value": 5.0
+      },
+      {
+        "minute": 11,
+        "value": -22.0
+      },
+      {
+        "minute": 12,
+        "value": -3.0
+      },
+      {
+        "minute": 13,
+        "value": 3.0
+      },
+      {
+        "minute": 14,
+        "value": 14.0
+      },
+      {
+        "minute": 15,
+        "value": -22.0
+      },
+      {
+        "minute": 16,
+        "value": -11.0
+      },
+      {
+        "minute": 17,
+        "value": 5.0
+      },
+      {
+        "minute": 18,
+        "value": -27.0
+      },
+      {
+        "minute": 19,
+        "value": -33.0
+      },
+      {
+        "minute": 20,
+        "value": 38.0
+      },
+      {
+        "minute": 21,
+        "value": 87.0
+      },
+      {
+        "minute": 22,
+        "value": 27.0
+      },
+      {
+        "minute": 23,
+        "value": -68.0
+      },
+      {
+        "minute": 24,
+        "value": -19.0
+      },
+      {
+        "minute": 25,
+        "value": 24.0
+      },
+      {
+        "minute": 26,
+        "value": 38.0
+      },
+      {
+        "minute": 27,
+        "value": -81.0
+      },
+      {
+        "minute": 28,
+        "value": -81.0
+      },
+      {
+        "minute": 29,
+        "value": -92.0
+      },
+      {
+        "minute": 30,
+        "value": -52.0
+      },
+      {
+        "minute": 31,
+        "value": -46.0
+      },
+      {
+        "minute": 32,
+        "value": -76.0
+      },
+      {
+        "minute": 33,
+        "value": -100.0
+      },
+      {
+        "minute": 34,
+        "value": -87.0
+      },
+      {
+        "minute": 35,
+        "value": -43.0
+      },
+      {
+        "minute": 36,
+        "value": -22.0
+      },
+      {
+        "minute": 37,
+        "value": 49.0
+      },
+      {
+        "minute": 38,
+        "value": 41.0
+      },
+      {
+        "minute": 39,
+        "value": -8.0
+      },
+      {
+        "minute": 40,
+        "value": -100.0
+      },
+      {
+        "minute": 41,
+        "value": -100.0
+      },
+      {
+        "minute": 42,
+        "value": -100.0
+      },
+      {
+        "minute": 43,
+        "value": -43.0
+      },
+      {
+        "minute": 44,
+        "value": -54.0
+      },
+      {
+        "minute": 45,
+        "value": -49.0
+      },
+      {
+        "minute": 45.5,
+        "value": -69.0
+      },
+      {
+        "minute": 46,
+        "value": 0.0
+      },
+      {
+        "minute": 47,
+        "value": 22.0
+      },
+      {
+        "minute": 48,
+        "value": 100.0
+      },
+      {
+        "minute": 49,
+        "value": 100.0
+      },
+      {
+        "minute": 50,
+        "value": 98.0
+      },
+      {
+        "minute": 51,
+        "value": 43.0
+      },
+      {
+        "minute": 52,
+        "value": 92.0
+      },
+      {
+        "minute": 53,
+        "value": 100.0
+      },
+      {
+        "minute": 54,
+        "value": 84.0
+      },
+      {
+        "minute": 55,
+        "value": 22.0
+      },
+      {
+        "minute": 56,
+        "value": -30.0
+      },
+      {
+        "minute": 57,
+        "value": -52.0
+      },
+      {
+        "minute": 58,
+        "value": -38.0
+      },
+      {
+        "minute": 59,
+        "value": -16.0
+      },
+      {
+        "minute": 60,
+        "value": 81.0
+      },
+      {
+        "minute": 61,
+        "value": 76.0
+      },
+      {
+        "minute": 62,
+        "value": 71.0
+      },
+      {
+        "minute": 63,
+        "value": -5.0
+      },
+      {
+        "minute": 64,
+        "value": -5.0
+      },
+      {
+        "minute": 65,
+        "value": 3.0
+      },
+      {
+        "minute": 66,
+        "value": -3.0
+      },
+      {
+        "minute": 67,
+        "value": -19.0
+      },
+      {
+        "minute": 68,
+        "value": -11.0
+      },
+      {
+        "minute": 69,
+        "value": -11.0
+      },
+      {
+        "minute": 70,
+        "value": -14.0
+      },
+      {
+        "minute": 71,
+        "value": -24.0
+      },
+      {
+        "minute": 72,
+        "value": -14.0
+      },
+      {
+        "minute": 73,
+        "value": -27.0
+      },
+      {
+        "minute": 74,
+        "value": -22.0
+      },
+      {
+        "minute": 75,
+        "value": -27.0
+      },
+      {
+        "minute": 76,
+        "value": -5.0
+      },
+      {
+        "minute": 77,
+        "value": -11.0
+      },
+      {
+        "minute": 78,
+        "value": -11.0
+      },
+      {
+        "minute": 79,
+        "value": 0.0
+      },
+      {
+        "minute": 80,
+        "value": -5.0
+      },
+      {
+        "minute": 81,
+        "value": -11.0
+      },
+      {
+        "minute": 82,
+        "value": -16.0
+      },
+      {
+        "minute": 83,
+        "value": -5.0
+      },
+      {
+        "minute": 84,
+        "value": -16.0
+      },
+      {
+        "minute": 85,
+        "value": -27.0
+      },
+      {
+        "minute": 86,
+        "value": -100.0
+      },
+      {
+        "minute": 87,
+        "value": -100.0
+      },
+      {
+        "minute": 88,
+        "value": -100.0
+      },
+      {
+        "minute": 89,
+        "value": -49.0
+      },
+      {
+        "minute": 90,
+        "value": -76.0
+      },
+      {
+        "minute": 90.5,
+        "value": -25.0
+      },
+      {
+        "minute": 90.75,
+        "value": 0.0
+      }
+    ],
+    "teamStats": {
+      "possession": {
+        "home": 31.0,
+        "away": 69.0
+      },
+      "totalShots": {
+        "home": 11.0,
+        "away": 21.0
+      },
+      "shotsOnTarget": {
+        "home": 3.0,
+        "away": 7.0
+      },
+      "passAccuracy": {
+        "home": 67.0,
+        "away": 82.0
+      },
+      "successfulDribbles": {
+        "home": 8.0,
+        "away": 14.0
+      },
+      "touchesInOppBox": {
+        "home": 24.0,
+        "away": 52.0
+      },
+      "duelsWon": {
+        "home": 49.0,
+        "away": 53.0
+      }
+    },
+    "shots": [
+      {
+        "minute": 5,
+        "side": "away",
+        "player": "Rio Ngumoha",
+        "x": 87.3,
+        "y": 62.8,
+        "xg": 0.044,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 6,
+        "side": "away",
+        "player": "Joseph Gomez",
+        "x": 92.3,
+        "y": 55.4,
+        "xg": 0.054,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 7,
+        "side": "away",
+        "player": "Alexander Isak",
+        "x": 97.0,
+        "y": 45.1,
+        "xg": 0.809,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 11,
+        "side": "away",
+        "player": "Dominik Szoboszlai",
+        "x": 76.0,
+        "y": 51.6,
+        "xg": 0.027,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 18,
+        "side": "away",
+        "player": "Dominik Szoboszlai",
+        "x": 87.9,
+        "y": 46.7,
+        "xg": 0.195,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 20,
+        "side": "home",
+        "player": "Ilyas Ansah",
+        "x": 93.3,
+        "y": 43.8,
+        "xg": 0.065,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "SetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 21,
+        "side": "home",
+        "player": "Mohamed Belloumi",
+        "x": 86.9,
+        "y": 71.9,
+        "xg": 0.031,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 22,
+        "side": "away",
+        "player": "Alexander Isak",
+        "x": 90.0,
+        "y": 71.6,
+        "xg": 0.034,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 24,
+        "side": "home",
+        "player": "Lucas Gourna-Douath",
+        "x": 84.9,
+        "y": 60.1,
+        "xg": 0.103,
+        "isGoal": false,
+        "result": "Post",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 27,
+        "side": "away",
+        "player": "Alexander Isak",
+        "x": 90.0,
+        "y": 46.2,
+        "xg": 0.051,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 30,
+        "side": "away",
+        "player": "Rio Ngumoha",
+        "x": 91.4,
+        "y": 65.5,
+        "xg": 0.047,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 37,
+        "side": "home",
+        "player": "Lucas Gourna-Douath",
+        "x": 70.2,
+        "y": 46.2,
+        "xg": 0.007,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 39,
+        "side": "away",
+        "player": "Alexander Isak",
+        "x": 95.0,
+        "y": 49.7,
+        "xg": 0.566,
+        "isGoal": false,
+        "result": "Post",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 40,
+        "side": "away",
+        "player": "Alexander Isak",
+        "x": 86.2,
+        "y": 39.2,
+        "xg": 0.083,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 40,
+        "side": "away",
+        "player": "Alexander Isak",
+        "x": 84.4,
+        "y": 37.2,
+        "xg": 0.043,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 46,
+        "side": "away",
+        "player": "Alexis Mac Allister",
+        "x": 96.3,
+        "y": 45.3,
+        "xg": 0.269,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 51,
+        "side": "home",
+        "player": "Brooke Norton-Cuffy",
+        "x": 97.0,
+        "y": 70.1,
+        "xg": 0.017,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 53,
+        "side": "home",
+        "player": "Mohamed Belloumi",
+        "x": 85.3,
+        "y": 71.7,
+        "xg": 0.042,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 60,
+        "side": "home",
+        "player": "John Egan",
+        "x": 94.9,
+        "y": 54.3,
+        "xg": 0.495,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "ThrowInSetPiece",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 63,
+        "side": "home",
+        "player": "Lucas Gourna-Douath",
+        "x": 77.5,
+        "y": 55.5,
+        "xg": 0.042,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 63,
+        "side": "home",
+        "player": "John Egan",
+        "x": 94.6,
+        "y": 44.6,
+        "xg": 0.717,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 67,
+        "side": "away",
+        "player": "Rio Ngumoha",
+        "x": 88.1,
+        "y": 71.4,
+        "xg": 0.037,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 68,
+        "side": "home",
+        "player": "Lucas Gourna-Douath",
+        "x": 74.6,
+        "y": 59.6,
+        "xg": 0.014,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "SetPiece",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 70,
+        "side": "away",
+        "player": "Alexis Mac Allister",
+        "x": 91.9,
+        "y": 47.4,
+        "xg": 0.167,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 73,
+        "side": "away",
+        "player": "Víctor Muñoz",
+        "x": 94.9,
+        "y": 34.3,
+        "xg": 0.073,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 74,
+        "side": "home",
+        "player": "Sorba Thomas",
+        "x": 79.2,
+        "y": 30.2,
+        "xg": 0.029,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 78,
+        "side": "away",
+        "player": "Dominik Szoboszlai",
+        "x": 80.3,
+        "y": 51.5,
+        "xg": 0.135,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FreeKick",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 81,
+        "side": "away",
+        "player": "Alexis Mac Allister",
+        "x": 76.5,
+        "y": 49.9,
+        "xg": 0.047,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 84,
+        "side": "away",
+        "player": "Alexis Mac Allister",
+        "x": 82.3,
+        "y": 43.1,
+        "xg": 0.089,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 88,
+        "side": "away",
+        "player": "Florian Wirtz",
+        "x": 79.4,
+        "y": 50.1,
+        "xg": 0.05,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 95,
+        "side": "away",
+        "player": "Trey Nyoni",
+        "x": 83.2,
+        "y": 43.5,
+        "xg": 0.047,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 95,
+        "side": "away",
+        "player": "Alexander Isak",
+        "x": 91.5,
+        "y": 53.1,
+        "xg": 0.046,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      }
+    ],
+    "leaders": {
+      "home": {
+        "xg": [
+          {
+            "player": "John Egan",
+            "value": 1.21
+          },
+          {
+            "player": "Lucas Gourna-Douath",
+            "value": 0.17
+          },
+          {
+            "player": "Mohamed Belloumi",
+            "value": 0.07
+          }
+        ],
+        "xa": [
+          {
+            "player": "Sorba Thomas",
+            "value": 0.28
+          },
+          {
+            "player": "Mohamed Belloumi",
+            "value": 0.23
+          },
+          {
+            "player": "Matt Crooks",
+            "value": 0.07
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Brooke Norton-Cuffy",
+            "value": 18
+          },
+          {
+            "player": "Semi Ajayi",
+            "value": 15
+          },
+          {
+            "player": "John Egan",
+            "value": 11
+          }
+        ]
+      },
+      "away": {
+        "xg": [
+          {
+            "player": "Alexander Isak",
+            "value": 1.63
+          },
+          {
+            "player": "Alexis Mac Allister",
+            "value": 0.57
+          },
+          {
+            "player": "Dominik Szoboszlai",
+            "value": 0.36
+          }
+        ],
+        "xa": [
+          {
+            "player": "Rio Ngumoha",
+            "value": 0.95
+          },
+          {
+            "player": "Dominik Szoboszlai",
+            "value": 0.55
+          },
+          {
+            "player": "Alexander Isak",
+            "value": 0.14
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Joe Gomez",
+            "value": 25
+          },
+          {
+            "player": "Jérémy Jacquet",
+            "value": 14
+          },
+          {
+            "player": "Dominik Szoboszlai",
+            "value": 13
+          }
+        ]
+      }
+    },
     "matchId": "fotmob-5795580",
     "date": "2026-12-26",
     "homeTeam": "Hull City",
     "awayTeam": "Liverpool",
-    "sources": {
-      "events": "whoscored:1983640",
-      "fotmob": "https://www.fotmob.com/matches/liverpool-vs-hull-city/2ha38a"
-    },
     "passNetwork": {
       "home": {
         "nodes": [
@@ -2308,890 +3192,6 @@
         "home": 28.0,
         "away": 72.0
       }
-    },
-    "leaders": {
-      "home": {
-        "defActions": [
-          {
-            "player": "Brooke Norton-Cuffy",
-            "value": 18
-          },
-          {
-            "player": "Semi Ajayi",
-            "value": 15
-          },
-          {
-            "player": "John Egan",
-            "value": 11
-          }
-        ],
-        "xg": [
-          {
-            "player": "John Egan",
-            "value": 0.95
-          },
-          {
-            "player": "Lucas Gourna-Douath",
-            "value": 0.17
-          },
-          {
-            "player": "Mohamed Belloumi",
-            "value": 0.09
-          }
-        ],
-        "xa": [
-          {
-            "player": "Sorba Thomas",
-            "value": 0.35
-          },
-          {
-            "player": "Mohamed Belloumi",
-            "value": 0.23
-          },
-          {
-            "player": "Matt Crooks",
-            "value": 0.07
-          }
-        ]
-      },
-      "away": {
-        "defActions": [
-          {
-            "player": "Joe Gomez",
-            "value": 25
-          },
-          {
-            "player": "Jérémy Jacquet",
-            "value": 14
-          },
-          {
-            "player": "Dominik Szoboszlai",
-            "value": 13
-          }
-        ],
-        "xg": [
-          {
-            "player": "Alexander Isak",
-            "value": 1.31
-          },
-          {
-            "player": "Alexis Mac Allister",
-            "value": 0.57
-          },
-          {
-            "player": "Dominik Szoboszlai",
-            "value": 0.36
-          }
-        ],
-        "xa": [
-          {
-            "player": "Rio Ngumoha",
-            "value": 0.95
-          },
-          {
-            "player": "Dominik Szoboszlai",
-            "value": 0.55
-          },
-          {
-            "player": "Alexander Isak",
-            "value": 0.16
-          }
-        ]
-      }
-    },
-    "momentum": [
-      {
-        "minute": 0,
-        "value": 0.0
-      },
-      {
-        "minute": 1,
-        "value": -5.0
-      },
-      {
-        "minute": 2,
-        "value": -22.0
-      },
-      {
-        "minute": 3,
-        "value": -22.0
-      },
-      {
-        "minute": 4,
-        "value": -43.0
-      },
-      {
-        "minute": 5,
-        "value": -81.0
-      },
-      {
-        "minute": 6,
-        "value": -100.0
-      },
-      {
-        "minute": 7,
-        "value": -100.0
-      },
-      {
-        "minute": 8,
-        "value": -100.0
-      },
-      {
-        "minute": 9,
-        "value": -73.0
-      },
-      {
-        "minute": 10,
-        "value": 11.0
-      },
-      {
-        "minute": 11,
-        "value": -16.0
-      },
-      {
-        "minute": 12,
-        "value": 3.0
-      },
-      {
-        "minute": 13,
-        "value": 3.0
-      },
-      {
-        "minute": 14,
-        "value": 19.0
-      },
-      {
-        "minute": 15,
-        "value": -19.0
-      },
-      {
-        "minute": 16,
-        "value": -8.0
-      },
-      {
-        "minute": 17,
-        "value": 3.0
-      },
-      {
-        "minute": 18,
-        "value": -27.0
-      },
-      {
-        "minute": 19,
-        "value": -33.0
-      },
-      {
-        "minute": 20,
-        "value": 38.0
-      },
-      {
-        "minute": 21,
-        "value": 87.0
-      },
-      {
-        "minute": 22,
-        "value": 27.0
-      },
-      {
-        "minute": 23,
-        "value": -68.0
-      },
-      {
-        "minute": 24,
-        "value": -19.0
-      },
-      {
-        "minute": 25,
-        "value": 24.0
-      },
-      {
-        "minute": 26,
-        "value": 38.0
-      },
-      {
-        "minute": 27,
-        "value": -81.0
-      },
-      {
-        "minute": 28,
-        "value": -81.0
-      },
-      {
-        "minute": 29,
-        "value": -92.0
-      },
-      {
-        "minute": 30,
-        "value": -52.0
-      },
-      {
-        "minute": 31,
-        "value": -46.0
-      },
-      {
-        "minute": 32,
-        "value": -76.0
-      },
-      {
-        "minute": 33,
-        "value": -100.0
-      },
-      {
-        "minute": 34,
-        "value": -87.0
-      },
-      {
-        "minute": 35,
-        "value": -38.0
-      },
-      {
-        "minute": 36,
-        "value": -16.0
-      },
-      {
-        "minute": 37,
-        "value": 54.0
-      },
-      {
-        "minute": 38,
-        "value": 41.0
-      },
-      {
-        "minute": 39,
-        "value": -8.0
-      },
-      {
-        "minute": 40,
-        "value": -100.0
-      },
-      {
-        "minute": 41,
-        "value": -100.0
-      },
-      {
-        "minute": 42,
-        "value": -100.0
-      },
-      {
-        "minute": 43,
-        "value": -43.0
-      },
-      {
-        "minute": 44,
-        "value": -54.0
-      },
-      {
-        "minute": 45,
-        "value": -49.0
-      },
-      {
-        "minute": 45.5,
-        "value": -69.0
-      },
-      {
-        "minute": 46,
-        "value": 0.0
-      },
-      {
-        "minute": 47,
-        "value": 22.0
-      },
-      {
-        "minute": 48,
-        "value": 100.0
-      },
-      {
-        "minute": 49,
-        "value": 100.0
-      },
-      {
-        "minute": 50,
-        "value": 98.0
-      },
-      {
-        "minute": 51,
-        "value": 43.0
-      },
-      {
-        "minute": 52,
-        "value": 92.0
-      },
-      {
-        "minute": 53,
-        "value": 100.0
-      },
-      {
-        "minute": 54,
-        "value": 84.0
-      },
-      {
-        "minute": 55,
-        "value": 22.0
-      },
-      {
-        "minute": 56,
-        "value": -30.0
-      },
-      {
-        "minute": 57,
-        "value": -52.0
-      },
-      {
-        "minute": 58,
-        "value": -33.0
-      },
-      {
-        "minute": 59,
-        "value": -11.0
-      },
-      {
-        "minute": 60,
-        "value": 92.0
-      },
-      {
-        "minute": 61,
-        "value": 81.0
-      },
-      {
-        "minute": 62,
-        "value": 81.0
-      },
-      {
-        "minute": 63,
-        "value": -5.0
-      },
-      {
-        "minute": 64,
-        "value": -5.0
-      },
-      {
-        "minute": 65,
-        "value": -3.0
-      },
-      {
-        "minute": 66,
-        "value": -8.0
-      },
-      {
-        "minute": 67,
-        "value": -24.0
-      },
-      {
-        "minute": 68,
-        "value": -16.0
-      },
-      {
-        "minute": 69,
-        "value": -11.0
-      },
-      {
-        "minute": 70,
-        "value": -14.0
-      },
-      {
-        "minute": 71,
-        "value": -24.0
-      },
-      {
-        "minute": 72,
-        "value": -14.0
-      },
-      {
-        "minute": 73,
-        "value": -27.0
-      },
-      {
-        "minute": 74,
-        "value": -22.0
-      },
-      {
-        "minute": 75,
-        "value": -27.0
-      },
-      {
-        "minute": 76,
-        "value": -5.0
-      },
-      {
-        "minute": 77,
-        "value": -11.0
-      },
-      {
-        "minute": 78,
-        "value": -11.0
-      },
-      {
-        "minute": 79,
-        "value": 0.0
-      },
-      {
-        "minute": 80,
-        "value": -5.0
-      },
-      {
-        "minute": 81,
-        "value": -16.0
-      },
-      {
-        "minute": 82,
-        "value": -22.0
-      },
-      {
-        "minute": 83,
-        "value": -11.0
-      },
-      {
-        "minute": 84,
-        "value": -16.0
-      },
-      {
-        "minute": 85,
-        "value": -27.0
-      },
-      {
-        "minute": 86,
-        "value": -100.0
-      },
-      {
-        "minute": 87,
-        "value": -100.0
-      },
-      {
-        "minute": 88,
-        "value": -100.0
-      },
-      {
-        "minute": 89,
-        "value": -49.0
-      },
-      {
-        "minute": 90,
-        "value": -76.0
-      },
-      {
-        "minute": 90.5,
-        "value": -23.0
-      },
-      {
-        "minute": 90.75,
-        "value": 0.0
-      }
-    ],
-    "teamStats": {
-      "possession": {
-        "home": 32.0,
-        "away": 68.0
-      },
-      "totalShots": {
-        "home": 11.0,
-        "away": 21.0
-      },
-      "shotsOnTarget": {
-        "home": 3.0,
-        "away": 7.0
-      },
-      "passAccuracy": {
-        "home": 66.0,
-        "away": 83.0
-      },
-      "successfulDribbles": {
-        "home": 8.0,
-        "away": 14.0
-      },
-      "touchesInOppBox": {
-        "home": 24.0,
-        "away": 52.0
-      },
-      "duelsWon": {
-        "home": 49.0,
-        "away": 47.0
-      }
-    },
-    "shots": [
-      {
-        "minute": 5,
-        "side": "away",
-        "player": "Rio Ngumoha",
-        "x": 87.3,
-        "y": 62.8,
-        "xg": 0.076,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 6,
-        "side": "away",
-        "player": "Joseph Gomez",
-        "x": 92.3,
-        "y": 55.4,
-        "xg": 0.054,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 7,
-        "side": "away",
-        "player": "Alexander Isak",
-        "x": 97.0,
-        "y": 45.1,
-        "xg": 0.627,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 11,
-        "side": "away",
-        "player": "Dominik Szoboszlai",
-        "x": 76.0,
-        "y": 51.6,
-        "xg": 0.027,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 18,
-        "side": "away",
-        "player": "Dominik Szoboszlai",
-        "x": 87.9,
-        "y": 46.7,
-        "xg": 0.195,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FastBreak",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 20,
-        "side": "home",
-        "player": "Ilyas Ansah",
-        "x": 93.3,
-        "y": 43.8,
-        "xg": 0.074,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "SetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 21,
-        "side": "home",
-        "player": "Mohamed Belloumi",
-        "x": 86.9,
-        "y": 71.9,
-        "xg": 0.048,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 22,
-        "side": "away",
-        "player": "Alexander Isak",
-        "x": 90.0,
-        "y": 71.6,
-        "xg": 0.032,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 24,
-        "side": "home",
-        "player": "Lucas Gourna-Douath",
-        "x": 84.9,
-        "y": 60.1,
-        "xg": 0.103,
-        "isGoal": false,
-        "result": "Post",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 27,
-        "side": "away",
-        "player": "Alexander Isak",
-        "x": 90.0,
-        "y": 46.2,
-        "xg": 0.051,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FromCorner",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 30,
-        "side": "away",
-        "player": "Rio Ngumoha",
-        "x": 91.4,
-        "y": 65.5,
-        "xg": 0.047,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 37,
-        "side": "home",
-        "player": "Lucas Gourna-Douath",
-        "x": 70.2,
-        "y": 46.2,
-        "xg": 0.007,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 39,
-        "side": "away",
-        "player": "Alexander Isak",
-        "x": 95.0,
-        "y": 49.7,
-        "xg": 0.426,
-        "isGoal": false,
-        "result": "Post",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 40,
-        "side": "away",
-        "player": "Alexander Isak",
-        "x": 86.2,
-        "y": 39.2,
-        "xg": 0.083,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 40,
-        "side": "away",
-        "player": "Alexander Isak",
-        "x": 84.4,
-        "y": 37.2,
-        "xg": 0.043,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 46,
-        "side": "away",
-        "player": "Alexis Mac Allister",
-        "x": 96.3,
-        "y": 45.3,
-        "xg": 0.269,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 51,
-        "side": "home",
-        "player": "Brooke Norton-Cuffy",
-        "x": 97.0,
-        "y": 70.1,
-        "xg": 0.017,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 53,
-        "side": "home",
-        "player": "Mohamed Belloumi",
-        "x": 85.3,
-        "y": 71.7,
-        "xg": 0.042,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 60,
-        "side": "home",
-        "player": "John Egan",
-        "x": 94.9,
-        "y": 54.3,
-        "xg": 0.495,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "ThrowInSetPiece",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 63,
-        "side": "home",
-        "player": "Lucas Gourna-Douath",
-        "x": 77.5,
-        "y": 55.5,
-        "xg": 0.042,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "SetPiece",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 63,
-        "side": "home",
-        "player": "John Egan",
-        "x": 94.6,
-        "y": 44.6,
-        "xg": 0.451,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "SetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 67,
-        "side": "away",
-        "player": "Rio Ngumoha",
-        "x": 88.1,
-        "y": 71.4,
-        "xg": 0.037,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 68,
-        "side": "home",
-        "player": "Lucas Gourna-Douath",
-        "x": 74.6,
-        "y": 59.6,
-        "xg": 0.014,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "SetPiece",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 70,
-        "side": "away",
-        "player": "Alexis Mac Allister",
-        "x": 91.9,
-        "y": 47.4,
-        "xg": 0.167,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "SetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 73,
-        "side": "away",
-        "player": "Víctor Muñoz",
-        "x": 94.9,
-        "y": 34.3,
-        "xg": 0.073,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 74,
-        "side": "home",
-        "player": "Sorba Thomas",
-        "x": 77.7,
-        "y": 30.9,
-        "xg": 0.03,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FastBreak",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 78,
-        "side": "away",
-        "player": "Dominik Szoboszlai",
-        "x": 80.3,
-        "y": 51.5,
-        "xg": 0.135,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FreeKick",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 81,
-        "side": "away",
-        "player": "Alexis Mac Allister",
-        "x": 76.5,
-        "y": 49.9,
-        "xg": 0.045,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 84,
-        "side": "away",
-        "player": "Alexis Mac Allister",
-        "x": 82.3,
-        "y": 43.1,
-        "xg": 0.089,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 88,
-        "side": "away",
-        "player": "Florian Wirtz",
-        "x": 79.4,
-        "y": 50.1,
-        "xg": 0.056,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 95,
-        "side": "away",
-        "player": "Trey Nyoni",
-        "x": 83.2,
-        "y": 43.5,
-        "xg": 0.047,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 95,
-        "side": "away",
-        "player": "Alexander Isak",
-        "x": 91.5,
-        "y": 53.1,
-        "xg": 0.05,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      }
-    ]
+    }
   }
 }

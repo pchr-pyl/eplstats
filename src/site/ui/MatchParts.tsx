@@ -113,9 +113,19 @@ export function ShotRace({ m, colors, hex, names }: MatchCtx) {
     { k: 'x', h: 'xG', v: (s) => s.xg, dec: 2, best: true },
   ];
   const goals = shots.filter((s) => s.goal);
+  const shotTotal = (s: Side) => Math.round(shots.filter((x) => x.side === s && !x.own).reduce((sum, x) => sum + (x.xg ?? 0), 0) * 100) / 100;
+  const teamTotal = (s: Side) => m[s].xg;
+  const teamSource = m.source === 'fotmob' ? t('FotMob team stats', 'สถิติทีม FotMob') : m.shots?.length ? t('Understat team xG', 'xG ทีม Understat') : t('team stats', 'สถิติทีม');
+  const shotSource = m.source === 'fotmob' || (!m.shots?.length && m.tactical?.sources?.fotmob) ? t('FotMob shot map', 'แผนที่ช็อต FotMob') : m.shots?.length ? t('Understat shots', 'ช็อต Understat') : t('shot map', 'แผนที่ช็อต');
+  const totalsReady = SIDES.every((s) => Number.isFinite(teamTotal(s)));
+  const totalsDiffer = totalsReady && SIDES.some((s) => Math.abs((teamTotal(s) ?? 0) - shotTotal(s)) >= 0.005);
+  const fmtPair = (value: (s: Side) => number) => `${value('home')!.toFixed(2)} / ${value('away')!.toFixed(2)}`;
+  const sourceNote = totalsReady
+    ? `${t('Team xG', 'xG รวมทีม')} (${teamSource}) ${fmtPair((s) => teamTotal(s)!)}; ${t('shot-map sum', 'ผลรวมจากแผนที่ช็อต')} (${shotSource}) ${fmtPair(shotTotal)}.${totalsDiffer ? ` ${t('The team aggregate and shot-map sum differ; both are shown as reported.', 'ผลรวมทีมและผลรวมแผนที่ช็อตต่างกัน โดยแสดงค่าตามที่แต่ละแหล่งรายงาน')}` : ''}`
+    : `${t('Cumulative xG from', 'xG สะสมจาก')} ${shotSource}.`;
   return (
     <section id="shots">
-      <Figure level={2} title={t('Chances through the match', 'โอกาสสะสมตลอดเกม')} file={`${m.id}-xg`} lede={goals.length ? `${t('Goals', 'ประตู')}: ${goals.map((g) => `${g.player} ${g.minute}'`).join(', ')}` : undefined}>
+      <Figure level={2} title={t('Chances through the match', 'โอกาสสะสมตลอดเกม')} file={`${m.id}-xg`} lede={[goals.length ? `${t('Goals', 'ประตู')}: ${goals.map((g) => `${g.player} ${g.minute}'`).join(', ')}` : null, sourceNote].filter(Boolean).join(' · ')}>
         <LineChart x={Array.from({ length: end + 1 }, (_, i) => `${i}'`)} name={t('Running xG by minute', 'xG สะสมรายนาที')} dec={2} zero h={300}
           series={SIDES.map((s) => ({ k: s, name: `${names[s]} xG`, color: hex[s], v: run(s) }))} />
       </Figure>

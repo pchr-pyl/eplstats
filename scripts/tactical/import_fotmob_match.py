@@ -8,7 +8,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -163,7 +163,8 @@ def normalize_match(page, url, season, week, names, confirmed):
         "referee": (info.get("Referee") or {}).get("text"),
         "events": events, "lineups": {}, "pitch": {}, "playerStats": {},
         "shots": None, "xgFlow": None, "keepers": None,
-        "metadata": {"sourceURL": url, "fotmobMatchId": mid, "kickoffUTC": status["utcTime"]},
+        "metadata": {"sourceURL": url, "fotmobMatchId": mid, "kickoffUTC": status["utcTime"],
+                     "retrievedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")},
     }
     groups = (content.get("stats") or {}).get("Periods", {}).get("All", {}).get("stats", [])
     out["teamStats"] = {}

@@ -5,7 +5,7 @@
   "competition": "Premier League",
   "round": "Matchweek 17",
   "venue": "Craven Cottage",
-  "attendance": null,
+  "attendance": 27338,
   "referee": "Thomas Kirk",
   "events": [
     {
@@ -170,8 +170,7 @@
       "minute": "90",
       "sort": 19,
       "player": "Yasin Ayari",
-      "score": "0–4",
-      "assist": "Ferdi Kadıoğlu"
+      "score": "0–4"
     },
     {
       "type": "yellow",
@@ -524,6 +523,10 @@
           "label": "Player"
         },
         {
+          "stat": "minutes",
+          "label": "Min"
+        },
+        {
           "stat": "goals",
           "label": "Gls"
         },
@@ -567,42 +570,47 @@
       "rows": [
         {
           "player": "Tom Cairney",
+          "minutes": "45",
           "goals": "0",
           "assists": "0",
-          "xg": "0.04",
+          "xg": "0.03",
           "xa": "0.04",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "1",
-          "touches": "51",
+          "touches": "54",
           "interceptions": "0"
         },
         {
           "player": "Bernd Leno",
+          "minutes": "90",
           "saves": "4",
-          "touches": "60",
+          "touches": "62",
           "interceptions": "0"
         },
         {
           "player": "Timothy Castagne",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xa": "0.07",
+          "xa": "0.09",
           "chances_created": "0",
-          "touches": "64",
-          "interceptions": "5"
+          "touches": "65",
+          "interceptions": "3"
         },
         {
           "player": "Kenny Tete",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xa": "0.05",
           "chances_created": "0",
-          "touches": "81",
-          "interceptions": "2"
+          "touches": "80",
+          "interceptions": "1"
         },
         {
           "player": "Harrison Reed",
+          "minutes": "45",
           "goals": "0",
           "assists": "0",
           "xa": "0.02",
@@ -612,21 +620,23 @@
         },
         {
           "player": "Sander Berge",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.02",
+          "xg": "0.03",
           "xa": "0.02",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "1",
-          "touches": "74",
+          "touches": "76",
           "interceptions": "1"
         },
         {
           "player": "Alex Iwobi",
+          "minutes": "77",
           "goals": "0",
           "assists": "0",
-          "xg": "0.03",
+          "xg": "0.02",
           "xa": "0.02",
           "shots": "1",
           "chances_created": "0",
@@ -636,36 +646,40 @@
         },
         {
           "player": "Calvin Bassey",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xa": "0.01",
           "chances_created": "0",
-          "touches": "77",
+          "touches": "78",
           "interceptions": "2"
         },
         {
           "player": "David Affengruber",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xa": "0.10",
+          "xa": "0.14",
           "chances_created": "0",
-          "touches": "76",
-          "interceptions": "1"
+          "touches": "74",
+          "interceptions": "2"
         },
         {
           "player": "Rodrigo Muniz",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xa": "0.01",
           "chances_created": "0",
-          "touches": "36",
+          "touches": "35",
           "interceptions": "0"
         },
         {
           "player": "Hugo Larsson",
+          "minutes": "13",
           "goals": "0",
           "assists": "0",
-          "xg": "0.36",
+          "xg": "0.22",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "1",
@@ -674,15 +688,17 @@
         },
         {
           "player": "César Palacios",
+          "minutes": "45",
           "goals": "0",
           "assists": "0",
-          "xa": "0.19",
+          "xa": "0.18",
           "chances_created": "2",
-          "touches": "14",
+          "touches": "17",
           "interceptions": "1"
         },
         {
           "player": "Gonzalo García",
+          "minutes": "28",
           "goals": "0",
           "assists": "0",
           "xa": "0.01",
@@ -692,14 +708,16 @@
         },
         {
           "player": "Manuel Ángel",
+          "minutes": "45",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "17",
+          "touches": "16",
           "interceptions": "1"
         },
         {
           "player": "Macauley Zepa",
+          "minutes": "62",
           "goals": "0",
           "assists": "0",
           "xa": "0.01",
@@ -714,6 +732,10 @@
         {
           "stat": "player",
           "label": "Player"
+        },
+        {
+          "stat": "minutes",
+          "label": "Min"
         },
         {
           "stat": "goals",
@@ -759,21 +781,23 @@
       "rows": [
         {
           "player": "Pascal Groß",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.60",
+          "xg": "0.61",
           "xa": "0.09",
           "shots": "1",
           "chances_created": "2",
           "shots_on_target": "1",
-          "touches": "71",
+          "touches": "73",
           "interceptions": "0"
         },
         {
           "player": "Olivier Boscagli",
+          "minutes": "63",
           "goals": "0",
           "assists": "1",
-          "xg": "0.33",
+          "xg": "0.31",
           "xa": "0.06",
           "shots": "5",
           "chances_created": "1",
@@ -783,30 +807,33 @@
         },
         {
           "player": "Ferdi Kadıoğlu",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xg": "0.03",
-          "xa": "0.11",
+          "xa": "0.13",
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "0",
-          "touches": "53",
+          "touches": "51",
           "interceptions": "0"
         },
         {
           "player": "Pascal Struijk",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.47",
+          "xg": "0.25",
           "xa": "0.01",
           "shots": "2",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "71",
-          "interceptions": "1"
+          "touches": "72",
+          "interceptions": "0"
         },
         {
           "player": "Mats Wieffer",
+          "minutes": "9",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
@@ -815,29 +842,33 @@
         },
         {
           "player": "Costinha",
+          "minutes": "19",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "17",
+          "touches": "19",
           "interceptions": "0"
         },
         {
           "player": "Bart Verbruggen",
+          "minutes": "90",
           "saves": "3",
           "touches": "57",
           "interceptions": "0"
         },
         {
           "player": "Maxim De Cuyper",
+          "minutes": "81",
           "goals": "0",
           "assists": "1",
-          "xa": "0.52",
+          "xa": "0.62",
           "chances_created": "5",
-          "touches": "36",
+          "touches": "39",
           "interceptions": "0"
         },
         {
           "player": "Yasin Ayari",
+          "minutes": "19",
           "goals": "1",
           "assists": "0",
           "xg": "0.65",
@@ -850,59 +881,65 @@
         },
         {
           "player": "Jaouen Hadjam",
+          "minutes": "27",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "20",
+          "touches": "18",
           "interceptions": "1"
         },
         {
           "player": "Jack Hinshelwood",
+          "minutes": "90",
           "goals": "2",
           "assists": "0",
-          "xg": "0.65",
+          "xg": "0.71",
           "xa": "0.04",
           "shots": "3",
           "chances_created": "0",
           "shots_on_target": "2",
-          "touches": "35",
+          "touches": "36",
           "interceptions": "0"
         },
         {
           "player": "Diego Gómez",
+          "minutes": "71",
           "goals": "0",
           "assists": "0",
           "xa": "0.21",
           "chances_created": "2",
-          "touches": "46",
+          "touches": "47",
           "interceptions": "2"
         },
         {
           "player": "Yankuba Minteh",
+          "minutes": "9",
           "goals": "0",
           "assists": "0",
-          "xa": "0.05",
+          "xa": "0.04",
           "chances_created": "1",
           "touches": "8",
           "interceptions": "0"
         },
         {
           "player": "Luka Vušković",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.07",
+          "xg": "0.10",
           "xa": "0.01",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "73",
+          "touches": "74",
           "interceptions": "3"
         },
         {
           "player": "Charalampos Kostoulas",
+          "minutes": "71",
           "goals": "1",
           "assists": "0",
-          "xg": "0.49",
+          "xg": "0.53",
           "xa": "0.25",
           "shots": "4",
           "chances_created": "1",
@@ -912,10 +949,11 @@
         },
         {
           "player": "Chema Andrés",
+          "minutes": "81",
           "goals": "0",
           "assists": "0",
-          "xg": "0.19",
-          "xa": "0.04",
+          "xg": "0.30",
+          "xa": "0.03",
           "shots": "2",
           "chances_created": "0",
           "shots_on_target": "1",
@@ -932,7 +970,7 @@
       "player": "Jack Hinshelwood",
       "x": 0.907,
       "y": 0.525,
-      "xg": 0.406,
+      "xg": 0.48,
       "result": "Goal",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -941,9 +979,9 @@
       "minute": 10,
       "side": "away",
       "player": "Olivier Boscagli",
-      "x": 0.883,
-      "y": 0.476,
-      "xg": 0.015,
+      "x": 0.872,
+      "y": 0.445,
+      "xg": 0.01,
       "result": "AttemptSaved",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -952,9 +990,9 @@
       "minute": 10,
       "side": "away",
       "player": "Charalampos Kostoulas",
-      "x": 0.98,
-      "y": 0.574,
-      "xg": 0.14,
+      "x": 0.979,
+      "y": 0.555,
+      "xg": 0.2,
       "result": "AttemptSaved",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -974,9 +1012,9 @@
       "minute": 19,
       "side": "away",
       "player": "Pascal Struijk",
-      "x": 0.98,
-      "y": 0.524,
-      "xg": 0.451,
+      "x": 0.97,
+      "y": 0.534,
+      "xg": 0.231,
       "result": "AttemptSaved",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -987,7 +1025,7 @@
       "player": "Charalampos Kostoulas",
       "x": 0.969,
       "y": 0.558,
-      "xg": 0.153,
+      "xg": 0.134,
       "result": "Miss",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -1018,9 +1056,9 @@
       "minute": 33,
       "side": "away",
       "player": "Olivier Boscagli",
-      "x": 0.868,
-      "y": 0.4,
-      "xg": 0.048,
+      "x": 0.879,
+      "y": 0.339,
+      "xg": 0.031,
       "result": "Miss",
       "situation": "FromCorner",
       "shotType": "LeftFoot"
@@ -1029,8 +1067,8 @@
       "minute": 33,
       "side": "away",
       "player": "Ferdi Kadıoğlu",
-      "x": 0.729,
-      "y": 0.426,
+      "x": 0.746,
+      "y": 0.357,
       "xg": 0.026,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
@@ -1040,12 +1078,12 @@
       "minute": 34,
       "side": "away",
       "player": "Pascal Struijk",
-      "x": 0.758,
-      "y": 0.475,
-      "xg": 0.021,
+      "x": 0.748,
+      "y": 0.515,
+      "xg": 0.019,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
-      "shotType": "RightFoot"
+      "shotType": "LeftFoot"
     },
     {
       "minute": 40,
@@ -1084,9 +1122,9 @@
       "minute": 56,
       "side": "home",
       "player": "Alex Iwobi",
-      "x": 0.894,
-      "y": 0.676,
-      "xg": 0.03,
+      "x": 0.945,
+      "y": 0.71,
+      "xg": 0.024,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1095,9 +1133,9 @@
       "minute": 56,
       "side": "home",
       "player": "Tom Cairney",
-      "x": 0.766,
-      "y": 0.619,
-      "xg": 0.036,
+      "x": 0.759,
+      "y": 0.628,
+      "xg": 0.032,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1119,7 +1157,7 @@
       "player": "Luka Vušković",
       "x": 0.931,
       "y": 0.55,
-      "xg": 0.074,
+      "xg": 0.098,
       "result": "Miss",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -1128,9 +1166,9 @@
       "minute": 66,
       "side": "away",
       "player": "Chema Andrés",
-      "x": 0.939,
-      "y": 0.469,
-      "xg": 0.149,
+      "x": 0.958,
+      "y": 0.485,
+      "xg": 0.267,
       "result": "AttemptSaved",
       "situation": "FromCorner",
       "shotType": "RightFoot"
@@ -1141,7 +1179,7 @@
       "player": "Pascal Groß",
       "x": 0.877,
       "y": 0.534,
-      "xg": 0.595,
+      "xg": 0.61,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1150,9 +1188,9 @@
       "minute": 86,
       "side": "away",
       "player": "Jack Hinshelwood",
-      "x": 0.863,
-      "y": 0.634,
-      "xg": 0.073,
+      "x": 0.859,
+      "y": 0.664,
+      "xg": 0.057,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1163,7 +1201,7 @@
       "player": "Sander Berge",
       "x": 0.82,
       "y": 0.244,
-      "xg": 0.018,
+      "xg": 0.029,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1196,7 +1234,7 @@
       "player": "Hugo Larsson",
       "x": 0.976,
       "y": 0.409,
-      "xg": 0.359,
+      "xg": 0.222,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1206,7 +1244,7 @@
     {
       "minute": 6,
       "home": 0.0,
-      "away": 0.41,
+      "away": 0.48,
       "goal": true,
       "side": "away",
       "player": "Jack Hinshelwood"
@@ -1214,7 +1252,7 @@
     {
       "minute": 10,
       "home": 0.0,
-      "away": 0.42,
+      "away": 0.49,
       "goal": false,
       "side": "away",
       "player": "Olivier Boscagli"
@@ -1222,7 +1260,7 @@
     {
       "minute": 10,
       "home": 0.0,
-      "away": 0.56,
+      "away": 0.69,
       "goal": false,
       "side": "away",
       "player": "Charalampos Kostoulas"
@@ -1230,7 +1268,7 @@
     {
       "minute": 17,
       "home": 0.0,
-      "away": 0.6,
+      "away": 0.73,
       "goal": false,
       "side": "away",
       "player": "Chema Andrés"
@@ -1238,7 +1276,7 @@
     {
       "minute": 19,
       "home": 0.0,
-      "away": 1.05,
+      "away": 0.96,
       "goal": false,
       "side": "away",
       "player": "Pascal Struijk"
@@ -1246,7 +1284,7 @@
     {
       "minute": 19,
       "home": 0.0,
-      "away": 1.2,
+      "away": 1.09,
       "goal": false,
       "side": "away",
       "player": "Charalampos Kostoulas"
@@ -1254,7 +1292,7 @@
     {
       "minute": 26,
       "home": 0.0,
-      "away": 1.22,
+      "away": 1.1,
       "goal": false,
       "side": "away",
       "player": "Olivier Boscagli"
@@ -1262,7 +1300,7 @@
     {
       "minute": 32,
       "home": 0.0,
-      "away": 1.28,
+      "away": 1.17,
       "goal": false,
       "side": "away",
       "player": "Charalampos Kostoulas"
@@ -1270,7 +1308,7 @@
     {
       "minute": 33,
       "home": 0.0,
-      "away": 1.33,
+      "away": 1.2,
       "goal": false,
       "side": "away",
       "player": "Olivier Boscagli"
@@ -1278,7 +1316,7 @@
     {
       "minute": 33,
       "home": 0.0,
-      "away": 1.35,
+      "away": 1.22,
       "goal": false,
       "side": "away",
       "player": "Ferdi Kadıoğlu"
@@ -1286,7 +1324,7 @@
     {
       "minute": 34,
       "home": 0.0,
-      "away": 1.37,
+      "away": 1.24,
       "goal": false,
       "side": "away",
       "player": "Pascal Struijk"
@@ -1294,7 +1332,7 @@
     {
       "minute": 40,
       "home": 0.0,
-      "away": 1.57,
+      "away": 1.44,
       "goal": false,
       "side": "away",
       "player": "Olivier Boscagli"
@@ -1302,7 +1340,7 @@
     {
       "minute": 50,
       "home": 0.0,
-      "away": 1.74,
+      "away": 1.61,
       "goal": true,
       "side": "away",
       "player": "Jack Hinshelwood"
@@ -1310,95 +1348,95 @@
     {
       "minute": 54,
       "home": 0.0,
-      "away": 1.8,
+      "away": 1.67,
       "goal": false,
       "side": "away",
       "player": "Olivier Boscagli"
     },
     {
       "minute": 56,
-      "home": 0.03,
-      "away": 1.8,
+      "home": 0.02,
+      "away": 1.67,
       "goal": false,
       "side": "home",
       "player": "Alex Iwobi"
     },
     {
       "minute": 56,
-      "home": 0.07,
-      "away": 1.8,
+      "home": 0.06,
+      "away": 1.67,
       "goal": false,
       "side": "home",
       "player": "Tom Cairney"
     },
     {
       "minute": 57,
-      "home": 0.07,
-      "away": 1.93,
+      "home": 0.06,
+      "away": 1.8,
       "goal": true,
       "side": "away",
       "player": "Charalampos Kostoulas"
     },
     {
       "minute": 66,
-      "home": 0.07,
-      "away": 2.01,
+      "home": 0.06,
+      "away": 1.9,
       "goal": false,
       "side": "away",
       "player": "Luka Vušković"
     },
     {
       "minute": 66,
-      "home": 0.07,
-      "away": 2.16,
+      "home": 0.06,
+      "away": 2.17,
       "goal": false,
       "side": "away",
       "player": "Chema Andrés"
     },
     {
       "minute": 69,
-      "home": 0.07,
-      "away": 2.75,
+      "home": 0.06,
+      "away": 2.78,
       "goal": false,
       "side": "away",
       "player": "Pascal Groß"
     },
     {
       "minute": 86,
-      "home": 0.07,
-      "away": 2.82,
+      "home": 0.06,
+      "away": 2.84,
       "goal": false,
       "side": "away",
       "player": "Jack Hinshelwood"
     },
     {
       "minute": 88,
-      "home": 0.08,
-      "away": 2.82,
+      "home": 0.09,
+      "away": 2.84,
       "goal": false,
       "side": "home",
       "player": "Sander Berge"
     },
     {
       "minute": 90,
-      "home": 0.08,
-      "away": 3.24,
+      "home": 0.09,
+      "away": 3.25,
       "goal": false,
       "side": "away",
       "player": "Yasin Ayari"
     },
     {
       "minute": 90,
-      "home": 0.08,
-      "away": 3.48,
+      "home": 0.09,
+      "away": 3.49,
       "goal": true,
       "side": "away",
       "player": "Yasin Ayari"
     },
     {
       "minute": 94,
-      "home": 0.44,
-      "away": 3.48,
+      "home": 0.31,
+      "away": 3.49,
       "goal": false,
       "side": "home",
       "player": "Hugo Larsson"
@@ -1419,8 +1457,8 @@
       "away": 8
     },
     "xg": {
-      "home": 0.08,
-      "away": 3.48
+      "home": 0.31,
+      "away": 3.49
     },
     "saves": {
       "home": 4,
@@ -1435,8 +1473,8 @@
       "away": 11
     },
     "interceptions": {
-      "home": 14,
-      "away": 8
+      "home": 12,
+      "away": 7
     },
     "offsides": {
       "home": 3,
@@ -1444,15 +1482,15 @@
     },
     "tackles": {
       "home": 8,
-      "away": 10
+      "away": 11
     },
     "aerials": {
       "home": 10,
       "away": 22
     },
     "clearances": {
-      "home": 30,
-      "away": 24
+      "home": 34,
+      "away": 28
     },
     "yellow": {
       "home": 3,
@@ -1470,7 +1508,7 @@
     "pens": null,
     "formation": "4-2-3-1",
     "manager": "Álvaro Arbeloa",
-    "xg": 0.08
+    "xg": 0.31
   },
   "away": {
     "slug": "brighton",
@@ -1479,7 +1517,7 @@
     "pens": null,
     "formation": "4-2-3-1",
     "manager": "Fabian Hürzeler",
-    "xg": 3.48
+    "xg": 3.49
   },
   "id": "fotmob-5795579",
   "source": "fotmob",
@@ -1534,14 +1572,814 @@
   ],
   "h2hUrl": "https://fbref.com/en/stathead/matchup/teams/fd962109/d07537b9/Fulham-vs-Brighton-and-Hove-Albion-History",
   "tactical": {
+    "sources": {
+      "fotmob": "https://www.fotmob.com/matches/fulham-vs-brighton-hove-albion/3c2rvp",
+      "events": "whoscored:1983736"
+    },
+    "momentum": [
+      {
+        "minute": 0,
+        "value": 0.0
+      },
+      {
+        "minute": 1,
+        "value": -27.0
+      },
+      {
+        "minute": 2,
+        "value": -54.0
+      },
+      {
+        "minute": 3,
+        "value": -54.0
+      },
+      {
+        "minute": 4,
+        "value": -27.0
+      },
+      {
+        "minute": 5,
+        "value": -5.0
+      },
+      {
+        "minute": 6,
+        "value": -54.0
+      },
+      {
+        "minute": 7,
+        "value": -49.0
+      },
+      {
+        "minute": 8,
+        "value": -49.0
+      },
+      {
+        "minute": 9,
+        "value": -5.0
+      },
+      {
+        "minute": 10,
+        "value": -81.0
+      },
+      {
+        "minute": 11,
+        "value": -87.0
+      },
+      {
+        "minute": 12,
+        "value": -100.0
+      },
+      {
+        "minute": 13,
+        "value": -46.0
+      },
+      {
+        "minute": 14,
+        "value": -41.0
+      },
+      {
+        "minute": 15,
+        "value": -38.0
+      },
+      {
+        "minute": 16,
+        "value": -11.0
+      },
+      {
+        "minute": 17,
+        "value": -14.0
+      },
+      {
+        "minute": 18,
+        "value": 3.0
+      },
+      {
+        "minute": 19,
+        "value": -100.0
+      },
+      {
+        "minute": 20,
+        "value": -100.0
+      },
+      {
+        "minute": 21,
+        "value": -100.0
+      },
+      {
+        "minute": 22,
+        "value": -16.0
+      },
+      {
+        "minute": 23,
+        "value": -33.0
+      },
+      {
+        "minute": 24,
+        "value": -33.0
+      },
+      {
+        "minute": 25,
+        "value": -22.0
+      },
+      {
+        "minute": 26,
+        "value": -27.0
+      },
+      {
+        "minute": 27,
+        "value": -24.0
+      },
+      {
+        "minute": 28,
+        "value": -16.0
+      },
+      {
+        "minute": 29,
+        "value": 11.0
+      },
+      {
+        "minute": 30,
+        "value": -3.0
+      },
+      {
+        "minute": 31,
+        "value": -5.0
+      },
+      {
+        "minute": 32,
+        "value": -8.0
+      },
+      {
+        "minute": 33,
+        "value": -5.0
+      },
+      {
+        "minute": 34,
+        "value": -60.0
+      },
+      {
+        "minute": 35,
+        "value": -57.0
+      },
+      {
+        "minute": 36,
+        "value": -38.0
+      },
+      {
+        "minute": 37,
+        "value": 27.0
+      },
+      {
+        "minute": 38,
+        "value": 8.0
+      },
+      {
+        "minute": 39,
+        "value": -3.0
+      },
+      {
+        "minute": 40,
+        "value": -95.0
+      },
+      {
+        "minute": 41,
+        "value": -81.0
+      },
+      {
+        "minute": 42,
+        "value": -71.0
+      },
+      {
+        "minute": 43,
+        "value": 11.0
+      },
+      {
+        "minute": 44,
+        "value": 16.0
+      },
+      {
+        "minute": 45,
+        "value": 5.0
+      },
+      {
+        "minute": 45.5,
+        "value": -12.0
+      },
+      {
+        "minute": 46,
+        "value": 16.0
+      },
+      {
+        "minute": 47,
+        "value": 3.0
+      },
+      {
+        "minute": 48,
+        "value": 3.0
+      },
+      {
+        "minute": 49,
+        "value": -14.0
+      },
+      {
+        "minute": 50,
+        "value": -22.0
+      },
+      {
+        "minute": 51,
+        "value": -16.0
+      },
+      {
+        "minute": 52,
+        "value": -16.0
+      },
+      {
+        "minute": 53,
+        "value": 5.0
+      },
+      {
+        "minute": 54,
+        "value": -19.0
+      },
+      {
+        "minute": 55,
+        "value": 11.0
+      },
+      {
+        "minute": 56,
+        "value": 38.0
+      },
+      {
+        "minute": 57,
+        "value": 3.0
+      },
+      {
+        "minute": 58,
+        "value": -27.0
+      },
+      {
+        "minute": 59,
+        "value": -49.0
+      },
+      {
+        "minute": 60,
+        "value": 27.0
+      },
+      {
+        "minute": 61,
+        "value": 43.0
+      },
+      {
+        "minute": 62,
+        "value": 49.0
+      },
+      {
+        "minute": 63,
+        "value": 27.0
+      },
+      {
+        "minute": 64,
+        "value": 11.0
+      },
+      {
+        "minute": 65,
+        "value": -11.0
+      },
+      {
+        "minute": 66,
+        "value": -71.0
+      },
+      {
+        "minute": 67,
+        "value": 24.0
+      },
+      {
+        "minute": 68,
+        "value": 41.0
+      },
+      {
+        "minute": 69,
+        "value": 57.0
+      },
+      {
+        "minute": 70,
+        "value": -38.0
+      },
+      {
+        "minute": 71,
+        "value": -43.0
+      },
+      {
+        "minute": 72,
+        "value": 11.0
+      },
+      {
+        "minute": 73,
+        "value": 22.0
+      },
+      {
+        "minute": 74,
+        "value": 100.0
+      },
+      {
+        "minute": 75,
+        "value": 100.0
+      },
+      {
+        "minute": 76,
+        "value": 100.0
+      },
+      {
+        "minute": 77,
+        "value": 5.0
+      },
+      {
+        "minute": 78,
+        "value": -14.0
+      },
+      {
+        "minute": 79,
+        "value": -19.0
+      },
+      {
+        "minute": 80,
+        "value": -35.0
+      },
+      {
+        "minute": 81,
+        "value": -16.0
+      },
+      {
+        "minute": 82,
+        "value": -27.0
+      },
+      {
+        "minute": 83,
+        "value": -11.0
+      },
+      {
+        "minute": 84,
+        "value": 5.0
+      },
+      {
+        "minute": 85,
+        "value": 5.0
+      },
+      {
+        "minute": 86,
+        "value": -60.0
+      },
+      {
+        "minute": 87,
+        "value": -65.0
+      },
+      {
+        "minute": 88,
+        "value": -43.0
+      },
+      {
+        "minute": 89,
+        "value": 16.0
+      },
+      {
+        "minute": 90,
+        "value": -100.0
+      },
+      {
+        "minute": 90.5,
+        "value": -3.0
+      },
+      {
+        "minute": 90.75,
+        "value": 0.0
+      }
+    ],
+    "teamStats": {
+      "possession": {
+        "home": 50.0,
+        "away": 50.0
+      },
+      "totalShots": {
+        "home": 4.0,
+        "away": 21.0
+      },
+      "shotsOnTarget": {
+        "home": 3.0,
+        "away": 8.0
+      },
+      "passAccuracy": {
+        "home": 83.0,
+        "away": 81.0
+      },
+      "successfulDribbles": {
+        "home": 15.0,
+        "away": 4.0
+      },
+      "touchesInOppBox": {
+        "home": 15.0,
+        "away": 34.0
+      },
+      "duelsWon": {
+        "home": 49.0,
+        "away": 44.0
+      }
+    },
+    "shots": [
+      {
+        "minute": 6,
+        "side": "away",
+        "player": "Jack Hinshelwood",
+        "x": 90.7,
+        "y": 52.5,
+        "xg": 0.48,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 10,
+        "side": "away",
+        "player": "Olivier Boscagli",
+        "x": 87.2,
+        "y": 44.5,
+        "xg": 0.01,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 10,
+        "side": "away",
+        "player": "Charalampos Kostoulas",
+        "x": 97.9,
+        "y": 55.5,
+        "xg": 0.2,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 17,
+        "side": "away",
+        "player": "Chema Andrés",
+        "x": 90.2,
+        "y": 52.4,
+        "xg": 0.038,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 19,
+        "side": "away",
+        "player": "Pascal Struijk",
+        "x": 97.0,
+        "y": 53.4,
+        "xg": 0.231,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 19,
+        "side": "away",
+        "player": "Charalampos Kostoulas",
+        "x": 96.9,
+        "y": 55.8,
+        "xg": 0.134,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 26,
+        "side": "away",
+        "player": "Olivier Boscagli",
+        "x": 72.4,
+        "y": 41.6,
+        "xg": 0.012,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 32,
+        "side": "away",
+        "player": "Charalampos Kostoulas",
+        "x": 83.5,
+        "y": 65.1,
+        "xg": 0.062,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 33,
+        "side": "away",
+        "player": "Olivier Boscagli",
+        "x": 87.9,
+        "y": 33.9,
+        "xg": 0.031,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 33,
+        "side": "away",
+        "player": "Ferdi Kadıoğlu",
+        "x": 74.6,
+        "y": 35.7,
+        "xg": 0.026,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 34,
+        "side": "away",
+        "player": "Pascal Struijk",
+        "x": 74.8,
+        "y": 51.5,
+        "xg": 0.019,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 40,
+        "side": "away",
+        "player": "Olivier Boscagli",
+        "x": 92.9,
+        "y": 43.7,
+        "xg": 0.197,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 50,
+        "side": "away",
+        "player": "Jack Hinshelwood",
+        "x": 92.7,
+        "y": 53.1,
+        "xg": 0.171,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 54,
+        "side": "away",
+        "player": "Olivier Boscagli",
+        "x": 86.1,
+        "y": 59.6,
+        "xg": 0.057,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 56,
+        "side": "home",
+        "player": "Alex Iwobi",
+        "x": 94.5,
+        "y": 71.0,
+        "xg": 0.024,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 56,
+        "side": "home",
+        "player": "Tom Cairney",
+        "x": 75.9,
+        "y": 62.8,
+        "xg": 0.032,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 57,
+        "side": "away",
+        "player": "Charalampos Kostoulas",
+        "x": 96.8,
+        "y": 62.4,
+        "xg": 0.137,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 66,
+        "side": "away",
+        "player": "Luka Vušković",
+        "x": 93.1,
+        "y": 55.0,
+        "xg": 0.098,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 66,
+        "side": "away",
+        "player": "Chema Andrés",
+        "x": 95.8,
+        "y": 48.5,
+        "xg": 0.267,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 69,
+        "side": "away",
+        "player": "Pascal Groß",
+        "x": 87.7,
+        "y": 53.4,
+        "xg": 0.61,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 86,
+        "side": "away",
+        "player": "Jack Hinshelwood",
+        "x": 85.9,
+        "y": 66.4,
+        "xg": 0.057,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 88,
+        "side": "home",
+        "player": "Sander Berge",
+        "x": 82.0,
+        "y": 24.4,
+        "xg": 0.029,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 90,
+        "side": "away",
+        "player": "Yasin Ayari",
+        "x": 92.7,
+        "y": 49.2,
+        "xg": 0.416,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 90,
+        "side": "away",
+        "player": "Yasin Ayari",
+        "x": 95.0,
+        "y": 52.9,
+        "xg": 0.237,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 94,
+        "side": "home",
+        "player": "Hugo Larsson",
+        "x": 97.6,
+        "y": 40.9,
+        "xg": 0.222,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      }
+    ],
+    "leaders": {
+      "home": {
+        "xg": [
+          {
+            "player": "Hugo Larsson",
+            "value": 0.22
+          },
+          {
+            "player": "Tom Cairney",
+            "value": 0.03
+          },
+          {
+            "player": "Sander Berge",
+            "value": 0.03
+          }
+        ],
+        "xa": [
+          {
+            "player": "César Palacios",
+            "value": 0.18
+          },
+          {
+            "player": "David Affengruber",
+            "value": 0.14
+          },
+          {
+            "player": "Timothy Castagne",
+            "value": 0.09
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Timothy Castagne",
+            "value": 17
+          },
+          {
+            "player": "David Affengruber",
+            "value": 16
+          },
+          {
+            "player": "Kenny Tete",
+            "value": 15
+          }
+        ]
+      },
+      "away": {
+        "xg": [
+          {
+            "player": "Jack Hinshelwood",
+            "value": 0.71
+          },
+          {
+            "player": "Yasin Ayari",
+            "value": 0.65
+          },
+          {
+            "player": "Pascal Groß",
+            "value": 0.61
+          }
+        ],
+        "xa": [
+          {
+            "player": "Maxim De Cuyper",
+            "value": 0.62
+          },
+          {
+            "player": "Charalampos Kostoulas",
+            "value": 0.25
+          },
+          {
+            "player": "Diego Gómez",
+            "value": 0.21
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Luka Vuskovic",
+            "value": 24
+          },
+          {
+            "player": "Diego Gómez",
+            "value": 15
+          },
+          {
+            "player": "Charalampos Kostoulas",
+            "value": 14
+          }
+        ]
+      }
+    },
     "matchId": "fotmob-5795579",
     "date": "2026-12-26",
     "homeTeam": "Fulham",
     "awayTeam": "Brighton & Hove Albion",
-    "sources": {
-      "events": "whoscored:1983736",
-      "fotmob": "https://www.fotmob.com/matches/fulham-vs-brighton-hove-albion/3c2rvp"
-    },
     "passNetwork": {
       "home": {
         "nodes": [
@@ -2155,806 +2993,6 @@
         "home": 42.0,
         "away": 58.0
       }
-    },
-    "leaders": {
-      "home": {
-        "defActions": [
-          {
-            "player": "Timothy Castagne",
-            "value": 17
-          },
-          {
-            "player": "David Affengruber",
-            "value": 16
-          },
-          {
-            "player": "Kenny Tete",
-            "value": 15
-          }
-        ],
-        "xg": [
-          {
-            "player": "Hugo Larsson",
-            "value": 0.36
-          },
-          {
-            "player": "Tom Cairney",
-            "value": 0.04
-          },
-          {
-            "player": "Alex Iwobi",
-            "value": 0.03
-          }
-        ],
-        "xa": [
-          {
-            "player": "César Palacios",
-            "value": 0.19
-          },
-          {
-            "player": "David Affengruber",
-            "value": 0.1
-          },
-          {
-            "player": "Timothy Castagne",
-            "value": 0.07
-          }
-        ]
-      },
-      "away": {
-        "defActions": [
-          {
-            "player": "Luka Vuskovic",
-            "value": 24
-          },
-          {
-            "player": "Diego Gómez",
-            "value": 15
-          },
-          {
-            "player": "Charalampos Kostoulas",
-            "value": 14
-          }
-        ],
-        "xg": [
-          {
-            "player": "Yasin Ayari",
-            "value": 0.65
-          },
-          {
-            "player": "Jack Hinshelwood",
-            "value": 0.65
-          },
-          {
-            "player": "Pascal Groß",
-            "value": 0.6
-          }
-        ],
-        "xa": [
-          {
-            "player": "Maxim De Cuyper",
-            "value": 0.52
-          },
-          {
-            "player": "Charalampos Kostoulas",
-            "value": 0.25
-          },
-          {
-            "player": "Diego Gómez",
-            "value": 0.21
-          }
-        ]
-      }
-    },
-    "momentum": [
-      {
-        "minute": 0,
-        "value": 0.0
-      },
-      {
-        "minute": 1,
-        "value": -27.0
-      },
-      {
-        "minute": 2,
-        "value": -54.0
-      },
-      {
-        "minute": 3,
-        "value": -54.0
-      },
-      {
-        "minute": 4,
-        "value": -27.0
-      },
-      {
-        "minute": 5,
-        "value": 0.0
-      },
-      {
-        "minute": 6,
-        "value": -49.0
-      },
-      {
-        "minute": 7,
-        "value": -43.0
-      },
-      {
-        "minute": 8,
-        "value": -49.0
-      },
-      {
-        "minute": 9,
-        "value": -5.0
-      },
-      {
-        "minute": 10,
-        "value": -81.0
-      },
-      {
-        "minute": 11,
-        "value": -87.0
-      },
-      {
-        "minute": 12,
-        "value": -100.0
-      },
-      {
-        "minute": 13,
-        "value": -46.0
-      },
-      {
-        "minute": 14,
-        "value": -35.0
-      },
-      {
-        "minute": 15,
-        "value": -38.0
-      },
-      {
-        "minute": 16,
-        "value": -11.0
-      },
-      {
-        "minute": 17,
-        "value": -19.0
-      },
-      {
-        "minute": 18,
-        "value": 3.0
-      },
-      {
-        "minute": 19,
-        "value": -100.0
-      },
-      {
-        "minute": 20,
-        "value": -100.0
-      },
-      {
-        "minute": 21,
-        "value": -100.0
-      },
-      {
-        "minute": 22,
-        "value": -16.0
-      },
-      {
-        "minute": 23,
-        "value": -33.0
-      },
-      {
-        "minute": 24,
-        "value": -33.0
-      },
-      {
-        "minute": 25,
-        "value": -22.0
-      },
-      {
-        "minute": 26,
-        "value": -33.0
-      },
-      {
-        "minute": 27,
-        "value": -30.0
-      },
-      {
-        "minute": 28,
-        "value": -22.0
-      },
-      {
-        "minute": 29,
-        "value": 11.0
-      },
-      {
-        "minute": 30,
-        "value": -3.0
-      },
-      {
-        "minute": 31,
-        "value": -5.0
-      },
-      {
-        "minute": 32,
-        "value": -8.0
-      },
-      {
-        "minute": 33,
-        "value": -8.0
-      },
-      {
-        "minute": 34,
-        "value": -57.0
-      },
-      {
-        "minute": 35,
-        "value": -54.0
-      },
-      {
-        "minute": 36,
-        "value": -33.0
-      },
-      {
-        "minute": 37,
-        "value": 27.0
-      },
-      {
-        "minute": 38,
-        "value": 8.0
-      },
-      {
-        "minute": 39,
-        "value": -3.0
-      },
-      {
-        "minute": 40,
-        "value": -95.0
-      },
-      {
-        "minute": 41,
-        "value": -81.0
-      },
-      {
-        "minute": 42,
-        "value": -71.0
-      },
-      {
-        "minute": 43,
-        "value": 11.0
-      },
-      {
-        "minute": 44,
-        "value": 16.0
-      },
-      {
-        "minute": 45,
-        "value": 5.0
-      },
-      {
-        "minute": 45.5,
-        "value": -12.0
-      },
-      {
-        "minute": 46,
-        "value": 16.0
-      },
-      {
-        "minute": 47,
-        "value": 3.0
-      },
-      {
-        "minute": 48,
-        "value": 3.0
-      },
-      {
-        "minute": 49,
-        "value": -14.0
-      },
-      {
-        "minute": 50,
-        "value": -22.0
-      },
-      {
-        "minute": 51,
-        "value": -22.0
-      },
-      {
-        "minute": 52,
-        "value": -22.0
-      },
-      {
-        "minute": 53,
-        "value": 0.0
-      },
-      {
-        "minute": 54,
-        "value": -19.0
-      },
-      {
-        "minute": 55,
-        "value": 11.0
-      },
-      {
-        "minute": 56,
-        "value": 33.0
-      },
-      {
-        "minute": 57,
-        "value": -5.0
-      },
-      {
-        "minute": 58,
-        "value": -35.0
-      },
-      {
-        "minute": 59,
-        "value": -52.0
-      },
-      {
-        "minute": 60,
-        "value": 27.0
-      },
-      {
-        "minute": 61,
-        "value": 43.0
-      },
-      {
-        "minute": 62,
-        "value": 49.0
-      },
-      {
-        "minute": 63,
-        "value": 27.0
-      },
-      {
-        "minute": 64,
-        "value": 11.0
-      },
-      {
-        "minute": 65,
-        "value": -11.0
-      },
-      {
-        "minute": 66,
-        "value": -65.0
-      },
-      {
-        "minute": 67,
-        "value": 24.0
-      },
-      {
-        "minute": 68,
-        "value": 41.0
-      },
-      {
-        "minute": 69,
-        "value": 52.0
-      },
-      {
-        "minute": 70,
-        "value": -43.0
-      },
-      {
-        "minute": 71,
-        "value": -49.0
-      },
-      {
-        "minute": 72,
-        "value": 5.0
-      },
-      {
-        "minute": 73,
-        "value": 22.0
-      },
-      {
-        "minute": 74,
-        "value": 71.0
-      },
-      {
-        "minute": 75,
-        "value": 60.0
-      },
-      {
-        "minute": 76,
-        "value": 54.0
-      },
-      {
-        "minute": 77,
-        "value": 5.0
-      },
-      {
-        "minute": 78,
-        "value": -14.0
-      },
-      {
-        "minute": 79,
-        "value": -19.0
-      },
-      {
-        "minute": 80,
-        "value": -35.0
-      },
-      {
-        "minute": 81,
-        "value": -16.0
-      },
-      {
-        "minute": 82,
-        "value": -27.0
-      },
-      {
-        "minute": 83,
-        "value": -11.0
-      },
-      {
-        "minute": 84,
-        "value": 5.0
-      },
-      {
-        "minute": 85,
-        "value": 5.0
-      },
-      {
-        "minute": 86,
-        "value": -60.0
-      },
-      {
-        "minute": 87,
-        "value": -65.0
-      },
-      {
-        "minute": 88,
-        "value": -43.0
-      },
-      {
-        "minute": 89,
-        "value": 16.0
-      },
-      {
-        "minute": 90,
-        "value": -100.0
-      },
-      {
-        "minute": 90.5,
-        "value": -3.0
-      },
-      {
-        "minute": 90.75,
-        "value": 0.0
-      }
-    ],
-    "teamStats": {
-      "possession": {
-        "home": 50.0,
-        "away": 50.0
-      },
-      "totalShots": {
-        "home": 4.0,
-        "away": 21.0
-      },
-      "shotsOnTarget": {
-        "home": 3.0,
-        "away": 8.0
-      },
-      "passAccuracy": {
-        "home": 83.0,
-        "away": 81.0
-      },
-      "successfulDribbles": {
-        "home": 14.0,
-        "away": 4.0
-      },
-      "touchesInOppBox": {
-        "home": 16.0,
-        "away": 34.0
-      },
-      "duelsWon": {
-        "home": 48.0,
-        "away": 43.0
-      }
-    },
-    "shots": [
-      {
-        "minute": 6,
-        "side": "away",
-        "player": "Jack Hinshelwood",
-        "x": 90.7,
-        "y": 52.5,
-        "xg": 0.406,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 10,
-        "side": "away",
-        "player": "Olivier Boscagli",
-        "x": 88.3,
-        "y": 47.6,
-        "xg": 0.015,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 10,
-        "side": "away",
-        "player": "Charalampos Kostoulas",
-        "x": 98.0,
-        "y": 57.4,
-        "xg": 0.14,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 17,
-        "side": "away",
-        "player": "Chema Andrés",
-        "x": 90.2,
-        "y": 52.4,
-        "xg": 0.038,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 19,
-        "side": "away",
-        "player": "Pascal Struijk",
-        "x": 98.0,
-        "y": 52.4,
-        "xg": 0.451,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 19,
-        "side": "away",
-        "player": "Charalampos Kostoulas",
-        "x": 96.9,
-        "y": 55.8,
-        "xg": 0.153,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 26,
-        "side": "away",
-        "player": "Olivier Boscagli",
-        "x": 72.4,
-        "y": 41.6,
-        "xg": 0.012,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 32,
-        "side": "away",
-        "player": "Charalampos Kostoulas",
-        "x": 83.5,
-        "y": 65.1,
-        "xg": 0.062,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FastBreak",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 33,
-        "side": "away",
-        "player": "Olivier Boscagli",
-        "x": 86.8,
-        "y": 40.0,
-        "xg": 0.048,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FromCorner",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 33,
-        "side": "away",
-        "player": "Ferdi Kadıoğlu",
-        "x": 72.9,
-        "y": 42.6,
-        "xg": 0.026,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 34,
-        "side": "away",
-        "player": "Pascal Struijk",
-        "x": 75.8,
-        "y": 47.5,
-        "xg": 0.021,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 40,
-        "side": "away",
-        "player": "Olivier Boscagli",
-        "x": 92.9,
-        "y": 43.7,
-        "xg": 0.197,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 50,
-        "side": "away",
-        "player": "Jack Hinshelwood",
-        "x": 92.7,
-        "y": 53.1,
-        "xg": 0.171,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 54,
-        "side": "away",
-        "player": "Olivier Boscagli",
-        "x": 86.1,
-        "y": 59.6,
-        "xg": 0.057,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 56,
-        "side": "home",
-        "player": "Alex Iwobi",
-        "x": 89.4,
-        "y": 67.6,
-        "xg": 0.03,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 56,
-        "side": "home",
-        "player": "Tom Cairney",
-        "x": 76.6,
-        "y": 61.9,
-        "xg": 0.036,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 57,
-        "side": "away",
-        "player": "Charalampos Kostoulas",
-        "x": 96.8,
-        "y": 62.4,
-        "xg": 0.137,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "FastBreak",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 66,
-        "side": "away",
-        "player": "Luka Vušković",
-        "x": 93.1,
-        "y": 55.0,
-        "xg": 0.074,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 66,
-        "side": "away",
-        "player": "Chema Andrés",
-        "x": 93.9,
-        "y": 46.9,
-        "xg": 0.149,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 69,
-        "side": "away",
-        "player": "Pascal Groß",
-        "x": 87.7,
-        "y": 53.4,
-        "xg": 0.595,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 86,
-        "side": "away",
-        "player": "Jack Hinshelwood",
-        "x": 86.3,
-        "y": 63.4,
-        "xg": 0.073,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 88,
-        "side": "home",
-        "player": "Sander Berge",
-        "x": 82.0,
-        "y": 24.4,
-        "xg": 0.018,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 90,
-        "side": "away",
-        "player": "Yasin Ayari",
-        "x": 92.7,
-        "y": 49.2,
-        "xg": 0.416,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 90,
-        "side": "away",
-        "player": "Yasin Ayari",
-        "x": 95.0,
-        "y": 52.9,
-        "xg": 0.237,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 94,
-        "side": "home",
-        "player": "Hugo Larsson",
-        "x": 97.6,
-        "y": 40.9,
-        "xg": 0.359,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      }
-    ]
+    }
   }
 }

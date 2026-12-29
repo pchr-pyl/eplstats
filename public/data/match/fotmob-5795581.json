@@ -459,6 +459,10 @@
           "label": "Player"
         },
         {
+          "stat": "minutes",
+          "label": "Min"
+        },
+        {
           "stat": "goals",
           "label": "Gls"
         },
@@ -502,40 +506,45 @@
       "rows": [
         {
           "player": "Chuba Akpom",
+          "minutes": "23",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "11",
+          "touches": "12",
           "interceptions": "0"
         },
         {
           "player": "Christian Walton",
+          "minutes": "90",
           "saves": "1",
-          "touches": "47",
+          "touches": "49",
           "interceptions": "0"
         },
         {
           "player": "Saša Lukić",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xa": "0.01",
           "chances_created": "0",
-          "touches": "47",
+          "touches": "49",
           "interceptions": "2"
         },
         {
           "player": "Issa Diop",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.10",
+          "xg": "0.13",
           "shots": "2",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "46",
-          "interceptions": "2"
+          "touches": "45",
+          "interceptions": "3"
         },
         {
           "player": "Daizen Maeda",
+          "minutes": "24",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
@@ -544,26 +553,29 @@
         },
         {
           "player": "Dara O'Shea",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xa": "0.02",
           "chances_created": "0",
-          "touches": "35",
+          "touches": "36",
           "interceptions": "1"
         },
         {
           "player": "Florentino",
+          "minutes": "67",
           "goals": "0",
           "assists": "0",
-          "xg": "0.26",
+          "xg": "0.23",
           "shots": "3",
           "chances_created": "0",
           "shots_on_target": "1",
-          "touches": "30",
+          "touches": "32",
           "interceptions": "0"
         },
         {
           "player": "Azor Matusiwa",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xg": "0.03",
@@ -571,31 +583,34 @@
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "44",
+          "touches": "46",
           "interceptions": "1"
         },
         {
           "player": "Zian Flemming",
+          "minutes": "67",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "13",
+          "touches": "12",
           "interceptions": "0"
         },
         {
           "player": "Jack Clarke",
+          "minutes": "78",
           "goals": "0",
           "assists": "0",
-          "xa": "0.17",
+          "xa": "0.12",
           "chances_created": "4",
-          "touches": "40",
+          "touches": "41",
           "interceptions": "0"
         },
         {
           "player": "Leif Davis",
+          "minutes": "87",
           "goals": "0",
           "assists": "0",
-          "xg": "0.59",
+          "xg": "0.56",
           "xa": "0.02",
           "shots": "2",
           "chances_created": "1",
@@ -605,9 +620,10 @@
         },
         {
           "player": "Julio Enciso",
+          "minutes": "23",
           "goals": "0",
           "assists": "0",
-          "xg": "0.20",
+          "xg": "0.14",
           "xa": "0.02",
           "shots": "2",
           "chances_created": "0",
@@ -617,14 +633,16 @@
         },
         {
           "player": "Jacob Greaves",
+          "minutes": "3",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "2",
+          "touches": "3",
           "interceptions": "0"
         },
         {
           "player": "Jaden Philogene-Bidace",
+          "minutes": "12",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
@@ -633,6 +651,7 @@
         },
         {
           "player": "Abdul Fatawu",
+          "minutes": "66",
           "goals": "0",
           "assists": "0",
           "xg": "0.18",
@@ -644,11 +663,12 @@
         },
         {
           "player": "Abdoul Ouattara",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "xa": "0.02",
           "chances_created": "1",
-          "touches": "57",
+          "touches": "59",
           "interceptions": "2"
         }
       ]
@@ -658,6 +678,10 @@
         {
           "stat": "player",
           "label": "Player"
+        },
+        {
+          "stat": "minutes",
+          "label": "Min"
         },
         {
           "stat": "goals",
@@ -703,32 +727,35 @@
       "rows": [
         {
           "player": "Kristoffer Ajer",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.04",
+          "xg": "0.02",
           "xa": "0.03",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "64",
+          "touches": "62",
           "interceptions": "1"
         },
         {
           "player": "Mathias Jensen",
+          "minutes": "18",
           "goals": "0",
           "assists": "0",
-          "xa": "0.07",
-          "chances_created": "1",
+          "xa": "0.01",
+          "chances_created": "0",
           "touches": "14",
           "interceptions": "0"
         },
         {
           "player": "Vitaly Janelt",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.27",
+          "xg": "0.16",
           "xa": "0.06",
-          "shots": "3",
+          "shots": "2",
           "chances_created": "1",
           "shots_on_target": "0",
           "touches": "73",
@@ -736,41 +763,46 @@
         },
         {
           "player": "Ellery Balcombe",
+          "minutes": "90",
           "saves": "1",
           "touches": "40",
           "interceptions": "0"
         },
         {
           "player": "Mikkel Damsgaard",
+          "minutes": "72",
           "goals": "0",
           "assists": "0",
-          "xg": "0.06",
-          "xa": "0.10",
+          "xg": "0.13",
+          "xa": "0.09",
           "shots": "1",
           "chances_created": "2",
           "shots_on_target": "0",
-          "touches": "55",
+          "touches": "57",
           "interceptions": "0"
         },
         {
           "player": "Sepp van den Berg",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "84",
+          "touches": "89",
           "interceptions": "2"
         },
         {
           "player": "Keane Lewis-Potter",
+          "minutes": "72",
           "goals": "0",
           "assists": "0",
-          "xa": "0.14",
+          "xa": "0.20",
           "chances_created": "2",
-          "touches": "39",
+          "touches": "41",
           "interceptions": "0"
         },
         {
           "player": "Kevin Schade",
+          "minutes": "31",
           "goals": "0",
           "assists": "0",
           "xg": "0.10",
@@ -782,42 +814,46 @@
         },
         {
           "player": "Yehor Yarmoliuk",
+          "minutes": "59",
           "goals": "0",
           "assists": "0",
           "xa": "0.01",
           "chances_created": "0",
-          "touches": "50",
+          "touches": "47",
           "interceptions": "2"
         },
         {
           "player": "Jaidon Anthony",
+          "minutes": "89",
           "goals": "0",
           "assists": "0",
-          "xg": "0.03",
+          "xg": "0.06",
           "xa": "0.09",
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "1",
-          "touches": "40",
+          "touches": "41",
           "interceptions": "0"
         },
         {
           "player": "Mamadou Sangaré",
+          "minutes": "31",
           "goals": "0",
           "assists": "0",
           "xg": "0.11",
-          "xa": "0.08",
+          "xa": "0.13",
           "shots": "2",
-          "chances_created": "0",
+          "chances_created": "1",
           "shots_on_target": "0",
-          "touches": "27",
+          "touches": "28",
           "interceptions": "1"
         },
         {
           "player": "Dango Ouattara",
+          "minutes": "59",
           "goals": "0",
           "assists": "0",
-          "xg": "0.10",
+          "xg": "0.13",
           "xa": "0.40",
           "shots": "2",
           "chances_created": "0",
@@ -827,9 +863,10 @@
         },
         {
           "player": "Igor Thiago",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.30",
+          "xg": "0.33",
           "xa": "0.03",
           "shots": "3",
           "chances_created": "1",
@@ -839,23 +876,26 @@
         },
         {
           "player": "Michael Kayode",
+          "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xa": "0.10",
+          "xa": "0.07",
           "chances_created": "2",
           "touches": "54",
           "interceptions": "0"
         },
         {
           "player": "Malick Diouf",
+          "minutes": "18",
           "goals": "0",
           "assists": "0",
           "chances_created": "0",
-          "touches": "19",
+          "touches": "20",
           "interceptions": "0"
         },
         {
           "player": "Gustavo Nunes",
+          "minutes": "1",
           "goals": "0",
           "assists": "0",
           "xa": "0.02",
@@ -871,9 +911,9 @@
       "minute": 5,
       "side": "away",
       "player": "Igor Thiago",
-      "x": 0.926,
-      "y": 0.554,
-      "xg": 0.288,
+      "x": 0.919,
+      "y": 0.552,
+      "xg": 0.183,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "Header"
@@ -882,9 +922,9 @@
       "minute": 9,
       "side": "home",
       "player": "Florentino",
-      "x": 0.757,
-      "y": 0.573,
-      "xg": 0.06,
+      "x": 0.758,
+      "y": 0.586,
+      "xg": 0.056,
       "result": "AttemptSaved",
       "situation": "FastBreak",
       "shotType": "RightFoot"
@@ -893,9 +933,9 @@
       "minute": 17,
       "side": "away",
       "player": "Vitaly Janelt",
-      "x": 0.87,
-      "y": 0.378,
-      "xg": 0.073,
+      "x": 0.873,
+      "y": 0.383,
+      "xg": 0.072,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -904,9 +944,9 @@
       "minute": 17,
       "side": "away",
       "player": "Dango Ouattara",
-      "x": 0.918,
-      "y": 0.456,
-      "xg": 0.089,
+      "x": 0.915,
+      "y": 0.448,
+      "xg": 0.115,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -915,9 +955,9 @@
       "minute": 18,
       "side": "home",
       "player": "Leif Davis",
-      "x": 0.961,
-      "y": 0.474,
-      "xg": 0.574,
+      "x": 0.962,
+      "y": 0.469,
+      "xg": 0.545,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -926,9 +966,9 @@
       "minute": 18,
       "side": "home",
       "player": "Florentino",
-      "x": 0.977,
-      "y": 0.626,
-      "xg": 0.094,
+      "x": 0.987,
+      "y": 0.615,
+      "xg": 0.067,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -937,9 +977,9 @@
       "minute": 24,
       "side": "away",
       "player": "Mikkel Damsgaard",
-      "x": 0.89,
-      "y": 0.729,
-      "xg": 0.059,
+      "x": 0.873,
+      "y": 0.647,
+      "xg": 0.131,
       "result": "Miss",
       "situation": "FastBreak",
       "shotType": "RightFoot"
@@ -948,9 +988,9 @@
       "minute": 24,
       "side": "away",
       "player": "Vitaly Janelt",
-      "x": 0.9,
-      "y": 0.473,
-      "xg": 0.099,
+      "x": 0.885,
+      "y": 0.462,
+      "xg": 0.09,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -959,9 +999,9 @@
       "minute": 28,
       "side": "away",
       "player": "Dango Ouattara",
-      "x": 0.974,
-      "y": 0.332,
-      "xg": 0.012,
+      "x": 0.962,
+      "y": 0.339,
+      "xg": 0.017,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "Header"
@@ -970,9 +1010,9 @@
       "minute": 32,
       "side": "away",
       "player": "Igor Thiago",
-      "x": 0.726,
-      "y": 0.521,
-      "xg": 0.014,
+      "x": 0.729,
+      "y": 0.579,
+      "xg": 0.012,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -981,9 +1021,9 @@
       "minute": 34,
       "side": "away",
       "player": "Jaidon Anthony",
-      "x": 0.91,
-      "y": 0.386,
-      "xg": 0.027,
+      "x": 0.912,
+      "y": 0.444,
+      "xg": 0.059,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "Header"
@@ -992,9 +1032,9 @@
       "minute": 38,
       "side": "home",
       "player": "Florentino",
-      "x": 0.85,
+      "x": 0.851,
       "y": 0.517,
-      "xg": 0.111,
+      "xg": 0.109,
       "result": "Miss",
       "situation": "FastBreak",
       "shotType": "RightFoot"
@@ -1004,8 +1044,8 @@
       "side": "home",
       "player": "Leif Davis",
       "x": 0.762,
-      "y": 0.649,
-      "xg": 0.017,
+      "y": 0.666,
+      "xg": 0.015,
       "result": "AttemptSaved",
       "situation": "FromCorner",
       "shotType": "LeftFoot"
@@ -1014,9 +1054,9 @@
       "minute": 52,
       "side": "home",
       "player": "Abdul Fatawu",
-      "x": 0.906,
-      "y": 0.582,
-      "xg": 0.181,
+      "x": 0.903,
+      "y": 0.606,
+      "xg": 0.175,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1025,8 +1065,8 @@
       "minute": 53,
       "side": "home",
       "player": "Azor Matusiwa",
-      "x": 0.829,
-      "y": 0.527,
+      "x": 0.828,
+      "y": 0.531,
       "xg": 0.03,
       "result": "Miss",
       "situation": "SetPiece",
@@ -1036,9 +1076,9 @@
       "minute": 59,
       "side": "away",
       "player": "Kristoffer Ajer",
-      "x": 0.902,
-      "y": 0.445,
-      "xg": 0.045,
+      "x": 0.891,
+      "y": 0.435,
+      "xg": 0.023,
       "result": "Miss",
       "situation": "SetPiece",
       "shotType": "Header"
@@ -1047,8 +1087,8 @@
       "minute": 67,
       "side": "home",
       "player": "Julio Enciso",
-      "x": 0.834,
-      "y": 0.422,
+      "x": 0.829,
+      "y": 0.442,
       "xg": 0.057,
       "result": "Miss",
       "situation": "RegularPlay",
@@ -1060,7 +1100,7 @@
       "player": "Julio Enciso",
       "x": 0.874,
       "y": 0.511,
-      "xg": 0.146,
+      "xg": 0.08,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1069,9 +1109,9 @@
       "minute": 72,
       "side": "home",
       "player": "Issa Diop",
-      "x": 0.877,
-      "y": 0.524,
-      "xg": 0.033,
+      "x": 0.893,
+      "y": 0.531,
+      "xg": 0.049,
       "result": "AttemptSaved",
       "situation": "SetPiece",
       "shotType": "LeftFoot"
@@ -1080,8 +1120,8 @@
       "minute": 80,
       "side": "away",
       "player": "Kevin Schade",
-      "x": 0.888,
-      "y": 0.541,
+      "x": 0.889,
+      "y": 0.51,
       "xg": 0.102,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
@@ -1092,8 +1132,8 @@
       "side": "home",
       "player": "Issa Diop",
       "x": 0.904,
-      "y": 0.489,
-      "xg": 0.072,
+      "y": 0.501,
+      "xg": 0.076,
       "result": "Post",
       "situation": "SetPiece",
       "shotType": "Header"
@@ -1102,9 +1142,9 @@
       "minute": 94,
       "side": "away",
       "player": "Mamadou Sangaré",
-      "x": 0.772,
-      "y": 0.637,
-      "xg": 0.041,
+      "x": 0.766,
+      "y": 0.622,
+      "xg": 0.043,
       "result": "Miss",
       "situation": "IndividualPlay",
       "shotType": "LeftFoot"
@@ -1113,41 +1153,30 @@
       "minute": 96,
       "side": "away",
       "player": "Mamadou Sangaré",
-      "x": 0.812,
-      "y": 0.567,
+      "x": 0.818,
+      "y": 0.549,
       "xg": 0.07,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
     },
     {
-      "minute": 96,
-      "side": "away",
-      "player": "Vitaly Janelt",
-      "x": 0.925,
-      "y": 0.472,
-      "xg": 0.103,
-      "result": "AttemptSaved",
-      "situation": "FromCorner",
-      "shotType": "Header"
-    },
-    {
       "minute": 97,
       "side": "away",
       "player": "Igor Thiago",
-      "x": 0.895,
-      "y": 0.521,
-      "xg": 0.085,
-      "result": "AttemptSaved",
-      "situation": "RegularPlay",
-      "shotType": "RightFoot"
+      "x": 0.897,
+      "y": 0.526,
+      "xg": 0.133,
+      "result": "Miss",
+      "situation": "SetPiece",
+      "shotType": "LeftFoot"
     }
   ],
   "xgFlow": [
     {
       "minute": 5,
       "home": 0.0,
-      "away": 0.29,
+      "away": 0.18,
       "goal": false,
       "side": "away",
       "player": "Igor Thiago"
@@ -1155,7 +1184,7 @@
     {
       "minute": 9,
       "home": 0.06,
-      "away": 0.29,
+      "away": 0.18,
       "goal": false,
       "side": "home",
       "player": "Florentino"
@@ -1163,7 +1192,7 @@
     {
       "minute": 17,
       "home": 0.06,
-      "away": 0.36,
+      "away": 0.26,
       "goal": false,
       "side": "away",
       "player": "Vitaly Janelt"
@@ -1171,150 +1200,150 @@
     {
       "minute": 17,
       "home": 0.06,
-      "away": 0.45,
+      "away": 0.37,
       "goal": false,
       "side": "away",
       "player": "Dango Ouattara"
     },
     {
       "minute": 18,
-      "home": 0.63,
-      "away": 0.45,
+      "home": 0.6,
+      "away": 0.37,
       "goal": false,
       "side": "home",
       "player": "Leif Davis"
     },
     {
       "minute": 18,
-      "home": 0.73,
-      "away": 0.45,
+      "home": 0.67,
+      "away": 0.37,
       "goal": false,
       "side": "home",
       "player": "Florentino"
     },
     {
       "minute": 24,
-      "home": 0.73,
-      "away": 0.51,
+      "home": 0.67,
+      "away": 0.5,
       "goal": false,
       "side": "away",
       "player": "Mikkel Damsgaard"
     },
     {
       "minute": 24,
-      "home": 0.73,
-      "away": 0.61,
+      "home": 0.67,
+      "away": 0.59,
       "goal": false,
       "side": "away",
       "player": "Vitaly Janelt"
     },
     {
       "minute": 28,
-      "home": 0.73,
-      "away": 0.62,
+      "home": 0.67,
+      "away": 0.61,
       "goal": false,
       "side": "away",
       "player": "Dango Ouattara"
     },
     {
       "minute": 32,
-      "home": 0.73,
-      "away": 0.63,
+      "home": 0.67,
+      "away": 0.62,
       "goal": false,
       "side": "away",
       "player": "Igor Thiago"
     },
     {
       "minute": 34,
-      "home": 0.73,
-      "away": 0.66,
+      "home": 0.67,
+      "away": 0.68,
       "goal": false,
       "side": "away",
       "player": "Jaidon Anthony"
     },
     {
       "minute": 38,
-      "home": 0.84,
-      "away": 0.66,
+      "home": 0.78,
+      "away": 0.68,
       "goal": false,
       "side": "home",
       "player": "Florentino"
     },
     {
       "minute": 40,
-      "home": 0.86,
-      "away": 0.66,
+      "home": 0.79,
+      "away": 0.68,
       "goal": false,
       "side": "home",
       "player": "Leif Davis"
     },
     {
       "minute": 52,
-      "home": 1.04,
-      "away": 0.66,
+      "home": 0.97,
+      "away": 0.68,
       "goal": false,
       "side": "home",
       "player": "Abdul Fatawu"
     },
     {
       "minute": 53,
-      "home": 1.07,
-      "away": 0.66,
+      "home": 1.0,
+      "away": 0.68,
       "goal": false,
       "side": "home",
       "player": "Azor Matusiwa"
     },
     {
       "minute": 59,
-      "home": 1.07,
-      "away": 0.71,
+      "home": 1.0,
+      "away": 0.7,
       "goal": false,
       "side": "away",
       "player": "Kristoffer Ajer"
     },
     {
       "minute": 67,
-      "home": 1.12,
-      "away": 0.71,
+      "home": 1.05,
+      "away": 0.7,
       "goal": false,
       "side": "home",
       "player": "Julio Enciso"
     },
     {
       "minute": 69,
-      "home": 1.27,
-      "away": 0.71,
+      "home": 1.13,
+      "away": 0.7,
       "goal": false,
       "side": "home",
       "player": "Julio Enciso"
     },
     {
       "minute": 72,
-      "home": 1.3,
-      "away": 0.71,
+      "home": 1.18,
+      "away": 0.7,
       "goal": false,
       "side": "home",
       "player": "Issa Diop"
     },
     {
       "minute": 80,
-      "home": 1.3,
-      "away": 0.81,
+      "home": 1.18,
+      "away": 0.8,
       "goal": false,
       "side": "away",
       "player": "Kevin Schade"
     },
     {
       "minute": 88,
-      "home": 1.37,
-      "away": 0.81,
+      "home": 1.26,
+      "away": 0.8,
       "goal": false,
       "side": "home",
       "player": "Issa Diop"
     },
     {
       "minute": 94,
-      "home": 1.37,
+      "home": 1.26,
       "away": 0.85,
       "goal": false,
       "side": "away",
@@ -1322,24 +1351,16 @@
     },
     {
       "minute": 96,
-      "home": 1.37,
+      "home": 1.26,
       "away": 0.92,
       "goal": false,
       "side": "away",
       "player": "Mamadou Sangaré"
     },
     {
-      "minute": 96,
-      "home": 1.37,
-      "away": 1.02,
-      "goal": false,
-      "side": "away",
-      "player": "Vitaly Janelt"
-    },
-    {
       "minute": 97,
-      "home": 1.37,
-      "away": 1.11,
+      "home": 1.26,
+      "away": 1.05,
       "goal": false,
       "side": "away",
       "player": "Igor Thiago"
@@ -1348,20 +1369,20 @@
   "keepers": null,
   "teamStats": {
     "possession": {
-      "home": 40,
-      "away": 60
+      "home": 41,
+      "away": 59
     },
     "shots": {
       "home": 11,
-      "away": 14
+      "away": 13
     },
     "sot": {
       "home": 1,
       "away": 1
     },
     "xg": {
-      "home": 1.37,
-      "away": 1.02
+      "home": 1.26,
+      "away": 1.05
     },
     "saves": {
       "home": 1,
@@ -1376,7 +1397,7 @@
       "away": 3
     },
     "interceptions": {
-      "home": 8,
+      "home": 9,
       "away": 9
     },
     "offsides": {
@@ -1388,12 +1409,12 @@
       "away": 16
     },
     "aerials": {
-      "home": 16,
-      "away": 16
+      "home": 17,
+      "away": 17
     },
     "clearances": {
       "home": 36,
-      "away": 39
+      "away": 44
     },
     "yellow": {
       "home": 1,
@@ -1411,7 +1432,7 @@
     "pens": null,
     "formation": "4-3-3",
     "manager": "Sone Aluko",
-    "xg": 1.37
+    "xg": 1.26
   },
   "away": {
     "slug": "brentford",
@@ -1420,7 +1441,7 @@
     "pens": null,
     "formation": "4-2-3-1",
     "manager": "Keith Andrews",
-    "xg": 1.02
+    "xg": 1.05
   },
   "id": "fotmob-5795581",
   "source": "fotmob",
@@ -1448,14 +1469,802 @@
   ],
   "h2hUrl": "https://fbref.com/en/stathead/matchup/teams/cd051869/b74092de/Brentford-vs-Ipswich-Town-History",
   "tactical": {
+    "sources": {
+      "fotmob": "https://www.fotmob.com/matches/ipswich-town-vs-brentford/396dqp",
+      "events": "whoscored:1983643"
+    },
+    "momentum": [
+      {
+        "minute": 0,
+        "value": 0.0
+      },
+      {
+        "minute": 1,
+        "value": -11.0
+      },
+      {
+        "minute": 2,
+        "value": -11.0
+      },
+      {
+        "minute": 3,
+        "value": 0.0
+      },
+      {
+        "minute": 4,
+        "value": 5.0
+      },
+      {
+        "minute": 5,
+        "value": -33.0
+      },
+      {
+        "minute": 6,
+        "value": -43.0
+      },
+      {
+        "minute": 7,
+        "value": -27.0
+      },
+      {
+        "minute": 8,
+        "value": 22.0
+      },
+      {
+        "minute": 9,
+        "value": 30.0
+      },
+      {
+        "minute": 10,
+        "value": 14.0
+      },
+      {
+        "minute": 11,
+        "value": -8.0
+      },
+      {
+        "minute": 12,
+        "value": -11.0
+      },
+      {
+        "minute": 13,
+        "value": 8.0
+      },
+      {
+        "minute": 14,
+        "value": 30.0
+      },
+      {
+        "minute": 15,
+        "value": 24.0
+      },
+      {
+        "minute": 16,
+        "value": 11.0
+      },
+      {
+        "minute": 17,
+        "value": -11.0
+      },
+      {
+        "minute": 18,
+        "value": -5.0
+      },
+      {
+        "minute": 19,
+        "value": -5.0
+      },
+      {
+        "minute": 20,
+        "value": 38.0
+      },
+      {
+        "minute": 21,
+        "value": 22.0
+      },
+      {
+        "minute": 22,
+        "value": -5.0
+      },
+      {
+        "minute": 23,
+        "value": -33.0
+      },
+      {
+        "minute": 24,
+        "value": -73.0
+      },
+      {
+        "minute": 25,
+        "value": -100.0
+      },
+      {
+        "minute": 26,
+        "value": -100.0
+      },
+      {
+        "minute": 27,
+        "value": -81.0
+      },
+      {
+        "minute": 28,
+        "value": -35.0
+      },
+      {
+        "minute": 29,
+        "value": -35.0
+      },
+      {
+        "minute": 30,
+        "value": -35.0
+      },
+      {
+        "minute": 31,
+        "value": 5.0
+      },
+      {
+        "minute": 32,
+        "value": 0.0
+      },
+      {
+        "minute": 33,
+        "value": 5.0
+      },
+      {
+        "minute": 34,
+        "value": -33.0
+      },
+      {
+        "minute": 35,
+        "value": -27.0
+      },
+      {
+        "minute": 36,
+        "value": -35.0
+      },
+      {
+        "minute": 37,
+        "value": -14.0
+      },
+      {
+        "minute": 38,
+        "value": 30.0
+      },
+      {
+        "minute": 39,
+        "value": 33.0
+      },
+      {
+        "minute": 40,
+        "value": 52.0
+      },
+      {
+        "minute": 41,
+        "value": 19.0
+      },
+      {
+        "minute": 42,
+        "value": 24.0
+      },
+      {
+        "minute": 43,
+        "value": 16.0
+      },
+      {
+        "minute": 44,
+        "value": 16.0
+      },
+      {
+        "minute": 45,
+        "value": -33.0
+      },
+      {
+        "minute": 45.5,
+        "value": -43.0
+      },
+      {
+        "minute": 46,
+        "value": 0.0
+      },
+      {
+        "minute": 47,
+        "value": -27.0
+      },
+      {
+        "minute": 48,
+        "value": -27.0
+      },
+      {
+        "minute": 49,
+        "value": -22.0
+      },
+      {
+        "minute": 50,
+        "value": -14.0
+      },
+      {
+        "minute": 51,
+        "value": -14.0
+      },
+      {
+        "minute": 52,
+        "value": 27.0
+      },
+      {
+        "minute": 53,
+        "value": 54.0
+      },
+      {
+        "minute": 54,
+        "value": 60.0
+      },
+      {
+        "minute": 55,
+        "value": 14.0
+      },
+      {
+        "minute": 56,
+        "value": 16.0
+      },
+      {
+        "minute": 57,
+        "value": -11.0
+      },
+      {
+        "minute": 58,
+        "value": -16.0
+      },
+      {
+        "minute": 59,
+        "value": -52.0
+      },
+      {
+        "minute": 60,
+        "value": -30.0
+      },
+      {
+        "minute": 61,
+        "value": -52.0
+      },
+      {
+        "minute": 62,
+        "value": -27.0
+      },
+      {
+        "minute": 63,
+        "value": -52.0
+      },
+      {
+        "minute": 64,
+        "value": -19.0
+      },
+      {
+        "minute": 65,
+        "value": -38.0
+      },
+      {
+        "minute": 66,
+        "value": -30.0
+      },
+      {
+        "minute": 67,
+        "value": -24.0
+      },
+      {
+        "minute": 68,
+        "value": -11.0
+      },
+      {
+        "minute": 69,
+        "value": 60.0
+      },
+      {
+        "minute": 70,
+        "value": 76.0
+      },
+      {
+        "minute": 71,
+        "value": 81.0
+      },
+      {
+        "minute": 72,
+        "value": 71.0
+      },
+      {
+        "minute": 73,
+        "value": 43.0
+      },
+      {
+        "minute": 74,
+        "value": 43.0
+      },
+      {
+        "minute": 75,
+        "value": 0.0
+      },
+      {
+        "minute": 76,
+        "value": 0.0
+      },
+      {
+        "minute": 77,
+        "value": 0.0
+      },
+      {
+        "minute": 78,
+        "value": -16.0
+      },
+      {
+        "minute": 79,
+        "value": -16.0
+      },
+      {
+        "minute": 80,
+        "value": -71.0
+      },
+      {
+        "minute": 81,
+        "value": -65.0
+      },
+      {
+        "minute": 82,
+        "value": -81.0
+      },
+      {
+        "minute": 83,
+        "value": -27.0
+      },
+      {
+        "minute": 84,
+        "value": -16.0
+      },
+      {
+        "minute": 85,
+        "value": 0.0
+      },
+      {
+        "minute": 86,
+        "value": -11.0
+      },
+      {
+        "minute": 87,
+        "value": -11.0
+      },
+      {
+        "minute": 88,
+        "value": 11.0
+      },
+      {
+        "minute": 89,
+        "value": -16.0
+      },
+      {
+        "minute": 90,
+        "value": -22.0
+      },
+      {
+        "minute": 90.5,
+        "value": -33.0
+      },
+      {
+        "minute": 90.75,
+        "value": 0.0
+      }
+    ],
+    "teamStats": {
+      "possession": {
+        "home": 41.0,
+        "away": 59.0
+      },
+      "totalShots": {
+        "home": 11.0,
+        "away": 13.0
+      },
+      "shotsOnTarget": {
+        "home": 1.0,
+        "away": 1.0
+      },
+      "passAccuracy": {
+        "home": 69.0,
+        "away": 85.0
+      },
+      "successfulDribbles": {
+        "home": 10.0,
+        "away": 6.0
+      },
+      "touchesInOppBox": {
+        "home": 22.0,
+        "away": 37.0
+      },
+      "duelsWon": {
+        "home": 53.0,
+        "away": 49.0
+      }
+    },
+    "shots": [
+      {
+        "minute": 5,
+        "side": "away",
+        "player": "Igor Thiago",
+        "x": 91.9,
+        "y": 55.2,
+        "xg": 0.183,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 9,
+        "side": "home",
+        "player": "Florentino",
+        "x": 75.8,
+        "y": 58.6,
+        "xg": 0.056,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 17,
+        "side": "away",
+        "player": "Vitaly Janelt",
+        "x": 87.3,
+        "y": 38.3,
+        "xg": 0.072,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 17,
+        "side": "away",
+        "player": "Dango Ouattara",
+        "x": 91.5,
+        "y": 44.8,
+        "xg": 0.115,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 18,
+        "side": "home",
+        "player": "Leif Davis",
+        "x": 96.2,
+        "y": 46.9,
+        "xg": 0.545,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 18,
+        "side": "home",
+        "player": "Florentino",
+        "x": 98.7,
+        "y": 61.5,
+        "xg": 0.067,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 24,
+        "side": "away",
+        "player": "Mikkel Damsgaard",
+        "x": 87.3,
+        "y": 64.7,
+        "xg": 0.131,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 24,
+        "side": "away",
+        "player": "Vitaly Janelt",
+        "x": 88.5,
+        "y": 46.2,
+        "xg": 0.09,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 28,
+        "side": "away",
+        "player": "Dango Ouattara",
+        "x": 96.2,
+        "y": 33.9,
+        "xg": 0.017,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 32,
+        "side": "away",
+        "player": "Igor Thiago",
+        "x": 72.9,
+        "y": 57.9,
+        "xg": 0.012,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 34,
+        "side": "away",
+        "player": "Jaidon Anthony",
+        "x": 91.2,
+        "y": 44.4,
+        "xg": 0.059,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 38,
+        "side": "home",
+        "player": "Florentino",
+        "x": 85.1,
+        "y": 51.7,
+        "xg": 0.109,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FastBreak",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 40,
+        "side": "home",
+        "player": "Leif Davis",
+        "x": 76.2,
+        "y": 66.6,
+        "xg": 0.015,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 52,
+        "side": "home",
+        "player": "Abdul Fatawu",
+        "x": 90.3,
+        "y": 60.6,
+        "xg": 0.175,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 53,
+        "side": "home",
+        "player": "Azor Matusiwa",
+        "x": 82.8,
+        "y": 53.1,
+        "xg": 0.03,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 59,
+        "side": "away",
+        "player": "Kristoffer Ajer",
+        "x": 89.1,
+        "y": 43.5,
+        "xg": 0.023,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 67,
+        "side": "home",
+        "player": "Julio Enciso",
+        "x": 82.9,
+        "y": 44.2,
+        "xg": 0.057,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 69,
+        "side": "home",
+        "player": "Julio Enciso",
+        "x": 87.4,
+        "y": 51.1,
+        "xg": 0.08,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 72,
+        "side": "home",
+        "player": "Issa Diop",
+        "x": 89.3,
+        "y": 53.1,
+        "xg": 0.049,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "SetPiece",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 80,
+        "side": "away",
+        "player": "Kevin Schade",
+        "x": 88.9,
+        "y": 51.0,
+        "xg": 0.102,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 88,
+        "side": "home",
+        "player": "Issa Diop",
+        "x": 90.4,
+        "y": 50.1,
+        "xg": 0.076,
+        "isGoal": false,
+        "result": "Post",
+        "situation": "SetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 94,
+        "side": "away",
+        "player": "Mamadou Sangaré",
+        "x": 76.6,
+        "y": 62.2,
+        "xg": 0.043,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "IndividualPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 96,
+        "side": "away",
+        "player": "Mamadou Sangaré",
+        "x": 81.8,
+        "y": 54.9,
+        "xg": 0.07,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 97,
+        "side": "away",
+        "player": "Igor Thiago",
+        "x": 89.7,
+        "y": 52.6,
+        "xg": 0.133,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "LeftFoot"
+      }
+    ],
+    "leaders": {
+      "home": {
+        "xg": [
+          {
+            "player": "Leif Davis",
+            "value": 0.56
+          },
+          {
+            "player": "Florentino",
+            "value": 0.23
+          },
+          {
+            "player": "Abdul Fatawu",
+            "value": 0.18
+          }
+        ],
+        "xa": [
+          {
+            "player": "Jack Clarke",
+            "value": 0.12
+          },
+          {
+            "player": "Dara O'Shea",
+            "value": 0.02
+          },
+          {
+            "player": "Azor Matusiwa",
+            "value": 0.02
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Abdoul Ouattara",
+            "value": 15
+          },
+          {
+            "player": "Issa Diop",
+            "value": 15
+          },
+          {
+            "player": "Sasa Lukic",
+            "value": 11
+          }
+        ]
+      },
+      "away": {
+        "xg": [
+          {
+            "player": "Igor Thiago",
+            "value": 0.33
+          },
+          {
+            "player": "Vitaly Janelt",
+            "value": 0.16
+          },
+          {
+            "player": "Mikkel Damsgaard",
+            "value": 0.13
+          }
+        ],
+        "xa": [
+          {
+            "player": "Dango Ouattara",
+            "value": 0.4
+          },
+          {
+            "player": "Keane Lewis-Potter",
+            "value": 0.2
+          },
+          {
+            "player": "Mamadou Sangaré",
+            "value": 0.13
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Sepp van den Berg",
+            "value": 27
+          },
+          {
+            "player": "Mikkel Damsgaard",
+            "value": 11
+          },
+          {
+            "player": "Keane Lewis-Potter",
+            "value": 10
+          }
+        ]
+      }
+    },
     "matchId": "fotmob-5795581",
     "date": "2026-12-26",
     "homeTeam": "Ipswich Town",
     "awayTeam": "Brentford",
-    "sources": {
-      "events": "whoscored:1983643",
-      "fotmob": "https://www.fotmob.com/matches/ipswich-town-vs-brentford/396dqp"
-    },
     "passNetwork": {
       "home": {
         "nodes": [
@@ -2063,806 +2872,6 @@
         "home": 36.0,
         "away": 64.0
       }
-    },
-    "leaders": {
-      "home": {
-        "defActions": [
-          {
-            "player": "Abdoul Ouattara",
-            "value": 15
-          },
-          {
-            "player": "Issa Diop",
-            "value": 15
-          },
-          {
-            "player": "Sasa Lukic",
-            "value": 11
-          }
-        ],
-        "xg": [
-          {
-            "player": "Leif Davis",
-            "value": 0.59
-          },
-          {
-            "player": "Florentino",
-            "value": 0.26
-          },
-          {
-            "player": "Julio Enciso",
-            "value": 0.2
-          }
-        ],
-        "xa": [
-          {
-            "player": "Jack Clarke",
-            "value": 0.17
-          },
-          {
-            "player": "Dara O'Shea",
-            "value": 0.02
-          },
-          {
-            "player": "Azor Matusiwa",
-            "value": 0.02
-          }
-        ]
-      },
-      "away": {
-        "defActions": [
-          {
-            "player": "Sepp van den Berg",
-            "value": 27
-          },
-          {
-            "player": "Mikkel Damsgaard",
-            "value": 11
-          },
-          {
-            "player": "Keane Lewis-Potter",
-            "value": 10
-          }
-        ],
-        "xg": [
-          {
-            "player": "Igor Thiago",
-            "value": 0.3
-          },
-          {
-            "player": "Vitaly Janelt",
-            "value": 0.27
-          },
-          {
-            "player": "Mamadou Sangaré",
-            "value": 0.11
-          }
-        ],
-        "xa": [
-          {
-            "player": "Dango Ouattara",
-            "value": 0.4
-          },
-          {
-            "player": "Keane Lewis-Potter",
-            "value": 0.14
-          },
-          {
-            "player": "Mikkel Damsgaard",
-            "value": 0.1
-          }
-        ]
-      }
-    },
-    "momentum": [
-      {
-        "minute": 0,
-        "value": 0.0
-      },
-      {
-        "minute": 1,
-        "value": -11.0
-      },
-      {
-        "minute": 2,
-        "value": -11.0
-      },
-      {
-        "minute": 3,
-        "value": 0.0
-      },
-      {
-        "minute": 4,
-        "value": 5.0
-      },
-      {
-        "minute": 5,
-        "value": -73.0
-      },
-      {
-        "minute": 6,
-        "value": -84.0
-      },
-      {
-        "minute": 7,
-        "value": -68.0
-      },
-      {
-        "minute": 8,
-        "value": 22.0
-      },
-      {
-        "minute": 9,
-        "value": 30.0
-      },
-      {
-        "minute": 10,
-        "value": 14.0
-      },
-      {
-        "minute": 11,
-        "value": -14.0
-      },
-      {
-        "minute": 12,
-        "value": -16.0
-      },
-      {
-        "minute": 13,
-        "value": 3.0
-      },
-      {
-        "minute": 14,
-        "value": 35.0
-      },
-      {
-        "minute": 15,
-        "value": 30.0
-      },
-      {
-        "minute": 16,
-        "value": 16.0
-      },
-      {
-        "minute": 17,
-        "value": -11.0
-      },
-      {
-        "minute": 18,
-        "value": -5.0
-      },
-      {
-        "minute": 19,
-        "value": -5.0
-      },
-      {
-        "minute": 20,
-        "value": 38.0
-      },
-      {
-        "minute": 21,
-        "value": 27.0
-      },
-      {
-        "minute": 22,
-        "value": 0.0
-      },
-      {
-        "minute": 23,
-        "value": -27.0
-      },
-      {
-        "minute": 24,
-        "value": -73.0
-      },
-      {
-        "minute": 25,
-        "value": -100.0
-      },
-      {
-        "minute": 26,
-        "value": -100.0
-      },
-      {
-        "minute": 27,
-        "value": -81.0
-      },
-      {
-        "minute": 28,
-        "value": -35.0
-      },
-      {
-        "minute": 29,
-        "value": -35.0
-      },
-      {
-        "minute": 30,
-        "value": -35.0
-      },
-      {
-        "minute": 31,
-        "value": 5.0
-      },
-      {
-        "minute": 32,
-        "value": 0.0
-      },
-      {
-        "minute": 33,
-        "value": 5.0
-      },
-      {
-        "minute": 34,
-        "value": -33.0
-      },
-      {
-        "minute": 35,
-        "value": -27.0
-      },
-      {
-        "minute": 36,
-        "value": -35.0
-      },
-      {
-        "minute": 37,
-        "value": -14.0
-      },
-      {
-        "minute": 38,
-        "value": 30.0
-      },
-      {
-        "minute": 39,
-        "value": 33.0
-      },
-      {
-        "minute": 40,
-        "value": 52.0
-      },
-      {
-        "minute": 41,
-        "value": 19.0
-      },
-      {
-        "minute": 42,
-        "value": 24.0
-      },
-      {
-        "minute": 43,
-        "value": 16.0
-      },
-      {
-        "minute": 44,
-        "value": 16.0
-      },
-      {
-        "minute": 45,
-        "value": -33.0
-      },
-      {
-        "minute": 45.5,
-        "value": -43.0
-      },
-      {
-        "minute": 46,
-        "value": 0.0
-      },
-      {
-        "minute": 47,
-        "value": -22.0
-      },
-      {
-        "minute": 48,
-        "value": -22.0
-      },
-      {
-        "minute": 49,
-        "value": -16.0
-      },
-      {
-        "minute": 50,
-        "value": -14.0
-      },
-      {
-        "minute": 51,
-        "value": -14.0
-      },
-      {
-        "minute": 52,
-        "value": 30.0
-      },
-      {
-        "minute": 53,
-        "value": 57.0
-      },
-      {
-        "minute": 54,
-        "value": 62.0
-      },
-      {
-        "minute": 55,
-        "value": 14.0
-      },
-      {
-        "minute": 56,
-        "value": 16.0
-      },
-      {
-        "minute": 57,
-        "value": -11.0
-      },
-      {
-        "minute": 58,
-        "value": -16.0
-      },
-      {
-        "minute": 59,
-        "value": -52.0
-      },
-      {
-        "minute": 60,
-        "value": -30.0
-      },
-      {
-        "minute": 61,
-        "value": -52.0
-      },
-      {
-        "minute": 62,
-        "value": -27.0
-      },
-      {
-        "minute": 63,
-        "value": -46.0
-      },
-      {
-        "minute": 64,
-        "value": -14.0
-      },
-      {
-        "minute": 65,
-        "value": -33.0
-      },
-      {
-        "minute": 66,
-        "value": -30.0
-      },
-      {
-        "minute": 67,
-        "value": -24.0
-      },
-      {
-        "minute": 68,
-        "value": -11.0
-      },
-      {
-        "minute": 69,
-        "value": 60.0
-      },
-      {
-        "minute": 70,
-        "value": 76.0
-      },
-      {
-        "minute": 71,
-        "value": 81.0
-      },
-      {
-        "minute": 72,
-        "value": 71.0
-      },
-      {
-        "minute": 73,
-        "value": 43.0
-      },
-      {
-        "minute": 74,
-        "value": 43.0
-      },
-      {
-        "minute": 75,
-        "value": 0.0
-      },
-      {
-        "minute": 76,
-        "value": 0.0
-      },
-      {
-        "minute": 77,
-        "value": 0.0
-      },
-      {
-        "minute": 78,
-        "value": -16.0
-      },
-      {
-        "minute": 79,
-        "value": -22.0
-      },
-      {
-        "minute": 80,
-        "value": -76.0
-      },
-      {
-        "minute": 81,
-        "value": -71.0
-      },
-      {
-        "minute": 82,
-        "value": -81.0
-      },
-      {
-        "minute": 83,
-        "value": -27.0
-      },
-      {
-        "minute": 84,
-        "value": -16.0
-      },
-      {
-        "minute": 85,
-        "value": 0.0
-      },
-      {
-        "minute": 86,
-        "value": -11.0
-      },
-      {
-        "minute": 87,
-        "value": -11.0
-      },
-      {
-        "minute": 88,
-        "value": 38.0
-      },
-      {
-        "minute": 89,
-        "value": 11.0
-      },
-      {
-        "minute": 90,
-        "value": 5.0
-      },
-      {
-        "minute": 90.5,
-        "value": -35.0
-      },
-      {
-        "minute": 90.75,
-        "value": 0.0
-      }
-    ],
-    "teamStats": {
-      "possession": {
-        "home": 40.0,
-        "away": 60.0
-      },
-      "totalShots": {
-        "home": 11.0,
-        "away": 14.0
-      },
-      "shotsOnTarget": {
-        "home": 1.0,
-        "away": 1.0
-      },
-      "passAccuracy": {
-        "home": 68.0,
-        "away": 84.0
-      },
-      "successfulDribbles": {
-        "home": 11.0,
-        "away": 6.0
-      },
-      "touchesInOppBox": {
-        "home": 22.0,
-        "away": 36.0
-      },
-      "duelsWon": {
-        "home": 53.0,
-        "away": 48.0
-      }
-    },
-    "shots": [
-      {
-        "minute": 5,
-        "side": "away",
-        "player": "Igor Thiago",
-        "x": 92.6,
-        "y": 55.4,
-        "xg": 0.288,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 9,
-        "side": "home",
-        "player": "Florentino",
-        "x": 75.7,
-        "y": 57.3,
-        "xg": 0.06,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FastBreak",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 17,
-        "side": "away",
-        "player": "Vitaly Janelt",
-        "x": 87.0,
-        "y": 37.8,
-        "xg": 0.073,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 17,
-        "side": "away",
-        "player": "Dango Ouattara",
-        "x": 91.8,
-        "y": 45.6,
-        "xg": 0.089,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 18,
-        "side": "home",
-        "player": "Leif Davis",
-        "x": 96.1,
-        "y": 47.4,
-        "xg": 0.574,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 18,
-        "side": "home",
-        "player": "Florentino",
-        "x": 97.7,
-        "y": 62.6,
-        "xg": 0.094,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 24,
-        "side": "away",
-        "player": "Mikkel Damsgaard",
-        "x": 89.0,
-        "y": 72.9,
-        "xg": 0.059,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FastBreak",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 24,
-        "side": "away",
-        "player": "Vitaly Janelt",
-        "x": 90.0,
-        "y": 47.3,
-        "xg": 0.099,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 28,
-        "side": "away",
-        "player": "Dango Ouattara",
-        "x": 97.4,
-        "y": 33.2,
-        "xg": 0.012,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 32,
-        "side": "away",
-        "player": "Igor Thiago",
-        "x": 72.6,
-        "y": 52.1,
-        "xg": 0.014,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 34,
-        "side": "away",
-        "player": "Jaidon Anthony",
-        "x": 91.0,
-        "y": 38.6,
-        "xg": 0.027,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 38,
-        "side": "home",
-        "player": "Florentino",
-        "x": 85.0,
-        "y": 51.7,
-        "xg": 0.111,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FastBreak",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 40,
-        "side": "home",
-        "player": "Leif Davis",
-        "x": 76.2,
-        "y": 64.9,
-        "xg": 0.017,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 52,
-        "side": "home",
-        "player": "Abdul Fatawu",
-        "x": 90.6,
-        "y": 58.2,
-        "xg": 0.181,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 53,
-        "side": "home",
-        "player": "Azor Matusiwa",
-        "x": 82.9,
-        "y": 52.7,
-        "xg": 0.03,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "SetPiece",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 59,
-        "side": "away",
-        "player": "Kristoffer Ajer",
-        "x": 90.2,
-        "y": 44.5,
-        "xg": 0.045,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "SetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 67,
-        "side": "home",
-        "player": "Julio Enciso",
-        "x": 83.4,
-        "y": 42.2,
-        "xg": 0.057,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 69,
-        "side": "home",
-        "player": "Julio Enciso",
-        "x": 87.4,
-        "y": 51.1,
-        "xg": 0.146,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 72,
-        "side": "home",
-        "player": "Issa Diop",
-        "x": 87.7,
-        "y": 52.4,
-        "xg": 0.033,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "SetPiece",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 80,
-        "side": "away",
-        "player": "Kevin Schade",
-        "x": 88.8,
-        "y": 54.1,
-        "xg": 0.102,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 88,
-        "side": "home",
-        "player": "Issa Diop",
-        "x": 90.4,
-        "y": 48.9,
-        "xg": 0.072,
-        "isGoal": false,
-        "result": "Post",
-        "situation": "SetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 94,
-        "side": "away",
-        "player": "Mamadou Sangaré",
-        "x": 77.2,
-        "y": 63.7,
-        "xg": 0.041,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "IndividualPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 96,
-        "side": "away",
-        "player": "Mamadou Sangaré",
-        "x": 81.2,
-        "y": 56.7,
-        "xg": 0.07,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 96,
-        "side": "away",
-        "player": "Vitaly Janelt",
-        "x": 92.5,
-        "y": 47.2,
-        "xg": 0.103,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 97,
-        "side": "away",
-        "player": "Igor Thiago",
-        "x": 89.5,
-        "y": 52.1,
-        "xg": 0.085,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      }
-    ]
+    }
   }
 }

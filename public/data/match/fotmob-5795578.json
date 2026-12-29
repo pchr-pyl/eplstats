@@ -64,7 +64,7 @@
     {
       "type": "yellow",
       "side": "home",
-      "minute": "63",
+      "minute": "62",
       "sort": 9,
       "player": "Jake O'Brien",
       "score": null
@@ -509,7 +509,7 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.03",
+          "xg": "0.05",
           "xa": "0.01",
           "shots": "2",
           "chances_created": "0",
@@ -521,7 +521,7 @@
           "player": "Jordan Pickford",
           "minutes": "90",
           "saves": "3",
-          "touches": "44",
+          "touches": "48",
           "interceptions": "0"
         },
         {
@@ -529,12 +529,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.11",
+          "xg": "0.13",
           "xa": "0.07",
           "shots": "3",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "67",
+          "touches": "66",
           "interceptions": "1"
         },
         {
@@ -542,12 +542,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.09",
+          "xg": "0.08",
           "xa": "0.20",
           "shots": "2",
-          "chances_created": "0",
+          "chances_created": "1",
           "shots_on_target": "0",
-          "touches": "90",
+          "touches": "91",
           "interceptions": "0"
         },
         {
@@ -555,12 +555,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.06",
+          "xg": "0.04",
           "xa": "0.89",
           "shots": "1",
           "chances_created": "5",
           "shots_on_target": "0",
-          "touches": "72",
+          "touches": "73",
           "interceptions": "1"
         },
         {
@@ -570,7 +570,7 @@
           "assists": "0",
           "xa": "0.04",
           "chances_created": "0",
-          "touches": "56",
+          "touches": "58",
           "interceptions": "0"
         },
         {
@@ -578,12 +578,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.17",
+          "xg": "0.21",
           "xa": "0.03",
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "0",
-          "touches": "93",
+          "touches": "94",
           "interceptions": "1"
         },
         {
@@ -591,12 +591,12 @@
           "minutes": "45",
           "goals": "0",
           "assists": "0",
-          "xg": "0.17",
+          "xg": "0.07",
           "xa": "0.01",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "1",
-          "touches": "22",
+          "touches": "25",
           "interceptions": "0"
         },
         {
@@ -604,12 +604,12 @@
           "minutes": "14",
           "goals": "0",
           "assists": "0",
-          "xg": "0.06",
+          "xg": "0.05",
           "xa": "0.01",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "12",
+          "touches": "14",
           "interceptions": "0"
         },
         {
@@ -619,7 +619,7 @@
           "assists": "0",
           "xa": "0.01",
           "chances_created": "0",
-          "touches": "36",
+          "touches": "35",
           "interceptions": "0"
         },
         {
@@ -628,7 +628,7 @@
           "goals": "0",
           "assists": "0",
           "xg": "0.02",
-          "xa": "0.13",
+          "xa": "0.12",
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "0",
@@ -640,12 +640,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.68",
+          "xg": "0.65",
           "xa": "0.01",
           "shots": "3",
           "chances_created": "1",
           "shots_on_target": "0",
-          "touches": "14",
+          "touches": "13",
           "interceptions": "0"
         },
         {
@@ -654,7 +654,7 @@
           "goals": "0",
           "assists": "0",
           "xg": "0.05",
-          "xa": "0.37",
+          "xa": "0.28",
           "shots": "2",
           "chances_created": "5",
           "shots_on_target": "0",
@@ -666,12 +666,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.12",
+          "xg": "0.06",
           "xa": "0.03",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "0",
-          "touches": "67",
+          "touches": "69",
           "interceptions": "0"
         }
       ]
@@ -734,12 +734,12 @@
           "goals": "0",
           "assists": "1",
           "xg": "0.02",
-          "xa": "0.02",
+          "xa": "0.03",
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "0",
-          "touches": "44",
-          "interceptions": "1"
+          "touches": "41",
+          "interceptions": "0"
         },
         {
           "player": "Reinildo",
@@ -747,7 +747,7 @@
           "goals": "0",
           "assists": "0",
           "xg": "0.03",
-          "xa": "0.20",
+          "xa": "0.24",
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "0",
@@ -759,12 +759,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.19",
+          "xg": "0.24",
           "xa": "0.01",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "1",
-          "touches": "45",
+          "touches": "47",
           "interceptions": "2"
         },
         {
@@ -772,10 +772,10 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xa": "0.01",
+          "xa": "0.03",
           "chances_created": "0",
-          "touches": "50",
-          "interceptions": "1"
+          "touches": "51",
+          "interceptions": "0"
         },
         {
           "player": "Wilson Isidor",
@@ -800,7 +800,7 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.05",
+          "xg": "0.04",
           "xa": "0.01",
           "shots": "1",
           "chances_created": "0",
@@ -812,7 +812,7 @@
           "player": "Robin Roefs",
           "minutes": "90",
           "saves": "2",
-          "touches": "56",
+          "touches": "59",
           "interceptions": "0"
         },
         {
@@ -844,7 +844,7 @@
           "goals": "1",
           "assists": "0",
           "xg": "0.04",
-          "xa": "0.21",
+          "xa": "0.20",
           "shots": "1",
           "chances_created": "1",
           "shots_on_target": "1",
@@ -856,7 +856,7 @@
           "minutes": "71",
           "goals": "0",
           "assists": "1",
-          "xg": "0.47",
+          "xg": "0.49",
           "xa": "0.01",
           "shots": "2",
           "chances_created": "1",
@@ -869,12 +869,12 @@
           "minutes": "90",
           "goals": "0",
           "assists": "0",
-          "xg": "0.01",
-          "xa": "0.04",
+          "xg": "0.02",
+          "xa": "0.06",
           "shots": "1",
           "chances_created": "0",
           "shots_on_target": "1",
-          "touches": "39",
+          "touches": "38",
           "interceptions": "3"
         }
       ]
@@ -896,9 +896,9 @@
       "minute": 2,
       "side": "away",
       "player": "Timur Tuterov",
-      "x": 0.899,
-      "y": 0.591,
-      "xg": 0.083,
+      "x": 0.902,
+      "y": 0.596,
+      "xg": 0.101,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -907,9 +907,9 @@
       "minute": 5,
       "side": "home",
       "player": "Tyler Dibling",
-      "x": 0.759,
-      "y": 0.616,
-      "xg": 0.018,
+      "x": 0.766,
+      "y": 0.584,
+      "xg": 0.019,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -918,9 +918,9 @@
       "minute": 8,
       "side": "away",
       "player": "Nordi Mukiele",
-      "x": 0.949,
-      "y": 0.524,
-      "xg": 0.194,
+      "x": 0.953,
+      "y": 0.521,
+      "xg": 0.24,
       "result": "AttemptSaved",
       "situation": "ThrowInSetPiece",
       "shotType": "Header"
@@ -953,10 +953,10 @@
       "player": "Thierno Barry",
       "x": 0.925,
       "y": 0.491,
-      "xg": 0.088,
+      "xg": 0.053,
       "result": "Miss",
       "situation": "ThrowInSetPiece",
-      "shotType": "Header"
+      "shotType": "OtherBodyParts"
     },
     {
       "minute": 24,
@@ -973,8 +973,8 @@
       "minute": 30,
       "side": "away",
       "player": "Jules Ahoka",
-      "x": 0.749,
-      "y": 0.614,
+      "x": 0.752,
+      "y": 0.622,
       "xg": 0.015,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
@@ -984,9 +984,9 @@
       "minute": 34,
       "side": "home",
       "player": "Vitaliy Mykolenko",
-      "x": 0.915,
-      "y": 0.499,
-      "xg": 0.07,
+      "x": 0.912,
+      "y": 0.503,
+      "xg": 0.062,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "Header"
@@ -995,9 +995,9 @@
       "minute": 41,
       "side": "away",
       "player": "Nilson Angulo",
-      "x": 0.865,
-      "y": 0.45,
-      "xg": 0.093,
+      "x": 0.858,
+      "y": 0.485,
+      "xg": 0.09,
       "result": "Goal",
       "situation": "ThrowInSetPiece",
       "shotType": "RightFoot"
@@ -1019,7 +1019,7 @@
       "player": "James Tarkowski",
       "x": 0.878,
       "y": 0.318,
-      "xg": 0.023,
+      "xg": 0.032,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "LeftFoot"
@@ -1039,9 +1039,9 @@
       "minute": 52,
       "side": "home",
       "player": "Kiernan Dewsbury-Hall",
-      "x": 0.793,
-      "y": 0.575,
-      "xg": 0.058,
+      "x": 0.759,
+      "y": 0.565,
+      "xg": 0.039,
       "result": "Miss",
       "situation": "FromCorner",
       "shotType": "LeftFoot"
@@ -1052,9 +1052,9 @@
       "player": "James Tarkowski",
       "x": 0.771,
       "y": 0.481,
-      "xg": 0.011,
+      "xg": 0.018,
       "result": "AttemptSaved",
-      "situation": "FromCorner",
+      "situation": "RegularPlay",
       "shotType": "RightFoot"
     },
     {
@@ -1063,7 +1063,7 @@
       "player": "Jarrad Branthwaite",
       "x": 0.983,
       "y": 0.567,
-      "xg": 0.167,
+      "xg": 0.212,
       "result": "Miss",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -1072,9 +1072,9 @@
       "minute": 57,
       "side": "home",
       "player": "Jake O'Brien",
-      "x": 0.955,
-      "y": 0.546,
-      "xg": 0.169,
+      "x": 0.95,
+      "y": 0.565,
+      "xg": 0.072,
       "result": "AttemptSaved",
       "situation": "FromCorner",
       "shotType": "Header"
@@ -1094,9 +1094,9 @@
       "minute": 62,
       "side": "away",
       "player": "Trai Hume",
-      "x": 0.83,
-      "y": 0.488,
-      "xg": 0.048,
+      "x": 0.825,
+      "y": 0.485,
+      "xg": 0.043,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1118,7 +1118,7 @@
       "player": "Jack Grealish",
       "x": 0.914,
       "y": 0.502,
-      "xg": 0.063,
+      "xg": 0.091,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "Header"
@@ -1127,8 +1127,8 @@
       "minute": 70,
       "side": "away",
       "player": "Noah Sadiki",
-      "x": 0.784,
-      "y": 0.355,
+      "x": 0.776,
+      "y": 0.38,
       "xg": 0.042,
       "result": "Goal",
       "situation": "RegularPlay",
@@ -1139,8 +1139,8 @@
       "side": "home",
       "player": "Harrison Armstrong",
       "x": 0.926,
-      "y": 0.554,
-      "xg": 0.117,
+      "y": 0.584,
+      "xg": 0.062,
       "result": "Miss",
       "situation": "RegularPlay",
       "shotType": "Header"
@@ -1149,9 +1149,9 @@
       "minute": 83,
       "side": "home",
       "player": "Jack Grealish",
-      "x": 0.804,
-      "y": 0.639,
-      "xg": 0.025,
+      "x": 0.792,
+      "y": 0.659,
+      "xg": 0.016,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1160,9 +1160,9 @@
       "minute": 85,
       "side": "home",
       "player": "Charly Alcaraz",
-      "x": 0.774,
-      "y": 0.582,
-      "xg": 0.061,
+      "x": 0.759,
+      "y": 0.584,
+      "xg": 0.049,
       "result": "AttemptSaved",
       "situation": "RegularPlay",
       "shotType": "RightFoot"
@@ -1193,9 +1193,9 @@
       "minute": 93,
       "side": "away",
       "player": "Luke O'Nien",
-      "x": 0.874,
-      "y": 0.72,
-      "xg": 0.018,
+      "x": 0.87,
+      "y": 0.729,
+      "xg": 0.016,
       "result": "AttemptSaved",
       "situation": "FromCorner",
       "shotType": "RightFoot"
@@ -1213,7 +1213,7 @@
     {
       "minute": 2,
       "home": 0.0,
-      "away": 0.11,
+      "away": 0.13,
       "goal": false,
       "side": "away",
       "player": "Timur Tuterov"
@@ -1221,7 +1221,7 @@
     {
       "minute": 5,
       "home": 0.02,
-      "away": 0.11,
+      "away": 0.13,
       "goal": false,
       "side": "home",
       "player": "Tyler Dibling"
@@ -1229,7 +1229,7 @@
     {
       "minute": 8,
       "home": 0.02,
-      "away": 0.3,
+      "away": 0.37,
       "goal": false,
       "side": "away",
       "player": "Nordi Mukiele"
@@ -1237,7 +1237,7 @@
     {
       "minute": 15,
       "home": 0.02,
-      "away": 0.33,
+      "away": 0.4,
       "goal": false,
       "side": "away",
       "player": "Reinildo"
@@ -1245,87 +1245,87 @@
     {
       "minute": 20,
       "home": 0.04,
-      "away": 0.33,
+      "away": 0.4,
       "goal": false,
       "side": "home",
       "player": "Jack Grealish"
     },
     {
       "minute": 22,
-      "home": 0.12,
-      "away": 0.33,
+      "home": 0.09,
+      "away": 0.4,
       "goal": false,
       "side": "home",
       "player": "Thierno Barry"
     },
     {
       "minute": 24,
-      "home": 0.12,
-      "away": 0.72,
+      "home": 0.09,
+      "away": 0.79,
       "goal": false,
       "side": "away",
       "player": "Timur Tuterov"
     },
     {
       "minute": 30,
-      "home": 0.12,
-      "away": 0.74,
+      "home": 0.09,
+      "away": 0.8,
       "goal": false,
       "side": "away",
       "player": "Jules Ahoka"
     },
     {
       "minute": 34,
-      "home": 0.2,
-      "away": 0.74,
+      "home": 0.15,
+      "away": 0.8,
       "goal": false,
       "side": "home",
       "player": "Vitaliy Mykolenko"
     },
     {
       "minute": 41,
-      "home": 0.2,
-      "away": 0.83,
+      "home": 0.15,
+      "away": 0.89,
       "goal": true,
       "side": "away",
       "player": "Nilson Angulo"
     },
     {
       "minute": 45,
-      "home": 0.36,
-      "away": 0.83,
+      "home": 0.32,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "Thierno Barry"
     },
     {
       "minute": 47,
-      "home": 0.39,
-      "away": 0.83,
+      "home": 0.35,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "James Tarkowski"
     },
     {
       "minute": 50,
-      "home": 0.41,
-      "away": 0.83,
+      "home": 0.38,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "Tyrique George"
     },
     {
       "minute": 52,
-      "home": 0.47,
-      "away": 0.83,
+      "home": 0.42,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "Kiernan Dewsbury-Hall"
     },
     {
       "minute": 53,
-      "home": 0.48,
-      "away": 0.83,
+      "home": 0.43,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "James Tarkowski"
@@ -1333,103 +1333,103 @@
     {
       "minute": 53,
       "home": 0.65,
-      "away": 0.83,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "Jarrad Branthwaite"
     },
     {
       "minute": 57,
-      "home": 0.82,
-      "away": 0.83,
+      "home": 0.72,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "Jake O'Brien"
     },
     {
       "minute": 59,
-      "home": 0.85,
-      "away": 0.83,
+      "home": 0.75,
+      "away": 0.89,
       "goal": false,
       "side": "home",
       "player": "Tyrique George"
     },
     {
       "minute": 62,
-      "home": 0.85,
-      "away": 0.88,
+      "home": 0.75,
+      "away": 0.93,
       "goal": false,
       "side": "away",
       "player": "Trai Hume"
     },
     {
       "minute": 64,
-      "home": 0.87,
-      "away": 0.88,
+      "home": 0.77,
+      "away": 0.93,
       "goal": false,
       "side": "home",
       "player": "Vitaliy Mykolenko"
     },
     {
       "minute": 67,
-      "home": 0.93,
-      "away": 0.88,
+      "home": 0.86,
+      "away": 0.93,
       "goal": false,
       "side": "home",
       "player": "Jack Grealish"
     },
     {
       "minute": 70,
-      "home": 0.93,
-      "away": 0.92,
+      "home": 0.86,
+      "away": 0.98,
       "goal": true,
       "side": "away",
       "player": "Noah Sadiki"
     },
     {
       "minute": 82,
-      "home": 1.05,
-      "away": 0.92,
+      "home": 0.92,
+      "away": 0.98,
       "goal": false,
       "side": "home",
       "player": "Harrison Armstrong"
     },
     {
       "minute": 83,
-      "home": 1.07,
-      "away": 0.92,
+      "home": 0.94,
+      "away": 0.98,
       "goal": false,
       "side": "home",
       "player": "Jack Grealish"
     },
     {
       "minute": 85,
-      "home": 1.13,
-      "away": 0.92,
+      "home": 0.99,
+      "away": 0.98,
       "goal": false,
       "side": "home",
       "player": "Charly Alcaraz"
     },
     {
       "minute": 86,
-      "home": 1.56,
-      "away": 0.92,
+      "home": 1.41,
+      "away": 0.98,
       "goal": false,
       "side": "home",
       "player": "Thierno Barry"
     },
     {
       "minute": 92,
-      "home": 1.56,
-      "away": 0.97,
+      "home": 1.41,
+      "away": 1.03,
       "goal": false,
       "side": "away",
       "player": "Nilson Angulo"
     },
     {
       "minute": 93,
-      "home": 1.56,
-      "away": 0.99,
+      "home": 1.41,
+      "away": 1.04,
       "goal": false,
       "side": "away",
       "player": "Luke O'Nien"
@@ -1450,8 +1450,8 @@
       "away": 5
     },
     "xg": {
-      "home": 1.56,
-      "away": 0.99
+      "home": 1.41,
+      "away": 1.04
     },
     "saves": {
       "home": 3,
@@ -1467,7 +1467,7 @@
     },
     "interceptions": {
       "home": 3,
-      "away": 13
+      "away": 11
     },
     "offsides": {
       "home": 4,
@@ -1475,15 +1475,15 @@
     },
     "tackles": {
       "home": 9,
-      "away": 15
+      "away": 14
     },
     "aerials": {
       "home": 27,
       "away": 18
     },
     "clearances": {
-      "home": 26,
-      "away": 37
+      "home": 30,
+      "away": 38
     },
     "yellow": {
       "home": 3,
@@ -1501,7 +1501,7 @@
     "pens": null,
     "formation": "4-2-3-1",
     "manager": "David Moyes",
-    "xg": 1.56
+    "xg": 1.41
   },
   "away": {
     "slug": "sunderland",
@@ -1510,7 +1510,7 @@
     "pens": null,
     "formation": "3-5-2",
     "manager": "Régis Le Bris",
-    "xg": 0.99
+    "xg": 1.04
   },
   "id": "fotmob-5795578",
   "source": "fotmob",
@@ -1565,14 +1565,862 @@
   ],
   "h2hUrl": "https://fbref.com/en/stathead/matchup/teams/d3fd31cc/8ef52968/Everton-vs-Sunderland-History",
   "tactical": {
+    "sources": {
+      "fotmob": "https://www.fotmob.com/matches/sunderland-vs-everton/2fgq72",
+      "events": "whoscored:1983732"
+    },
+    "momentum": [
+      {
+        "minute": 0,
+        "value": 0.0
+      },
+      {
+        "minute": 1,
+        "value": 0.0
+      },
+      {
+        "minute": 2,
+        "value": 0.0
+      },
+      {
+        "minute": 3,
+        "value": 33.0
+      },
+      {
+        "minute": 4,
+        "value": 60.0
+      },
+      {
+        "minute": 5,
+        "value": 81.0
+      },
+      {
+        "minute": 6,
+        "value": 84.0
+      },
+      {
+        "minute": 7,
+        "value": 46.0
+      },
+      {
+        "minute": 8,
+        "value": -100.0
+      },
+      {
+        "minute": 9,
+        "value": -100.0
+      },
+      {
+        "minute": 10,
+        "value": -100.0
+      },
+      {
+        "minute": 11,
+        "value": 14.0
+      },
+      {
+        "minute": 12,
+        "value": 8.0
+      },
+      {
+        "minute": 13,
+        "value": 0.0
+      },
+      {
+        "minute": 14,
+        "value": -14.0
+      },
+      {
+        "minute": 15,
+        "value": -57.0
+      },
+      {
+        "minute": 16,
+        "value": -57.0
+      },
+      {
+        "minute": 17,
+        "value": -43.0
+      },
+      {
+        "minute": 18,
+        "value": 0.0
+      },
+      {
+        "minute": 19,
+        "value": -16.0
+      },
+      {
+        "minute": 20,
+        "value": 5.0
+      },
+      {
+        "minute": 21,
+        "value": 11.0
+      },
+      {
+        "minute": 22,
+        "value": 71.0
+      },
+      {
+        "minute": 23,
+        "value": 43.0
+      },
+      {
+        "minute": 24,
+        "value": -14.0
+      },
+      {
+        "minute": 25,
+        "value": -62.0
+      },
+      {
+        "minute": 26,
+        "value": -68.0
+      },
+      {
+        "minute": 27,
+        "value": 0.0
+      },
+      {
+        "minute": 28,
+        "value": 5.0
+      },
+      {
+        "minute": 29,
+        "value": 0.0
+      },
+      {
+        "minute": 30,
+        "value": -54.0
+      },
+      {
+        "minute": 31,
+        "value": -54.0
+      },
+      {
+        "minute": 32,
+        "value": -49.0
+      },
+      {
+        "minute": 33,
+        "value": -16.0
+      },
+      {
+        "minute": 34,
+        "value": 19.0
+      },
+      {
+        "minute": 35,
+        "value": 30.0
+      },
+      {
+        "minute": 36,
+        "value": 41.0
+      },
+      {
+        "minute": 37,
+        "value": 0.0
+      },
+      {
+        "minute": 38,
+        "value": 24.0
+      },
+      {
+        "minute": 39,
+        "value": 49.0
+      },
+      {
+        "minute": 40,
+        "value": 54.0
+      },
+      {
+        "minute": 41,
+        "value": -95.0
+      },
+      {
+        "minute": 42,
+        "value": -100.0
+      },
+      {
+        "minute": 43,
+        "value": -100.0
+      },
+      {
+        "minute": 44,
+        "value": 5.0
+      },
+      {
+        "minute": 45,
+        "value": 60.0
+      },
+      {
+        "minute": 45.5,
+        "value": 26.0
+      },
+      {
+        "minute": 46,
+        "value": 0.0
+      },
+      {
+        "minute": 47,
+        "value": 71.0
+      },
+      {
+        "minute": 48,
+        "value": 84.0
+      },
+      {
+        "minute": 49,
+        "value": 84.0
+      },
+      {
+        "minute": 50,
+        "value": 24.0
+      },
+      {
+        "minute": 51,
+        "value": 41.0
+      },
+      {
+        "minute": 52,
+        "value": 46.0
+      },
+      {
+        "minute": 53,
+        "value": 100.0
+      },
+      {
+        "minute": 54,
+        "value": 100.0
+      },
+      {
+        "minute": 55,
+        "value": 92.0
+      },
+      {
+        "minute": 56,
+        "value": 43.0
+      },
+      {
+        "minute": 57,
+        "value": 87.0
+      },
+      {
+        "minute": 58,
+        "value": 100.0
+      },
+      {
+        "minute": 59,
+        "value": 81.0
+      },
+      {
+        "minute": 60,
+        "value": 27.0
+      },
+      {
+        "minute": 61,
+        "value": 5.0
+      },
+      {
+        "minute": 62,
+        "value": 27.0
+      },
+      {
+        "minute": 63,
+        "value": 5.0
+      },
+      {
+        "minute": 64,
+        "value": 27.0
+      },
+      {
+        "minute": 65,
+        "value": 52.0
+      },
+      {
+        "minute": 66,
+        "value": 84.0
+      },
+      {
+        "minute": 67,
+        "value": 100.0
+      },
+      {
+        "minute": 68,
+        "value": 65.0
+      },
+      {
+        "minute": 69,
+        "value": 60.0
+      },
+      {
+        "minute": 70,
+        "value": 22.0
+      },
+      {
+        "minute": 71,
+        "value": 16.0
+      },
+      {
+        "minute": 72,
+        "value": -5.0
+      },
+      {
+        "minute": 73,
+        "value": 0.0
+      },
+      {
+        "minute": 74,
+        "value": 11.0
+      },
+      {
+        "minute": 75,
+        "value": -5.0
+      },
+      {
+        "minute": 76,
+        "value": -11.0
+      },
+      {
+        "minute": 77,
+        "value": 22.0
+      },
+      {
+        "minute": 78,
+        "value": 38.0
+      },
+      {
+        "minute": 79,
+        "value": 43.0
+      },
+      {
+        "minute": 80,
+        "value": -5.0
+      },
+      {
+        "minute": 81,
+        "value": 100.0
+      },
+      {
+        "minute": 82,
+        "value": 100.0
+      },
+      {
+        "minute": 83,
+        "value": 100.0
+      },
+      {
+        "minute": 84,
+        "value": 62.0
+      },
+      {
+        "minute": 85,
+        "value": 3.0
+      },
+      {
+        "minute": 86,
+        "value": 60.0
+      },
+      {
+        "minute": 87,
+        "value": 65.0
+      },
+      {
+        "minute": 88,
+        "value": 62.0
+      },
+      {
+        "minute": 89,
+        "value": -5.0
+      },
+      {
+        "minute": 90,
+        "value": 16.0
+      },
+      {
+        "minute": 90.5,
+        "value": -8.0
+      },
+      {
+        "minute": 90.75,
+        "value": 0.0
+      }
+    ],
+    "teamStats": {
+      "possession": {
+        "home": 63.0,
+        "away": 37.0
+      },
+      "totalShots": {
+        "home": 18.0,
+        "away": 11.0
+      },
+      "shotsOnTarget": {
+        "home": 2.0,
+        "away": 5.0
+      },
+      "passAccuracy": {
+        "home": 87.0,
+        "away": 75.0
+      },
+      "successfulDribbles": {
+        "home": 3.0,
+        "away": 2.0
+      },
+      "touchesInOppBox": {
+        "home": 33.0,
+        "away": 20.0
+      },
+      "duelsWon": {
+        "home": 47.0,
+        "away": 43.0
+      }
+    },
+    "shots": [
+      {
+        "minute": 2,
+        "side": "away",
+        "player": "Nilson Angulo",
+        "x": 70.2,
+        "y": 36.3,
+        "xg": 0.026,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 2,
+        "side": "away",
+        "player": "Timur Tuterov",
+        "x": 90.2,
+        "y": 59.6,
+        "xg": 0.101,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 5,
+        "side": "home",
+        "player": "Tyler Dibling",
+        "x": 76.6,
+        "y": 58.4,
+        "xg": 0.019,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 8,
+        "side": "away",
+        "player": "Nordi Mukiele",
+        "x": 95.3,
+        "y": 52.1,
+        "xg": 0.24,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "ThrowInSetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 15,
+        "side": "away",
+        "player": "Reinildo",
+        "x": 81.0,
+        "y": 28.4,
+        "xg": 0.03,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "IndividualPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 20,
+        "side": "home",
+        "player": "Jack Grealish",
+        "x": 86.0,
+        "y": 29.2,
+        "xg": 0.019,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 22,
+        "side": "home",
+        "player": "Thierno Barry",
+        "x": 92.5,
+        "y": 49.1,
+        "xg": 0.053,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "ThrowInSetPiece",
+        "shotType": "OtherBodyParts"
+      },
+      {
+        "minute": 24,
+        "side": "away",
+        "player": "Timur Tuterov",
+        "x": 92.2,
+        "y": 44.5,
+        "xg": 0.388,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 30,
+        "side": "away",
+        "player": "Jules Ahoka",
+        "x": 75.2,
+        "y": 62.2,
+        "xg": 0.015,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 34,
+        "side": "home",
+        "player": "Vitaliy Mykolenko",
+        "x": 91.2,
+        "y": 50.3,
+        "xg": 0.062,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 41,
+        "side": "away",
+        "player": "Nilson Angulo",
+        "x": 85.8,
+        "y": 48.5,
+        "xg": 0.09,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "ThrowInSetPiece",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 45,
+        "side": "home",
+        "player": "Thierno Barry",
+        "x": 94.0,
+        "y": 51.6,
+        "xg": 0.17,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "SetPiece",
+        "shotType": "Header"
+      },
+      {
+        "minute": 47,
+        "side": "home",
+        "player": "James Tarkowski",
+        "x": 87.8,
+        "y": 31.8,
+        "xg": 0.032,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 50,
+        "side": "home",
+        "player": "Tyrique George",
+        "x": 81.1,
+        "y": 68.0,
+        "xg": 0.022,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 52,
+        "side": "home",
+        "player": "Kiernan Dewsbury-Hall",
+        "x": 75.9,
+        "y": 56.5,
+        "xg": 0.039,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 53,
+        "side": "home",
+        "player": "James Tarkowski",
+        "x": 77.1,
+        "y": 48.1,
+        "xg": 0.018,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 53,
+        "side": "home",
+        "player": "Jarrad Branthwaite",
+        "x": 98.3,
+        "y": 56.7,
+        "xg": 0.212,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 57,
+        "side": "home",
+        "player": "Jake O'Brien",
+        "x": 95.0,
+        "y": 56.5,
+        "xg": 0.072,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "Header"
+      },
+      {
+        "minute": 59,
+        "side": "home",
+        "player": "Tyrique George",
+        "x": 94.3,
+        "y": 16.5,
+        "xg": 0.032,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "FreeKick",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 62,
+        "side": "away",
+        "player": "Trai Hume",
+        "x": 82.5,
+        "y": 48.5,
+        "xg": 0.043,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 64,
+        "side": "home",
+        "player": "Vitaliy Mykolenko",
+        "x": 86.4,
+        "y": 26.2,
+        "xg": 0.018,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "LeftFoot"
+      },
+      {
+        "minute": 67,
+        "side": "home",
+        "player": "Jack Grealish",
+        "x": 91.4,
+        "y": 50.2,
+        "xg": 0.091,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 70,
+        "side": "away",
+        "player": "Noah Sadiki",
+        "x": 77.6,
+        "y": 38.0,
+        "xg": 0.042,
+        "isGoal": true,
+        "result": "Goal",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 82,
+        "side": "home",
+        "player": "Harrison Armstrong",
+        "x": 92.6,
+        "y": 58.4,
+        "xg": 0.062,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 83,
+        "side": "home",
+        "player": "Jack Grealish",
+        "x": 79.2,
+        "y": 65.9,
+        "xg": 0.016,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 85,
+        "side": "home",
+        "player": "Charly Alcaraz",
+        "x": 75.9,
+        "y": 58.4,
+        "xg": 0.049,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "RegularPlay",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 86,
+        "side": "home",
+        "player": "Thierno Barry",
+        "x": 97.3,
+        "y": 49.4,
+        "xg": 0.426,
+        "isGoal": false,
+        "result": "Miss",
+        "situation": "RegularPlay",
+        "shotType": "Header"
+      },
+      {
+        "minute": 92,
+        "side": "away",
+        "player": "Nilson Angulo",
+        "x": 76.5,
+        "y": 36.2,
+        "xg": 0.053,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FreeKick",
+        "shotType": "RightFoot"
+      },
+      {
+        "minute": 93,
+        "side": "away",
+        "player": "Luke O'Nien",
+        "x": 87.0,
+        "y": 72.9,
+        "xg": 0.016,
+        "isGoal": false,
+        "result": "AttemptSaved",
+        "situation": "FromCorner",
+        "shotType": "RightFoot"
+      }
+    ],
+    "leaders": {
+      "home": {
+        "xg": [
+          {
+            "player": "Thierno Barry",
+            "value": 0.65
+          },
+          {
+            "player": "Jarrad Branthwaite",
+            "value": 0.21
+          },
+          {
+            "player": "Jack Grealish",
+            "value": 0.13
+          }
+        ],
+        "xa": [
+          {
+            "player": "Kiernan Dewsbury-Hall",
+            "value": 0.89
+          },
+          {
+            "player": "Tyrique George",
+            "value": 0.28
+          },
+          {
+            "player": "Vitaliy Mykolenko",
+            "value": 0.2
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Jarrad Branthwaite",
+            "value": 22
+          },
+          {
+            "player": "James Tarkowski",
+            "value": 10
+          },
+          {
+            "player": "Jack Grealish",
+            "value": 10
+          }
+        ]
+      },
+      "away": {
+        "xg": [
+          {
+            "player": "Timur Tuterov",
+            "value": 0.49
+          },
+          {
+            "player": "Nordi Mukiele",
+            "value": 0.24
+          },
+          {
+            "player": "Nilson Angulo",
+            "value": 0.17
+          }
+        ],
+        "xa": [
+          {
+            "player": "Reinildo",
+            "value": 0.24
+          },
+          {
+            "player": "Noah Sadiki",
+            "value": 0.2
+          },
+          {
+            "player": "Nilson Angulo",
+            "value": 0.06
+          }
+        ],
+        "defActions": [
+          {
+            "player": "Nordi Mukiele",
+            "value": 15
+          },
+          {
+            "player": "Nilson Angulo",
+            "value": 12
+          },
+          {
+            "player": "Kevin Danso",
+            "value": 11
+          }
+        ]
+      }
+    },
     "matchId": "fotmob-5795578",
     "date": "2026-12-26",
     "homeTeam": "Everton",
     "awayTeam": "Sunderland",
-    "sources": {
-      "events": "whoscored:1983732",
-      "fotmob": "https://www.fotmob.com/matches/sunderland-vs-everton/2fgq72"
-    },
     "passNetwork": {
       "home": {
         "nodes": [
@@ -2200,854 +3048,6 @@
         "home": 71.0,
         "away": 29.0
       }
-    },
-    "leaders": {
-      "home": {
-        "defActions": [
-          {
-            "player": "Jarrad Branthwaite",
-            "value": 22
-          },
-          {
-            "player": "James Tarkowski",
-            "value": 10
-          },
-          {
-            "player": "Jack Grealish",
-            "value": 10
-          }
-        ],
-        "xg": [
-          {
-            "player": "Thierno Barry",
-            "value": 0.68
-          },
-          {
-            "player": "Jarrad Branthwaite",
-            "value": 0.17
-          },
-          {
-            "player": "Jake O'Brien",
-            "value": 0.17
-          }
-        ],
-        "xa": [
-          {
-            "player": "Kiernan Dewsbury-Hall",
-            "value": 0.89
-          },
-          {
-            "player": "Tyrique George",
-            "value": 0.37
-          },
-          {
-            "player": "Vitaliy Mykolenko",
-            "value": 0.2
-          }
-        ]
-      },
-      "away": {
-        "defActions": [
-          {
-            "player": "Nordi Mukiele",
-            "value": 15
-          },
-          {
-            "player": "Nilson Angulo",
-            "value": 12
-          },
-          {
-            "player": "Kevin Danso",
-            "value": 11
-          }
-        ],
-        "xg": [
-          {
-            "player": "Timur Tuterov",
-            "value": 0.47
-          },
-          {
-            "player": "Nordi Mukiele",
-            "value": 0.19
-          },
-          {
-            "player": "Nilson Angulo",
-            "value": 0.17
-          }
-        ],
-        "xa": [
-          {
-            "player": "Noah Sadiki",
-            "value": 0.21
-          },
-          {
-            "player": "Reinildo",
-            "value": 0.2
-          },
-          {
-            "player": "Nilson Angulo",
-            "value": 0.06
-          }
-        ]
-      }
-    },
-    "momentum": [
-      {
-        "minute": 0,
-        "value": 0.0
-      },
-      {
-        "minute": 1,
-        "value": 0.0
-      },
-      {
-        "minute": 2,
-        "value": 0.0
-      },
-      {
-        "minute": 3,
-        "value": 33.0
-      },
-      {
-        "minute": 4,
-        "value": 60.0
-      },
-      {
-        "minute": 5,
-        "value": 71.0
-      },
-      {
-        "minute": 6,
-        "value": 73.0
-      },
-      {
-        "minute": 7,
-        "value": 35.0
-      },
-      {
-        "minute": 8,
-        "value": -100.0
-      },
-      {
-        "minute": 9,
-        "value": -100.0
-      },
-      {
-        "minute": 10,
-        "value": -100.0
-      },
-      {
-        "minute": 11,
-        "value": 16.0
-      },
-      {
-        "minute": 12,
-        "value": 11.0
-      },
-      {
-        "minute": 13,
-        "value": 0.0
-      },
-      {
-        "minute": 14,
-        "value": -14.0
-      },
-      {
-        "minute": 15,
-        "value": -57.0
-      },
-      {
-        "minute": 16,
-        "value": -57.0
-      },
-      {
-        "minute": 17,
-        "value": -43.0
-      },
-      {
-        "minute": 18,
-        "value": 0.0
-      },
-      {
-        "minute": 19,
-        "value": -16.0
-      },
-      {
-        "minute": 20,
-        "value": 5.0
-      },
-      {
-        "minute": 21,
-        "value": 11.0
-      },
-      {
-        "minute": 22,
-        "value": 71.0
-      },
-      {
-        "minute": 23,
-        "value": 43.0
-      },
-      {
-        "minute": 24,
-        "value": 8.0
-      },
-      {
-        "minute": 25,
-        "value": -41.0
-      },
-      {
-        "minute": 26,
-        "value": -46.0
-      },
-      {
-        "minute": 27,
-        "value": -5.0
-      },
-      {
-        "minute": 28,
-        "value": 0.0
-      },
-      {
-        "minute": 29,
-        "value": 0.0
-      },
-      {
-        "minute": 30,
-        "value": -49.0
-      },
-      {
-        "minute": 31,
-        "value": -49.0
-      },
-      {
-        "minute": 32,
-        "value": -49.0
-      },
-      {
-        "minute": 33,
-        "value": -16.0
-      },
-      {
-        "minute": 34,
-        "value": 19.0
-      },
-      {
-        "minute": 35,
-        "value": 30.0
-      },
-      {
-        "minute": 36,
-        "value": 41.0
-      },
-      {
-        "minute": 37,
-        "value": 0.0
-      },
-      {
-        "minute": 38,
-        "value": 24.0
-      },
-      {
-        "minute": 39,
-        "value": 54.0
-      },
-      {
-        "minute": 40,
-        "value": 60.0
-      },
-      {
-        "minute": 41,
-        "value": -8.0
-      },
-      {
-        "minute": 42,
-        "value": -38.0
-      },
-      {
-        "minute": 43,
-        "value": -33.0
-      },
-      {
-        "minute": 44,
-        "value": 5.0
-      },
-      {
-        "minute": 45,
-        "value": 60.0
-      },
-      {
-        "minute": 45.5,
-        "value": 26.0
-      },
-      {
-        "minute": 46,
-        "value": 0.0
-      },
-      {
-        "minute": 47,
-        "value": 60.0
-      },
-      {
-        "minute": 48,
-        "value": 73.0
-      },
-      {
-        "minute": 49,
-        "value": 73.0
-      },
-      {
-        "minute": 50,
-        "value": 24.0
-      },
-      {
-        "minute": 51,
-        "value": 41.0
-      },
-      {
-        "minute": 52,
-        "value": 46.0
-      },
-      {
-        "minute": 53,
-        "value": 100.0
-      },
-      {
-        "minute": 54,
-        "value": 98.0
-      },
-      {
-        "minute": 55,
-        "value": 87.0
-      },
-      {
-        "minute": 56,
-        "value": 38.0
-      },
-      {
-        "minute": 57,
-        "value": 87.0
-      },
-      {
-        "minute": 58,
-        "value": 98.0
-      },
-      {
-        "minute": 59,
-        "value": 76.0
-      },
-      {
-        "minute": 60,
-        "value": 22.0
-      },
-      {
-        "minute": 61,
-        "value": 5.0
-      },
-      {
-        "minute": 62,
-        "value": 27.0
-      },
-      {
-        "minute": 63,
-        "value": 5.0
-      },
-      {
-        "minute": 64,
-        "value": 27.0
-      },
-      {
-        "minute": 65,
-        "value": 52.0
-      },
-      {
-        "minute": 66,
-        "value": 73.0
-      },
-      {
-        "minute": 67,
-        "value": 95.0
-      },
-      {
-        "minute": 68,
-        "value": 49.0
-      },
-      {
-        "minute": 69,
-        "value": 54.0
-      },
-      {
-        "minute": 70,
-        "value": 22.0
-      },
-      {
-        "minute": 71,
-        "value": 22.0
-      },
-      {
-        "minute": 72,
-        "value": 0.0
-      },
-      {
-        "minute": 73,
-        "value": 0.0
-      },
-      {
-        "minute": 74,
-        "value": 11.0
-      },
-      {
-        "minute": 75,
-        "value": -5.0
-      },
-      {
-        "minute": 76,
-        "value": -11.0
-      },
-      {
-        "minute": 77,
-        "value": 22.0
-      },
-      {
-        "minute": 78,
-        "value": 38.0
-      },
-      {
-        "minute": 79,
-        "value": 38.0
-      },
-      {
-        "minute": 80,
-        "value": -11.0
-      },
-      {
-        "minute": 81,
-        "value": 100.0
-      },
-      {
-        "minute": 82,
-        "value": 100.0
-      },
-      {
-        "minute": 83,
-        "value": 100.0
-      },
-      {
-        "minute": 84,
-        "value": 68.0
-      },
-      {
-        "minute": 85,
-        "value": 8.0
-      },
-      {
-        "minute": 86,
-        "value": 71.0
-      },
-      {
-        "minute": 87,
-        "value": 71.0
-      },
-      {
-        "minute": 88,
-        "value": 30.0
-      },
-      {
-        "minute": 89,
-        "value": -43.0
-      },
-      {
-        "minute": 90,
-        "value": -22.0
-      },
-      {
-        "minute": 90.5,
-        "value": -8.0
-      },
-      {
-        "minute": 90.75,
-        "value": 0.0
-      }
-    ],
-    "teamStats": {
-      "possession": {
-        "home": 63.0,
-        "away": 37.0
-      },
-      "totalShots": {
-        "home": 18.0,
-        "away": 11.0
-      },
-      "shotsOnTarget": {
-        "home": 2.0,
-        "away": 5.0
-      },
-      "passAccuracy": {
-        "home": 87.0,
-        "away": 75.0
-      },
-      "successfulDribbles": {
-        "home": 3.0,
-        "away": 2.0
-      },
-      "touchesInOppBox": {
-        "home": 32.0,
-        "away": 21.0
-      },
-      "duelsWon": {
-        "home": 47.0,
-        "away": 44.0
-      }
-    },
-    "shots": [
-      {
-        "minute": 2,
-        "side": "away",
-        "player": "Nilson Angulo",
-        "x": 70.2,
-        "y": 36.3,
-        "xg": 0.026,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 2,
-        "side": "away",
-        "player": "Timur Tuterov",
-        "x": 89.9,
-        "y": 59.1,
-        "xg": 0.083,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 5,
-        "side": "home",
-        "player": "Tyler Dibling",
-        "x": 75.9,
-        "y": 61.6,
-        "xg": 0.018,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 8,
-        "side": "away",
-        "player": "Nordi Mukiele",
-        "x": 94.9,
-        "y": 52.4,
-        "xg": 0.194,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "ThrowInSetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 15,
-        "side": "away",
-        "player": "Reinildo",
-        "x": 81.0,
-        "y": 28.4,
-        "xg": 0.03,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "IndividualPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 20,
-        "side": "home",
-        "player": "Jack Grealish",
-        "x": 86.0,
-        "y": 29.2,
-        "xg": 0.019,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 22,
-        "side": "home",
-        "player": "Thierno Barry",
-        "x": 92.5,
-        "y": 49.1,
-        "xg": 0.088,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "ThrowInSetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 24,
-        "side": "away",
-        "player": "Timur Tuterov",
-        "x": 92.2,
-        "y": 44.5,
-        "xg": 0.388,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 30,
-        "side": "away",
-        "player": "Jules Ahoka",
-        "x": 74.9,
-        "y": 61.4,
-        "xg": 0.015,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 34,
-        "side": "home",
-        "player": "Vitaliy Mykolenko",
-        "x": 91.5,
-        "y": 49.9,
-        "xg": 0.07,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 41,
-        "side": "away",
-        "player": "Nilson Angulo",
-        "x": 86.5,
-        "y": 45.0,
-        "xg": 0.093,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "ThrowInSetPiece",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 45,
-        "side": "home",
-        "player": "Thierno Barry",
-        "x": 94.0,
-        "y": 51.6,
-        "xg": 0.17,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "SetPiece",
-        "shotType": "Header"
-      },
-      {
-        "minute": 47,
-        "side": "home",
-        "player": "James Tarkowski",
-        "x": 87.8,
-        "y": 31.8,
-        "xg": 0.023,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 50,
-        "side": "home",
-        "player": "Tyrique George",
-        "x": 81.1,
-        "y": 68.0,
-        "xg": 0.022,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 52,
-        "side": "home",
-        "player": "Kiernan Dewsbury-Hall",
-        "x": 79.3,
-        "y": 57.5,
-        "xg": 0.058,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FromCorner",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 53,
-        "side": "home",
-        "player": "James Tarkowski",
-        "x": 77.1,
-        "y": 48.1,
-        "xg": 0.011,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 53,
-        "side": "home",
-        "player": "Jarrad Branthwaite",
-        "x": 98.3,
-        "y": 56.7,
-        "xg": 0.167,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 57,
-        "side": "home",
-        "player": "Jake O'Brien",
-        "x": 95.5,
-        "y": 54.6,
-        "xg": 0.169,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "Header"
-      },
-      {
-        "minute": 59,
-        "side": "home",
-        "player": "Tyrique George",
-        "x": 94.3,
-        "y": 16.5,
-        "xg": 0.032,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "FreeKick",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 62,
-        "side": "away",
-        "player": "Trai Hume",
-        "x": 83.0,
-        "y": 48.8,
-        "xg": 0.048,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 64,
-        "side": "home",
-        "player": "Vitaliy Mykolenko",
-        "x": 86.4,
-        "y": 26.2,
-        "xg": 0.018,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "LeftFoot"
-      },
-      {
-        "minute": 67,
-        "side": "home",
-        "player": "Jack Grealish",
-        "x": 91.4,
-        "y": 50.2,
-        "xg": 0.063,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 70,
-        "side": "away",
-        "player": "Noah Sadiki",
-        "x": 78.4,
-        "y": 35.5,
-        "xg": 0.042,
-        "isGoal": true,
-        "result": "Goal",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 82,
-        "side": "home",
-        "player": "Harrison Armstrong",
-        "x": 92.6,
-        "y": 55.4,
-        "xg": 0.117,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 83,
-        "side": "home",
-        "player": "Jack Grealish",
-        "x": 80.4,
-        "y": 63.9,
-        "xg": 0.025,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 85,
-        "side": "home",
-        "player": "Charly Alcaraz",
-        "x": 77.4,
-        "y": 58.2,
-        "xg": 0.061,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "RegularPlay",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 86,
-        "side": "home",
-        "player": "Thierno Barry",
-        "x": 97.3,
-        "y": 49.4,
-        "xg": 0.426,
-        "isGoal": false,
-        "result": "Miss",
-        "situation": "RegularPlay",
-        "shotType": "Header"
-      },
-      {
-        "minute": 92,
-        "side": "away",
-        "player": "Nilson Angulo",
-        "x": 76.5,
-        "y": 36.2,
-        "xg": 0.053,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FreeKick",
-        "shotType": "RightFoot"
-      },
-      {
-        "minute": 93,
-        "side": "away",
-        "player": "Luke O'Nien",
-        "x": 87.4,
-        "y": 72.0,
-        "xg": 0.018,
-        "isGoal": false,
-        "result": "AttemptSaved",
-        "situation": "FromCorner",
-        "shotType": "RightFoot"
-      }
-    ]
+    }
   }
 }

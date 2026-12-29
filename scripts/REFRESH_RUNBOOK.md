@@ -45,7 +45,9 @@ checkout that is behind `main` can publish an older design.
   it no longer launches the blocked Playwright scraper.
 - Tactical page retrieval in `scripts/tactical/build_tactical.py` also uses Firecrawl v2.
 - Every run refreshes the independent Opta FT overlay after any FBref fixture scrape, and retries
-  FotMob details/xG for recent confirmed matches even when no score changed. Validation fails if an
+  FotMob details/xG for all confirmed matches in the latest 21 days, even when an existing detail
+  already has xG or no score changed. Re-import their saved FotMob source URLs because team totals
+  and shot maps can be revised after FT. Validation fails if an
   Opta final disagrees with either club match logs or `league-mw`; missing xG/detail pages are warnings.
 - Capology is out of scope for the weekly run.
 - Firecrawl may return CACHED fbref pages: always pass `maxAge: 0`, `formats: ["rawHtml"]`.

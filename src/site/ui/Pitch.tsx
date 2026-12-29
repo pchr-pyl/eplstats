@@ -13,7 +13,7 @@ export function shotsOf(m: MatchFile): Shot[] {
     const flip = m.season < '2026';
     return m.shots.map((s) => ({ minute: s.minute, side: s.side, player: s.player, x: s.x * 100, y: flip ? 100 - s.y * 100 : s.y * 100, xg: s.xg, goal: s.result === 'Goal', own: s.result === 'OwnGoal', result: s.result, situation: s.situation, body: s.shotType }));
   }
-  return (m.tactical?.shots ?? []).map((s) => ({ ...s, goal: s.isGoal, own: false }));
+  return (m.tactical?.shots ?? []).map((s) => ({ ...s, goal: s.isGoal, own: s.result === 'OwnGoal' }));
 }
 
 export type Pt = [number, number];

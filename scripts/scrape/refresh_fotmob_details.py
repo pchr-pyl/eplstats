@@ -39,18 +39,24 @@ def main():
         if date.fromisoformat(match["date"]) < cutoff:
             continue
         detail = RAW / "fotmob-matches" / season / f"{match['matchId']}.json"
+        saved_url = None
         if detail.exists():
             saved = json.loads(detail.read_text(encoding="utf-8"))
-            if saved.get("home", {}).get("xg") is not None and saved.get("away", {}).get("xg") is not None:
-                continue
-        pending.append(match)
+            saved_url = (saved.get("metadata") or {}).get("sourceURL")
+        # Re-fetch every known recent detail. FotMob can revise team totals and
+        # shot-map xG after FT; an existing non-null value is not proof that
+        # the saved snapshot is still current.
+        pending.append((match, saved_url))
     if not pending:
         print(f"FotMob retry: all {len(data.get('matches', []))} Opta finals have stored xG details")
         return 0
     urls = []
     headers = {"User-Agent": "Mozilla/5.0"}
     api_blocked = False
-    for match in pending:
+    for match, saved_url in pending:
+        if saved_url:
+            urls.append(saved_url)
+            continue
         try:
             response = requests.get("https://www.fotmob.com/api/data/matches",
                                     params={"date": match["date"].replace("-", "")},
@@ -82,7 +88,7 @@ def main():
         completed = subprocess.run(command, cwd=ROOT)
         if completed.returncode:
             print(f"FotMob import returned {completed.returncode}; verified scores remain available")
-    print(f"FotMob retry: {len(urls)} detail page(s) imported, {max(0, len(pending)-len(urls))} gap(s) remain")
+    print(f"FotMob refresh: {len(urls)} recent detail page(s) imported, {max(0, len(pending)-len(urls))} gap(s) remain")
     return 0
 
 
