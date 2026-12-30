@@ -107,7 +107,7 @@ export function Standings({ data, wk, setWk, weeks }: { data: HomeData; wk: numb
           <span>{play ? t('Pause', 'หยุด') : t('Replay season', 'ย้อนดูฤดูกาล')}</span>
         </button>
         <input
-          type="range" min={1} max={Math.max(1, data.week)} value={at}
+          type="range" min={1} max={Math.max(1, currentWeek)} value={at}
           aria-label={t('Matchweek', 'นัดที่')}
           onChange={(e) => { setPlay(false); setWk(+e.target.value); }}
         />
