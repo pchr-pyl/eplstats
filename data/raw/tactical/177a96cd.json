@@ -1,0 +1,661 @@
+{
+ "matchId": "177a96cd",
+ "date": "2026-12-26",
+ "homeTeam": "Ipswich Town",
+ "awayTeam": "Brentford",
+ "sources": {
+  "events": "whoscored:1983643",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 65,
+   "cutoffLabel": "Minutes 0' to 65'",
+   "nodes": [
+    {
+     "player": "Leif Davis",
+     "fullName": "Leif Davis",
+     "number": 3,
+     "x": 47.2,
+     "y": 28.7,
+     "passes": 25,
+     "touches": 55
+    },
+    {
+     "player": "Azor Matusiwa",
+     "fullName": "Azor Matusiwa",
+     "number": 5,
+     "x": 50.6,
+     "y": 60.4,
+     "passes": 21,
+     "touches": 34
+    },
+    {
+     "player": "Sasa Lukic",
+     "fullName": "Sasa Lukic",
+     "number": 23,
+     "x": 52.1,
+     "y": 43.1,
+     "passes": 21,
+     "touches": 41
+    },
+    {
+     "player": "Jack Clarke",
+     "fullName": "Jack Clarke",
+     "number": 47,
+     "x": 57.8,
+     "y": 22.8,
+     "passes": 16,
+     "touches": 39
+    },
+    {
+     "player": "Issa Diop",
+     "fullName": "Issa Diop",
+     "number": 6,
+     "x": 26.8,
+     "y": 66.1,
+     "passes": 16,
+     "touches": 35
+    },
+    {
+     "player": "Abdoul Ouattara",
+     "fullName": "Abdoul Ouattara",
+     "number": 42,
+     "x": 30.3,
+     "y": 81.6,
+     "passes": 16,
+     "touches": 41
+    },
+    {
+     "player": "Dara O'Shea",
+     "fullName": "Dara O'Shea",
+     "number": 26,
+     "x": 48.1,
+     "y": 38.0,
+     "passes": 13,
+     "touches": 26
+    },
+    {
+     "player": "Abdul Fatawu Issahaku",
+     "fullName": "Abdul Fatawu Issahaku",
+     "number": 7,
+     "x": 59.1,
+     "y": 79.1,
+     "passes": 12,
+     "touches": 38
+    },
+    {
+     "player": "Christian Walton",
+     "fullName": "Christian Walton",
+     "number": 28,
+     "x": 9.5,
+     "y": 49.7,
+     "passes": 11,
+     "touches": 39
+    },
+    {
+     "player": "Florentino",
+     "fullName": "Florentino",
+     "number": 12,
+     "x": 57.7,
+     "y": 58.1,
+     "passes": 10,
+     "touches": 36
+    },
+    {
+     "player": "Zian Flemming",
+     "fullName": "Zian Flemming",
+     "number": 9,
+     "x": 65.0,
+     "y": 46.2,
+     "passes": 4,
+     "touches": 18
+    }
+   ],
+   "edges": [
+    {
+     "from": 3,
+     "to": 26,
+     "count": 7
+    },
+    {
+     "from": 23,
+     "to": 3,
+     "count": 7
+    },
+    {
+     "from": 6,
+     "to": 42,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 28,
+     "count": 5
+    },
+    {
+     "from": 47,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 23,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 7,
+     "to": 42,
+     "count": 4
+    },
+    {
+     "from": 42,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 42,
+     "to": 5,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 28,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 47,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 26,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 47,
+     "to": 3,
+     "count": 3
+    },
+    {
+     "from": 42,
+     "to": 7,
+     "count": 3
+    },
+    {
+     "from": 23,
+     "to": 47,
+     "count": 3
+    },
+    {
+     "from": 5,
+     "to": 26,
+     "count": 3
+    },
+    {
+     "from": 7,
+     "to": 5,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 58,
+   "cutoffLabel": "Minutes 0' to 58'",
+   "nodes": [
+    {
+     "player": "Sepp van den Berg",
+     "fullName": "Sepp van den Berg",
+     "number": 4,
+     "x": 32.0,
+     "y": 33.0,
+     "passes": 47,
+     "touches": 66
+    },
+    {
+     "player": "Kristoffer Ajer",
+     "fullName": "Kristoffer Ajer",
+     "number": 20,
+     "x": 39.5,
+     "y": 69.3,
+     "passes": 39,
+     "touches": 49
+    },
+    {
+     "player": "Vitaly Janelt",
+     "fullName": "Vitaly Janelt",
+     "number": 27,
+     "x": 50.6,
+     "y": 32.6,
+     "passes": 38,
+     "touches": 63
+    },
+    {
+     "player": "Yehor Yarmoliuk",
+     "fullName": "Yehor Yarmoliuk",
+     "number": 6,
+     "x": 47.8,
+     "y": 53.5,
+     "passes": 34,
+     "touches": 53
+    },
+    {
+     "player": "Mikkel Damsgaard",
+     "fullName": "Mikkel Damsgaard",
+     "number": 24,
+     "x": 54.6,
+     "y": 46.3,
+     "passes": 26,
+     "touches": 52
+    },
+    {
+     "player": "Keane Lewis-Potter",
+     "fullName": "Keane Lewis-Potter",
+     "number": 23,
+     "x": 45.5,
+     "y": 16.8,
+     "passes": 25,
+     "touches": 42
+    },
+    {
+     "player": "Michael Kayode",
+     "fullName": "Michael Kayode",
+     "number": 33,
+     "x": 52.1,
+     "y": 77.4,
+     "passes": 24,
+     "touches": 41
+    },
+    {
+     "player": "Ellery Balcombe",
+     "fullName": "Ellery Balcombe",
+     "number": 31,
+     "x": 12.5,
+     "y": 47.8,
+     "passes": 19,
+     "touches": 35
+    },
+    {
+     "player": "Dango Ouattara",
+     "fullName": "Dango Ouattara",
+     "number": 11,
+     "x": 57.4,
+     "y": 55.5,
+     "passes": 16,
+     "touches": 37
+    },
+    {
+     "player": "Jaidon Anthony",
+     "fullName": "Jaidon Anthony",
+     "number": 19,
+     "x": 58.7,
+     "y": 36.3,
+     "passes": 11,
+     "touches": 31
+    },
+    {
+     "player": "Igor Thiago",
+     "fullName": "Igor Thiago",
+     "number": 9,
+     "x": 60.3,
+     "y": 46.9,
+     "passes": 5,
+     "touches": 23
+    }
+   ],
+   "edges": [
+    {
+     "from": 20,
+     "to": 4,
+     "count": 11
+    },
+    {
+     "from": 4,
+     "to": 27,
+     "count": 9
+    },
+    {
+     "from": 4,
+     "to": 20,
+     "count": 8
+    },
+    {
+     "from": 20,
+     "to": 33,
+     "count": 8
+    },
+    {
+     "from": 27,
+     "to": 6,
+     "count": 8
+    },
+    {
+     "from": 4,
+     "to": 31,
+     "count": 7
+    },
+    {
+     "from": 6,
+     "to": 27,
+     "count": 7
+    },
+    {
+     "from": 23,
+     "to": 27,
+     "count": 7
+    },
+    {
+     "from": 27,
+     "to": 4,
+     "count": 6
+    },
+    {
+     "from": 33,
+     "to": 20,
+     "count": 6
+    },
+    {
+     "from": 31,
+     "to": 20,
+     "count": 6
+    },
+    {
+     "from": 27,
+     "to": 24,
+     "count": 5
+    },
+    {
+     "from": 24,
+     "to": 11,
+     "count": 5
+    },
+    {
+     "from": 31,
+     "to": 4,
+     "count": 5
+    },
+    {
+     "from": 19,
+     "to": 24,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 27,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 24,
+     "count": 4
+    },
+    {
+     "from": 20,
+     "to": 31,
+     "count": 4
+    },
+    {
+     "from": 27,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 4,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 11,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "count": 4
+    },
+    {
+     "from": 4,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 24,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 24,
+     "count": 3
+    },
+    {
+     "from": 11,
+     "to": 24,
+     "count": 3
+    },
+    {
+     "from": 31,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 27,
+     "to": 31,
+     "count": 3
+    },
+    {
+     "from": 24,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 6,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 27,
+     "count": 3
+    },
+    {
+     "from": 23,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 23,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 36,
+   "away": 64
+  },
+  "grid": [
+   [
+    -1.0,
+    0.25,
+    0.0,
+    -0.44,
+    -0.08,
+    -0.11,
+    0.25,
+    -0.48,
+    -0.17,
+    -0.05,
+    0.5,
+    1.0
+   ],
+   [
+    -1.0,
+    -0.25,
+    0.0,
+    -0.5,
+    0.05,
+    0.29,
+    0.0,
+    0.25,
+    0.4,
+    -0.33,
+    1.0,
+    0.33
+   ],
+   [
+    1.0,
+    0.29,
+    0.2,
+    -0.06,
+    -0.06,
+    -0.2,
+    -0.22,
+    -0.44,
+    -0.53,
+    -0.25,
+    -0.64,
+    0.5
+   ],
+   [
+    0.5,
+    0.42,
+    0.33,
+    0.45,
+    -1.0,
+    -0.07,
+    -0.07,
+    -0.2,
+    -0.73,
+    0.2,
+    -1.0,
+    -0.67
+   ],
+   [
+    0.88,
+    0.45,
+    0.56,
+    0.4,
+    0.56,
+    0.08,
+    -0.43,
+    -0.09,
+    -0.45,
+    -0.11,
+    -0.3,
+    -0.88
+   ],
+   [
+    -0.25,
+    0.17,
+    0.56,
+    -0.41,
+    -0.38,
+    -0.33,
+    0.08,
+    -0.29,
+    -0.68,
+    -0.69,
+    -0.25,
+    -0.14
+   ],
+   [
+    -0.33,
+    -0.2,
+    0.43,
+    0.05,
+    -0.28,
+    -0.5,
+    -0.22,
+    0.16,
+    -0.42,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.33,
+    0.0,
+    -0.6,
+    -0.38,
+    -0.44,
+    -0.08,
+    -0.28,
+    -0.05,
+    -0.2,
+    0.2,
+    -0.08,
+    -0.25
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Abdoul Ouattara",
+     "value": 15
+    },
+    {
+     "player": "Issa Diop",
+     "value": 15
+    },
+    {
+     "player": "Sasa Lukic",
+     "value": 11
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Sepp van den Berg",
+     "value": 27
+    },
+    {
+     "player": "Mikkel Damsgaard",
+     "value": 11
+    },
+    {
+     "player": "Keane Lewis-Potter",
+     "value": 10
+    }
+   ]
+  }
+ }
+}
