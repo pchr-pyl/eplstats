@@ -25,8 +25,13 @@ export function Standings({ data, wk, setWk, weeks }: { data: HomeData; wk: numb
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<{ c: Col; dir: 1 | -1 } | null>(null);
 
-  const live = wk >= data.week;
-  const at = live ? data.week : wk;
+  // During a partially completed matchweek, the latest aggregate table
+  // already includes its finished matches even though `data.week` remains
+  // the last fully completed week. Label that live snapshot by the upcoming
+  // fixture week so it cannot look like the earlier replay snapshot.
+  const currentWeek = data.next?.wk ?? data.week;
+  const live = wk >= currentWeek;
+  const at = live ? currentWeek : wk;
   const week = live ? null : weeks?.find((x) => x.wk === at);
   const wait = !live && !weeks;
   const xg = view === 'xg';
