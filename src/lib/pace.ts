@@ -78,6 +78,7 @@ export interface WinAgg {
   xg: number;
   xga: number;
   xgN: number;
+  xgProvider: string | null;
   sh: number;
   sot: number;
   shN: number;
@@ -206,6 +207,7 @@ export function aggregate(
   extras: ExtrasMap | null,
   n: number,
 ): WinAgg {
+  const xgProvider = providerFor(games);
   const a: WinAgg = {
     season,
     k: 0,
@@ -219,6 +221,7 @@ export function aggregate(
     xg: 0,
     xga: 0,
     xgN: 0,
+    xgProvider,
     sh: 0,
     sot: 0,
     shN: 0,
@@ -243,9 +246,9 @@ export function aggregate(
     a.gf += m.gf ?? 0;
     a.ga += m.ga ?? 0;
     if (m.ga === 0) a.cs += 1;
-    if (m.xg != null || m.xga != null) a.xgN += 1;
-    if (m.xg != null) a.xg += m.xg;
-    if (m.xga != null) a.xga += m.xga;
+    if (sameXgProvider(m, xgProvider) && (m.xg != null || m.xga != null)) a.xgN += 1;
+    if (sameXgProvider(m, xgProvider) && m.xg != null) a.xg += m.xg;
+    if (sameXgProvider(m, xgProvider) && m.xga != null) a.xga += m.xga;
     const e = extras?.get(m.date);
     if (e?.sh != null) {
       a.sh += e.sh;
@@ -264,6 +267,16 @@ export function aggregate(
     if (e?.saves != null) a.saves += e.saves;
   }
   return a;
+}
+
+function providerFor(games: MatchRow[]): string | null {
+  const withXg = games.filter((m) => m.xg != null || m.xga != null);
+  if (withXg.some((m) => (m.xgSource ?? 'Understat') === 'Understat')) return 'Understat';
+  return withXg[0]?.xgSource ?? null;
+}
+
+function sameXgProvider(m: MatchRow, provider: string | null): boolean {
+  return provider != null && (m.xgSource ?? 'Understat') === provider;
 }
 
 function gameValue(m: MatchRow, extras: ExtrasMap | null, metric: RaceMetric): number {
@@ -299,8 +312,13 @@ export function cumSeries(
   metric: RaceMetric,
 ): number[] {
   const out: number[] = [];
+  const xgProvider = providerFor(games);
   let sum = 0;
   for (const m of games) {
+    if ((metric === 'xg' || metric === 'xga') && !sameXgProvider(m, xgProvider)) {
+      out.push(Math.round(sum * 100) / 100);
+      continue;
+    }
     sum += gameValue(m, extras, metric);
     out.push(Math.round(sum * 100) / 100);
   }

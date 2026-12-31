@@ -447,6 +447,21 @@ def main():
         write_report(report_lines)
         return rc_build
 
+    # Direct Fast path A is a complete refresh too: repair missing/incomplete
+    # passing/territory payloads, then merge them before its validation gate.
+    rc_tactical = run_cmd("Post-match tactical completeness retry",
+                          PY + ["scripts/tactical/backfill_missing.py", "--season", season])
+    if rc_tactical != 0:
+        report_lines.append(f"- Tactical completeness retry: FAILED (exit {rc_tactical})")
+        write_report(report_lines)
+        return rc_tactical
+    rc_merge = run_cmd("Merge tactical details",
+                       PY + ["scripts/build/merge_tactical.py"])
+    if rc_merge != 0:
+        report_lines.append(f"- Tactical merge: FAILED (exit {rc_merge})")
+        write_report(report_lines)
+        return rc_merge
+
     rc_check = run_cmd("Match consistency check",
                        PY + ["scripts/build/check_matches.py", "--season", season])
 
@@ -461,6 +476,7 @@ def main():
     elapsed = time.monotonic() - t_start
     report_lines += [
         f"- Build: OK (single incremental run for `{season}`)",
+        f"- Tactical completeness retry + merge: OK (exit {rc_tactical}/{rc_merge})",
         f"- check_matches ({season}): exit {rc_check}",
         f"- Validation: {'OK' if rc_val == 0 else 'FAILED'}",
         f"- Total elapsed: {elapsed:.1f}s",

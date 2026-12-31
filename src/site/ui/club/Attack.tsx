@@ -23,7 +23,7 @@ function read(file: ClubFile, group: CompGroup) {
     const ok = a.shN / a.mp >= 0.5;
     const sh = ok ? a.sh : null, sot = ok ? a.sot : null;
     return {
-      season: a.season, mp: a.mp, gls: a.gls, gpm: per(a.gls, a.mp), xg: x?.xg ?? null, xpm: per(x?.xg, c?.n), xgN: c?.n ?? 0, xgAll: x?.mp ?? 0, diff: x?.xg != null && c ? c.gf - x.xg : null,
+      season: a.season, mp: a.mp, gls: a.gls, gpm: per(a.gls, a.mp), xg: x?.xg ?? null, xpm: per(x?.xg, c?.n), xgN: c?.n ?? 0, xgAll: x?.mp ?? 0, xgProvider: c?.provider, diff: x?.xg != null && c ? c.gf - x.xg : null,
       sh, spm: per(sh, a.shN), sot, tpm: per(sot, a.shN), acc: sot != null && sh ? (sot / sh) * 100 : null, conv: per(a.gls != null && sh ? a.gls : null, sh), shN: a.shN,
       pk: a.pk, pka: a.pkatt, top: (own.get(a.season) ?? x)?.topScorer ?? x?.topScorer ?? null,
     };
@@ -73,7 +73,7 @@ function Body({ file, slug, there }: { file: ClubFile; slug: string; there: bool
             {i < 0 && <p className="dx-note">{t(`No matches in this competition in ${seasonName(season)}; showing the most recent season with some.`, `${seasonName(season)} ไม่มีนัดในรายการนี้ จึงแสดงฤดูกาลล่าสุดที่มี`)}</p>}
             <Figures items={[
               rate ? { l: t('Goals a match', 'ประตูต่อนัด'), v: n2(r.gpm), ...step((d) => d.gpm) } : { l: t('Goals', 'ประตู'), v: auto(r.gls), sub: t(`${r.mp} matches`, `${r.mp} นัด`) },
-              rate ? { l: t('xG a match, league', 'xG ต่อนัด เฉพาะลีก'), v: n2(r.xpm), ...step((d) => d.xpm) } : { l: t('xG, league', 'xG เฉพาะลีก'), v: n2(r.xg), sub: r.xg == null ? t('From 2014/15', 'ตั้งแต่ 2014/15') : r.xgN < r.xgAll ? t(`${n2(r.xpm)} a match, ${r.xgN} of ${r.xgAll} matches`, `${n2(r.xpm)} ต่อนัด, ${r.xgN} จาก ${r.xgAll} นัด`) : t(`${n2(r.xpm)} a match`, `${n2(r.xpm)} ต่อนัด`) },
+              rate ? { l: t('xG a match, league', 'xG ต่อนัด เฉพาะลีก'), v: n2(r.xpm), sub: t(`${r.xgProvider ?? 'Understat'} xG`, `xG จาก ${r.xgProvider ?? 'Understat'}`) } : { l: t('xG, league', 'xG เฉพาะลีก'), v: n2(r.xg), sub: r.xg == null ? t('From 2014/15', 'ตั้งแต่ 2014/15') : t(`${r.xgProvider ?? 'Understat'} xG; ${n2(r.xpm)} a match, ${r.xgN} of ${r.xgAll} matches`, `xG จาก ${r.xgProvider ?? 'Understat'}; ${n2(r.xpm)} ต่อนัด, ${r.xgN}/${r.xgAll} นัด`) },
               { l: t('Goals minus xG', 'ประตูลบ xG'), v: plus(r.diff), sub: r.diff == null ? t('League only, from 2014/15', 'เฉพาะลีก ตั้งแต่ 2014/15') : r.diff > 0 ? t('Scoring more than the chances suggest', 'ยิงได้มากกว่าที่โอกาสควรให้') : r.diff < 0 ? t('Scoring fewer than the chances suggest', 'ยิงได้น้อยกว่าที่โอกาสควรให้') : undefined, tone: r.diff == null || !r.diff ? undefined : r.diff > 0 ? 'up' : 'down' },
               rate ? { l: t('Shots a match', 'ยิงต่อนัด'), v: n2(r.spm), ...step((d) => d.spm) } : { l: t('Shots', 'ยิง'), v: auto(r.sh), sub: r.sh == null ? t('Not recorded', 'ไม่มีข้อมูล') : r.shN < r.mp ? t(`From ${r.shN} of ${r.mp} matches`, `จาก ${r.shN}/${r.mp} นัด`) : t(`${n2(r.spm)} a match`, `${n2(r.spm)} ต่อนัด`) },
               { l: t('Goals per shot', 'ประตูต่อการยิง'), v: n2(r.conv), ...step((d) => d.conv) },

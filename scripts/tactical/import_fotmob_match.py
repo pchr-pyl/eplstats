@@ -232,14 +232,24 @@ def main():
             confirmed[key] = row["kickoffUTC"]
     else:
         confirmed = confirmed_fixtures(snapshot, names)
+    failed = []
     for url in args.url:
-        match = normalize_match(match_page(url), url, season, week, names, confirmed)
-        mid = match["metadata"]["fotmobMatchId"]
-        path = RAW / "fotmob-matches" / season / f"{mid}.json"
-        write_json(path, match)
-        print(f"{path.name}: {match['home']['name']} {match['home']['score']}–{match['away']['score']} "
-              f"{match['away']['name']} · {match['metadata']['kickoffUTC']}")
+        try:
+            match = normalize_match(match_page(url), url, season, week, names, confirmed)
+            mid = match["metadata"]["fotmobMatchId"]
+            path = RAW / "fotmob-matches" / season / f"{mid}.json"
+            write_json(path, match)
+            print(f"{path.name}: {match['home']['name']} {match['home']['score']}–{match['away']['score']} "
+                  f"{match['away']['name']} · {match['metadata']['kickoffUTC']}")
+        except Exception as error:
+            failed.append((url, error))
+            print(f"FotMob detail gap {url}: {error}", file=sys.stderr, flush=True)
+    if failed:
+        print(f"FotMob import: {len(args.url) - len(failed)} saved, {len(failed)} failed; "
+              "failed fixtures remain eligible for the next automatic retry", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -14,6 +14,8 @@ export interface SeasonRow {
   xg: number | null;
   xga: number | null;
   xgd: number | null;
+  xgN?: number;
+  xgProvider?: string | null;
   sota: number | null;
   cs: number | null;
   attendance: number | null;
@@ -55,6 +57,9 @@ export interface MatchRow {
   detailId?: string;
   xg: number | null;
   xga: number | null;
+  /** Provider label for per-match xG (Understat or FotMob). */
+  xgSource?: string | null;
+  xgSourceURL?: string | null;
 }
 
 export type MatchlogType = 'shooting' | 'keeper' | 'misc';

@@ -179,6 +179,19 @@ def validate(clubs, season, baseline):
                     row = club_rows.get((slug, date_))
                     if not row or row.get("gf") != gf or row.get("ga") != ga:
                         errors.append(f"{slug} {date_}: built club result disagrees with Opta {h}-{a}")
+                hr, ar = club_rows.get((home, date_)), club_rows.get((away, date_))
+                if hr and ar and hr.get("xg") is not None and ar.get("xg") is not None:
+                    if hr.get("xgSource") != ar.get("xgSource"):
+                        errors.append(f"{date_} {home}-{away}: club xG rows mix providers "
+                                      f"({hr.get('xgSource')} vs {ar.get('xgSource')})")
+                    if (abs(float(hr["xg"]) - float(ar.get("xga", -999))) > 0.011
+                            or abs(float(hr.get("xga", -999)) - float(ar["xg"])) > 0.011):
+                        errors.append(f"{date_} {home}-{away}: club xG/xGA sides disagree")
+                    source_name, source_url = hr.get("xgSource"), hr.get("xgSourceURL") or ""
+                    if source_name == "Understat" and "understat.com" not in source_url:
+                        errors.append(f"{date_} {home}-{away}: Understat xG has invalid source URL")
+                    if source_name == "FotMob" and "fotmob.com" not in source_url:
+                        errors.append(f"{date_} {home}-{away}: FotMob xG has invalid source URL")
                 mw = mw_rows.get((date_, home, away))
                 expected = f"{h}–{a}"
                 if not mw or mw.get("score") != expected:
@@ -218,6 +231,20 @@ def validate(clubs, season, baseline):
                 warns.append(f"{recent_missing_details} recent confirmed matches lack FotMob detail links; scores retained and retried next refresh")
             if recent_missing_xg:
                 warns.append(f"{recent_missing_xg} recent club match rows lack xG after FotMob/Understat retries; scores retained")
+            audit_path = BUILT / "post-match-completeness" / f"{season}.json"
+            if audit_path.exists():
+                audit = json.loads(audit_path.read_text(encoding="utf-8"))
+                summary = audit.get("summary") or {}
+                unresolved = [f for f in audit.get("fixtures", []) if f.get("missing")]
+                if unresolved:
+                    examples = "; ".join(
+                        f"{f['date']} {f['home']}-{f['away']} [{','.join(f['missing'])}]"
+                        for f in unresolved[:5])
+                    warns.append(f"post-match completeness has {len(unresolved)} unresolved FT fixtures "
+                                 f"({summary.get('unresolvedFields', 0)} fields); automatic refresh will retry; "
+                                 f"examples: {examples}")
+            else:
+                warns.append(f"post-match completeness audit missing for {season}; rebuild is needed")
         except Exception as e:
             errors.append(f"cannot validate Opta result reconciliation ({e})")
     if baseline:

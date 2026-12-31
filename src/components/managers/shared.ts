@@ -14,6 +14,7 @@ export interface StatBase {
   xg: number;
   xga: number;
   xgN: number;
+  xgProvider: string | null;
   first: string;
   last: string;
 }
@@ -31,7 +32,7 @@ export interface StintStat extends StatBase {
 
 const blank = (): StatBase => ({
   mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, cs: 0,
-  xg: 0, xga: 0, xgN: 0, first: '', last: '',
+  xg: 0, xga: 0, xgN: 0, xgProvider: null, first: '', last: '',
 });
 
 /** Matches with a real result (W/D/L + goals), chronological. */
@@ -46,7 +47,7 @@ export function played(matches: MatchRow[]): MatchRow[] {
     .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? '').localeCompare(b.time ?? ''));
 }
 
-function addMatch(s: StatBase, m: MatchRow) {
+function addMatch(s: StatBase, m: MatchRow, xgProvider: string | null) {
   s.mp += 1;
   if (m.result === 'W') s.w += 1;
   else if (m.result === 'D') s.d += 1;
@@ -54,9 +55,12 @@ function addMatch(s: StatBase, m: MatchRow) {
   s.gf += m.gf ?? 0;
   s.ga += m.ga ?? 0;
   if (m.ga === 0) s.cs += 1;
-  if (m.xg != null) s.xg += m.xg;
-  if (m.xga != null) s.xga += m.xga;
-  if (m.xg != null || m.xga != null) s.xgN += 1;
+  if (xgProvider != null && (m.xgSource ?? 'Understat') === xgProvider) {
+    if (m.xg != null) s.xg += m.xg;
+    if (m.xga != null) s.xga += m.xga;
+    if (m.xg != null || m.xga != null) s.xgN += 1;
+    if (m.xg != null || m.xga != null) s.xgProvider = xgProvider;
+  }
   if (!s.first || m.date < s.first) s.first = m.date;
   if (m.date > s.last) s.last = m.date;
 }
@@ -69,13 +73,17 @@ export function buildStints(stints: ManagerStint[], matches: MatchRow[]): StintS
     map.set(id, { ...blank(), stint, id, games: [], seasons: [] });
   }
   const seasonMap = new Map<string, SeasonStat>();
-  for (const m of played(matches)) {
+  const rows = played(matches);
+  const xgRows = rows.filter((m) => m.xg != null || m.xga != null);
+  const xgProvider = xgRows.some((m) => (m.xgSource ?? 'Understat') === 'Understat')
+    ? 'Understat' : xgRows[0]?.xgSource ?? null;
+  for (const m of rows) {
     const stint = managerForDate(stints, m.date);
     if (!stint) continue;
     const id = stintId(stint);
     const s = map.get(id);
     if (!s) continue;
-    addMatch(s, m);
+    addMatch(s, m, xgProvider);
     s.games.push(m);
     const key = `${id}|${m.season}`;
     let ss = seasonMap.get(key);
@@ -84,7 +92,7 @@ export function buildStints(stints: ManagerStint[], matches: MatchRow[]): StintS
       seasonMap.set(key, ss);
       s.seasons.push(ss);
     }
-    addMatch(ss, m);
+    addMatch(ss, m, xgProvider);
   }
   const out = [...map.values()];
   for (const s of out) s.seasons.sort((a, b) => a.season.localeCompare(b.season));

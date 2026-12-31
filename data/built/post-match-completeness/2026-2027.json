@@ -1,0 +1,2923 @@
+{
+  "season": "2026-2027",
+  "generatedAt": "2026-12-31T09:21:46+00:00",
+  "source": "Opta Analyst FT fixtures reconciled with built club rows, Understat league data, FotMob details, and tactical payloads",
+  "summary": {
+    "verifiedFtFixtures": 171,
+    "xgByProvider": {
+      "Understat": 79,
+      "FotMob": 92
+    },
+    "unresolvedFixtures": 0,
+    "unresolvedFields": 0
+  },
+  "fixtures": [
+    {
+      "date": "2026-08-21",
+      "home": "arsenal",
+      "away": "coventry-city",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "optaMatchId": "3vbv2xjkan2xyjoah3kjz7uok",
+      "fbrefMatchId": "3085a362",
+      "fotmobMatchId": "5795363",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-22",
+      "home": "brentford",
+      "away": "tottenham",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "optaMatchId": "3vv3vs7rv9ho7gsqvixb3a80k",
+      "fbrefMatchId": "01f07042",
+      "fotmobMatchId": "5795368",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-22",
+      "home": "everton",
+      "away": "crystal-palace",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "3wag62ozffa2g6afs7okkwhsk",
+      "fbrefMatchId": "cbc27eaf",
+      "fotmobMatchId": "5795365",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-22",
+      "home": "hull-city",
+      "away": "man-utd",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "3wq9hncqqa8jbtggi5dxokc2c",
+      "fbrefMatchId": "69e3855f",
+      "fotmobMatchId": "5795364",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-22",
+      "home": "ipswich-town",
+      "away": "sunderland",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "3x5mghe7cr553a48m5fnq4x04",
+      "fbrefMatchId": "2d0f0fb4",
+      "fotmobMatchId": "5795366",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-22",
+      "home": "nottingham-forest",
+      "away": "leeds-united",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "3xkw1j4dcl4zh9r25p8muick4",
+      "fbrefMatchId": "b6600c62",
+      "fotmobMatchId": "5795367",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-23",
+      "home": "brighton",
+      "away": "aston-villa",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "optaMatchId": "3y08iqdz1i1v016825tlzr190",
+      "fbrefMatchId": "cc39f2ef",
+      "fotmobMatchId": "5795369",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-23",
+      "home": "man-city",
+      "away": "bournemouth",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "3yfh8a9q5jl1ytxc9s20y5zpw",
+      "fbrefMatchId": "029e3234",
+      "fotmobMatchId": "5795370",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-23",
+      "home": "newcastle-united",
+      "away": "liverpool",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "3yvcc0v7iav64ttnqxs1ojpxw",
+      "fbrefMatchId": "a02c581c",
+      "fotmobMatchId": "5795371",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-24",
+      "home": "fulham",
+      "away": "chelsea",
+      "score": {
+        "home": 2,
+        "away": 3
+      },
+      "optaMatchId": "3zanwwudms3ktzt5y7te4auqc",
+      "fbrefMatchId": "98138a1e",
+      "fotmobMatchId": "5795372",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-28",
+      "home": "crystal-palace",
+      "away": "man-city",
+      "score": {
+        "home": 1,
+        "away": 4
+      },
+      "optaMatchId": "410ybn3q7p02h3ow44jopvl78",
+      "fbrefMatchId": "5b62d64d",
+      "fotmobMatchId": "5795429",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-29",
+      "home": "bournemouth",
+      "away": "everton",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "3zmz0kt7umpdf4qtp3p9hjo5w",
+      "fbrefMatchId": "aa96770b",
+      "fotmobMatchId": "5795425",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-29",
+      "home": "coventry-city",
+      "away": "hull-city",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "40oktevjjl90difd30w69pnv8",
+      "fbrefMatchId": "2efaf8c6",
+      "fotmobMatchId": "5795428",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-29",
+      "home": "liverpool",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "41pzhuky7918y0ygksvgtej9w",
+      "fbrefMatchId": "d4340a69",
+      "fotmobMatchId": "5795431",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-29",
+      "home": "tottenham",
+      "away": "newcastle-united",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "42s6tlesqp6dtkw3w8e1jli50",
+      "fbrefMatchId": "10027be4",
+      "fotmobMatchId": "5795434",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-30",
+      "home": "chelsea",
+      "away": "brighton",
+      "score": {
+        "home": 4,
+        "away": 3
+      },
+      "optaMatchId": "40c1vmb9vw5uej4dtni094jro",
+      "fbrefMatchId": "a50cd1e7",
+      "fotmobMatchId": "5795427",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-30",
+      "home": "leeds-united",
+      "away": "brentford",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "41dnjd3d56plx2q9z6tx4f6dw",
+      "fbrefMatchId": "b6f0dcde",
+      "fotmobMatchId": "5795430",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-30",
+      "home": "man-utd",
+      "away": "ipswich-town",
+      "score": {
+        "home": 5,
+        "away": 2
+      },
+      "optaMatchId": "422vd3oj6haw9xll17akl4qvo",
+      "fbrefMatchId": "fb31b175",
+      "fotmobMatchId": "5795432",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-08-30",
+      "home": "sunderland",
+      "away": "fulham",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "42f91wyn0h0g752w5571bx1qs",
+      "fbrefMatchId": "a90f3aae",
+      "fotmobMatchId": "5795433",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-04",
+      "home": "ipswich-town",
+      "away": "liverpool",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "456r7l56tjgjsbqaqmgdm9zis",
+      "fbrefMatchId": "368c66a8",
+      "fotmobMatchId": "5795441",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-05",
+      "home": "brentford",
+      "away": "sunderland",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "43gvmueb9hvvlbjftmmpypzis",
+      "fbrefMatchId": "c201fd2f",
+      "fotmobMatchId": "5795436",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-05",
+      "home": "brighton",
+      "away": "leeds-united",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "43t7qbr8buk1s37329ht3pa1g",
+      "fbrefMatchId": "f2afd8c7",
+      "fotmobMatchId": "5795437",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-05",
+      "home": "fulham",
+      "away": "crystal-palace",
+      "score": {
+        "home": 2,
+        "away": 3
+      },
+      "optaMatchId": "44hxnqqwany6x13xgeg2am238",
+      "fbrefMatchId": "3809f875",
+      "fotmobMatchId": "5795439",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-05",
+      "home": "hull-city",
+      "away": "aston-villa",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "44uaj06204zl4ewsec3uhc6qc",
+      "fbrefMatchId": "6816748a",
+      "fotmobMatchId": "5795440",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-05",
+      "home": "man-city",
+      "away": "coventry-city",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "45j4mvjg8w419d15dhupjdlp0",
+      "fbrefMatchId": "e49890d8",
+      "fotmobMatchId": "5795442",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-05",
+      "home": "newcastle-united",
+      "away": "bournemouth",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "45vj5sy88ps31vik1s69deot0",
+      "fbrefMatchId": "198be7a7",
+      "fotmobMatchId": "5795443",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-05",
+      "home": "nottingham-forest",
+      "away": "tottenham",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "467zh1mrggui2e8hj64ztirro",
+      "fbrefMatchId": "184a826e",
+      "fotmobMatchId": "5795444",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-06",
+      "home": "arsenal",
+      "away": "chelsea",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "434k88c48bhwdqrkp8muqp1jo",
+      "fbrefMatchId": "a99c87a3",
+      "fotmobMatchId": "5795435",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-06",
+      "home": "everton",
+      "away": "man-utd",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "445lpt3o7zph0b4hxgg8kpdsk",
+      "fbrefMatchId": "b07da8ea",
+      "fotmobMatchId": "5795438",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-12",
+      "home": "bournemouth",
+      "away": "brentford",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "46keym6q0h6l0kgzluk84he6s",
+      "fbrefMatchId": "84407529",
+      "fotmobMatchId": "5795445",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-12",
+      "home": "aston-villa",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "optaMatchId": "46wtoyb4dsmnjq9kw2652pwd0",
+      "fbrefMatchId": "2044821e",
+      "fotmobMatchId": "5795446",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-12",
+      "home": "chelsea",
+      "away": "hull-city",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "47987470fmi9lh22nm3ovpl3o",
+      "fbrefMatchId": "7cb24bd4",
+      "fotmobMatchId": "5795447",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-12",
+      "home": "crystal-palace",
+      "away": "ipswich-town",
+      "score": {
+        "home": 2,
+        "away": 3
+      },
+      "optaMatchId": "47y7rm3fy0wp7vx8vj89hxt04",
+      "fbrefMatchId": "12560a85",
+      "fotmobMatchId": "5795449",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-12",
+      "home": "liverpool",
+      "away": "fulham",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "48mw1s8v0qhii5if1m4yvf3f8",
+      "fbrefMatchId": "6d1ef953",
+      "fotmobMatchId": "5795451",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-12",
+      "home": "sunderland",
+      "away": "arsenal",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "49bge6tbymd5aaw88zl3trgno",
+      "fbrefMatchId": "6786441d",
+      "fotmobMatchId": "5795453",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-12",
+      "home": "tottenham",
+      "away": "everton",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "49nqhm11erhj0q7ktzt7bcdg4",
+      "fbrefMatchId": "a22562f9",
+      "fotmobMatchId": "5795454",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-13",
+      "home": "coventry-city",
+      "away": "brighton",
+      "score": {
+        "home": 0,
+        "away": 5
+      },
+      "optaMatchId": "47lty5binhtq56cij0a1ibi1g",
+      "fbrefMatchId": "ff3c3981",
+      "fotmobMatchId": "5795448",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-13",
+      "home": "man-utd",
+      "away": "man-city",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "48z6gh2pq3ycstu7r7zhaq7f8",
+      "fbrefMatchId": "332363c1",
+      "fotmobMatchId": "5795452",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-14",
+      "home": "leeds-united",
+      "away": "newcastle-united",
+      "score": {
+        "home": 4,
+        "away": 1
+      },
+      "optaMatchId": "48aird0y0iwyt5r5he4o9474k",
+      "fbrefMatchId": "88d2d8f5",
+      "fotmobMatchId": "5795450",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-18",
+      "home": "brentford",
+      "away": "chelsea",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "optaMatchId": "4accr4wsq3tdmnz0arn5e0t90",
+      "fbrefMatchId": "9aac40d6",
+      "fotmobMatchId": "5795456",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-19",
+      "home": "brighton",
+      "away": "arsenal",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "optaMatchId": "4aork3roy705vtmxjs4ichhck",
+      "fbrefMatchId": "1ea173a1",
+      "fotmobMatchId": "5795457",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-19",
+      "home": "everton",
+      "away": "ipswich-town",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "4b13m8wmzbe553745oaid4u1g",
+      "fbrefMatchId": "e7b28039",
+      "fotmobMatchId": "5795458",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-19",
+      "home": "newcastle-united",
+      "away": "hull-city",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "4cegp76qyw1gbmr5g6ay3ff9w",
+      "fbrefMatchId": "ba19c7c0",
+      "fotmobMatchId": "5795462",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-19",
+      "home": "nottingham-forest",
+      "away": "coventry-city",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4cqqn9ika412c1oni7qp3okr8",
+      "fbrefMatchId": "28be67e1",
+      "fotmobMatchId": "5795463",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-19",
+      "home": "tottenham",
+      "away": "aston-villa",
+      "score": {
+        "home": 2,
+        "away": 3
+      },
+      "optaMatchId": "4d34tyqtozntqvmvslwkr58no",
+      "fbrefMatchId": "d5511bbc",
+      "fotmobMatchId": "5795464",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-20",
+      "home": "bournemouth",
+      "away": "liverpool",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4a02bpu58i6coz6znfsom036c",
+      "fbrefMatchId": "47396732",
+      "fotmobMatchId": "5795455",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-20",
+      "home": "fulham",
+      "away": "man-utd",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4bdh1k5miiggomnrfvy7egb2s",
+      "fbrefMatchId": "c354315b",
+      "fotmobMatchId": "5795459",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-20",
+      "home": "leeds-united",
+      "away": "crystal-palace",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "4bpw8slei74daupau2ykm94pg",
+      "fbrefMatchId": "5f73af8d",
+      "fotmobMatchId": "5795460",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-09-20",
+      "home": "man-city",
+      "away": "sunderland",
+      "score": {
+        "home": 5,
+        "away": 3
+      },
+      "optaMatchId": "4c25rlhvkcbs10hrimy0g04d0",
+      "fbrefMatchId": "f6903560",
+      "fotmobMatchId": "5795461",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-10",
+      "home": "arsenal",
+      "away": "leeds-united",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "4dfeuonuytszjsligsh4vuexg",
+      "fbrefMatchId": "22d36ab4",
+      "fotmobMatchId": "5795465",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-10",
+      "home": "aston-villa",
+      "away": "brentford",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "4drsuw1f48ivwefp3vd6fi61g",
+      "fbrefMatchId": "b5155453",
+      "fotmobMatchId": "5795466",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-10",
+      "home": "chelsea",
+      "away": "bournemouth",
+      "score": {
+        "home": 5,
+        "away": 1
+      },
+      "optaMatchId": "4e49rik2nzapnydfefykkhkic",
+      "fbrefMatchId": "306c7739",
+      "fotmobMatchId": "5795467",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-10",
+      "home": "ipswich-town",
+      "away": "fulham",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "4fi88wq0dav2nku2er9hno104",
+      "fbrefMatchId": "1dd8f12c",
+      "fotmobMatchId": "5795471",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-10",
+      "home": "man-utd",
+      "away": "tottenham",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4g75p1zyxl4j8c7wmeo4ezor8",
+      "fbrefMatchId": "1cdeb019",
+      "fotmobMatchId": "5795473",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-10",
+      "home": "sunderland",
+      "away": "brighton",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "4gjpgi1ro54wpsdyszerqkd90",
+      "fbrefMatchId": "f4e6859d",
+      "fotmobMatchId": "5795474",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-11",
+      "home": "crystal-palace",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "optaMatchId": "4etqbp13pk1u891po4h5e0zkk",
+      "fbrefMatchId": "05dae339",
+      "fotmobMatchId": "5795469",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-11",
+      "home": "hull-city",
+      "away": "everton",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "4f5zpfadwx2i2gdvlssm52iac",
+      "fbrefMatchId": "41028b90",
+      "fotmobMatchId": "5795470",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-11",
+      "home": "liverpool",
+      "away": "man-city",
+      "score": {
+        "home": 0,
+        "away": 3
+      },
+      "optaMatchId": "4funfoy0bxp3y7thhhbxnbk7o",
+      "fbrefMatchId": "84eb3e34",
+      "fotmobMatchId": "5795472",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-12",
+      "home": "coventry-city",
+      "away": "newcastle-united",
+      "score": {
+        "home": 4,
+        "away": 1
+      },
+      "optaMatchId": "4egq70v53sjh7a2ll4qw3vz10",
+      "fbrefMatchId": "9560e92e",
+      "fotmobMatchId": "5795468",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-17",
+      "home": "brentford",
+      "away": "liverpool",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "optaMatchId": "4h8foczvol1zhy7usmy11maz8",
+      "fbrefMatchId": "ea53b58e",
+      "fotmobMatchId": "5795476",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-17",
+      "home": "everton",
+      "away": "chelsea",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "4hxbc4v9rbvzofyoku22ebbpw",
+      "fbrefMatchId": "bedb159c",
+      "fotmobMatchId": "5795478",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-17",
+      "home": "fulham",
+      "away": "hull-city",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "4i9pyemat9nta35ao51zr4aok",
+      "fbrefMatchId": "9c5243a5",
+      "fotmobMatchId": "5795479",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-17",
+      "home": "man-city",
+      "away": "ipswich-town",
+      "score": {
+        "home": 3,
+        "away": 2
+      },
+      "optaMatchId": "4iyiiuk7cxberkv3t2myuv95g",
+      "fbrefMatchId": "5b3dc381",
+      "fotmobMatchId": "5795481",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-17",
+      "home": "newcastle-united",
+      "away": "aston-villa",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4javirh6ixq84grdzlciafdw4",
+      "fbrefMatchId": "ac15dc50",
+      "fotmobMatchId": "5795482",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-18",
+      "home": "bournemouth",
+      "away": "sunderland",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4gw5jqw8d8q4rob9mrndf2k9g",
+      "fbrefMatchId": "0bf1e836",
+      "fotmobMatchId": "5795475",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-18",
+      "home": "brighton",
+      "away": "crystal-palace",
+      "score": {
+        "home": 5,
+        "away": 0
+      },
+      "optaMatchId": "4hktrud73j8uystb2jsp1gc2c",
+      "fbrefMatchId": "6c19201d",
+      "fotmobMatchId": "5795477",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-18",
+      "home": "leeds-united",
+      "away": "man-utd",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4im1i75y6j3aow3jgfvz2u2hg",
+      "fbrefMatchId": "292d8c6e",
+      "fotmobMatchId": "5795480",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-18",
+      "home": "nottingham-forest",
+      "away": "arsenal",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4jnc5oa6ta5avt8amdcunz8r8",
+      "fbrefMatchId": "8497abb8",
+      "fotmobMatchId": "5795483",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-19",
+      "home": "tottenham",
+      "away": "coventry-city",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "optaMatchId": "4jzrwlbjz3g6rdfsb2bzezmdw",
+      "fbrefMatchId": "ab141f39",
+      "fotmobMatchId": "5795484",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-23",
+      "home": "ipswich-town",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4menn6y99opv9bjtltni9faxg",
+      "fbrefMatchId": "03d6b216",
+      "fotmobMatchId": "5795491",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-24",
+      "home": "arsenal",
+      "away": "everton",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4kc7fdehz6sv99vvg40sp2yvo",
+      "fbrefMatchId": "12e5a4e8",
+      "fotmobMatchId": "5795485",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-24",
+      "home": "aston-villa",
+      "away": "man-city",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "4kovg95px5v2zo09qs9md8cgk",
+      "fbrefMatchId": "ddc8005f",
+      "fotmobMatchId": "5795486",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-24",
+      "home": "chelsea",
+      "away": "tottenham",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "4l1660rx10dpak25e9nmsisr8",
+      "fbrefMatchId": "7b50a001",
+      "fotmobMatchId": "5795487",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-24",
+      "home": "coventry-city",
+      "away": "fulham",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4ldnthn6008rbss5s6rtumo7o",
+      "fbrefMatchId": "02120444",
+      "fotmobMatchId": "5795488",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-25",
+      "home": "crystal-palace",
+      "away": "newcastle-united",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "4lpv8sflfhjjzuchmwc3ra044",
+      "fbrefMatchId": "6b143169",
+      "fotmobMatchId": "5795489",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-25",
+      "home": "hull-city",
+      "away": "brentford",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4m2a2k3grc513iy0rnlif3uvo",
+      "fbrefMatchId": "a318e5b0",
+      "fotmobMatchId": "5795490",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-25",
+      "home": "liverpool",
+      "away": "brighton",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4mr2fpdoxrh2o9m6dj4lpopw4",
+      "fbrefMatchId": "ad6fe5de",
+      "fotmobMatchId": "5795492",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-25",
+      "home": "man-utd",
+      "away": "bournemouth",
+      "score": {
+        "home": 0,
+        "away": 3
+      },
+      "optaMatchId": "4n3frqf8oggpkxs3v2rc0ry8k",
+      "fbrefMatchId": "c5e7913c",
+      "fotmobMatchId": "5795493",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-10-25",
+      "home": "sunderland",
+      "away": "leeds-united",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "4nfrui6ejgrtoklvnhthn7itw",
+      "fbrefMatchId": "f9cd69ce",
+      "fotmobMatchId": "5795494",
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-01",
+      "home": "liverpool",
+      "away": "arsenal",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4puow2c0vlsgh93x62dhbymms",
+      "fbrefMatchId": "aae8a9c7",
+      "fotmobMatchId": "5795501",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795501",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-02",
+      "home": "newcastle-united",
+      "away": "everton",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4qjixhdd2f9gezkf1h74ret5g",
+      "fbrefMatchId": "257be233",
+      "fotmobMatchId": "5795503",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795503",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-06",
+      "home": "everton",
+      "away": "coventry-city",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "optaMatchId": "4sbvntlrcii2yfgkq0rdnd1xw",
+      "fbrefMatchId": "080a55de",
+      "fotmobMatchId": "5795508",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795508",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-07",
+      "home": "arsenal",
+      "away": "hull-city",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "4r89qpxwvwa8fk2nohapha3o4",
+      "fbrefMatchId": "5ac6806a",
+      "fotmobMatchId": "5795505",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795505",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-07",
+      "home": "fulham",
+      "away": "newcastle-united",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4so8347i4izxb1tz0389f39jo",
+      "fbrefMatchId": "554fda69",
+      "fotmobMatchId": "5795509",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795509",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-07",
+      "home": "leeds-united",
+      "away": "tottenham",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "4td0q5thw5doxepvancz4skd0",
+      "fbrefMatchId": "9b678d1b",
+      "fotmobMatchId": "5795511",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795511",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-07",
+      "home": "nottingham-forest",
+      "away": "man-city",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "optaMatchId": "4u1k5749ii8osii3y6ornxq8k",
+      "fbrefMatchId": "fe16ee43",
+      "fotmobMatchId": "5795513",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795513",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-08",
+      "home": "brighton",
+      "away": "brentford",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4rl64g43l669h2o5d0ezt3578",
+      "fbrefMatchId": "0291679b",
+      "fotmobMatchId": "5795506",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795506",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-08",
+      "home": "crystal-palace",
+      "away": "liverpool",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "optaMatchId": "4rzggs7gqjqkev8uodw9nd1xw",
+      "fbrefMatchId": "fef2fa22",
+      "fotmobMatchId": "5795507",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795507",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-08",
+      "home": "ipswich-town",
+      "away": "bournemouth",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "optaMatchId": "4t0kj0d23mecwwrpni9lebvh0",
+      "fbrefMatchId": "d2b7525d",
+      "fotmobMatchId": "5795510",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795510",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-08",
+      "home": "man-utd",
+      "away": "aston-villa",
+      "score": {
+        "home": 4,
+        "away": 4
+      },
+      "optaMatchId": "4tp842gtjqyx0bbp23n3em9zo",
+      "fbrefMatchId": "6aeb3583",
+      "fotmobMatchId": "5795512",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795512",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-08",
+      "home": "sunderland",
+      "away": "chelsea",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "4udr40bbnxxk2p3gvjc4ksa38",
+      "fbrefMatchId": "42da49e4",
+      "fotmobMatchId": "5795514",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795514",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-21",
+      "home": "bournemouth",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4uq3dwjemb2o2xavhsk9wszdg",
+      "fbrefMatchId": "a93a952a",
+      "fotmobMatchId": "5795515",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795515",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-21",
+      "home": "aston-villa",
+      "away": "sunderland",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "4v2b3zg4479svvku6mezupfro",
+      "fbrefMatchId": "ead625c7",
+      "fotmobMatchId": "5795516",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795516",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-21",
+      "home": "chelsea",
+      "away": "leeds-united",
+      "score": {
+        "home": 1,
+        "away": 4
+      },
+      "optaMatchId": "4vqxpltefcdchpzkgwz3yr310",
+      "fbrefMatchId": "b493e6d8",
+      "fotmobMatchId": "5795518",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795518",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-21",
+      "home": "coventry-city",
+      "away": "crystal-palace",
+      "score": {
+        "home": 3,
+        "away": 2
+      },
+      "optaMatchId": "4w3atupelzlb2at14x7zk7578",
+      "fbrefMatchId": "5bc0caa8",
+      "fotmobMatchId": "5795519",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795519",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-21",
+      "home": "man-city",
+      "away": "fulham",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4x42j8f8ikdvp1z6nmqoxstn8",
+      "fbrefMatchId": "61fab090",
+      "fotmobMatchId": "5795522",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795522",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-21",
+      "home": "newcastle-united",
+      "away": "arsenal",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "4xgd5lkdaorn0jxd9qsx1rqxg",
+      "fbrefMatchId": "ee22525d",
+      "fotmobMatchId": "5795523",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795523",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-21",
+      "home": "tottenham",
+      "away": "ipswich-town",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4xsnkddrdioejztg91k7ducyc",
+      "fbrefMatchId": "c08d6647",
+      "fotmobMatchId": "5795524",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795524",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-22",
+      "home": "hull-city",
+      "away": "brighton",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4wfi4qj9ndn19vvw8gc5e71n8",
+      "fbrefMatchId": "b196e281",
+      "fotmobMatchId": "5795520",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795520",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-22",
+      "home": "liverpool",
+      "away": "man-utd",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "optaMatchId": "4wrsp64aq5fpx9pq0b76gdlhw",
+      "fbrefMatchId": "59d787b5",
+      "fotmobMatchId": "5795521",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795521",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-23",
+      "home": "brentford",
+      "away": "everton",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "optaMatchId": "4veowc3ye0ziovl62553c2g44",
+      "fbrefMatchId": "bfcb192d",
+      "fotmobMatchId": "5795517",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795517",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-27",
+      "home": "nottingham-forest",
+      "away": "chelsea",
+      "score": {
+        "home": 3,
+        "away": 2
+      },
+      "optaMatchId": "50voo5vk1cmq1r4gjo2dwh4pg",
+      "fbrefMatchId": "a7f7de7d",
+      "fotmobMatchId": "5795533",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795533",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-28",
+      "home": "ipswich-town",
+      "away": "aston-villa",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "4zurtmi011eq32l7f6zze9mvo",
+      "fbrefMatchId": "46387c7d",
+      "fotmobMatchId": "5795530",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795530",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-28",
+      "home": "leeds-united",
+      "away": "coventry-city",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "optaMatchId": "50740jm2kvu0czl8o7kwiw8pg",
+      "fbrefMatchId": "b9df0455",
+      "fotmobMatchId": "5795531",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795531",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-28",
+      "home": "man-utd",
+      "away": "brentford",
+      "score": {
+        "home": 0,
+        "away": 4
+      },
+      "optaMatchId": "50jewe5a2x1vi9xqmjovi63o4",
+      "fbrefMatchId": "755eeddc",
+      "fotmobMatchId": "5795532",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795532",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-29",
+      "home": "arsenal",
+      "away": "man-city",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "4y511icl4rh1gdodgh8yfyuj8",
+      "fbrefMatchId": "0e22eb90",
+      "fotmobMatchId": "5795525",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795525",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-29",
+      "home": "brighton",
+      "away": "newcastle-united",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4yhdm5euzrw8hrcpxudi4ww0k",
+      "fbrefMatchId": "cf7d6d62",
+      "fotmobMatchId": "5795526",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795526",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-29",
+      "home": "crystal-palace",
+      "away": "hull-city",
+      "score": {
+        "home": 2,
+        "away": 3
+      },
+      "optaMatchId": "4ytv1n33103848wg5nyl9kro4",
+      "fbrefMatchId": "364b4281",
+      "fotmobMatchId": "5795527",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795527",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-29",
+      "home": "everton",
+      "away": "liverpool",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4z662ui6nyfuzjmsmyuwq6dxw",
+      "fbrefMatchId": "140329db",
+      "fotmobMatchId": "5795528",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795528",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-29",
+      "home": "fulham",
+      "away": "bournemouth",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "optaMatchId": "4ziiy3aasjo4n1tb3ebo2qmfo",
+      "fbrefMatchId": "86a4460d",
+      "fotmobMatchId": "5795529",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795529",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-11-29",
+      "home": "sunderland",
+      "away": "tottenham",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "517yiaqo5ate11vb50dzqjxg4",
+      "fbrefMatchId": "d2a72916",
+      "fotmobMatchId": "5795534",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795534",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-01",
+      "home": "coventry-city",
+      "away": "ipswich-town",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "52xqxvu7y7hc67mvhinj4cums",
+      "fbrefMatchId": "1013a37a",
+      "fotmobMatchId": "5795539",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795539",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "bournemouth",
+      "away": "brighton",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "51k68t843d19lpl1nszm2fs44",
+      "fbrefMatchId": "aeae96ea",
+      "fotmobMatchId": "5795535",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795535",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "aston-villa",
+      "away": "everton",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "51wjt0puoi72ifaitud1stslw",
+      "fbrefMatchId": "99cb115b",
+      "fotmobMatchId": "5795536",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795536",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "brentford",
+      "away": "arsenal",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "528zl2icfwoc7korh1rbw9d04",
+      "fbrefMatchId": "f8e3dce4",
+      "fotmobMatchId": "5795537",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795537",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "chelsea",
+      "away": "crystal-palace",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "52lc0z39gxa6uopeg4xcflwd0",
+      "fbrefMatchId": "add32fd4",
+      "fotmobMatchId": "5795538",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795538",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "hull-city",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "53a27wjesgizejpszo91w3fo4",
+      "fbrefMatchId": "91466e31",
+      "fotmobMatchId": "5795540",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795540",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "liverpool",
+      "away": "sunderland",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "53mk1jiw224x1ku63z2bp06j8",
+      "fbrefMatchId": "c8baa129",
+      "fotmobMatchId": "5795541",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795541",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "man-city",
+      "away": "leeds-united",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "53z04m6lha8l3b3g8jf19xes4",
+      "fbrefMatchId": "44a0c91f",
+      "fotmobMatchId": "5795542",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795542",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-02",
+      "home": "newcastle-united",
+      "away": "man-utd",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "54bt4z6uy616ht0uuwwsierro",
+      "fbrefMatchId": "f292ddd4",
+      "fotmobMatchId": "5795543",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795543",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-03",
+      "home": "tottenham",
+      "away": "fulham",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "54o6696j9950up6ebiks6ip78",
+      "fbrefMatchId": "49da6eaa",
+      "fotmobMatchId": "5795544",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795544",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-05",
+      "home": "bournemouth",
+      "away": "hull-city",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "550j9jxj63vkn3k11wf338gt0",
+      "fbrefMatchId": "d77d3eff",
+      "fotmobMatchId": "5795545",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/hull-city-vs-afc-bournemouth/2hkhon",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-05",
+      "home": "aston-villa",
+      "away": "crystal-palace",
+      "score": {
+        "home": 3,
+        "away": 3
+      },
+      "optaMatchId": "55daddblcrppejid4vu4aoaok",
+      "fbrefMatchId": "1c50836c",
+      "fotmobMatchId": "5795546",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/crystal-palace-vs-aston-villa/3c0md7",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-05",
+      "home": "brentford",
+      "away": "man-city",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "55pp8b8cyxpiy72sczz29b384",
+      "fbrefMatchId": "01ac35b6",
+      "fotmobMatchId": "5795547",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/manchester-city-vs-brentford/2spwom",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-05",
+      "home": "chelsea",
+      "away": "liverpool",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "optaMatchId": "5624cul5b9zx5jb207e8ea51w",
+      "fbrefMatchId": "49298399",
+      "fotmobMatchId": "5795548",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/chelsea-vs-liverpool/2f3vr7",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-05",
+      "home": "leeds-united",
+      "away": "ipswich-town",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "56qzrrgzz1b8tzdpgvac7ehas",
+      "fbrefMatchId": "e7d20ecc",
+      "fotmobMatchId": "5795550",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/leeds-united-vs-ipswich-town/2sevkh",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-05",
+      "home": "man-utd",
+      "away": "coventry-city",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "optaMatchId": "573b0ixr5iimdkxglz3jrkmj8",
+      "fbrefMatchId": "e450c628",
+      "fotmobMatchId": "5795551",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/coventry-city-vs-manchester-united/2yo9qe",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-05",
+      "home": "nottingham-forest",
+      "away": "brighton",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "57s32jq6prz7t3jxzaketqfis",
+      "fbrefMatchId": "3dfe15a2",
+      "fotmobMatchId": "5795553",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/nottingham-forest-vs-brighton-hove-albion/3fzdi8",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-06",
+      "home": "everton",
+      "away": "fulham",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "56eihtaseixzywyqswi67r95g",
+      "fbrefMatchId": "58f8136a",
+      "fotmobMatchId": "5795549",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/everton-vs-fulham/2uevfp",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-06",
+      "home": "newcastle-united",
+      "away": "sunderland",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "57fn4z2q2jhbwena9qk8fg3ro",
+      "fbrefMatchId": "e3898af4",
+      "fotmobMatchId": "5795552",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/sunderland-vs-newcastle-united/2wh5lv",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-06",
+      "home": "tottenham",
+      "away": "arsenal",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "584lckogb2y11cgn9r6svik9g",
+      "fbrefMatchId": "fec4ec45",
+      "fotmobMatchId": "5795554",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/tottenham-hotspur-vs-arsenal/2sx06r",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-12",
+      "home": "fulham",
+      "away": "brentford",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "59uetp1np8jwtpme47ah0vm6s",
+      "fbrefMatchId": "3938d01e",
+      "fotmobMatchId": "5795559",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/fulham-vs-brentford/38wlut",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-12",
+      "home": "ipswich-town",
+      "away": "newcastle-united",
+      "score": {
+        "home": 0,
+        "away": 3
+      },
+      "optaMatchId": "5aj8rycv5qm3zq4llhgbl8t1w",
+      "fbrefMatchId": "cba92864",
+      "fotmobMatchId": "5795561",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/ipswich-town-vs-newcastle-united/3d1a38",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-12",
+      "home": "liverpool",
+      "away": "leeds-united",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "5avjp0mqmtga7d84s0w7tpct0",
+      "fbrefMatchId": "1c252f38",
+      "fotmobMatchId": "5795562",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/leeds-united-vs-liverpool/2f6tdb",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-12",
+      "home": "man-city",
+      "away": "chelsea",
+      "score": {
+        "home": 3,
+        "away": 3
+      },
+      "optaMatchId": "5b7xfkutud1xra2vpbzayl4wk",
+      "fbrefMatchId": "55a6e1d4",
+      "fotmobMatchId": "5795563",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/chelsea-vs-manchester-city/2d55kw",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-13",
+      "home": "arsenal",
+      "away": "bournemouth",
+      "score": {
+        "home": 4,
+        "away": 1
+      },
+      "optaMatchId": "58gznr7rwmgnliua3iijo89hw",
+      "fbrefMatchId": "eb15c349",
+      "fotmobMatchId": "5795555",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/afc-bournemouth-vs-arsenal/2txefx",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-13",
+      "home": "brighton",
+      "away": "everton",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "58tbc0usxl6an1oh9cg1v53x0",
+      "fbrefMatchId": "051c11c5",
+      "fotmobMatchId": "5795556",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/everton-vs-brighton-hove-albion/2y16fs",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-13",
+      "home": "coventry-city",
+      "away": "aston-villa",
+      "score": {
+        "home": 0,
+        "away": 6
+      },
+      "optaMatchId": "595pfbebhs2hjuzkcj7sx8a38",
+      "fbrefMatchId": "d3cf2766",
+      "fotmobMatchId": "5795557",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/coventry-city-vs-aston-villa/2yl0wq",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-13",
+      "home": "crystal-palace",
+      "away": "man-utd",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "59i0kxcmgwgrud4h9cfjwdedw",
+      "fbrefMatchId": "d9d1065b",
+      "fotmobMatchId": "5795558",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/crystal-palace-vs-manchester-united/3c42bz",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-13",
+      "home": "sunderland",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "5bk5c0hvynox7fi45fjoazcwk",
+      "fbrefMatchId": "beda80a7",
+      "fotmobMatchId": "5795564",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/sunderland-vs-nottingham-forest/2vtwiu",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-14",
+      "home": "hull-city",
+      "away": "tottenham",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "5a6t8wvxzcq8q9wrbowi0r11w",
+      "fbrefMatchId": "1664ff97",
+      "fotmobMatchId": "5795560",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/tottenham-hotspur-vs-hull-city/2gmdmi",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-19",
+      "home": "bournemouth",
+      "away": "coventry-city",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "5bwga14g8hm7pvkxffghi85xw",
+      "fbrefMatchId": "8271f9c2",
+      "fotmobMatchId": "5795565",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/coventry-city-vs-afc-bournemouth/2hl8gc",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-19",
+      "home": "brentford",
+      "away": "newcastle-united",
+      "score": {
+        "home": 1,
+        "away": 4
+      },
+      "optaMatchId": "5cl8cy4rbw4u9xs79uquqml1w",
+      "fbrefMatchId": "eaa3bba6",
+      "fotmobMatchId": "5795567",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/brentford-vs-newcastle-united/3dgf4m",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-19",
+      "home": "leeds-united",
+      "away": "fulham",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "optaMatchId": "5dpqwsgft7uxzwl6nfh7zoj6c",
+      "fbrefMatchId": "5b197059",
+      "fotmobMatchId": "5795570",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/leeds-united-vs-fulham/2s5tto",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-19",
+      "home": "liverpool",
+      "away": "tottenham",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "5e238cfa8puivg2aniwviz8yc",
+      "fbrefMatchId": "66b0b87e",
+      "fotmobMatchId": "5795571",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/tottenham-hotspur-vs-liverpool/2gg3ek",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-19",
+      "home": "man-city",
+      "away": "hull-city",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "5eelckwx8xntlz5dl200pg844",
+      "fbrefMatchId": "1732456d",
+      "fotmobMatchId": "5795572",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/manchester-city-vs-hull-city/2fahgx",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-20",
+      "home": "arsenal",
+      "away": "man-utd",
+      "score": {
+        "home": 3,
+        "away": 2
+      },
+      "optaMatchId": "5c8vms7il1p110lfq50eqts7o",
+      "fbrefMatchId": "6086b27d",
+      "fotmobMatchId": "5795566",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/arsenal-vs-manchester-united/3c3mu0",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-20",
+      "home": "brighton",
+      "away": "ipswich-town",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "optaMatchId": "5cxhx0hckrs87gnahaky1zz84",
+      "fbrefMatchId": "e1ab6f2c",
+      "fotmobMatchId": "5795568",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/ipswich-town-vs-brighton-hove-albion/3ccoit",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-20",
+      "home": "nottingham-forest",
+      "away": "everton",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "optaMatchId": "5eqvg5gnv3uxa1yy7xun6e8t0",
+      "fbrefMatchId": "6fe6a165",
+      "fotmobMatchId": "5795573",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/everton-vs-nottingham-forest/2y0rvk",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-20",
+      "home": "sunderland",
+      "away": "crystal-palace",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "5f3djj870wu5if9dt7ko50cus",
+      "fbrefMatchId": "2afc9edb",
+      "fotmobMatchId": "5795574",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/en-GB/matches/sunderland-vs-crystal-palace/2rojsh",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-21",
+      "home": "chelsea",
+      "away": "aston-villa",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "5d9p7pp3ad4zdmz8jxoj8azh0",
+      "fbrefMatchId": "f82ac0b9",
+      "fotmobMatchId": "5795569",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/chelsea-vs-aston-villa/2w6q11",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-26",
+      "home": "aston-villa",
+      "away": "leeds-united",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "5ffrow0svll0h4kpb0z4e347o",
+      "fbrefMatchId": "1cf26a33",
+      "fotmobMatchId": "5795575",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/leeds-united-vs-aston-villa/2w9xjd",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-26",
+      "home": "everton",
+      "away": "sunderland",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "5gh2922vm05hyo8y0y5o4s6xg",
+      "fbrefMatchId": "5d3fc452",
+      "fotmobMatchId": "5795578",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/sunderland-vs-everton/2fgq72",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-26",
+      "home": "fulham",
+      "away": "brighton",
+      "score": {
+        "home": 0,
+        "away": 4
+      },
+      "optaMatchId": "5gtu6qmzu4mcv4iiv79gp6az8",
+      "fbrefMatchId": "3dceb923",
+      "fotmobMatchId": "5795579",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/fulham-vs-brighton-hove-albion/3c2rvp",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-26",
+      "home": "hull-city",
+      "away": "liverpool",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "5h67xupg12axj9m0v6e9t4ro4",
+      "fbrefMatchId": "b04baf33",
+      "fotmobMatchId": "5795580",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/liverpool-vs-hull-city/2ha38a",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-26",
+      "home": "ipswich-town",
+      "away": "brentford",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "5hiibs83bel1lssctvx4hgg0k",
+      "fbrefMatchId": "177a96cd",
+      "fotmobMatchId": "5795581",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/ipswich-town-vs-brentford/396dqp",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-26",
+      "home": "newcastle-united",
+      "away": "man-city",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "optaMatchId": "5i74bt2qby9nu2j4gxiauo1zo",
+      "fbrefMatchId": "f15745fe",
+      "fotmobMatchId": "5795583",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/manchester-city-vs-newcastle-united/2waqez",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-26",
+      "home": "tottenham",
+      "away": "bournemouth",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "optaMatchId": "5ijft6cqa328msiqynqry2exg",
+      "fbrefMatchId": "019095fb",
+      "fotmobMatchId": "5795584",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/tottenham-hotspur-vs-afc-bournemouth/2gqg4e",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-27",
+      "home": "coventry-city",
+      "away": "chelsea",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "optaMatchId": "5fsam5dr4sedvr99z8il9rfv8",
+      "fbrefMatchId": "3d38c957",
+      "fotmobMatchId": "5795576",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795576",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-27",
+      "home": "crystal-palace",
+      "away": "arsenal",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "5g4ndt2olustigl6demznb95g",
+      "fbrefMatchId": "9d910673",
+      "fotmobMatchId": "5795577",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/crystal-palace-vs-arsenal/36ytc8",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-27",
+      "home": "man-utd",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "5hus55kbhcz9ubuaihuqahudw",
+      "fbrefMatchId": "888fc3c7",
+      "fotmobMatchId": "5795582",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/manchester-united-vs-nottingham-forest/3gnwkc",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-29",
+      "home": "everton",
+      "away": "man-city",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "optaMatchId": "5jwvtvkjnau94j6w7q0ytwnx0",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795588",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/manchester-city-vs-everton/2fauom",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-29",
+      "home": "hull-city",
+      "away": "leeds-united",
+      "score": {
+        "home": 0,
+        "away": 5
+      },
+      "optaMatchId": "5kljw23kqbjkysivw19vpu13o",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795590",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/leeds-united-vs-hull-city/2fd1z6",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-29",
+      "home": "tottenham",
+      "away": "brighton",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "5lz9rztmdq37vjj4017qc2n84",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795594",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/tottenham-hotspur-vs-brighton-hove-albion/2x42vj",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-30",
+      "home": "aston-villa",
+      "away": "liverpool",
+      "score": {
+        "home": 2,
+        "away": 5
+      },
+      "optaMatchId": "5ivrpxr22fwm3jjae8v2d65g4",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795585",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/liverpool-vs-aston-villa/2ydbmv",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-30",
+      "home": "coventry-city",
+      "away": "brentford",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "optaMatchId": "5j846ncmq6iv3t0zewvgvxu6s",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795586",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/coventry-city-vs-brentford/2v2d6y",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-30",
+      "home": "crystal-palace",
+      "away": "bournemouth",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "optaMatchId": "5jkiu4ubr5wzrsymqf7bhxhxw",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795587",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/afc-bournemouth-vs-crystal-palace/2txspy",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-30",
+      "home": "fulham",
+      "away": "arsenal",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "optaMatchId": "5k98u10rvrdf6gp4vnc5fndas",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795589",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/arsenal-vs-fulham/37l643",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-30",
+      "home": "ipswich-town",
+      "away": "chelsea",
+      "score": {
+        "home": 0,
+        "away": 4
+      },
+      "optaMatchId": "5kxygexjnsjgg77hml9mv0is4",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795591",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/chelsea-vs-ipswich-town/2sbq85",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-30",
+      "home": "man-utd",
+      "away": "sunderland",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "5la8l0tig69lnukmmmhy7ias4",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795592",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/sunderland-vs-manchester-united/2wgr5i",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2026-12-30",
+      "home": "newcastle-united",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "5lmxochmkgj778qw80j3dkcno",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795593",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/nottingham-forest-vs-newcastle-united/3gocct",
+      "missing": [],
+      "retry": null
+    }
+  ]
+}

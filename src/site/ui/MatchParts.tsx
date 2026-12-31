@@ -115,8 +115,9 @@ export function ShotRace({ m, colors, hex, names }: MatchCtx) {
   const goals = shots.filter((s) => s.goal);
   const shotTotal = (s: Side) => Math.round(shots.filter((x) => x.side === s && !x.own).reduce((sum, x) => sum + (x.xg ?? 0), 0) * 100) / 100;
   const teamTotal = (s: Side) => m[s].xg;
-  const teamSource = m.source === 'fotmob' ? t('FotMob team stats', 'สถิติทีม FotMob') : m.shots?.length ? t('Understat team xG', 'xG ทีม Understat') : t('team stats', 'สถิติทีม');
-  const shotSource = m.source === 'fotmob' || (!m.shots?.length && m.tactical?.sources?.fotmob) ? t('FotMob shot map', 'แผนที่ช็อต FotMob') : m.shots?.length ? t('Understat shots', 'ช็อต Understat') : t('shot map', 'แผนที่ช็อต');
+  const fotmobXg = m.source === 'fotmob' || !!m.tactical?.sources?.xg || !!m.tactical?.sources?.fotmob;
+  const teamSource = fotmobXg ? t('FotMob team stats', 'สถิติทีม FotMob') : m.shots?.length ? t('Understat team xG', 'xG ทีม Understat') : t('team stats', 'สถิติทีม');
+  const shotSource = fotmobXg ? t('FotMob shot map', 'แผนที่ช็อต FotMob') : m.shots?.length ? t('Understat shots', 'ช็อต Understat') : t('shot map', 'แผนที่ช็อต');
   const totalsReady = SIDES.every((s) => Number.isFinite(teamTotal(s)));
   const totalsDiffer = totalsReady && SIDES.some((s) => Math.abs((teamTotal(s) ?? 0) - shotTotal(s)) >= 0.005);
   const fmtPair = (value: (s: Side) => number) => `${value('home')!.toFixed(2)} / ${value('away')!.toFixed(2)}`;

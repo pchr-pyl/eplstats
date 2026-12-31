@@ -144,7 +144,7 @@ function Stage({ s, base, eager }: { s: StintStat; base: number | null; eager: b
           { l: t('Won, drawn, lost', 'ชนะ เสมอ แพ้'), v: `${s.w}–${s.d}–${s.l}`, sub: t(`${s.mp} matches, ${pc(x100(winRate(s)))} won`, `${s.mp} นัด ชนะ ${pc(x100(winRate(s)))}`) },
           { l: t('Goals a match', 'ประตูต่อนัด'), v: n2(gfPer(s)), sub: t(`${s.gf} in all`, `รวม ${s.gf}`) }, { l: t('Conceded a match', 'เสียต่อนัด'), v: n2(gaPer(s)), sub: t(`${s.ga} in all`, `รวม ${s.ga}`) },
           { l: t('Clean sheets', 'คลีนชีต'), v: s.cs, sub: pc(x100(csRate(s))) },
-          s.xgN ? { l: t('xG, xGA a match', 'xG, xGA ต่อนัด'), v: `${n2(xgPer(s))}:${n2(xgaPer(s))}`, sub: t(`${s.xgN} league matches`, `ในลีก ${s.xgN} นัด`) } : null,
+          s.xgN ? { l: t('xG, xGA a match', 'xG, xGA ต่อนัด'), v: `${n2(xgPer(s))}:${n2(xgaPer(s))}`, sub: t(`${s.xgProvider ?? 'Understat'} xG, ${s.xgN} league matches`, `xG จาก ${s.xgProvider ?? 'Understat'} ในลีก ${s.xgN} นัด`) } : null,
         ]} />
     </div>
   );

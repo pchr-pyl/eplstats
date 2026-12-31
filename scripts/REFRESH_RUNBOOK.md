@@ -44,11 +44,22 @@ checkout that is behind `main` can publish an older design.
 - `scripts/refresh.py --execute` calls this same v2 path, then builds, validates and merges tactical data;
   it no longer launches the blocked Playwright scraper.
 - Tactical page retrieval in `scripts/tactical/build_tactical.py` also uses Firecrawl v2.
-- Every run refreshes the independent Opta FT overlay after any FBref fixture scrape, and retries
-  FotMob details/xG for all confirmed matches in the latest 21 days, even when an existing detail
-  already has xG or no score changed. Re-import their saved FotMob source URLs because team totals
-  and shot maps can be revised after FT. Validation fails if an
-  Opta final disagrees with either club match logs or `league-mw`; missing xG/detail pages are warnings.
+- Every run refreshes the independent Opta FT overlay after any FBref fixture scrape, then retries
+  FotMob for all unresolved verified FT fixtures regardless of age, including missing/incomplete
+  lineups, events, player stats, team stats, xG and shot graph. Re-import complete saved FotMob
+  source URLs for the latest 21 days because providers can revise totals and shot maps after FT.
+  The retry step runs even when no new final is discovered and reports unresolved fixture keys.
+- Every build writes `data/built/post-match-completeness/{season}.json`, an actionable per-fixture
+  audit of xG provider/Understat eligibility and missing FotMob or tactical fields. Refresh this
+  file from source data on every build; do not clear unresolved rows. `refresh.py --validate-only`
+  reports the remaining fixture/field gaps as warnings and fails on cross-club xG provider, side,
+  or source-URL inconsistencies.
+- Tactical backfill retries missing or incomplete WhoScored passing/territory payloads, not only
+  absent files. FotMob shots, xG and team/player detail stay attributed to FotMob when Understat
+  does not cover a fixture; never relabel or aggregate the two providers as one model. A completed
+  score is not evidence that xG or other detail coverage is complete.
+- Validation fails if an Opta final disagrees with either club match logs or `league-mw`; remaining
+  detail/xG/tactical gaps are listed by fixture and will be retried on the next automatic refresh.
 - Capology is out of scope for the weekly run.
 - Firecrawl may return CACHED fbref pages: always pass `maxAge: 0`, `formats: ["rawHtml"]`.
 - Firecrawl rate limit is ~15 requests/min: pace to ~13 req/min (or batches of 5 with ~25-30 s pause).
@@ -168,5 +179,7 @@ Per-match tactical JSON for new matches: `python -X utf8 scripts/tactical/build_
 
 ## Schedule prompt (Devin scheduled session, Thu/Fri/Sun/Mon 12:00 Asia/Bangkok)
 > Read scripts/REFRESH_RUNBOOK.md and follow it exactly for the current season (use Fast
-> path A if FIRECRAWL_API_KEY is available, otherwise Fast path B). Stop and report on any
-> validation error instead of pushing. Do not change anything outside the allowed paths.
+> path A if FIRECRAWL_API_KEY is available, otherwise Fast path B). Always run post-match detail
+> retries and the fixture-level completeness audit even when no new FT was found; keep unresolved
+> provider gaps listed for the next automatic retry. Stop and report on any validation error
+> instead of pushing. Do not change anything outside the allowed paths.

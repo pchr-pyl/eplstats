@@ -66,7 +66,7 @@ function Ribbon({ list }: { list: Game[] }) {
       { l: t('Win rate', 'อัตราชนะ'), v: pc(s.mp ? (s.w / s.mp) * 100 : null), sub: t(`${n2(per(s.pts, s.mp))} points a match`, `${n2(per(s.pts, s.mp))} แต้มต่อนัด`) },
       { l: t('Goals', 'ประตูได้เสีย'), v: s.mp ? `${s.gf}:${s.ga}` : DASH, sub: t(`${n2(per(s.gf, s.mp))} and ${n2(per(s.ga, s.mp))} a match`, `${n2(per(s.gf, s.mp))} และ ${n2(per(s.ga, s.mp))} ต่อนัด`) },
       s.xg != null
-        ? { l: 'xG, xGA', v: `${n2(s.xg)}:${n2(s.xga)}`, sub: t(`Goals minus xG ${plus(s.xgGf - s.xg)}, league, ${s.xgN} matches`, `ประตูลบ xG ${plus(s.xgGf - s.xg)} เฉพาะลีก ${s.xgN} นัด`) }
+        ? { l: 'xG, xGA', v: `${n2(s.xg)}:${n2(s.xga)}`, sub: t(`${s.xgProvider} xG; goals minus xG ${plus(s.xgGf - s.xg)}, league, ${s.xgN} matches`, `xG จาก ${s.xgProvider}; ประตูลบ xG ${plus(s.xgGf - s.xg)} เฉพาะลีก ${s.xgN} นัด`) }
         : { l: t('Possession', 'ครองบอล'), v: pc(s.poss), sub: t('xG covers the league from 2014/15', 'xG มีเฉพาะในลีกตั้งแต่ 2014/15') },
       { l: t('Clean sheets', 'คลีนชีต'), v: s.mp ? s.cs : DASH, sub: t(`Did not score in ${s.fts}`, `ยิงไม่ได้ ${s.fts} นัด`) },
     ]} />

@@ -134,8 +134,8 @@ function Numbers({ slug, all }: { slug: string; all: Game[] | null }) {
             { l: t('Won, drawn, lost', 'ชนะ เสมอ แพ้'), v: `${s.w}–${s.d}–${s.l}`, sub: t(`${pc((s.w / s.mp) * 100)} won`, `ชนะ ${pc((s.w / s.mp) * 100)}`) },
             { l: t('Goals', 'ประตูที่ยิง'), v: s.gf, sub: each(s.gf, s.mp) },
             { l: t('Conceded', 'เสียประตู'), v: s.ga, sub: each(s.ga, s.mp) },
-            { l: 'xG', v: n2(s.xg), sub: s.xg == null ? t('League only, from 2014/15', 'เฉพาะลีก ตั้งแต่ 2014/15') : each(s.xg, s.xgN) },
-            { l: 'xGA', v: n2(s.xga), sub: s.xga == null ? t('League only, from 2014/15', 'เฉพาะลีก ตั้งแต่ 2014/15') : each(s.xga, s.xgN) },
+            { l: 'xG', v: n2(s.xg), sub: s.xg == null ? t('League only, from 2014/15', 'เฉพาะลีก ตั้งแต่ 2014/15') : t(`${s.xgProvider} xG; ${each(s.xg, s.xgN)}`, `xG จาก ${s.xgProvider}; ${each(s.xg, s.xgN)}`) },
+            { l: 'xGA', v: n2(s.xga), sub: s.xga == null ? t('League only, from 2014/15', 'เฉพาะลีก ตั้งแต่ 2014/15') : t(`${s.xgProvider} xG; ${each(s.xga, s.xgN)}`, `xG จาก ${s.xgProvider}; ${each(s.xga, s.xgN)}`) },
             { l: t('Shots a match', 'ยิงต่อนัด'), v: sh.n ? n2(sh.sum / sh.n) : DASH, sub: sh.n ? t(`${sh.sum} in all${cov(sh.n)}`, `รวม ${sh.sum}${cov(sh.n)}`) : t('Not recorded', 'ไม่มีข้อมูล') },
             { l: t('Shots faced a match', 'โดนยิงต่อนัด'), v: shA.n ? n2(shA.sum / shA.n) : DASH, sub: shA.n ? t(`${shA.sum} in all${cov(shA.n)}`, `รวม ${shA.sum}${cov(shA.n)}`) : t('Not recorded', 'ไม่มีข้อมูล') },
             { l: t('Clean sheets', 'คลีนชีต'), v: s.cs, sub: pc((s.cs / s.mp) * 100) },
@@ -234,7 +234,7 @@ function Charts({ slug, list, ex }: { slug: string; list: Game[]; ex: ExtrasMap 
   const x = list.map((_, i) => String(i + 1));
   const e = (k: 'sh' | 'shA' | 'sot' | 'sotA' | 'saves') => list.map((m) => ex.get(m.date)?.[k] ?? null);
   const run = (f: (m: Game) => number | null) => { let s = 0; return list.map((m) => { const v = f(m); if (v == null) return null; s += v; return Math.round(s * 100) / 100; }); };
-  const xFull = (i: number) => `${fmtDate(list[i].date, lang)} ${name(list[i])} ${list[i].gf}–${list[i].ga}`;
+  const xFull = (i: number) => `${fmtDate(list[i].date, lang)} ${name(list[i])} ${list[i].gf}–${list[i].ga}${list[i].xg != null ? ` · ${list[i].xgSource ?? 'Understat'} xG` : ''}`;
   const has = (v: (number | null)[]) => v.some((y) => y != null);
   const go = useOpenMatch();
   const open = (i: number) => { const m = list[i]; if (m.id && hasDetail(m.season)) go(m.id); };

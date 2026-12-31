@@ -301,7 +301,7 @@ export interface ClubFile {
   psxgGk: import('@/lib/types').PsxgGkRow[];
   wages: WageSeason[];
   /** league matches with xG per season, and the goals in exactly those matches */
-  xgIn: Record<string, { n: number; gf: number; ga: number }>;
+  xgIn: Record<string, { n: number; gf: number; ga: number; provider: string }>;
   /** seasons with a published players / squad file */
   has: { players: string[]; squad: string[] };
 }

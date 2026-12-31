@@ -370,9 +370,17 @@ export const getClubFile = cache((slug: string): ClubFile => {
     players: s.players.length,
   })).sort((a, b) => a.season.localeCompare(b.season));
   const xgIn: ClubFile['xgIn'] = {};
-  for (const m of getMatches(slug)) {
+  const played = getMatches(slug).filter((m) => m.competition === 'Premier League' && m.xg != null && m.xga != null && m.gf != null && m.ga != null);
+  const providerBySeason = new Map<string, string>();
+  for (const m of played) {
+    const source = m.xgSource ?? 'Understat';
+    if (source === 'Understat' || !providerBySeason.has(m.season)) providerBySeason.set(m.season, source);
+  }
+  for (const m of played) {
     if (m.competition !== 'Premier League' || m.xg == null || m.xga == null || m.gf == null || m.ga == null) continue;
-    const s = (xgIn[m.season] ??= { n: 0, gf: 0, ga: 0 });
+    const provider = providerBySeason.get(m.season) ?? 'Understat';
+    if ((m.xgSource ?? 'Understat') !== provider) continue;
+    const s = (xgIn[m.season] ??= { n: 0, gf: 0, ga: 0, provider });
     s.n++; s.gf += m.gf; s.ga += m.ga;
   }
   return {

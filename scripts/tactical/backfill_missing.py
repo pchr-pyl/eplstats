@@ -36,9 +36,23 @@ def main():
     if unknown:
         print("match ids not found in built season: " + ", ".join(sorted(unknown)))
         return 1
+    def has_complete_ws_fields(mid):
+        path = ROOT / "data" / "raw" / "tactical" / f"{mid}.json"
+        if not path.exists():
+            return False
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return False
+        network = data.get("passNetwork") or {}
+        passing = all((network.get(side) or {}).get("nodes")
+                      for side in ("home", "away"))
+        territory = bool((data.get("territory") or {}).get("grid"))
+        return passing and territory
+
     missing = [mid for mid in sorted(matches)
                if (not requested or mid in requested)
-               and not (ROOT / "data" / "raw" / "tactical" / f"{mid}.json").exists()]
+               and not has_complete_ws_fields(mid)]
     failures = []
     for i, mid in enumerate(missing, 1):
         result = subprocess.run(PY + ["scripts/tactical/build_tactical.py", mid], cwd=ROOT)
@@ -46,8 +60,8 @@ def main():
             failures.append(mid)
         print(f"tactical backfill {i}/{len(missing)} {mid}: {'ok' if result.returncode == 0 else 'gap'}",
               flush=True)
-    print(f"tactical backfill season={args.season}: existing={len(matches)-len(missing)} "
-          f"attempted={len(missing)} failed={len(failures)}")
+    print(f"tactical backfill season={args.season}: complete={len(matches)-len(missing)} "
+          f"missing-or-incomplete retried={len(missing)} failed={len(failures)}")
     if failures:
         print("remaining IDs: " + ", ".join(failures))
     return 0

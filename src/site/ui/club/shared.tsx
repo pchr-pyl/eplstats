@@ -59,18 +59,23 @@ export const rows = (g: Game[]) => g as unknown as MatchRow[];
 
 export interface Tally {
   mp: number; w: number; d: number; l: number; pts: number; gf: number; ga: number; cs: number; fts: number;
-  xg: number | null; xga: number | null; xgN: number; xgGf: number; xgGa: number; poss: number | null; possN: number;
+  xg: number | null; xga: number | null; xgN: number; xgProvider: string | null; xgGf: number; xgGa: number; poss: number | null; possN: number;
 }
 export function tally(list: Game[]): Tally {
   const g = list.filter(isPlayed);
   const c = (r: string) => g.filter((m) => m.result === r).length;
   const sum = (l: Game[], f: (m: Game) => number | null) => l.reduce((a, m) => a + (f(m) ?? 0), 0);
-  const x = g.filter((m) => m.xg != null && m.xga != null), p = g.filter((m) => m.possession != null);
+  const xRows = g.filter((m) => m.xg != null && m.xga != null);
+  const xgProvider = xRows.some((m) => (m.xgSource ?? 'Understat') === 'Understat')
+    ? 'Understat' : xRows.some((m) => m.xgSource === 'FotMob') ? 'FotMob' : null;
+  const x = xRows.filter((m) => (m.xgSource ?? 'Understat') === xgProvider);
+  const p = g.filter((m) => m.possession != null);
   const w = c('W'), d = c('D');
   return {
     mp: g.length, w, d, l: c('L'), pts: w * 3 + d, gf: sum(g, (m) => m.gf), ga: sum(g, (m) => m.ga),
     cs: g.filter((m) => m.ga === 0).length, fts: g.filter((m) => m.gf === 0).length,
     xg: x.length ? sum(x, (m) => m.xg) : null, xga: x.length ? sum(x, (m) => m.xga) : null, xgN: x.length,
+    xgProvider: x.length ? xgProvider : null,
     xgGf: sum(x, (m) => m.gf), xgGa: sum(x, (m) => m.ga),
     poss: p.length ? sum(p, (m) => m.possession) / p.length : null, possN: p.length,
   };

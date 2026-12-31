@@ -327,12 +327,23 @@ def build_seasons(club, matches, xg_stats, mismatches):
                     if tmp is not None and int(tmp) != row["mp"]:
                         mismatches.append((season, comp, "mp", int(tmp), row["mp"]))
                 n_pl, n_xg = xg_stats.get(season, (0, 0))
-                plm = [m for m in matches if m["season"] == season
-                       and m["competition"] == "Premier League" and m["xg"] is not None]
+                all_plm = [m for m in matches if m["season"] == season
+                           and m["competition"] == "Premier League"
+                           and m["xg"] is not None and m["xga"] is not None]
+                # Season totals and rates must use one model. Understat remains
+                # canonical when it has any coverage; FotMob fills an entirely
+                # Understat-free season, never a silent partial-season blend.
+                provider = ("Understat" if any(m.get("xgSource", "Understat") == "Understat"
+                                                for m in all_plm) else
+                            "FotMob" if any(m.get("xgSource") == "FotMob" for m in all_plm)
+                            else None)
+                plm = [m for m in all_plm
+                       if (m.get("xgSource", "Understat") == provider)] if provider else []
                 if plm:
                     xf = round(sum(m["xg"] for m in plm), 2)
                     xa = round(sum(m["xga"] for m in plm), 2)
                     row["xg"], row["xga"], row["xgd"] = xf, xa, round(xf - xa, 2)
+                    row["xgN"], row["xgProvider"] = len(plm), provider
             else:
                 h = hist.get(season, {}).get(comp)
                 if h:
@@ -1522,6 +1533,11 @@ def main():
     build_match_files(lm, CLUBS, season_filter=args.season)
     build_fotmob_files(lm, CLUBS, fotmob_details, season_filter=args.season)
     build_analyst_files()
+    # Keep a durable per-fixture list of missing verified FT fields. This is
+    # rebuilt from source snapshots so a normal data rebuild cannot erase gaps.
+    if in_prog:
+        from post_match_completeness import write_audit
+        write_audit(in_prog)
     print(f"done: {len(index)} clubs in index")
     if PLAYER_COMP_NAMES:
         print(f"player comp names: {sorted(PLAYER_COMP_NAMES)}")
