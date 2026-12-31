@@ -9,6 +9,7 @@ const TABS = ['', '/attack', '/defense', '/squad', '/managers', '/matches', '/se
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${BASE}/`, changeFrequency: 'weekly', priority: 1 },
+    { url: `${BASE}/recap2026/`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/clubs-compare/`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE}/players-compare/`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE}/insights/`, changeFrequency: 'weekly', priority: 0.8 },

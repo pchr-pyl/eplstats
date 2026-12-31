@@ -20,6 +20,7 @@ import { Sheet } from './Sheet';
 const LA_LIGA = 'https://laligastats.pages.dev';
 const NAV: { href: string; en: string; th: string; fixed?: boolean }[] = [
   { href: '/', en: 'Table', th: 'ตาราง' },
+  { href: '/recap2026/', en: 'Best of 2026', th: 'สรุปปี 2026' },
   { href: '/insights/', en: 'Insights', th: 'เจาะลึก' },
   { href: '/europe/', en: 'Europe', th: 'ยุโรป' },
   { href: '/clubs-compare/', en: 'Compare clubs', th: 'เทียบสโมสร' },

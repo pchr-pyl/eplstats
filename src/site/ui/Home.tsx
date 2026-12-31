@@ -15,6 +15,7 @@ import { Skeleton } from './kit';
 import { Scoreboard } from './Scoreboard';
 import { Sheet } from './Sheet';
 import { AllClubs } from './Shell';
+import { Recap2026Banner, Recap2026Modal } from './Recap2026Modal';
 import { Standings } from './Standings';
 
 const matchKey = (m: RoundMatch) => m.id ?? `${m.home}-${m.away}`;
@@ -38,10 +39,20 @@ export function Home({ data }: { data: HomeData }) {
   const [file, retry] = useFile(old ? season : null, loadLeague);
   const d = useMemo(() => (old ? (file.state === 'ok' ? toHome(file.data) : null) : data), [old, file, data]);
   if (!d)
-    return file.state === 'error'
-      ? <Notice title={t('This season could not be loaded', 'โหลดข้อมูลฤดูกาลนี้ไม่ได้')} action={<button type="button" className="dx-btn dx-btn-solid" onClick={retry}>{t('Try again', 'ลองใหม่')}</button>} />
-      : <div className="dx-skel" aria-busy="true"><span className="dx-sr">{t('Loading season', 'กำลังโหลดฤดูกาล')}</span></div>;
-  return <Season key={d.season} data={d} />;
+    return (
+      <>
+        <Recap2026Modal />
+        {file.state === 'error'
+          ? <Notice title={t('This season could not be loaded', 'โหลดข้อมูลฤดูกาลนี้ไม่ได้')} action={<button type="button" className="dx-btn dx-btn-solid" onClick={retry}>{t('Try again', 'ลองใหม่')}</button>} />
+          : <div className="dx-skel" aria-busy="true"><span className="dx-sr">{t('Loading season', 'กำลังโหลดฤดูกาล')}</span></div>}
+      </>
+    );
+  return (
+    <>
+      <Recap2026Modal />
+      <Season key={d.season} data={d} />
+    </>
+  );
 }
 
 function Season({ data }: { data: HomeData }) {
@@ -77,6 +88,7 @@ function Season({ data }: { data: HomeData }) {
           {wk !== data.week && <button type="button" className="dx-tool" onClick={() => setWk(data.week)}>{t('Latest', 'ล่าสุด')}</button>}
         </div>
       </div>
+      <Recap2026Banner />
 
       <div className="dx-wrap dx-main">
         <Standings data={data} wk={wk} setWk={go} weeks={weeks} />
