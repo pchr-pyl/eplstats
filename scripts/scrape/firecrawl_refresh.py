@@ -349,6 +349,17 @@ def main():
         rc = run_cmd("Build verified results", PY + ["scripts/build/build_all.py", "--season", season])
         if rc:
             return rc
+        rc_tactical = run_cmd("Post-match tactical completeness retry",
+                              PY + ["scripts/tactical/backfill_missing.py", "--season", season])
+        if rc_tactical:
+            return rc_tactical
+        rc_merge = run_cmd("Merge tactical details", PY + ["scripts/build/merge_tactical.py"])
+        if rc_merge:
+            return rc_merge
+        rc_check = run_cmd("Match consistency check",
+                           PY + ["scripts/build/check_matches.py", "--season", season])
+        if rc_check:
+            return rc_check
         return run_cmd("Validation gate", PY + ["scripts/refresh.py", "--validate-only", "--season", season])
 
     base_url = os.environ.get("FIRECRAWL_BASE_URL", "https://api.firecrawl.dev")

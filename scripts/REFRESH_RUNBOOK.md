@@ -102,8 +102,9 @@ there were updates, jump straight to **Step 6 (Commit and push)**.
    that should already be finished in any competition):
    `python -X utf8 scripts/scrape/refresh_jobs.py --save-table <overflow content.txt>`
    - Pass `--full` instead if you want all 20 clubs (e.g. once a week for new cup draws).
-3. If it prints `STATUS: NOTHING_NEW` -> write "nothing new" to `tmp/refresh-last-report.md`
-   and STOP (no commit).
+3. If it prints `STATUS: NOTHING_NEW`, record that no FBref update was found, skip the
+   FBref scrape jobs below, and continue to the post-match completeness retry in Step 3.
+   A refresh with no new FT still retries unresolved match details and tactical fields.
 4. Otherwise `tmp/fc_jobs.json` now holds the **deduplicated** URL list (table excluded
    since already saved; `players` + `keeper-squad` deduplicated; only dirty clubs queued).
 5. Reset the overflow scan marker now (so Step 0's table overflow isn't re-scanned):
@@ -127,12 +128,25 @@ there were updates, jump straight to **Step 6 (Commit and push)**.
      `python -X utf8 scripts/scrape/firecrawl_save.py --scan`
 
 ### 3. Single incremental build + consistency checks
-1. Run ONE fast incremental build (pass `--clubs <comma-list>` from `tmp/fc_jobs.json["clubs"]`
-   for delta runs, or omit `--clubs` on a `--full` run):
+1. On every admitted refresh, including `STATUS: NOTHING_NEW`, restore verified FT results
+   and retry unresolved or recently revisable FotMob details before building:
+   ```powershell
+   python -X utf8 scripts/scrape/refresh_opta_results.py --season {season}
+   python -X utf8 scripts/scrape/refresh_fotmob_details.py {season}
+   ```
+2. Run ONE fast incremental build (pass `--clubs <comma-list>` from `tmp/fc_jobs.json["clubs"]`
+   for delta runs, or omit `--clubs` on a `--full` run; if there were no dirty clubs, omit it):
    `python -X utf8 scripts/build/build_all.py --season {season} --clubs <dirty_clubs>`
-2. Check current-season match files:
+3. Retry incomplete passing and territory payloads and merge every available tactical detail:
+   ```powershell
+   python -X utf8 scripts/tactical/backfill_missing.py --season {season}
+   python -X utf8 scripts/build/merge_tactical.py
+   ```
+   FotMob detail retries cover xG, lineups, events, player/team stats and shot maps; the
+   tactical retry covers passing and territory. Keep unresolved fixture IDs in the report.
+4. Check current-season match files:
    `python -X utf8 scripts/build/check_matches.py --season {season}`
-3. Fail-fast Understat probe (stops on 1st failure in a few seconds while blocked):
+5. Fail-fast Understat probe (stops on 1st failure in a few seconds while blocked):
    `python -X utf8 scripts/scrape/understat_matches.py --season {season} --fail-fast 1`
 
 ### 4. Validation gate — all must hold
