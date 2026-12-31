@@ -393,7 +393,7 @@ export const getClubFile = cache((slug: string): ClubFile => {
 
 const GAME_COLS = [
   'season', 'date', 'time', 'competition', 'round', 'venue', 'result', 'gf', 'ga', 'gfPens', 'gaPens', 'opponent',
-  'possession', 'attendance', 'captain', 'formation', 'oppFormation', 'referee', 'notes', 'xg', 'xga',
+  'possession', 'attendance', 'captain', 'formation', 'oppFormation', 'referee', 'notes', 'xg', 'xga', 'xgSource', 'xgSourceURL',
 ] as const;
 
 export const getGamesFile = cache((slug: string): GamesFile => ({
