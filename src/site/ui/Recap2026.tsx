@@ -1,20 +1,28 @@
 'use client';
 
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { fmtDate, useSeen, useT } from '../lib/client';
-import type { Recap2026Data, RecapClubRow, RecapMatchItem, RecapPlayerRow } from '../lib/recap2026';
+import type {
+  Recap2026Data, RecapClubRow, RecapGoalMoment, RecapMatchItem, RecapMiniRow, RecapPlayerRow, RecapPlayerStat,
+} from '../lib/recap2026';
 import { useSeason } from '../lib/season';
 import { clubName, clubVars } from '../lib/theme';
-import { ClubLabel, ClubLink, Crest, MatchLink, PlayerLink, Shirt } from './bits';
-import { DataTable, Figures, Pills, SearchBox, ShareButton, Split, int, n2, pc, type Col } from './kit';
+import { ClubLabel, ClubLink, Crest, MatchLink, PlayerLink, Shirt, Tabs } from './bits';
+import { BarChart } from './charts';
+import { DataTable, Figure, Figures, HBars, Pills, SearchBox, ShareButton, Split, int, n2, pc, plus, type Bar, type Col } from './kit';
 
 const SECTIONS = [
   { id: 'attack', en: 'Attacking Kings', th: 'ราชาเกมรุก' },
-  { id: 'table', en: '2026 League Table', th: 'ตารางปี 2026' },
-  { id: 'carriers', en: 'Team Carriers', th: 'แบกทีมหนักสุด' },
-  { id: 'highlights', en: 'Highlights', th: 'ไฮไลต์ทีมและแมตช์' },
-  { id: 'sources', en: 'Methodology & Sources', th: 'วิธีคำนวณและแหล่งข้อมูล' },
+  { id: 'table', en: '2026 Table', th: 'ตารางปี 2026' },
+  { id: 'carriers', en: 'Team Carriers', th: 'แบกทีม' },
+  { id: 'xg', en: 'xG Performance', th: 'ผลงาน xG' },
+  { id: 'drama', en: 'Comebacks & Drama', th: 'คัมแบ็กและท้ายเกม' },
+  { id: 'streaks', en: 'Streaks & Halves', th: 'สถิติต่อเนื่องและครึ่งปี' },
+  { id: 'venues', en: 'Home, Away & Top 5', th: 'เหย้า-เยือนและท็อป 5' },
+  { id: 'chaos', en: 'Upsets, Hat-Tricks & Cards', th: 'พลิกล็อก แฮตทริก และใบเหลือง-แดง' },
+  { id: 'highlights', en: 'Highlights', th: 'ไฮไลต์' },
+  { id: 'sources', en: 'Sources', th: 'แหล่งข้อมูล' },
 ] as const;
 
 const SOURCES = [
@@ -49,6 +57,28 @@ export function Recap2026({ data }: { data: Recap2026Data }) {
   const { lang, t } = useT();
   const { map } = useSeason();
   const leader = data.table[0];
+  const [active, setActive] = useState<string>(SECTIONS[0].id);
+  const subRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => !!el);
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit?.target.id) setActive(hit.target.id);
+      },
+      { rootMargin: '-120px 0px -65% 0px', threshold: 0 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const box = subRef.current;
+    const el = box?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (box && el) box.scrollLeft = el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2;
+  }, [active]);
 
   return (
     <>
@@ -98,9 +128,14 @@ export function Recap2026({ data }: { data: Recap2026Data }) {
       </header>
 
       <nav className="dx-subnav" aria-label={t('Recap sections', 'หัวข้อสรุปปี 2026')}>
-        <div>
+        <div ref={subRef}>
           {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-current={active === s.id ? 'true' : undefined}
+              onClick={() => setActive(s.id)}
+            >
               {t(s.en, s.th)}
             </a>
           ))}
@@ -111,6 +146,11 @@ export function Recap2026({ data }: { data: Recap2026Data }) {
         <AttackingKings data={data} />
         <CalendarTable data={data} />
         <TeamCarriers data={data} />
+        <XgPerformance data={data} />
+        <DramaSection data={data} />
+        <StreaksSection data={data} />
+        <VenuesAndTop5 data={data} />
+        <ChaosSection data={data} />
         <Highlights data={data} />
         <Methodology data={data} />
       </div>
@@ -134,19 +174,9 @@ function AttackingKings({ data }: { data: Recap2026Data }) {
         )}
       </p>
       <div className="dx-grid3 dx-gap-s">
-        <KingBoard
-          title={t('Goals', 'ประตู')}
-          rows={data.attackingKings.goals}
-        />
-        <KingBoard
-          title={t('Assists', 'แอสซิสต์')}
-          rows={data.attackingKings.assists}
-        />
-        <KingBoard
-          title={t('Goals + Assists', 'ประตู + แอสซิสต์ (G+A)')}
-          rows={data.attackingKings.ga}
-          showSplit
-        />
+        <KingBoard title={t('Goals', 'ประตู')} rows={data.attackingKings.goals} />
+        <KingBoard title={t('Assists', 'แอสซิสต์')} rows={data.attackingKings.assists} />
+        <KingBoard title={t('Goals + Assists', 'ประตู + แอสซิสต์ (G+A)')} rows={data.attackingKings.ga} showSplit />
       </div>
       <p className="dx-note">
         {t(
@@ -440,6 +470,821 @@ function TeamCarriers({ data }: { data: Recap2026Data }) {
   );
 }
 
+/* ---------- (1) xG Over/Underperformers ---------- */
+
+function XgPerformance({ data }: { data: Recap2026Data }) {
+  const { lang, t } = useT();
+  const { map } = useSeason();
+  const [side, setSide] = useState<'att' | 'def'>('att');
+  const [span, setSpan] = useState<'full' | 'all'>('all');
+
+  const list = useMemo(() => {
+    const base = span === 'full' ? data.xgPerf.clubs.filter((c) => c.span === 'full') : data.xgPerf.clubs;
+    return [...base].sort((a, b) => (side === 'att' ? b.attDiff - a.attDiff : b.defDiff - a.defDiff));
+  }, [data.xgPerf.clubs, side, span]);
+
+  const best = list[0];
+  const worst = list[list.length - 1];
+  const nm = (slug: string) => clubName(map[slug], lang, true) || slug;
+
+  const bars: Bar[] = list.map((r) => {
+    const v = side === 'att' ? r.attDiff : r.defDiff;
+    return {
+      k: r.slug,
+      name: (
+        <ClubLink slug={r.slug} season={r.span === '2526' ? '2025-2026' : undefined}>
+          <ClubLabel club={map[r.slug]} size={20} />
+        </ClubLink>
+      ),
+      sub:
+        side === 'att'
+          ? t(`${r.gf} goals vs ${n2(r.xg)} xG (${r.xgMp} MP)`, `ยิง ${r.gf} จาก xG ${n2(r.xg)} (${r.xgMp} นัด)`)
+          : t(`${r.ga} conceded vs ${n2(r.xga)} xGA (${r.xgMp} MP)`, `เสีย ${r.ga} จาก xGA ${n2(r.xga)} (${r.xgMp} นัด)`),
+      v,
+      color: map[r.slug]?.color ?? '#777777',
+      show: plus(v),
+    };
+  });
+
+  return (
+    <section id="xg">
+      <div className="dx-sechead">
+        <h2>{t('xG Over/Underperformers 2026', 'ทีมคมกว่า xG และทีมเสียประตูน้อยกว่า xGA ปี 2026')}</h2>
+        <Tabs
+          label={t('Side of pitch', 'ฝั่งรุกหรือรับ')}
+          value={side}
+          onChange={setSide}
+          options={[
+            { v: 'att', label: t('Attack (Goals − xG)', 'เกมรุก (ประตู − xG)') },
+            { v: 'def', label: t('Defence (xGA − GA)', 'เกมรับ (xGA − เสียประตู)') },
+          ]}
+        />
+      </div>
+      <p className="dx-lede">
+        {side === 'att'
+          ? t(
+              'Goals minus Expected Goals (xG) across 2026 Premier League matches: positive values finished above chance quality, negative values left goals behind.',
+              'ประตูจริงลบ xG ในพรีเมียร์ลีกปี 2026: ค่าบวกคือจบสกอร์ได้คมกว่าคุณภาพโอกาส ส่วนค่าลบคือพลาดโอกาสมากกว่าที่ควร',
+            )
+          : t(
+              'Expected Goals Against (xGA) minus Goals Conceded: positive values mean the defence and goalkeeper prevented more goals than chances allowed; negative values leaked more than expected.',
+              'xGA ลบประตูที่เสียจริง: ค่าบวกคือเกมรับและผู้รักษาประตูช่วยเซฟประตูได้มากกว่าที่ควรเสีย ส่วนค่าลบคือเสียประตูเกินโอกาสที่คู่แข่งสร้าง',
+            )}
+      </p>
+
+      <div className="dx-ctrls">
+        <Pills
+          label={t('Club sample', 'กลุ่มสโมสร')}
+          value={span}
+          onChange={setSpan}
+          options={[
+            { v: 'all', label: t(`All ${data.meta.clubsCount} clubs`, `ครบ ${data.meta.clubsCount} สโมสร`) },
+            { v: 'full', label: t(`Full year (${data.meta.fullYearCount})`, `เต็มปี (${data.meta.fullYearCount})`) },
+          ]}
+        />
+      </div>
+
+      {best && worst && (
+        <ul className="dx-marks8 dx-r26-marks dx-r26-pair">
+          <li style={clubVars(map[best.slug]?.color ?? '#777777')}>
+            <ClubLink slug={best.slug} season={best.span === '2526' ? '2025-2026' : undefined}>
+              <Crest slug={best.slug} size={44} />
+              <span>
+                <small>{side === 'att' ? t('Most clinical', 'จบสกอร์คมที่สุด') : t('Most resilient defence / GK', 'เกมรับและโกล์เหนียวที่สุด')}</small>
+                <b>{nm(best.slug)}</b>
+                <small>
+                  {side === 'att'
+                    ? t(`${best.gf} goals from ${n2(best.xg)} xG (${best.xgMp} MP)`, `ยิง ${best.gf} จาก xG ${n2(best.xg)} (${best.xgMp} นัด)`)
+                    : t(`${best.ga} conceded from ${n2(best.xga)} xGA (${best.xgMp} MP)`, `เสีย ${best.ga} จาก xGA ${n2(best.xga)} (${best.xgMp} นัด)`)}
+                </small>
+              </span>
+              <em>{plus(side === 'att' ? best.attDiff : best.defDiff)}</em>
+            </ClubLink>
+          </li>
+          <li style={clubVars(map[worst.slug]?.color ?? '#777777')}>
+            <ClubLink slug={worst.slug} season={worst.span === '2526' ? '2025-2026' : undefined}>
+              <Crest slug={worst.slug} size={44} />
+              <span>
+                <small>{side === 'att' ? t('Most wasteful', 'พลาดโอกาสมากที่สุด') : t('Leaked most vs xGA', 'เสียเกิน xGA มากที่สุด')}</small>
+                <b>{nm(worst.slug)}</b>
+                <small>
+                  {side === 'att'
+                    ? t(`${worst.gf} goals from ${n2(worst.xg)} xG (${worst.xgMp} MP)`, `ยิง ${worst.gf} จาก xG ${n2(worst.xg)} (${worst.xgMp} นัด)`)
+                    : t(`${worst.ga} conceded from ${n2(worst.xga)} xGA (${worst.xgMp} MP)`, `เสีย ${worst.ga} จาก xGA ${n2(worst.xga)} (${worst.xgMp} นัด)`)}
+                </small>
+              </span>
+              <em>{plus(side === 'att' ? worst.attDiff : worst.defDiff)}</em>
+            </ClubLink>
+          </li>
+        </ul>
+      )}
+
+      <div className="dx-gap-s">
+        <Figure
+          title={side === 'att' ? t('Goals minus xG (2026 PL)', 'ประตูจริงลบ xG (พรีเมียร์ลีก 2026)') : t('xGA minus Goals Conceded (2026 PL)', 'xGA ลบประตูเสียจริง (พรีเมียร์ลีก 2026)')}
+          file={`recap2026-xg-${side}-${span}`}
+        >
+          <HBars items={bars} wide />
+        </Figure>
+      </div>
+
+      <p className="dx-note">
+        {t(
+          `Verified local xG coverage: ${data.meta.xgCovered} / ${data.meta.matches} completed 2026 PL matches (${data.meta.xgUnderstat} Understat + ${data.meta.xgFotmob} FotMob). Note: Understat xG totals run higher than actual goals league-wide, so club-to-club spread is the key signal.`,
+          `ความครอบคลุมข้อมูล xG ในเครื่อง: ${data.meta.xgCovered} / ${data.meta.matches} นัดที่แข่งจบในปี 2026 (Understat ${data.meta.xgUnderstat} นัด + FotMob ${data.meta.xgFotmob} นัด) หมายเหตุ: โมเดล Understat ให้ค่า xG รวมทั้งลีกสูงกว่าประตูจริงเล็กน้อย จึงควรดูการเปรียบเทียบระหว่างสโมสรเป็นหลัก`,
+        )}
+      </p>
+    </section>
+  );
+}
+
+/* ---------- (2) Comeback Kings & Late Drama ---------- */
+
+function DramaSection({ data }: { data: Recap2026Data }) {
+  const { lang, t } = useT();
+  const { map } = useSeason();
+  const [swingTab, setSwingTab] = useState<'won' | 'dropped'>('won');
+  const [lateTab, setLateTab] = useState<'f85' | 'a85' | 'f90' | 'a90'>('f85');
+  const nm = (slug: string) => clubName(map[slug], lang, true) || slug;
+  const d = data.drama;
+
+  const topComebackPts = d.ptsFromBehind[0]?.pts ?? 0;
+  const topComebackClubs = d.ptsFromBehind.filter((x) => x.pts === topComebackPts);
+  const topDrop = d.ptsDropped[0];
+  const top85Pts = d.late85For[0]?.n ?? 0;
+  const top85Clubs = d.late85For.filter((x) => x.n === top85Pts);
+  const top85Ag = d.late85Against[0];
+
+  const swingBars: Bar[] =
+    swingTab === 'won'
+      ? d.ptsFromBehind.map((r) => ({
+          k: r.slug,
+          name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+          sub: t(`${r.wins} comeback wins`, `พลิกชนะ ${r.wins} นัด`),
+          v: r.pts,
+          color: map[r.slug]?.color ?? '#777777',
+          show: `${r.pts}`,
+        }))
+      : d.ptsDropped.map((r) => ({
+          k: r.slug,
+          name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+          v: r.pts,
+          color: map[r.slug]?.color ?? '#777777',
+          show: `${r.pts}`,
+        }));
+
+  const lateMap = {
+    f85: d.late85For,
+    a85: d.late85Against,
+    f90: d.late90For,
+    a90: d.late90Against,
+  };
+  const lateBars: Bar[] = lateMap[lateTab].map((r) => ({
+    k: r.slug,
+    name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+    v: r.n,
+    color: map[r.slug]?.color ?? '#777777',
+    show: `${r.n}`,
+  }));
+
+  return (
+    <section id="drama">
+      <h2>{t('Comeback Kings & Late Drama 2026', 'ราชาคัมแบ็กและดราม่าท้ายเกม 2026')}</h2>
+      <p className="dx-lede">
+        {t(
+          'Points rescued from losing positions, points dropped after taking the lead, late goals from minute 85 and stoppage time (90+), plus the earliest goals and latest match-winners of 2026.',
+          'แต้มที่เก็บได้หลังตกเป็นฝ่ายตามหลัง, แต้มที่หลุดมือหลังขึ้นนำก่อน, ประตูช่วงท้ายเกมตั้งแต่นาที 85 และทดเจ็บ 90+ รวมถึงประตูเร็วที่สุดและประตูชัยนาทีท้ายที่สุดของปี 2026',
+        )}
+      </p>
+
+      <ul className="dx-marks8 dx-r26-marks">
+        {topComebackClubs.length > 0 && (
+          <li style={clubVars(map[topComebackClubs[0].slug]?.color ?? '#777777')}>
+            <ClubLink slug={topComebackClubs[0].slug}>
+              <span className="dx-r26-crests">
+                {topComebackClubs.map((x) => <Crest key={x.slug} slug={x.slug} size={topComebackClubs.length > 1 ? 34 : 44} />)}
+              </span>
+              <span>
+                <small>{t('Points won from behind', 'แต้มจากการพลิกตามหลัง')}</small>
+                <b>{topComebackClubs.map((x) => nm(x.slug)).join(' & ')}</b>
+                <small>{t(`${topComebackClubs[0].wins} comeback wins each`, `พลิกชนะทีมละ ${topComebackClubs[0].wins} นัด`)}</small>
+              </span>
+              <em>{topComebackPts}</em>
+            </ClubLink>
+          </li>
+        )}
+        {topDrop && (
+          <li style={clubVars(map[topDrop.slug]?.color ?? '#777777')}>
+            <ClubLink slug={topDrop.slug}>
+              <Crest slug={topDrop.slug} size={44} />
+              <span>
+                <small>{t('Points dropped from winning', 'แต้มหลุดมือหลังขึ้นนำ')}</small>
+                <b>{nm(topDrop.slug)}</b>
+                <small>{t(`Next: ${nm(d.ptsDropped[1]?.slug ?? '')} ${d.ptsDropped[1]?.pts ?? 0}`, `อันดับ 2: ${nm(d.ptsDropped[1]?.slug ?? '')} ${d.ptsDropped[1]?.pts ?? 0} แต้ม`)}</small>
+              </span>
+              <em>{topDrop.pts}</em>
+            </ClubLink>
+          </li>
+        )}
+        {top85Clubs.length > 0 && (
+          <li style={clubVars(map[top85Clubs[0].slug]?.color ?? '#777777')}>
+            <ClubLink slug={top85Clubs[0].slug}>
+              <span className="dx-r26-crests">
+                {top85Clubs.map((x) => <Crest key={x.slug} slug={x.slug} size={top85Clubs.length > 1 ? 34 : 44} />)}
+              </span>
+              <span>
+                <small>{t('Most 85+ min goals scored', 'ยิงนาที 85+ มากที่สุด')}</small>
+                <b>{top85Clubs.map((x) => nm(x.slug)).join(' & ')}</b>
+                <small>{t(`90+ leader: ${nm(d.late90For[0]?.slug ?? '')} (${d.late90For[0]?.n ?? 0})`, `นาที 90+ มากสุด: ${nm(d.late90For[0]?.slug ?? '')} (${d.late90For[0]?.n ?? 0})`)}</small>
+              </span>
+              <em>{top85Pts}</em>
+            </ClubLink>
+          </li>
+        )}
+        {top85Ag && (
+          <li style={clubVars(map[top85Ag.slug]?.color ?? '#777777')}>
+            <ClubLink slug={top85Ag.slug}>
+              <Crest slug={top85Ag.slug} size={44} />
+              <span>
+                <small>{t('Most 85+ min conceded', 'เสียนที 85+ มากที่สุด')}</small>
+                <b>{nm(top85Ag.slug)}</b>
+                <small>{t(`90+ conceded: 3 clubs tied on ${d.late90Against[0]?.n ?? 0}`, `เสียนที 90+: 3 ทีมเท่ากันที่ ${d.late90Against[0]?.n ?? 0} ประตู`)}</small>
+              </span>
+              <em>{top85Ag.n}</em>
+            </ClubLink>
+          </li>
+        )}
+      </ul>
+
+      <div className="dx-grid2 dx-gap">
+        <Figure
+          title={swingTab === 'won' ? t('Points won from losing positions', 'แต้มที่ได้หลังตกเป็นฝ่ายตามหลัง') : t('Points dropped from winning positions', 'แต้มที่เสียไปหลังขึ้นนำก่อน')}
+          file={`recap2026-comebacks-${swingTab}`}
+          side={
+            <Tabs
+              label={t('Lead swings', 'การพลิกเกม')}
+              value={swingTab}
+              onChange={setSwingTab}
+              options={[
+                { v: 'won', label: t('Won back', 'เก็บแต้มคืน') },
+                { v: 'dropped', label: t('Dropped', 'แต้มหลุดมือ') },
+              ]}
+            />
+          }
+        >
+          <HBars items={swingBars} />
+        </Figure>
+
+        <Figure
+          title={t('Late goals (85+ and 90+)', 'ประตูท้ายเกม (85+ และ 90+)')}
+          file={`recap2026-late-${lateTab}`}
+          side={
+            <Tabs
+              label={t('Late goal filter', 'ตัวกรองประตูท้ายเกม')}
+              value={lateTab}
+              onChange={setLateTab}
+              options={[
+                { v: 'f85', label: t('85+ For', 'ยิง 85+') },
+                { v: 'a85', label: t('85+ Ag', 'เสีย 85+') },
+                { v: 'f90', label: t('90+ For', 'ยิง 90+') },
+                { v: 'a90', label: t('90+ Ag', 'เสีย 90+') },
+              ]}
+            />
+          }
+        >
+          <HBars items={lateBars} />
+        </Figure>
+      </div>
+
+      <div className="dx-grid2 dx-gap">
+        <GoalMomentList
+          title={t('Earliest goals of 2026 (1’ — 4 tied)', 'ประตูเร็วที่สุดของปี 2026 (นาทีที่ 1 — เสมอกัน 4 ประตู)')}
+          lede={t('Match logs record whole minutes (not seconds), leaving four 1st-minute strikes tied.', 'บันทึกการแข่งขันเก็บเวลาเป็นนาทีเต็ม (ไม่ระบุวินาที) ทำให้มี 4 ประตูที่นาทีที่ 1 เท่ากัน')}
+          items={d.earliestGoals}
+        />
+        <GoalMomentList
+          title={t('Latest match-winning goals', 'ประตูชัยนาทีท้ายที่สุดของปี 2026')}
+          lede={t('Goals that put the eventual winner ahead permanently in stoppage time (90+).', 'ประตูที่พาทีมผู้ชนะขึ้นนำขาดในเกมช่วงทดเวลาบาดเจ็บ (90+)')}
+          items={d.latestWinners}
+        />
+      </div>
+
+      <p className="dx-note">
+        {t(
+          `Verified event-log coverage: ${data.meta.eventCovered} / ${data.meta.matches} matches (${int(data.meta.goalEventsMatched)} / ${int(data.meta.totalGoals)} goals matched across all 2026 PL games).`,
+          `ความครอบคลุมบันทึกเหตุการณ์รายนัด: ${data.meta.eventCovered} / ${data.meta.matches} นัด (ตรงกับประตูทั้งหมด ${int(data.meta.goalEventsMatched)} / ${int(data.meta.totalGoals)} ประตู)`,
+        )}
+      </p>
+    </section>
+  );
+}
+
+function GoalMomentList({ title, lede, items }: { title: string; lede: string; items: RecapGoalMoment[] }) {
+  const { lang } = useT();
+  const { map } = useSeason();
+  return (
+    <div>
+      <h3>{title}</h3>
+      <p className="dx-sub">{lede}</p>
+      <ul className="dx-list dx-r26-moments">
+        {items.map((g, idx) => {
+          const inner = (
+            <>
+              <span className="dx-r26-min">{g.minute}&apos;</span>
+              <Crest slug={g.club} size={24} />
+              <span className="dx-list-main">
+                <b>{g.player}</b>
+                <small>
+                  {clubName(map[g.home], lang, true)} {g.hg}–{g.ag} {clubName(map[g.away], lang, true)} · {fmtDate(g.date, lang, { day: 'numeric', month: 'short' })}
+                </small>
+              </span>
+            </>
+          );
+          return (
+            <li key={`${g.date}-${g.key}-${idx}`} style={clubVars(map[g.club]?.color ?? '#777777')}>
+              {g.id ? <MatchLink id={g.id} className="dx-list-a">{inner}</MatchLink> : <div className="dx-list-a">{inner}</div>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/* ---------- (3) Streaks & Two-Half Story ---------- */
+
+function StreaksSection({ data }: { data: Recap2026Data }) {
+  const { lang, t } = useT();
+  const { map } = useSeason();
+  const nm = (slug: string) => clubName(map[slug], lang, true) || slug;
+  const st = data.streaks;
+
+  const topWin = st.win[0];
+  const topUnb = st.unbeaten[0];
+  const topCsN = st.cleanSheet[0]?.n ?? 0;
+  const topCsClubs = st.cleanSheet.filter((x) => x.n === topCsN);
+  const topWinless = st.winless[0];
+
+  const improved = st.twoHalf[0];
+  const dropped = st.twoHalf[st.twoHalf.length - 1];
+
+  const swingBars: Bar[] = st.twoHalf.map((r) => ({
+    k: r.slug,
+    name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+    sub: t(`H1 ${n2(r.h1Ppg)} (${r.h1Pts}/${r.h1Mp}) → H2 ${n2(r.h2Ppg)} (${r.h2Pts}/${r.h2Mp})`, `ครึ่งปีแรก ${n2(r.h1Ppg)} (${r.h1Pts}/${r.h1Mp}) → ครึ่งปีหลัง ${n2(r.h2Ppg)} (${r.h2Pts}/${r.h2Mp})`),
+    v: r.delta,
+    color: map[r.slug]?.color ?? '#777777',
+    show: plus(r.delta),
+  }));
+
+  const monthLabel = (ym: string) => fmtDate(`${ym}-15`, lang, { month: 'short' });
+  const peakMonth = [...st.months].sort((a, b) => b.avg - a.avg)[0];
+  const lowMonth = [...st.months].sort((a, b) => a.avg - b.avg)[0];
+  const busiestMonth = [...st.months].sort((a, b) => b.matches - a.matches)[0];
+
+  return (
+    <section id="streaks">
+      <h2>{t('Streaks & Two-Half Story 2026', 'สถิติต่อเนื่องและเรื่องราวสองครึ่งปี 2026')}</h2>
+      <p className="dx-lede">
+        {t(
+          'Longest runs of 2026, how the 17 full-year clubs shifted between H1 2026 (Jan–May, end of 2025/26) and H2 2026 (Aug–Dec, start of 2026/27), and the league’s scoring tempo month by month.',
+          'สถิติต่อเนื่องยาวที่สุดในปี 2026, การเปลี่ยนแปลงของ 17 สโมสรเต็มปีระหว่างครึ่งปีแรก (ม.ค.–พ.ค. ท้ายฤดูกาล 2025/26) กับครึ่งปีหลัง (ส.ค.–ธ.ค. ต้นฤดูกาล 2026/27) และค่าเฉลี่ยประตูรายเดือน',
+        )}
+      </p>
+
+      <ul className="dx-marks8 dx-r26-marks">
+        {topWin && (
+          <li style={clubVars(map[topWin.slug]?.color ?? '#777777')}>
+            <ClubLink slug={topWin.slug}>
+              <Crest slug={topWin.slug} size={44} />
+              <span>
+                <small>{t('Longest winning streak', 'ชนะรวดยาวที่สุด')}</small>
+                <b>{nm(topWin.slug)}</b>
+                <small>{fmtDate(topWin.from, lang)} – {fmtDate(topWin.to, lang)}</small>
+              </span>
+              <em>{topWin.n}</em>
+            </ClubLink>
+          </li>
+        )}
+        {topUnb && (
+          <li style={clubVars(map[topUnb.slug]?.color ?? '#777777')}>
+            <ClubLink slug={topUnb.slug}>
+              <Crest slug={topUnb.slug} size={44} />
+              <span>
+                <small>{t('Longest unbeaten run', 'ไม่แพ้ติดต่อกันยาวที่สุด')}</small>
+                <b>{nm(topUnb.slug)}</b>
+                <small>{fmtDate(topUnb.from, lang)} – {fmtDate(topUnb.to, lang)}</small>
+              </span>
+              <em>{topUnb.n}</em>
+            </ClubLink>
+          </li>
+        )}
+        {topCsClubs.length > 0 && (
+          <li style={clubVars(map[topCsClubs[0].slug]?.color ?? '#777777')}>
+            <ClubLink slug={topCsClubs[0].slug}>
+              <span className="dx-r26-crests">
+                {topCsClubs.map((x) => <Crest key={x.slug} slug={x.slug} size={topCsClubs.length > 1 ? 34 : 44} />)}
+              </span>
+              <span>
+                <small>{t('Longest clean-sheet streak', 'คลีนชีตติดต่อกันยาวที่สุด')}</small>
+                <b>{topCsClubs.map((x) => nm(x.slug)).join(' & ')}</b>
+                <small>{t(`${topCsClubs.length > 1 ? 'Tied · ' : ''}${fmtDate(topCsClubs[0].from, lang)} – ${fmtDate(topCsClubs[0].to, lang)}`, `${topCsClubs.length > 1 ? 'เท่ากัน · ' : ''}${fmtDate(topCsClubs[0].from, lang)} – ${fmtDate(topCsClubs[0].to, lang)}`)}</small>
+              </span>
+              <em>{topCsN}</em>
+            </ClubLink>
+          </li>
+        )}
+        {topWinless && (
+          <li style={clubVars(map[topWinless.slug]?.color ?? '#777777')}>
+            <ClubLink slug={topWinless.slug}>
+              <Crest slug={topWinless.slug} size={44} />
+              <span>
+                <small>{t('Longest winless run', 'ไม่ชนะติดต่อกันยาวที่สุด')}</small>
+                <b>{nm(topWinless.slug)}</b>
+                <small>{fmtDate(topWinless.from, lang)} – {fmtDate(topWinless.to, lang)}</small>
+              </span>
+              <em>{topWinless.n}</em>
+            </ClubLink>
+          </li>
+        )}
+      </ul>
+
+      <div className="dx-gap">
+        <Figure
+          title={t('Two-Half PPG Swing: H2 2026 minus H1 2026', 'แต้มต่อนัดที่เปลี่ยนไป: ครึ่งปีหลัง (ส.ค.–ธ.ค.) ลบ ครึ่งปีแรก (ม.ค.–พ.ค.)')}
+          lede={
+            improved && dropped
+              ? t(
+                  `Most improved: ${nm(improved.slug)} (${plus(improved.delta)}, from ${n2(improved.h1Ppg)} to ${n2(improved.h2Ppg)}). Biggest drop: ${nm(dropped.slug)} (${plus(dropped.delta)}, from ${n2(dropped.h1Ppg)} to ${n2(dropped.h2Ppg)}).`,
+                  `พัฒนาขึ้นมากสุด: ${nm(improved.slug)} (${plus(improved.delta)} จาก ${n2(improved.h1Ppg)} เป็น ${n2(improved.h2Ppg)}) · ตกลงมากสุด: ${nm(dropped.slug)} (${plus(dropped.delta)} จาก ${n2(dropped.h1Ppg)} เหลือ ${n2(dropped.h2Ppg)})`,
+                )
+              : undefined
+          }
+          file="recap2026-two-half-ppg"
+        >
+          <HBars items={swingBars} wide />
+        </Figure>
+      </div>
+
+      <div className="dx-gap">
+        <Figure
+          labels
+          title={t('Month-by-month goals per match (2026 PL)', 'ค่าเฉลี่ยประตูต่อนัดรายเดือน (พรีเมียร์ลีก 2026)')}
+          lede={
+            peakMonth && lowMonth && busiestMonth
+              ? t(
+                  `Highest scoring: ${monthLabel(peakMonth.ym)} (${n2(peakMonth.avg)}/match in ${peakMonth.matches} games). Lowest: ${monthLabel(lowMonth.ym)} (${n2(lowMonth.avg)}). Busiest: ${monthLabel(busiestMonth.ym)} (${busiestMonth.matches} matches, ${busiestMonth.goals} goals).`,
+                  `ยิงเฉลี่ยสูงสุด: ${monthLabel(peakMonth.ym)} (${n2(peakMonth.avg)} ประตู/นัด จาก ${peakMonth.matches} นัด) · ต่ำสุด: ${monthLabel(lowMonth.ym)} (${n2(lowMonth.avg)}) · แข่งแน่นสุด: ${monthLabel(busiestMonth.ym)} (${busiestMonth.matches} นัด ${busiestMonth.goals} ประตู)`,
+                )
+              : undefined
+          }
+          file="recap2026-monthly-goals"
+        >
+          {(l) => (
+            <BarChart
+              name={t('Monthly goals per match', 'ประตูต่อนัดรายเดือน')}
+              labels={l}
+              dec={2}
+              x={st.months.map((m) => monthLabel(m.ym))}
+              xFull={(i) => {
+                const m = st.months[i];
+                return t(
+                  `${monthLabel(m.ym)} 2026 · ${m.goals} goals in ${m.matches} matches`,
+                  `${monthLabel(m.ym)} 2026 · ${m.goals} ประตูจาก ${m.matches} นัด`,
+                );
+              }}
+              series={[{ k: 'avg', name: t('Goals / match', 'ประตู/นัด'), color: 'var(--accent)', v: st.months.map((m) => m.avg) }]}
+            />
+          )}
+        </Figure>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- (4) Home Fortress vs Away Kings & Giant Killers ---------- */
+
+function VenuesAndTop5({ data }: { data: Recap2026Data }) {
+  const { lang, t } = useT();
+  const { map } = useSeason();
+  const nm = (slug: string) => clubName(map[slug], lang, true) || slug;
+  const v = data.venues;
+
+  type HaRow = (typeof v.homeAway)[number];
+  const haCols: Col<HaRow>[] = useMemo(
+    () => [
+      { k: 'hPpg', h: t('Home PPG', 'เหย้า PPG'), full: t('Home points per game', 'แต้มต่อนัดในบ้าน'), v: (r) => r.hPpg, dec: 2, best: true },
+      { k: 'hWdl', h: t('Home W-D-L', 'เหย้า ช-ส-พ'), v: (r) => r.hPts, f: (r) => `${r.hW}-${r.hD}-${r.hL} (${r.hPts})`, wide: true },
+      { k: 'aPpg', h: t('Away PPG', 'เยือน PPG'), full: t('Away points per game', 'แต้มต่อนัดนอกบ้าน'), v: (r) => r.aPpg, dec: 2, best: true },
+      { k: 'aWdl', h: t('Away W-D-L', 'เยือน ช-ส-พ'), v: (r) => r.aPts, f: (r) => `${r.aW}-${r.aD}-${r.aL} (${r.aPts})`, wide: true },
+      { k: 'split', h: t('H − A', 'เหย้า−เยือน'), full: t('Home PPG minus Away PPG', 'แต้มต่อนัดในบ้านลบนอกบ้าน'), v: (r) => r.split, dec: 2, sign: true },
+    ],
+    [t],
+  );
+
+  const miniCols: Col<RecapMiniRow>[] = useMemo(
+    () => [
+      { k: 'mp', h: t('MP', 'นัด'), v: (r) => r.mp },
+      { k: 'wdl', h: t('W-D-L', 'ช-ส-พ'), v: (r) => r.w, f: (r) => `${r.w}-${r.d}-${r.l}` },
+      { k: 'gfga', h: t('GF:GA', 'ได้:เสีย'), v: (r) => r.gf, f: (r) => `${r.gf}:${r.ga}`, wide: true },
+      { k: 'gd', h: t('GD', '+/-'), v: (r) => r.gd, sign: true },
+      { k: 'pts', h: t('Pts', 'แต้ม'), v: (r) => r.pts, f: (r) => <b className="dx-r26-pts">{r.pts}</b>, best: true },
+      { k: 'ppg', h: t('PPG', 'แต้ม/นัด'), v: (r) => r.ppg, dec: 2, best: true },
+    ],
+    [t],
+  );
+
+  const bigHomeSplit = [...v.homeAway].sort((a, b) => b.split - a.split)[0];
+  const bigAwaySplit = [...v.homeAway].sort((a, b) => a.split - b.split)[0];
+
+  return (
+    <section id="venues">
+      <h2>{t('Home Fortress vs Away Kings & Giant Killers', 'แกร่งในบ้าน vs เก่งนอกบ้าน และนักฆ่ายักษ์ 2026')}</h2>
+      <p className="dx-lede">
+        {bigHomeSplit && bigAwaySplit
+          ? t(
+              `Among the 17 full-year clubs, ${nm(bigHomeSplit.slug)} had the largest home-over-away gap (${plus(bigHomeSplit.split)} PPG: ${n2(bigHomeSplit.hPpg)} H vs ${n2(bigHomeSplit.aPpg)} A), while ${nm(bigAwaySplit.slug)} earned more per game away (${plus(bigAwaySplit.split)}: ${n2(bigAwaySplit.hPpg)} H vs ${n2(bigAwaySplit.aPpg)} A).`,
+              `ในกลุ่ม 17 ทีมเต็มปี ${nm(bigHomeSplit.slug)} ต่างระหว่างในบ้านกับนอกบ้านมากที่สุด (${plus(bigHomeSplit.split)} PPG: เหย้า ${n2(bigHomeSplit.hPpg)} เยือน ${n2(bigHomeSplit.aPpg)}) ขณะที่ ${nm(bigAwaySplit.slug)} เก็บแต้มนอกบ้านได้ดีกว่าในบ้านมากที่สุด (${plus(bigAwaySplit.split)}: เหย้า ${n2(bigAwaySplit.hPpg)} เยือน ${n2(bigAwaySplit.aPpg)})`,
+            )
+          : undefined}
+      </p>
+
+      <div className="dx-gap-s">
+        <Figure
+          title={t('Home vs Away PPG (17 full-year clubs)', 'แต้มต่อนัดในบ้านเทียบกับนอกบ้าน (17 สโมสรเต็มปี)')}
+          file="recap2026-home-away"
+        >
+          <DataTable
+            rows={v.homeAway}
+            cols={haCols}
+            id={(r) => r.slug}
+            head={t('Club', 'สโมสร')}
+            initial={{ k: 'hPpg', dir: 1 }}
+            rowStyle={(r) => clubVars(map[r.slug]?.color ?? '#777777')}
+            name={(r) => <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} /></ClubLink>}
+          />
+        </Figure>
+      </div>
+
+      <div className="dx-grid2 dx-gap">
+        <Figure
+          title={t('2026 Top-5 Mini-League', 'มินิลีก 5 อันดับแรกปี 2026')}
+          lede={t(
+            `Head-to-head record across ${v.top5Matches} meetings between the 2026 calendar-year Top 5 (${v.top5Slugs.map(nm).join(', ')}).`,
+            `ผลงานเจอกันเองทั้ง ${v.top5Matches} นัดระหว่าง 5 อันดับแรกของตารางปี 2026 (${v.top5Slugs.map(nm).join(', ')})`,
+          )}
+          file="recap2026-top5-mini"
+        >
+          <DataTable
+            rows={v.top5Mini}
+            cols={miniCols}
+            id={(r) => r.slug}
+            head={t('Club', 'สโมสร')}
+            rowStyle={(r) => clubVars(map[r.slug]?.color ?? '#777777')}
+            name={(r) => <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} /></ClubLink>}
+          />
+        </Figure>
+
+        <Figure
+          title={t('Giant Killers (vs 2026 Top 5)', 'นักฆ่ายักษ์ (เก็บแต้มจากท็อป 5 ปี 2026)')}
+          lede={t(
+            'Non-Top-5 clubs taking the most points off the 2026 calendar-year Top 5.',
+            'สโมสรนอกท็อป 5 ที่เก็บแต้มจากการพบ 5 อันดับแรกปี 2026 ได้มากที่สุด',
+          )}
+          file="recap2026-giant-killers"
+        >
+          <DataTable
+            rows={v.giantKillers}
+            cols={miniCols}
+            id={(r) => r.slug}
+            head={t('Club', 'สโมสร')}
+            rowStyle={(r) => clubVars(map[r.slug]?.color ?? '#777777')}
+            name={(r) => (
+              <ClubLink slug={r.slug} season={data.table.find((x) => x.slug === r.slug)?.span === '2526' ? '2025-2026' : undefined}>
+                <ClubLabel club={map[r.slug]} />
+              </ClubLink>
+            )}
+          />
+        </Figure>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- (5) Biggest xG Upsets, Hat-Tricks & Discipline/Penalties ---------- */
+
+function ChaosSection({ data }: { data: Recap2026Data }) {
+  const { lang, t } = useT();
+  const { map } = useSeason();
+  const [penTab, setPenTab] = useState<'club' | 'player' | 'conceded'>('club');
+  const [cardTab, setCardTab] = useState<'yc' | 'rc' | 'yp' | 'rp'>('yc');
+  const c = data.chaos;
+
+  const renderPlayerLabel = (p: RecapPlayerStat) => (
+    <span className="dx-r26-pbar">
+      <Crest slug={p.club} size={20} />
+      {p.playerSeason ? (
+        <PlayerLink club={p.club} k={p.key} season={p.playerSeason} className="dx-trunc">
+          {p.player}
+        </PlayerLink>
+      ) : (
+        <span className="dx-trunc">{p.player}</span>
+      )}
+    </span>
+  );
+
+  const penBars: Bar[] =
+    penTab === 'club'
+      ? c.penScoredClub.map((r) => ({
+          k: r.slug,
+          name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+          v: r.n,
+          color: map[r.slug]?.color ?? '#777777',
+          show: `${r.n}`,
+        }))
+      : penTab === 'conceded'
+        ? c.penConcededClub.map((r) => ({
+            k: r.slug,
+            name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+            v: r.n,
+            color: map[r.slug]?.color ?? '#777777',
+            show: `${r.n}`,
+          }))
+        : c.penScoredPlayer.map((r) => ({
+            k: `${r.club}-${r.key}`,
+            name: renderPlayerLabel(r),
+            sub: clubName(map[r.club], lang, true),
+            v: r.v,
+            color: map[r.club]?.color ?? '#777777',
+            show: `${r.v}`,
+          }));
+
+  const cardBars: Bar[] =
+    cardTab === 'yc'
+      ? c.yellowClub.map((r) => ({
+          k: r.slug,
+          name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+          v: r.n,
+          color: map[r.slug]?.color ?? '#777777',
+          show: `${r.n}`,
+        }))
+      : cardTab === 'rc'
+        ? c.redClub.map((r) => ({
+            k: r.slug,
+            name: <ClubLink slug={r.slug}><ClubLabel club={map[r.slug]} size={20} /></ClubLink>,
+            sub: t(`${r.direct} direct · ${r.secondYellow} 2nd yellow`, `แดงตรง ${r.direct} · เหลืองสอง ${r.secondYellow}`),
+            v: r.n,
+            color: map[r.slug]?.color ?? '#777777',
+            show: `${r.n}`,
+          }))
+        : cardTab === 'yp'
+          ? c.yellowPlayer.map((r) => ({
+              k: `${r.club}-${r.key}`,
+              name: renderPlayerLabel(r),
+              sub: clubName(map[r.club], lang, true),
+              v: r.v,
+              color: map[r.club]?.color ?? '#777777',
+              show: `${r.v}`,
+            }))
+          : c.redPlayer.map((r) => ({
+              k: `${r.club}-${r.key}`,
+              name: renderPlayerLabel(r),
+              sub: clubName(map[r.club], lang, true),
+              v: r.v,
+              color: map[r.club]?.color ?? '#777777',
+              show: `${r.v}`,
+            }));
+
+  return (
+    <section id="chaos">
+      <h2>{t('Biggest xG Upsets, Hat-Tricks & Discipline 2026', 'พลิกล็อก xG, แฮตทริก และจุดโทษ/ใบเหลือง-แดง 2026')}</h2>
+      <p className="dx-lede">
+        {t(
+          'Biggest statistical smash-and-grabs where the winning side posted a large negative xG margin, every verified Premier League hat-trick in 2026, plus penalties scored and cards across all 374 matches.',
+          'แมตช์พลิกล็อกที่ทีมชนะมี xG เป็นรองคู่แข่งมากที่สุด, แฮตทริกพรีเมียร์ลีกครบทุกครั้งในปี 2026 รวมถึงสถิติจุดโทษที่ยิงเข้าและใบเหลือง-ใบแดงจากบันทึกครบทั้ง 374 นัด',
+        )}
+      </p>
+
+      <div className="dx-grid2 dx-gap-s">
+        <div>
+          <h3>{t('Biggest xG upsets', 'แมตช์พลิกล็อก xG มากที่สุด')}</h3>
+          <p className="dx-sub">
+            {t('Winning side with the largest negative xG difference (all 374 matches have xG).', 'ทีมชนะที่มีผลต่าง xG ติดลบมากที่สุด (มี xG ครบทั้ง 374 นัด)')}
+          </p>
+          <ul className="dx-list dx-r26-upsets">
+            {c.xgUpsets.map((u) => {
+              const inner = (
+                <>
+                  <span className="dx-r26-mdate">
+                    <time dateTime={u.date}>{fmtDate(u.date, lang, { day: 'numeric', month: 'short' })}</time>
+                    <small>{plus(u.xgDiff)} xG</small>
+                  </span>
+                  <span className="dx-r26-upset-body">
+                    <span className="dx-r26-mteams">
+                      <span className="dx-r26-mside" data-win={u.hg > u.ag || undefined}>
+                        <ClubLabel club={map[u.home]} size={20} />
+                      </span>
+                      <b className="dx-r26-mscore">{u.hg}–{u.ag}</b>
+                      <span className="dx-r26-mside" data-win={u.ag > u.hg || undefined}>
+                        <ClubLabel club={map[u.away]} size={20} />
+                      </span>
+                    </span>
+                    <small className="dx-r26-xgline">
+                      xG {n2(u.hxg)} – {n2(u.axg)} · {u.source}
+                    </small>
+                  </span>
+                </>
+              );
+              return (
+                <li key={`${u.date}-${u.home}-${u.away}`}>
+                  {u.id ? <MatchLink id={u.id} className="dx-list-a dx-r26-mrow">{inner}</MatchLink> : <div className="dx-list-a dx-r26-mrow">{inner}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div>
+          <h3>{t(`Verified 2026 PL Hat-Tricks (${c.hatTricks.length})`, `แฮตทริกพรีเมียร์ลีกปี 2026 ครบทั้งหมด (${c.hatTricks.length} ครั้ง)`)}</h3>
+          <p className="dx-sub">
+            {t('Every 3+ goal haul verified across all 374 match event logs.', 'ผู้เล่นที่ยิงตั้งแต่ 3 ประตูขึ้นไปต่อนัด ครบทุกครั้งจากบันทึกทั้ง 374 นัด')}
+          </p>
+          <ul className="dx-list dx-r26-hats">
+            {c.hatTricks.map((h) => {
+              const inner = (
+                <>
+                  <Crest slug={h.club} size={28} />
+                  <span className="dx-list-main">
+                    <b>{h.player}</b>
+                    <small>
+                      {clubName(map[h.home], lang, true)} {h.hg}–{h.ag} {clubName(map[h.away], lang, true)} · {fmtDate(h.date, lang, { day: 'numeric', month: 'short' })}
+                    </small>
+                  </span>
+                  <span className="dx-r26-hatmins">{h.minutes.map((m) => `${m}'`).join(', ')}</span>
+                </>
+              );
+              return (
+                <li key={`${h.date}-${h.key}`} style={clubVars(map[h.club]?.color ?? '#777777')}>
+                  {h.id ? <MatchLink id={h.id} className="dx-list-a">{inner}</MatchLink> : <div className="dx-list-a">{inner}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+
+      <div className="dx-grid2 dx-gap">
+        <Figure
+          title={t(`Penalties scored (${data.meta.penGoalsTotal} in 2026)`, `จุดโทษที่ยิงเข้า (${data.meta.penGoalsTotal} ลูกในปี 2026)`)}
+          lede={t('Scored penalty events (pen_goal) from all 374 matches. Missed penalties are omitted because provider coverage differs between seasons.', 'นับจากเหตุการณ์ยิงจุดโทษเข้า (pen_goal) ครบทั้ง 374 นัด ไม่รวมจุดโทษที่ยิงพลาดเนื่องจากข้อมูลผู้ให้บริการแต่ละฤดูกาลบันทึกไม่เท่ากัน')}
+          file={`recap2026-pens-${penTab}`}
+          side={
+            <Tabs
+              label={t('Penalty view', 'มุมมองจุดโทษ')}
+              value={penTab}
+              onChange={setPenTab}
+              options={[
+                { v: 'club', label: t('Clubs', 'สโมสร') },
+                { v: 'player', label: t('Players', 'นักเตะ') },
+                { v: 'conceded', label: t('Conceded', 'เสียจุดโทษ') },
+              ]}
+            />
+          }
+        >
+          <HBars items={penBars} />
+        </Figure>
+
+        <Figure
+          title={t(
+            `Cards & Discipline (${int(data.meta.yellowTotal)}Y · ${data.meta.directRedTotal + data.meta.secondYellowTotal}R)`,
+            `ใบเหลือง-ใบแดง (${int(data.meta.yellowTotal)} เหลือง · ${data.meta.directRedTotal + data.meta.secondYellowTotal} แดง)`,
+          )}
+          lede={t(
+            `Yellow = single yellow card events; Red = ${data.meta.directRedTotal} direct reds + ${data.meta.secondYellowTotal} second-yellow dismissals across ${data.meta.eventCovered} matches.`,
+            `ใบเหลืองนับเหตุการณ์ใบเหลืองเดี่ยว ส่วนใบแดงรวมแดงตรง ${data.meta.directRedTotal} ใบ + เหลืองแดง ${data.meta.secondYellowTotal} ใบ จากครบ ${data.meta.eventCovered} นัด`,
+          )}
+          file={`recap2026-cards-${cardTab}`}
+          side={
+            <Tabs
+              label={t('Cards view', 'มุมมองใบเหลือง-แดง')}
+              value={cardTab}
+              onChange={setCardTab}
+              options={[
+                { v: 'yc', label: t('Club Y', 'ทีมเหลือง') },
+                { v: 'rc', label: t('Club R', 'ทีมแดง') },
+                { v: 'yp', label: t('Player Y', 'คนเหลือง') },
+                { v: 'rp', label: t('Player R', 'คนแดง') },
+              ]}
+            />
+          }
+        >
+          <HBars items={cardBars} />
+        </Figure>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- (d) Team and Match Highlights 2026 ---------- */
 
 function Highlights({ data }: { data: Recap2026Data }) {
@@ -456,8 +1301,6 @@ function Highlights({ data }: { data: Recap2026Data }) {
   const home2 = h.bestHome[1];
   const away = h.bestAway[0];
   const away2 = h.bestAway[1];
-  const winRun = h.longestWin[0];
-  const unbRun = h.longestUnbeaten[0];
 
   type HighlightCard = {
     key: string;
@@ -528,22 +1371,6 @@ function Highlights({ data }: { data: Recap2026Data }) {
         `${n2(away.ppg)} แต้ม/นัด (${away.w}-${away.d}-${away.l} จาก ${away.mp} นัด)${away2 ? ` · อันดับ 2 ${nm(away2.slug)} ${away2.pts}` : ''}`,
       ),
       value: String(away.pts),
-    },
-    winRun && {
-      key: 'win',
-      slugs: [winRun.slug],
-      label: t('Longest winning run', 'ชนะติดต่อกันยาวที่สุด'),
-      who: nm(winRun.slug),
-      sub: `${fmtDate(winRun.from, lang)} – ${fmtDate(winRun.to, lang)}`,
-      value: String(winRun.n),
-    },
-    unbRun && {
-      key: 'unb',
-      slugs: [unbRun.slug],
-      label: t('Longest unbeaten run', 'ไม่แพ้ติดต่อกันยาวที่สุด'),
-      who: nm(unbRun.slug),
-      sub: `${fmtDate(unbRun.from, lang)} – ${fmtDate(unbRun.to, lang)}`,
-      value: String(unbRun.n),
     },
   ].filter((x): x is HighlightCard => Boolean(x));
 
@@ -692,20 +1519,20 @@ function Methodology({ data }: { data: Recap2026Data }) {
           </p>
         </div>
         <div>
-          <h3>{t('Local verification vs provider totals', 'ข้อมูลที่คำนวณเองเทียบกับข้อมูลผู้ให้บริการ')}</h3>
+          <h3>{t('Local match, xG & event coverage', 'ความครอบคลุมข้อมูลในเครื่อง')}</h3>
           <p>
             {t(
-              'The 23-club calendar-year table, team-goal denominators, club superlatives, and match highlights are computed directly from this site’s local match logs (374 unique matches / 748 club-appearances) and cross-checked against PLStandings and AS USA. Because local player datasets store season-level aggregates rather than complete match-by-match calendar splits, individual 2026 player totals (Goals, Assists, G+A) come from StatMuse calendar-year queries and are cross-checked with AS USA.',
-              'ตารางคะแนนทั้ง 23 สโมสร, ตัวส่วนประตูทีม, สถิติทีมเด่น และแมตช์ไฮไลต์ คำนวณใหม่โดยตรงจาก local match logs ของเว็บไซต์ (374 นัด / 748 club-appearances) และตรวจสอบตรงกับ PLStandings และ AS USA ส่วนสถิตินักเตะรายบุคคล (Goals, Assists, G+A) ใช้ข้อมูลจาก StatMuse (และตรวจเทียบกับ AS USA) เนื่องจากไฟล์นักเตะในเครื่องเก็บเป็นยอดรวมรายฤดูกาล ไม่ใช่รายนัดครบทั้งสองช่วงปี',
+              `Table, streaks, two-half swings, home/away splits, Top-5 mini-league, Giant Killers, xG performance (${data.meta.xgCovered}/${data.meta.matches}: ${data.meta.xgUnderstat} Understat + ${data.meta.xgFotmob} FotMob), xG upsets, comebacks, late goals, hat-tricks, scored penalties (${data.meta.penGoalsTotal}), and cards are all computed directly from local 2026 match and event logs (${data.meta.eventCovered}/${data.meta.matches} matches; ${int(data.meta.goalEventsMatched)}/${int(data.meta.totalGoals)} goals matched). Missed penalties are omitted due to uneven provider coverage.`,
+              `ตารางคะแนน, สถิติต่อเนื่อง, สองครึ่งปี, เหย้า-เยือน, มินิลีกท็อป 5, นักฆ่ายักษ์, ผลงาน xG (${data.meta.xgCovered}/${data.meta.matches}: Understat ${data.meta.xgUnderstat} + FotMob ${data.meta.xgFotmob}), พลิกล็อก xG, คัมแบ็ก, ประตูท้ายเกม, แฮตทริก, จุดโทษที่ยิงเข้า (${data.meta.penGoalsTotal}) และใบเหลือง-แดง คำนวณจากไฟล์แมตช์และบันทึกเหตุการณ์ในระบบครบทุกนัด (${data.meta.eventCovered}/${data.meta.matches} นัด; ตรงครบ ${int(data.meta.goalEventsMatched)}/${int(data.meta.totalGoals)} ประตู) ส่วนจุดโทษที่ยิงพลาดไม่นำมาแสดงเพราะบันทึกไม่ครบทั้งสองแหล่ง`,
             )}
           </p>
         </div>
         <div>
-          <h3>{t('Ranking, ties & decimals', 'การจัดอันดับ การเสมอ และทศนิยม')}</h3>
+          <h3>{t('Player totals, ties & decimals', 'สถิตินักเตะ การเสมอ และทศนิยม')}</h3>
           <p>
             {t(
-              'Player leaderboards use shared ranks for ties and display all players tied on the Top 5 cutoff. Biggest Team Carriers requires G+A ≥ 12 and excludes players whose 2026 league totals spanned multiple clubs without a verified club split. All rates and percentages are rounded to exactly 2 decimal places.',
-              'ตารางผู้นำนักเตะใช้ shared rank เมื่อตัวเลขเท่ากันและแสดงทุกคนที่เสมอกันตรงเส้น Top 5 ส่วนตารางนักเตะแบกทีมใช้เกณฑ์ G+A ≥ 12 และตัดผู้เล่นที่ย้ายทีมกลางปีโดยไม่มีตัวเลขแยกสโมสรที่ยืนยันได้ อัตราเฉลี่ยและเปอร์เซ็นต์ทั้งหมดปัดเป็นทศนิยม 2 ตำแหน่ง',
+              'Individual calendar-year Goals, Assists, and G+A totals come from StatMuse calendar-year PL queries (cross-checked with AS USA) because local player files store season aggregates. Ties use shared ranks and show everyone on the Top 5 cutoff; Team Carriers requires G+A ≥ 12 and excludes unsplit multi-club transfers. All decimals are rounded to 2 decimal places.',
+              'ยอดรวม Goals, Assists และ G+A รายบุคคลปี 2026 ใช้ข้อมูลจาก StatMuse (ตรวจสอบกับ AS USA) เนื่องจากไฟล์นักเตะในเครื่องเก็บเป็นยอดรวมรายฤดูกาล อันดับที่เท่ากันใช้ shared rank และแสดงทุกคนตรงเส้น Top 5 ส่วนตารางแบกทีมใช้เกณฑ์ G+A ≥ 12 และตัดกรณีย้ายทีมที่ไม่มีตัวเลขแยกสโมสร ทศนิยมทั้งหมดปัดเป็น 2 ตำแหน่ง',
             )}
           </p>
         </div>

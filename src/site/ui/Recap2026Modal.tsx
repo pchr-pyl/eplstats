@@ -99,8 +99,8 @@ export function Recap2026Modal() {
             <h2 id={titleId}>{t('Best of 2026', 'ที่สุดของพรีเมียร์ลีก 2026')}</h2>
             <p>
               {t(
-                '1 Jan – 31 Dec 2026 · 374 Premier League matches across 2025/26 and 2026/27: attacking kings, the full 23-club calendar-year table, biggest team carriers, and match highlights.',
-                '1 ม.ค. – 31 ธ.ค. 2026 · 374 นัดพรีเมียร์ลีกข้ามฤดูกาล 2025/26 และ 2026/27: ราชาเกมรุก ตารางปีปฏิทินครบ 23 ทีม นักเตะแบกทีม และไฮไลต์ประจำปี',
+                '1 Jan – 31 Dec 2026 · 374 Premier League matches across 2025/26 and 2026/27: attacking kings, 23-club table, xG swings, comebacks, streaks, Top-5 mini-league, hat-tricks & upsets.',
+                '1 ม.ค. – 31 ธ.ค. 2026 · 374 นัดพรีเมียร์ลีกข้าม 2 ฤดูกาล: ราชาเกมรุก ตาราง 23 ทีม ผลงาน xG คัมแบ็ก สถิติต่อเนื่อง มินิลีกท็อป 5 แฮตทริก และแมตช์พลิกล็อก',
               )}
             </p>
           </div>
@@ -144,8 +144,8 @@ export function Recap2026Banner() {
         <p>
           <b>{t('Best of 2026:', 'ที่สุดของปี 2026:')}</b>{' '}
           {t(
-            'Arsenal 81 pts · Haaland 24 goals · Fernandes 31 G+A · 23-club calendar-year table',
-            'อาร์เซนอล 81 แต้ม · ฮาลันด์ 24 ประตู · แฟร์นันด์ส 31 G+A · ตารางปีปฏิทินครบ 23 ทีม',
+            'Arsenal 81 pts · Haaland 24 goals · Fernandes 31 G+A · xG swings, comebacks, streaks & all 8 hat-tricks',
+            'อาร์เซนอล 81 แต้ม · ฮาลันด์ 24 ประตู · แฟร์นันด์ส 31 G+A · ผลงาน xG คัมแบ็ก สถิติต่อเนื่อง และแฮตทริกครบ 8 ครั้ง',
           )}
         </p>
         <Link href="/recap2026/" className="dx-r26-strip-link">

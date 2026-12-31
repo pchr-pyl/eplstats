@@ -5,7 +5,7 @@ import { Recap2026 } from '@/site/ui/Recap2026';
 export const metadata: Metadata = {
   title: 'Best of 2026 — Premier League Year in Review',
   description:
-    'Verified 2026 calendar-year Premier League stats (1 Jan – 31 Dec 2026): Attacking Kings (Goals, Assists, G+A), 23-club calendar-year table, Biggest Team Carriers, and team & match highlights.',
+    'Verified 2026 calendar-year Premier League stats (1 Jan – 31 Dec 2026): Attacking Kings, 23-club table, Team Carriers, xG over/underperformers, comebacks & late drama, streaks & two-half swings, Top-5 mini-league, Giant Killers, xG upsets, hat-tricks & discipline.',
   alternates: { canonical: '/recap2026/' },
 };
 
