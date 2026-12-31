@@ -1,0 +1,526 @@
+{
+ "matchId": "fotmob-5795593",
+ "date": "2026-12-30",
+ "homeTeam": "Newcastle United",
+ "awayTeam": "Nottingham",
+ "sources": {
+  "events": "whoscored:1983684",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 61,
+   "cutoffLabel": "Minutes 0' to 61'",
+   "nodes": [
+    {
+     "player": "Lewis Hall",
+     "fullName": "Lewis Hall",
+     "number": 3,
+     "x": 48.9,
+     "y": 23.3,
+     "passes": 38,
+     "touches": 72
+    },
+    {
+     "player": "Lewis Miley",
+     "fullName": "Lewis Miley",
+     "number": 67,
+     "x": 54.4,
+     "y": 85.7,
+     "passes": 29,
+     "touches": 47
+    },
+    {
+     "player": "Malick Thiaw",
+     "fullName": "Malick Thiaw",
+     "number": 12,
+     "x": 43.1,
+     "y": 66.6,
+     "passes": 26,
+     "touches": 51
+    },
+    {
+     "player": "Dan Burn",
+     "fullName": "Dan Burn",
+     "number": 33,
+     "x": 31.4,
+     "y": 36.9,
+     "passes": 23,
+     "touches": 46
+    },
+    {
+     "player": "Jacob Ramsey",
+     "fullName": "Jacob Ramsey",
+     "number": 41,
+     "x": 56.3,
+     "y": 63.3,
+     "passes": 22,
+     "touches": 42
+    },
+    {
+     "player": "Nico González",
+     "fullName": "Nico González",
+     "number": 6,
+     "x": 48.2,
+     "y": 48.3,
+     "passes": 21,
+     "touches": 53
+    },
+    {
+     "player": "Jacob Murphy",
+     "fullName": "Jacob Murphy",
+     "number": 23,
+     "x": 71.1,
+     "y": 65.5,
+     "passes": 18,
+     "touches": 40
+    },
+    {
+     "player": "Joe Willock",
+     "fullName": "Joe Willock",
+     "number": 28,
+     "x": 66.8,
+     "y": 29.7,
+     "passes": 17,
+     "touches": 28
+    },
+    {
+     "player": "Harvey Barnes",
+     "fullName": "Harvey Barnes",
+     "number": 11,
+     "x": 66.6,
+     "y": 31.8,
+     "passes": 14,
+     "touches": 38
+    },
+    {
+     "player": "Matias Fernandez-Pardo",
+     "fullName": "Matias Fernandez-Pardo",
+     "number": 20,
+     "x": 64.5,
+     "y": 33.1,
+     "passes": 11,
+     "touches": 29
+    },
+    {
+     "player": "Lukás Hornícek",
+     "fullName": "Lukás Hornícek",
+     "number": 21,
+     "x": 9.7,
+     "y": 45.0,
+     "passes": 5,
+     "touches": 29
+    }
+   ],
+   "edges": [
+    {
+     "from": 67,
+     "to": 23,
+     "count": 10
+    },
+    {
+     "from": 67,
+     "to": 41,
+     "count": 10
+    },
+    {
+     "from": 12,
+     "to": 67,
+     "count": 9
+    },
+    {
+     "from": 33,
+     "to": 12,
+     "count": 9
+    },
+    {
+     "from": 33,
+     "to": 3,
+     "count": 6
+    },
+    {
+     "from": 41,
+     "to": 23,
+     "count": 6
+    },
+    {
+     "from": 3,
+     "to": 33,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 11,
+     "count": 5
+    },
+    {
+     "from": 23,
+     "to": 41,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 3,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 28,
+     "count": 5
+    },
+    {
+     "from": 3,
+     "to": 12,
+     "count": 4
+    },
+    {
+     "from": 41,
+     "to": 67,
+     "count": 4
+    },
+    {
+     "from": 67,
+     "to": 12,
+     "count": 4
+    },
+    {
+     "from": 23,
+     "to": 12,
+     "count": 4
+    },
+    {
+     "from": 28,
+     "to": 23,
+     "count": 4
+    },
+    {
+     "from": 11,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 33,
+     "count": 4
+    },
+    {
+     "from": 28,
+     "to": 11,
+     "count": 4
+    },
+    {
+     "from": 28,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 12,
+     "to": 28,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 21,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 33,
+     "count": 3
+    },
+    {
+     "from": 11,
+     "to": 41,
+     "count": 3
+    },
+    {
+     "from": 3,
+     "to": 41,
+     "count": 3
+    },
+    {
+     "from": 12,
+     "to": 6,
+     "count": 3
+    },
+    {
+     "from": 28,
+     "to": 20,
+     "count": 3
+    },
+    {
+     "from": 20,
+     "to": 3,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 16,
+   "cutoffLabel": "Minutes 0' to 16'",
+   "nodes": [
+    {
+     "player": "Jair Cunha",
+     "fullName": "Jair Cunha",
+     "number": 23,
+     "x": 44.4,
+     "y": 74.8,
+     "passes": 6,
+     "touches": 11
+    },
+    {
+     "player": "Murillo",
+     "fullName": "Murillo",
+     "number": 5,
+     "x": 51.3,
+     "y": 33.2,
+     "passes": 5,
+     "touches": 15
+    },
+    {
+     "player": "Ibrahim Sangaré",
+     "fullName": "Ibrahim Sangaré",
+     "number": 6,
+     "x": 52.8,
+     "y": 27.6,
+     "passes": 5,
+     "touches": 8
+    },
+    {
+     "player": "Neco Williams",
+     "fullName": "Neco Williams",
+     "number": 3,
+     "x": 80.9,
+     "y": 84.4,
+     "passes": 5,
+     "touches": 12
+    },
+    {
+     "player": "Luca Netz",
+     "fullName": "Luca Netz",
+     "number": 25,
+     "x": 63.3,
+     "y": 27.5,
+     "passes": 4,
+     "touches": 8
+    },
+    {
+     "player": "Morgan Gibbs-White",
+     "fullName": "Morgan Gibbs-White",
+     "number": 10,
+     "x": 55.7,
+     "y": 38.8,
+     "passes": 3,
+     "touches": 9
+    },
+    {
+     "player": "Liam Delap",
+     "fullName": "Liam Delap",
+     "number": 19,
+     "x": 63.4,
+     "y": 63.4,
+     "passes": 3,
+     "touches": 13
+    },
+    {
+     "player": "Matz Sels",
+     "fullName": "Matz Sels",
+     "number": 26,
+     "x": 9.0,
+     "y": 49.7,
+     "passes": 2,
+     "touches": 11
+    },
+    {
+     "player": "Nikola Milenkovic",
+     "fullName": "Nikola Milenkovic",
+     "number": 31,
+     "x": 31.5,
+     "y": 42.4,
+     "passes": 2,
+     "touches": 4
+    },
+    {
+     "player": "James McAtee",
+     "fullName": "James McAtee",
+     "number": 24,
+     "x": 63.6,
+     "y": 66.7,
+     "passes": 2,
+     "touches": 7
+    }
+   ],
+   "edges": [],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 52,
+   "away": 48
+  },
+  "grid": [
+   [
+    -0.82,
+    -0.82,
+    -1.0,
+    -0.22,
+    -0.14,
+    0.25,
+    0.2,
+    0.26,
+    0.5,
+    0.56,
+    0.43,
+    0.5
+   ],
+   [
+    -1.0,
+    -0.5,
+    -0.25,
+    -0.22,
+    0.13,
+    0.06,
+    -0.17,
+    -0.11,
+    0.08,
+    0.33,
+    -0.33,
+    0.2
+   ],
+   [
+    0.38,
+    -0.17,
+    0.27,
+    -0.33,
+    0.2,
+    -0.45,
+    -0.33,
+    0.04,
+    0.39,
+    0.8,
+    -0.33,
+    -0.27
+   ],
+   [
+    0.52,
+    0.41,
+    0.0,
+    0.1,
+    -0.07,
+    0.11,
+    0.5,
+    -0.75,
+    0.17,
+    0.0,
+    -0.28,
+    -1.0
+   ],
+   [
+    0.47,
+    0.3,
+    -0.14,
+    0.18,
+    -0.5,
+    -0.33,
+    0.07,
+    -0.33,
+    -0.27,
+    -0.23,
+    -0.85,
+    -0.2
+   ],
+   [
+    0.33,
+    0.0,
+    0.29,
+    -0.3,
+    -0.29,
+    -0.33,
+    -0.33,
+    0.11,
+    0.2,
+    -0.11,
+    -0.4,
+    0.0
+   ],
+   [
+    0.14,
+    -0.33,
+    -0.11,
+    -0.33,
+    -0.43,
+    0.2,
+    0.09,
+    0.07,
+    0.18,
+    -0.2,
+    0.0,
+    0.67
+   ],
+   [
+    -0.5,
+    -0.2,
+    -0.2,
+    0.12,
+    -0.2,
+    0.14,
+    0.08,
+    0.17,
+    1.0,
+    0.38,
+    0.0,
+    0.43
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Malick Thiaw",
+     "value": 24
+    },
+    {
+     "player": "Dan Burn",
+     "value": 23
+    },
+    {
+     "player": "Nico González",
+     "value": 19
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Murillo",
+     "value": 16
+    },
+    {
+     "player": "Neco Williams",
+     "value": 13
+    },
+    {
+     "player": "Nikola Milenkovic",
+     "value": 13
+    }
+   ]
+  }
+ }
+}

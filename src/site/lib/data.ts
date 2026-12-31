@@ -145,7 +145,7 @@ export const getHomeData = cache((): HomeData => {
     form: Object.fromEntries(Object.entries(lg.form).map(([slug, list]) => {
       const ms = getMatches(slug);
       return [slug, base.form[slug].map((f, i) => ({
-        ...f, id: ms.find((m) => m.date === list[i].date && m.competition === 'Premier League')?.matchId ?? null,
+        ...f, id: (() => { const m = ms.find((x) => x.date === list[i].date && x.competition === 'Premier League'); return m?.detailId ?? m?.matchId ?? null; })(),
       }))];
     })),
     last: base.last.map((m) => ({ ...m, hasPage: page(m.id), goals: m.id ? goalsFrom(matchFile(m.id)?.events) : [] })),
@@ -168,7 +168,7 @@ function clubMatches(slug: string): ClubMatch[] {
   return bySeason.map((m) => {
     const o = plClubs().find((c) => c.short === m.opponent || c.name === m.opponent);
     const ha = m.venue === 'Away' ? `${o?.slug}|${slug}` : `${slug}|${o?.slug}`;
-    const id = m.matchId ?? roundIds().get(`${m.date}|${ha}`) ?? null;
+    const id = m.detailId ?? m.matchId ?? roundIds().get(`${m.date}|${ha}`) ?? null;
     const res = m.result as ClubMatch['res'];
     return {
       id, date: m.date, time: m.time ?? null, comp: m.competition ?? '', round: m.round ?? null,
@@ -393,7 +393,7 @@ export const getGamesFile = cache((slug: string): GamesFile => ({
   rows: getMatches(slug).map((m) => {
     const oppSlug = slugByName().get((m.opponent ?? '').toLowerCase()) ?? null;
     const ha = m.venue === 'Away' ? `${oppSlug}|${slug}` : `${slug}|${oppSlug}`;
-    const id = [m.matchId, m.detailId, roundIds().get(`${m.date}|${ha}`)]
+    const id = [m.detailId, m.matchId, roundIds().get(`${m.date}|${ha}`)]
       .find((x) => x && existsSync(join(PUB, 'match', `${x}.json`))) ?? null;
     return [...GAME_COLS.map((c) => m[c] ?? null), id, oppSlug];
   }),
@@ -408,7 +408,7 @@ function seasonMatchFiles(season: string): FullMatch[] {
   for (const c of getClubIndex()) {
     if (!c.seasons.includes(season)) continue;
     for (const m of getMatches(c.slug)) {
-      const id = m.season === season ? m.matchId ?? m.detailId : null;
+      const id = m.season === season ? m.detailId ?? m.matchId : null;
       if (id) ids.add(id);
     }
   }

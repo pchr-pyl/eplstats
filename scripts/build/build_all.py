@@ -1081,9 +1081,11 @@ def add_fotmob_detail(row, detail, round_name):
     if not detail or detail["round"] != round_name:
         return
     row["time"] = detail["kickoff"]
-    mid = row.get("matchId")
-    if not mid or not (RAW / "matches" / detail["season"] / f"{mid}.json").is_file():
-        row["detailId"] = f"fotmob-{detail['metadata']['fotmobMatchId']}"
+    # Keep the FBref report ID for report provenance, and publish the richer
+    # FotMob detail ID alongside it even when both sources have a match row.
+    row["detailId"] = f"fotmob-{detail['metadata']['fotmobMatchId']}"
+    row["detailSource"] = "FotMob"
+    row["detailSourceURL"] = detail["metadata"].get("sourceURL")
 
 
 def _fixture_weeks(season, clubs, name2slug, fotmob_details):
@@ -1600,6 +1602,11 @@ def build_fotmob_files(lm, clubs, details, season_filter=None):
                 out["h2hUrl"] = url
             break
         apply_tactical(out, detail["tactical"])
+        # FotMob detail imports do not carry WhoScored passing or territory
+        # data. Keep a separately backfilled tactical file attached on rebuild.
+        tactical_path = RAW / "tactical" / f"{mid}.json"
+        if tactical_path.is_file():
+            apply_tactical(out, load_json(tactical_path))
         write_json(PUBLIC / "match" / f"{mid}.json", out)
 
 

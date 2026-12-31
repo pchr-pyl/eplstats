@@ -22,7 +22,7 @@ export const hasDetail = (season: string) => season < '2000' || season >= '2014'
 
 export function toRound(m: LeagueRoundMatch, page: boolean): RoundMatch {
   const s = SCORE.exec((m.score ?? '').trim());
-  const id = m.matchId ?? m.detailId ?? null;
+  const id = m.detailId ?? m.matchId ?? null;
   return {
     id, date: m.date, time: m.time || null, home: m.home ?? '', away: m.away ?? '',
     hs: s ? +s[1] : null, as: s ? +s[2] : null, venue: m.stadium ?? null, referee: m.referee ?? null, h2h: m.h2h ?? null,
