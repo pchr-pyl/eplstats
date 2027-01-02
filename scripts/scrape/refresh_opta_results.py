@@ -23,10 +23,13 @@ API = "https://theanalyst.com/wp-json/sdapi/v1/soccerdata/match"
 
 def month_ranges(start: date, end: date):
     year, month = start.year, start.month
+    # Opta's `to=` bound is exclusive (00:00:00Z), so end each window on the
+    # first of the next month or the day after `end` to include month-end and today.
+    end_exclusive = date.fromordinal(end.toordinal() + 1)
     while (year, month) <= (end.year, end.month):
         first = date(year, month, 1)
-        last = date(year + (month == 12), 1 if month == 12 else month + 1, 1)
-        last = min(date.fromordinal(last.toordinal() - 1), end)
+        next_first = date(year + (month == 12), 1 if month == 12 else month + 1, 1)
+        last = min(next_first, end_exclusive)
         yield first.isoformat(), last.isoformat()
         year, month = (year + 1, 1) if month == 12 else (year, month + 1)
 

@@ -1,15 +1,15 @@
 {
   "season": "2026-2027",
-  "generatedAt": "2027-01-02T11:39:33+00:00",
+  "generatedAt": "2027-01-02T15:21:38+00:00",
   "source": "Opta Analyst FT fixtures reconciled with built club rows, Understat league data, FotMob details, and tactical payloads",
   "summary": {
-    "verifiedFtFixtures": 172,
+    "verifiedFtFixtures": 182,
     "xgByProvider": {
-      "Understat": 79,
-      "FotMob": 93
+      "Understat": 88,
+      "FotMob": 94
     },
-    "unresolvedFixtures": 0,
-    "unresolvedFields": 0
+    "unresolvedFixtures": 9,
+    "unresolvedFields": 54
   },
   "fixtures": [
     {
@@ -334,6 +334,30 @@
       "xgSourceURL": "https://understat.com/league/EPL/2026",
       "missing": [],
       "retry": null
+    },
+    {
+      "date": "2026-08-31",
+      "home": "aston-villa",
+      "away": "arsenal",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "3zzcrcpu0s0jll1qgh4moe61g",
+      "fbrefMatchId": "e95b1641",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
     },
     {
       "date": "2026-09-04",
@@ -1354,6 +1378,198 @@
       "xgSourceURL": "https://understat.com/league/EPL/2026",
       "missing": [],
       "retry": null
+    },
+    {
+      "date": "2026-10-31",
+      "home": "bournemouth",
+      "away": "leeds-united",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4ns7ytn6kjicdsbftfttvl9g4",
+      "fbrefMatchId": "52440342",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
+    },
+    {
+      "date": "2026-10-31",
+      "home": "aston-villa",
+      "away": "fulham",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "optaMatchId": "4o4rufwm3s1q40tk3ycltku1g",
+      "fbrefMatchId": "b42a6e10",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
+    },
+    {
+      "date": "2026-10-31",
+      "home": "brentford",
+      "away": "nottingham-forest",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4oh5hbmm8f67d46idn1vikrh0",
+      "fbrefMatchId": "a84caf48",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
+    },
+    {
+      "date": "2026-10-31",
+      "home": "chelsea",
+      "away": "man-utd",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4othg6zhiyox0rivijbld3swk",
+      "fbrefMatchId": "49be7026",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
+    },
+    {
+      "date": "2026-10-31",
+      "home": "coventry-city",
+      "away": "sunderland",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "optaMatchId": "4p5x2v91kk8ag0wx59qi51puc",
+      "fbrefMatchId": "4c65c81c",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
+    },
+    {
+      "date": "2026-10-31",
+      "home": "hull-city",
+      "away": "ipswich-town",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "optaMatchId": "4pi7i7z79l8iotr00ev7ugu1g",
+      "fbrefMatchId": "ffb1b4ba",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
+    },
+    {
+      "date": "2026-10-31",
+      "home": "man-city",
+      "away": "brighton",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "optaMatchId": "4q7435ng87zcog6oo7tnugb2s",
+      "fbrefMatchId": "b8fd91c9",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
+    },
+    {
+      "date": "2026-10-31",
+      "home": "tottenham",
+      "away": "crystal-palace",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "optaMatchId": "4qvyalwcljbxbkm7jsujlg6j8",
+      "fbrefMatchId": "61a24a9a",
+      "fotmobMatchId": null,
+      "understatEligible": true,
+      "xgProvider": "Understat",
+      "xgSourceURL": "https://understat.com/league/EPL/2026",
+      "missing": [
+        "events",
+        "fotmob-detail",
+        "lineups",
+        "player-stats",
+        "shot-graph",
+        "team-stats"
+      ],
+      "retry": "next automatic refresh"
     },
     {
       "date": "2026-11-01",
@@ -2933,6 +3149,23 @@
       "understatEligible": false,
       "xgProvider": "FotMob",
       "xgSourceURL": "https://www.fotmob.com/matches/leeds-united-vs-everton/2fdf72",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2027-01-02",
+      "home": "brighton",
+      "away": "man-utd",
+      "score": {
+        "home": 4,
+        "away": 2
+      },
+      "optaMatchId": "5ncutcyqm37dim21ztr2n5qtw",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795598",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/match/5795598",
       "missing": [],
       "retry": null
     }

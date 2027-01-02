@@ -1,0 +1,856 @@
+{
+ "matchId": "fotmob-5795598",
+ "date": "2027-01-02",
+ "homeTeam": "Brighton & Hove Albion",
+ "awayTeam": "Manchester Utd",
+ "sources": {
+  "events": "whoscored:1983699",
+  "xg": null
+ },
+ "passNetwork": {
+  "home": {
+   "cutoffMinute": 65,
+   "cutoffLabel": "Minutes 0' to 65'",
+   "nodes": [
+    {
+     "player": "Pascal Groß",
+     "fullName": "Pascal Groß",
+     "number": 13,
+     "x": 54.8,
+     "y": 45.7,
+     "passes": 42,
+     "touches": 57
+    },
+    {
+     "player": "Pascal Struijk",
+     "fullName": "Pascal Struijk",
+     "number": 4,
+     "x": 34.2,
+     "y": 30.7,
+     "passes": 41,
+     "touches": 59
+    },
+    {
+     "player": "Chema Andrés",
+     "fullName": "Chema Andrés",
+     "number": 14,
+     "x": 48.8,
+     "y": 53.7,
+     "passes": 40,
+     "touches": 60
+    },
+    {
+     "player": "Olivier Boscagli",
+     "fullName": "Olivier Boscagli",
+     "number": 21,
+     "x": 50.4,
+     "y": 26.0,
+     "passes": 35,
+     "touches": 61
+    },
+    {
+     "player": "Ferdi Kadıoğlu",
+     "fullName": "Ferdi Kadıoğlu",
+     "number": 24,
+     "x": 59.8,
+     "y": 83.1,
+     "passes": 33,
+     "touches": 52
+    },
+    {
+     "player": "Luka Vuskovic",
+     "fullName": "Luka Vuskovic",
+     "number": 44,
+     "x": 39.8,
+     "y": 68.3,
+     "passes": 31,
+     "touches": 59
+    },
+    {
+     "player": "Diego Gómez",
+     "fullName": "Diego Gómez",
+     "number": 25,
+     "x": 61.6,
+     "y": 83.9,
+     "passes": 27,
+     "touches": 63
+    },
+    {
+     "player": "Bart Verbruggen",
+     "fullName": "Bart Verbruggen",
+     "number": 1,
+     "x": 11.5,
+     "y": 54.5,
+     "passes": 25,
+     "touches": 40
+    },
+    {
+     "player": "Maxim De Cuyper",
+     "fullName": "Maxim De Cuyper",
+     "number": 29,
+     "x": 67.5,
+     "y": 31.9,
+     "passes": 18,
+     "touches": 35
+    },
+    {
+     "player": "Jack Hinshelwood",
+     "fullName": "Jack Hinshelwood",
+     "number": 8,
+     "x": 61.8,
+     "y": 52.2,
+     "passes": 15,
+     "touches": 29
+    },
+    {
+     "player": "Charalampos Kostoulas",
+     "fullName": "Charalampos Kostoulas",
+     "number": 19,
+     "x": 70.4,
+     "y": 61.5,
+     "passes": 12,
+     "touches": 30
+    }
+   ],
+   "edges": [
+    {
+     "from": 24,
+     "to": 25,
+     "count": 14
+    },
+    {
+     "from": 4,
+     "to": 21,
+     "count": 12
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "count": 11
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "count": 11
+    },
+    {
+     "from": 21,
+     "to": 4,
+     "count": 8
+    },
+    {
+     "from": 14,
+     "to": 4,
+     "count": 8
+    },
+    {
+     "from": 25,
+     "to": 24,
+     "count": 7
+    },
+    {
+     "from": 1,
+     "to": 44,
+     "count": 6
+    },
+    {
+     "from": 14,
+     "to": 13,
+     "count": 6
+    },
+    {
+     "from": 44,
+     "to": 24,
+     "count": 6
+    },
+    {
+     "from": 44,
+     "to": 1,
+     "count": 6
+    },
+    {
+     "from": 44,
+     "to": 25,
+     "count": 5
+    },
+    {
+     "from": 4,
+     "to": 29,
+     "count": 5
+    },
+    {
+     "from": 21,
+     "to": 14,
+     "count": 5
+    },
+    {
+     "from": 25,
+     "to": 14,
+     "count": 5
+    },
+    {
+     "from": 21,
+     "to": 13,
+     "count": 5
+    },
+    {
+     "from": 13,
+     "to": 21,
+     "count": 5
+    },
+    {
+     "from": 29,
+     "to": 21,
+     "count": 5
+    },
+    {
+     "from": 1,
+     "to": 21,
+     "count": 4
+    },
+    {
+     "from": 13,
+     "to": 4,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 25,
+     "count": 4
+    },
+    {
+     "from": 13,
+     "to": 25,
+     "count": 4
+    },
+    {
+     "from": 21,
+     "to": 29,
+     "count": 4
+    },
+    {
+     "from": 14,
+     "to": 24,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 44,
+     "count": 4
+    },
+    {
+     "from": 29,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 14,
+     "to": 44,
+     "count": 4
+    },
+    {
+     "from": 44,
+     "to": 14,
+     "count": 4
+    },
+    {
+     "from": 4,
+     "to": 13,
+     "count": 4
+    },
+    {
+     "from": 25,
+     "to": 19,
+     "count": 4
+    },
+    {
+     "from": 13,
+     "to": 1,
+     "count": 4
+    },
+    {
+     "from": 24,
+     "to": 1,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 21,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 44,
+     "count": 3
+    },
+    {
+     "from": 24,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 29,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 21,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 14,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 19,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 4,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 8,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 24,
+     "to": 13,
+     "count": 3
+    },
+    {
+     "from": 44,
+     "to": 4,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "count": 3
+    },
+    {
+     "from": 19,
+     "to": 24,
+     "count": 3
+    },
+    {
+     "from": 13,
+     "to": 29,
+     "count": 3
+    },
+    {
+     "from": 1,
+     "to": 14,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  },
+  "away": {
+   "cutoffMinute": 77,
+   "cutoffLabel": "Minutes 0' to 77'",
+   "nodes": [
+    {
+     "player": "Youri Tielemans",
+     "fullName": "Youri Tielemans",
+     "number": 18,
+     "x": 45.0,
+     "y": 55.7,
+     "passes": 44,
+     "touches": 66
+    },
+    {
+     "player": "Noussair Mazraoui",
+     "fullName": "Noussair Mazraoui",
+     "number": 3,
+     "x": 45.1,
+     "y": 80.3,
+     "passes": 39,
+     "touches": 61
+    },
+    {
+     "player": "Lisandro Martínez",
+     "fullName": "Lisandro Martínez",
+     "number": 6,
+     "x": 26.2,
+     "y": 30.7,
+     "passes": 39,
+     "touches": 61
+    },
+    {
+     "player": "Kobbie Mainoo",
+     "fullName": "Kobbie Mainoo",
+     "number": 37,
+     "x": 40.6,
+     "y": 41.8,
+     "passes": 37,
+     "touches": 63
+    },
+    {
+     "player": "Bruno Fernandes",
+     "fullName": "Bruno Fernandes",
+     "number": 8,
+     "x": 56.6,
+     "y": 49.9,
+     "passes": 35,
+     "touches": 60
+    },
+    {
+     "player": "Harry Maguire",
+     "fullName": "Harry Maguire",
+     "number": 5,
+     "x": 35.7,
+     "y": 62.1,
+     "passes": 30,
+     "touches": 55
+    },
+    {
+     "player": "Patrick Dorgu",
+     "fullName": "Patrick Dorgu",
+     "number": 13,
+     "x": 39.3,
+     "y": 12.9,
+     "passes": 25,
+     "touches": 53
+    },
+    {
+     "player": "Diogo Dalot",
+     "fullName": "Diogo Dalot",
+     "number": 2,
+     "x": 50.0,
+     "y": 71.8,
+     "passes": 18,
+     "touches": 46
+    },
+    {
+     "player": "Senne Lammens",
+     "fullName": "Senne Lammens",
+     "number": 1,
+     "x": 7.6,
+     "y": 45.7,
+     "passes": 15,
+     "touches": 43
+    },
+    {
+     "player": "Bryan Mbeumo",
+     "fullName": "Bryan Mbeumo",
+     "number": 19,
+     "x": 62.8,
+     "y": 39.8,
+     "passes": 15,
+     "touches": 34
+    },
+    {
+     "player": "Marcus Rashford",
+     "fullName": "Marcus Rashford",
+     "number": 9,
+     "x": 63.1,
+     "y": 46.0,
+     "passes": 7,
+     "touches": 31
+    }
+   ],
+   "edges": [
+    {
+     "from": 3,
+     "to": 5,
+     "count": 11
+    },
+    {
+     "from": 37,
+     "to": 18,
+     "count": 10
+    },
+    {
+     "from": 6,
+     "to": 1,
+     "count": 9
+    },
+    {
+     "from": 18,
+     "to": 8,
+     "count": 9
+    },
+    {
+     "from": 13,
+     "to": 6,
+     "count": 8
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "count": 8
+    },
+    {
+     "from": 3,
+     "to": 8,
+     "count": 8
+    },
+    {
+     "from": 18,
+     "to": 37,
+     "count": 7
+    },
+    {
+     "from": 37,
+     "to": 6,
+     "count": 7
+    },
+    {
+     "from": 13,
+     "to": 37,
+     "count": 7
+    },
+    {
+     "from": 6,
+     "to": 13,
+     "count": 7
+    },
+    {
+     "from": 3,
+     "to": 18,
+     "count": 6
+    },
+    {
+     "from": 18,
+     "to": 3,
+     "count": 6
+    },
+    {
+     "from": 8,
+     "to": 13,
+     "count": 5
+    },
+    {
+     "from": 1,
+     "to": 6,
+     "count": 5
+    },
+    {
+     "from": 8,
+     "to": 2,
+     "count": 5
+    },
+    {
+     "from": 5,
+     "to": 18,
+     "count": 5
+    },
+    {
+     "from": 6,
+     "to": 18,
+     "count": 5
+    },
+    {
+     "from": 18,
+     "to": 2,
+     "count": 5
+    },
+    {
+     "from": 8,
+     "to": 19,
+     "count": 5
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 19,
+     "to": 9,
+     "count": 4
+    },
+    {
+     "from": 37,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 13,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 2,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 8,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 37,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 37,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 6,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 3,
+     "count": 4
+    },
+    {
+     "from": 6,
+     "to": 8,
+     "count": 4
+    },
+    {
+     "from": 8,
+     "to": 18,
+     "count": 4
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 19,
+     "count": 4
+    },
+    {
+     "from": 18,
+     "to": 5,
+     "count": 4
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "count": 4
+    },
+    {
+     "from": 13,
+     "to": 9,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 37,
+     "count": 3
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "count": 3
+    },
+    {
+     "from": 37,
+     "to": 5,
+     "count": 3
+    },
+    {
+     "from": 5,
+     "to": 2,
+     "count": 3
+    },
+    {
+     "from": 37,
+     "to": 13,
+     "count": 3
+    }
+   ],
+   "edgeMode": "directed passer->receiver"
+  }
+ },
+ "momentum": [],
+ "territory": {
+  "cols": 12,
+  "rows": 8,
+  "fieldTilt": {
+   "home": 63,
+   "away": 37
+  },
+  "grid": [
+   [
+    -1.0,
+    0.0,
+    0.14,
+    -0.38,
+    0.06,
+    -0.33,
+    -0.08,
+    0.18,
+    0.0,
+    0.67,
+    -0.33,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    -0.2,
+    0.27,
+    -0.07,
+    0.33,
+    -0.29,
+    0.29,
+    0.0,
+    -0.17,
+    -0.67,
+    0
+   ],
+   [
+    -0.33,
+    1.0,
+    -0.09,
+    -0.24,
+    -0.08,
+    -0.16,
+    -0.05,
+    0.05,
+    -0.03,
+    -0.33,
+    -0.25,
+    -0.5
+   ],
+   [
+    1.0,
+    0.5,
+    0.5,
+    -0.33,
+    0.11,
+    -0.11,
+    0.3,
+    0.0,
+    -0.33,
+    0.33,
+    -0.6,
+    -0.56
+   ],
+   [
+    0.62,
+    0.45,
+    0.57,
+    0.71,
+    0.58,
+    -0.26,
+    0.15,
+    -0.12,
+    0.0,
+    0.0,
+    -0.39,
+    -0.71
+   ],
+   [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    -0.33,
+    0.08,
+    -0.2,
+    -0.21,
+    -0.27,
+    0.13,
+    -0.78
+   ],
+   [
+    -0.2,
+    0.2,
+    0.5,
+    0.33,
+    0.44,
+    0.11,
+    -0.11,
+    0.1,
+    0.32,
+    0.0,
+    0.0,
+    0.25
+   ],
+   [
+    -1.0,
+    0.33,
+    -0.2,
+    0.2,
+    -0.18,
+    -0.09,
+    0.82,
+    0.04,
+    0.1,
+    0.19,
+    0.33,
+    0.56
+   ]
+  ]
+ },
+ "teamStats": null,
+ "shots": [],
+ "leaders": {
+  "home": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Pascal Struijk",
+     "value": 16
+    },
+    {
+     "player": "Diego Gómez",
+     "value": 16
+    },
+    {
+     "player": "Luka Vuskovic",
+     "value": 13
+    }
+   ]
+  },
+  "away": {
+   "xg": [],
+   "xa": [],
+   "defActions": [
+    {
+     "player": "Kobbie Mainoo",
+     "value": 17
+    },
+    {
+     "player": "Diogo Dalot",
+     "value": 14
+    },
+    {
+     "player": "Patrick Dorgu",
+     "value": 12
+    }
+   ]
+  }
+ }
+}
