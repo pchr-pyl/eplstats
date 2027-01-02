@@ -2,8 +2,10 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { Play } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { loadMatch, useFile, useSeen, useT } from '../lib/client';
+import { highlightSearch, verifiedHighlight } from '../lib/highlights';
 import { seasonName, useSeason } from '../lib/season';
 import { clubName, matchColors, matchHex } from '../lib/theme';
 import type { ClubMap, Goal, MatchFile, Side } from '../lib/types';
@@ -64,7 +66,7 @@ function Match({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
           ...(m.referee ? [t(`Referee ${m.referee}`, `ผู้ตัดสิน ${m.referee}`)] : []),
           seasonName(m.season),
         ]}
-        action={<ShareButton />}
+        action={<div className="dx-board-acts"><Highlights m={m} clubs={clubs} /><ShareButton /></div>}
       />
       <nav className="dx-subnav" aria-label={t('Parts of this match', 'หัวข้อของนัดนี้')}>
         <div>
@@ -91,6 +93,26 @@ function Match({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
         )}
       </div>
     </>
+  );
+}
+
+/** Opens the verified highlight video, or a YouTube search when there is none. Finished matches only. */
+function Highlights({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
+  const { t } = useT();
+  if (m.home.score == null || m.away.score == null) return null;
+  // the search stays in English whatever the page language: most uploads are titled that way
+  const name = (s: Side) => clubName(clubOf(clubs, m[s].slug), 'en') || m[s].name;
+  const video = verifiedHighlight(m.id);
+  const label = video ? t('Watch highlights', 'ดูไฮไลต์') : t('Find highlights', 'ค้นหาไฮไลต์');
+  return (
+    <a
+      className="dx-btn dx-hl" target="_blank" rel="noopener noreferrer"
+      href={video ?? highlightSearch([name('home'), name('away'), `${m.home.score}-${m.away.score}`, m.competition, seasonName(m.season)])}
+      aria-label={`${label} ${t('on YouTube (opens in a new tab)', 'บน YouTube (เปิดในแท็บใหม่)')}`}
+    >
+      <Play size={17} fill="currentColor" aria-hidden />
+      {label}
+    </a>
   );
 }
 

@@ -79,6 +79,9 @@ Per-match PSxG is not available anywhere post-removal — don't promise it.
 - `data/man-utd-squad.json` — wages/contracts for Man Utd ONLY, hand-maintained
   from user's sheet. Edit JSON, don't regenerate. No equivalent exists for
   other clubs (capology.json scrapes are the fallback).
+- `data/match-highlights.json` — verified YouTube highlight links, `{matchId: url}`. No script writes it;
+  a refresh must leave it alone. Read by `src/site/lib/highlights.ts`, which ignores anything that is not an
+  https YouTube video. Matches without an entry link to a YouTube search.
 
 ## Display rules
 - **ทศนิยม 2 ตำแหน่งเท่านั้น** — all displayed decimals (per-match stats, xG, %, deltas) use exactly 2 decimal places; rounding is fine. Default `dec = 2` in `src/lib/format.ts`. Integers stay integers.
