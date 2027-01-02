@@ -391,6 +391,59 @@ export const getClubFile = cache((slug: string): ClubFile => {
   };
 });
 
+/**
+ * Finished matches without a report in public/data/match, built from the clubs' result rows and the league rounds.
+ * They share 16 files, by first character of the id: one file each would pass the host's 20,000 file limit.
+ */
+const basicMatches = cache((): Map<string, MatchFile> => {
+  const names = new Map(getClubIndex().map((c) => [c.slug, c.name]));
+  const stadiums = new Map<string, string>();
+  const scanned = new Set<string>();
+  const out = new Map<string, MatchFile>();
+  for (const c of getClubIndex()) {
+    for (const m of getMatches(c.slug)) {
+      const id = m.matchId;
+      if (!id || !/^[0-9a-f]{8}$/.test(id) || !m.result || m.gf == null || m.ga == null || !m.opponent) continue;
+      if ([id, m.detailId].some((x) => x && existsSync(join(PUB, 'match', `${x}.json`)))) continue;
+      const own = {
+        slug: c.slug, name: c.name, score: m.gf, pens: m.gfPens ?? null,
+        manager: null, captain: m.captain ?? null, formation: m.formation ?? null,
+      };
+      const seen = out.get(id);
+      if (seen) {
+        // the other club's row adds its own captain and formation
+        const side: Side = seen.home.slug === c.slug ? 'home' : 'away';
+        seen[side] = own;
+        seen.attendance ??= m.attendance == null ? null : Number(m.attendance).toLocaleString('en-GB');
+        continue;
+      }
+      const slug = slugByName().get(m.opponent.toLowerCase()) ?? null;
+      const opp = {
+        slug, name: (slug && names.get(slug)) || m.opponent, score: m.ga, pens: m.gaPens ?? null,
+        manager: null, captain: null, formation: m.oppFormation ?? null,
+      };
+      // on neutral ground the report address still names the nominal home side first
+      const first = m.reportUrl?.split('/').pop()?.startsWith(`${c.name.replace(/ & /g, '-and-').replace(/ /g, '-')}-`);
+      const atHome = m.venue === 'Neutral' ? !!first : m.venue !== 'Away';
+      if (!scanned.has(m.season)) {
+        scanned.add(m.season);
+        const weeks = (getLeagueMatchweeks(m.season) as unknown as LeagueMwData | null)?.weeks ?? [];
+        for (const w of weeks) for (const x of w.matches ?? []) if (x.matchId && x.stadium) stadiums.set(x.matchId, x.stadium);
+      }
+      out.set(id, {
+        id, basic: true, season: m.season, date: m.date, kickoff: m.time ?? null, competition: m.competition ?? '', round: m.round ?? null,
+        venue: stadiums.get(id) ?? null, attendance: m.attendance == null ? null : Number(m.attendance).toLocaleString('en-GB'),
+        referee: m.referee ?? null, home: atHome ? own : opp, away: atHome ? opp : own,
+        events: [], pitch: null, teamStats: null, playerStats: null, reportUrl: m.reportUrl ?? null,
+      });
+    }
+  }
+  return out;
+});
+export const BASIC_KEYS = [...'0123456789abcdef'];
+export const getBasicFile = (key: string): Record<string, MatchFile> =>
+  Object.fromEntries([...basicMatches()].filter(([id]) => id[0] === key));
+
 const GAME_COLS = [
   'season', 'date', 'time', 'competition', 'round', 'venue', 'result', 'gf', 'ga', 'gfPens', 'gaPens', 'opponent',
   'possession', 'attendance', 'captain', 'formation', 'oppFormation', 'referee', 'notes', 'xg', 'xga', 'xgSource', 'xgSourceURL',
@@ -402,7 +455,7 @@ export const getGamesFile = cache((slug: string): GamesFile => ({
     const oppSlug = slugByName().get((m.opponent ?? '').toLowerCase()) ?? null;
     const ha = m.venue === 'Away' ? `${oppSlug}|${slug}` : `${slug}|${oppSlug}`;
     const id = [m.detailId, m.matchId, roundIds().get(`${m.date}|${ha}`)]
-      .find((x) => x && existsSync(join(PUB, 'match', `${x}.json`))) ?? null;
+      .find((x) => x && (basicMatches().has(x) || existsSync(join(PUB, 'match', `${x}.json`)))) ?? null;
     return [...GAME_COLS.map((c) => m[c] ?? null), id, oppSlug];
   }),
 }));

@@ -17,16 +17,17 @@ export function toRow(r: object): Row {
 export const toRows = (list: unknown): Row[] => (Array.isArray(list) ? list.map((r) => toRow(r as object)) : []);
 
 const SCORE = /^(\d+)\s*[–-]\s*(\d+)$/;
-/** Match reports are published for 1992-2000 and from 2014 on. */
+
+/** Seasons whose match reports list the players, 1992-2000 and from 2014 on. Other seasons have results only. */
 export const hasDetail = (season: string) => season < '2000' || season >= '2014';
 
-export function toRound(m: LeagueRoundMatch, page: boolean): RoundMatch {
+export function toRound(m: LeagueRoundMatch): RoundMatch {
   const s = SCORE.exec((m.score ?? '').trim());
   const id = m.detailId ?? m.matchId ?? null;
   return {
     id, date: m.date, time: m.time || null, home: m.home ?? '', away: m.away ?? '',
     hs: s ? +s[1] : null, as: s ? +s[2] : null, venue: m.stadium ?? null, referee: m.referee ?? null, h2h: m.h2h ?? null,
-    goals: null, hasPage: !!id && !!s && page,
+    goals: null, hasPage: !!id && !!s,
   };
 }
 
@@ -38,7 +39,6 @@ export function goalsFrom(events: MatchFile['events'] | undefined): Goal[] {
 }
 
 export function toHome(lg: LeagueSeasonData): HomeData {
-  const page = hasDetail(lg.season);
   const last = lg.rounds.last;
   const cs = Math.max(0, ...lg.views.all.map((r) => r.cs ?? 0));
   const best = lg.views.all.find((r) => r.cs === cs);
@@ -58,8 +58,8 @@ export function toHome(lg: LeagueSeasonData): HomeData {
       underPerformer: xg ? lg.summary.underPerformer : null,
       cleanSheets: best && cs ? { slug: best.slug, value: cs } : null,
     },
-    last: (last?.matches ?? []).map((m) => toRound(m, page)),
-    next: lg.rounds.next?.matches.length ? { wk: lg.rounds.next.wk, matches: lg.rounds.next.matches.map((m) => toRound(m, page)) } : null,
+    last: (last?.matches ?? []).map(toRound),
+    next: lg.rounds.next?.matches.length ? { wk: lg.rounds.next.wk, matches: lg.rounds.next.matches.map(toRound) } : null,
     leaders: null,
     leadersUpdated: null,
   };

@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import { canonicalComp, compInGroup } from '@/lib/stats';
 import type { CompGroup, MatchlogTable, MatchlogType, SeasonMatchlogs } from '@/lib/types';
 import { fmtDate, kickoff, loadMatchlogs, useT } from '../../lib/client';
-import { hasDetail } from '../../lib/league';
 import { seasonName, useSeason } from '../../lib/season';
 import type { Game } from '../../lib/types';
 import { Crest, ResultMark, Tabs } from '../bits';
@@ -126,7 +125,6 @@ function Results({ list }: { list: Game[] }) {
           );
         })}
       </ul>
-      {list.length > 0 && !hasDetail(list[0].season) && <p className="dx-note">{t('Match reports are not available for 2000/01 to 2013/14, so these rows do not open.', 'ฤดูกาล 2000/01 ถึง 2013/14 ไม่มีรายงานการแข่งขัน จึงเปิดดูรายละเอียดไม่ได้')}</p>}
     </>
   );
 }

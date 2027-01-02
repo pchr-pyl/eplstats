@@ -68,6 +68,7 @@ function Match({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
         ]}
         action={<div className="dx-board-acts"><Highlights m={m} clubs={clubs} /><ShareButton /></div>}
       />
+      {m.basic ? <Basic {...ctx} /> : <>
       <nav className="dx-subnav" aria-label={t('Parts of this match', 'หัวข้อของนัดนี้')}>
         <div>
           {([['flow', 'Match', 'รูปเกม'], ['pitch', 'Pitch', 'บนสนาม'], ['shots', 'Shots', 'การยิง'], ['stats', 'Team stats', 'สถิติทีม'], ['players', 'Players', 'ผู้เล่น'], ['meetings', 'Meetings', 'เคยพบกัน']] as const)
@@ -92,7 +93,23 @@ function Match({ m, clubs }: { m: MatchFile; clubs: ClubMap }) {
           </p>
         )}
       </div>
+      </>}
     </>
+  );
+}
+
+/** Below the header of a match whose result is all we have. */
+function Basic(ctx: MatchCtx) {
+  const { t } = useT();
+  return (
+    <div className="dx-wrap dx-stack">
+      <section>
+        <h2>{t('No detailed report', 'ไม่มีรายงานละเอียด')}</h2>
+        <p className="dx-lede">{t('We only have the result of this match. Goals, line-ups, shots and player figures are not available.', 'นัดนี้มีเฉพาะผลการแข่งขัน ไม่มีข้อมูลผู้ทำประตู รายชื่อผู้เล่น การยิง และสถิติผู้เล่น')}</p>
+        {ctx.m.reportUrl && <p className="dx-meet" style={{ marginTop: 16 }}><a className="dx-btn" href={ctx.m.reportUrl} target="_blank" rel="noopener noreferrer">{t('Match page on fbref', 'หน้านัดนี้บน fbref')}</a></p>}
+      </section>
+      <Around {...ctx} />
+    </div>
   );
 }
 

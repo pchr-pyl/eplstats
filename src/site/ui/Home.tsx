@@ -6,7 +6,7 @@ import { buildPlayerPool, type PcSeason } from '@/components/players-compare/typ
 import type { LeagueMeeting } from '@/lib/types';
 import { fmtDate, kickoff, load, loadLeague, loadMatch, loadWeeks, useFile, useSeen, useT } from '../lib/client';
 import { playerKey } from '../lib/key';
-import { goalsFrom, hasDetail, toHome, toRound } from '../lib/league';
+import { goalsFrom, toHome, toRound } from '../lib/league';
 import { seasonName, useSeason } from '../lib/season';
 import { clubName, clubVars, matchColors } from '../lib/theme';
 import type { HomeData, Leader, LeaderKey, RoundMatch } from '../lib/types';
@@ -67,7 +67,7 @@ function Season({ data }: { data: HomeData }) {
   const list = useMemo(() => {
     if (wk === data.week) return data.last;
     const w = weeks?.find((x) => x.wk === wk);
-    if (w?.matches.length) return w.matches.map((m) => toRound(m, hasDetail(data.season)));
+    if (w?.matches.length) return w.matches.map((m) => toRound(m));
     return wk === data.next?.wk ? data.next.matches : [];
   }, [wk, weeks, data]);
   const goals = list.reduce((a, m) => a + (m.hs ?? 0) + (m.as ?? 0), 0);
@@ -125,7 +125,7 @@ function Round({ data, list, wk }: { data: HomeData; list: RoundMatch[]; wk: num
         action={m.id && m.hasPage
           ? <MatchLink id={m.id} className="dx-btn dx-btn-solid">{t('Open match', 'ดูรายละเอียดนัดนี้')}</MatchLink>
           : played
-            ? <small className="dx-board-n">{t('No match report for this season', 'ฤดูกาลนี้ไม่มีรายงานการแข่งขัน')}</small>
+            ? <small className="dx-board-n">{t('No page for this match yet', 'นัดนี้ยังไม่มีหน้ารายละเอียด')}</small>
             : <button type="button" className="dx-btn dx-btn-solid" onClick={() => setView(m)}>{t('Preview', 'ดูก่อนแข่ง')}</button>}
       />
       <div className="dx-rail" role="group" aria-label={t(`Matchweek ${wk} matches`, `คู่แข่งขันนัดที่ ${wk}`)}>

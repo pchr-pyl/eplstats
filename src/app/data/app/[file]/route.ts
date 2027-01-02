@@ -4,7 +4,7 @@ import { getQuadrantData } from '@/lib/quadrants';
 import { getStorylines } from '@/lib/storylines';
 import { getBoardData } from '@/site/lib/board';
 import {
-  allSeasons, getClubFile, getEuropeFile, getGamesFile, getPlayerFile, getPlayerLog, getPlayerShots, getSeason, plClubs, shotSeasons, xgMatches,
+  BASIC_KEYS, allSeasons, getBasicFile, getClubFile, getEuropeFile, getGamesFile, getPlayerFile, getPlayerLog, getPlayerShots, getSeason, plClubs, shotSeasons, xgMatches,
 } from '@/site/lib/data';
 
 export const dynamic = 'force-static';
@@ -23,6 +23,7 @@ const keyed: Record<string, { keys: () => string[]; get: (key: string) => unknow
   players: { keys: () => plClubs().map((c) => c.slug), get: getPlayerFile },
   club: { keys: () => getClubIndex().map((c) => c.slug), get: getClubFile },
   games: { keys: () => getClubIndex().map((c) => c.slug), get: getGamesFile },
+  basic: { keys: () => BASIC_KEYS, get: getBasicFile },
   plog: { keys: () => allSeasons().filter((s) => s < getSeason()), get: getPlayerLog },
   pshots: { keys: shotSeasons, get: getPlayerShots },
 };

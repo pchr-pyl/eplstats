@@ -242,6 +242,8 @@ export interface MatchFile {
   reportUrl?: string | null;
   h2hUrl?: string | null;
   source?: string | null;
+  /** only the result is known: no events, line-ups or stats */
+  basic?: boolean;
   tactical?: {
     sources?: Record<string, string | null> | null;
     leaders?: Record<Side, Partial<Record<'xg' | 'xa' | 'defActions', { player: string; value: number }[]>>> | null;

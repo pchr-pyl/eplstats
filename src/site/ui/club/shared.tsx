@@ -5,7 +5,6 @@ import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { compInGroup } from '@/lib/stats';
 import type { CompGroup, MatchRow } from '@/lib/types';
 import { fmtDate, loadClub, loadGames, useFile, useT } from '../../lib/client';
-import { hasDetail } from '../../lib/league';
 import { clubPath, type ClubView } from '../../lib/routes';
 import { seasonName, useSeason } from '../../lib/season';
 import { clubName } from '../../lib/theme';
@@ -95,7 +94,7 @@ export function useOppName() {
 export const VENUE = (v: string | null, t: (en: string, th: string) => string) =>
   v === 'Home' ? t('Home', 'เหย้า') : v === 'Away' ? t('Away', 'เยือน') : v === 'Neutral' ? t('Neutral', 'สนามกลาง') : '—';
 export const gameLink = (m: Game, children: ReactNode, cls?: string) =>
-  m.id && hasDetail(m.season) ? <MatchLink id={m.id} className={cls}>{children}</MatchLink> : <span className={cls}>{children}</span>;
+  m.id ? <MatchLink id={m.id} className={cls}>{children}</MatchLink> : <span className={cls}>{children}</span>;
 
 export interface GameFilter { venue: 'all' | 'Home' | 'Away'; result: 'all' | 'W' | 'D' | 'L'; q: string }
 export function useGameFilter() {

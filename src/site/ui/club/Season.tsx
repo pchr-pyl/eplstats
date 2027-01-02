@@ -6,7 +6,7 @@ import { rowsForGroup } from '@/lib/stats';
 import type { CompGroup, LeagueSeasonData, PlayersSeason, SeasonMatchlogs } from '@/lib/types';
 import { clubSeason, fmtDate, loadClub, loadGames, loadLeague, loadMatchlogs, loadWeeks, useFile, useFlip, useSeen, useT } from '../../lib/client';
 import { playerKey } from '../../lib/key';
-import { hasDetail, runOf } from '../../lib/league';
+import { runOf } from '../../lib/league';
 import { seasonName, useSeason } from '../../lib/season';
 import type { ClubFile, ClubPlayer, Game, MetricStrip } from '../../lib/types';
 import { Crest, MatchLink, PlayerLink, ResultMark, Tabs, useOpenMatch } from '../bits';
@@ -72,7 +72,7 @@ function Run({ slug, run, games, teams = 20 }: { slug: string; run: { wk: number
         {best === worst
           ? t(`${best}${ordinal(best, 'en')} after every matchweek.`, `อยู่อันดับ ${best} ทุกนัด`)
           : t(`As high as ${best}${ordinal(best, 'en')}, as low as ${worst}${ordinal(worst, 'en')}.`, `สูงสุดอันดับ ${best} ต่ำสุดอันดับ ${worst}`)}
-        {games?.[0] && hasDetail(games[0].season) ? ` ${t('Choose a point to open that match.', 'กดที่จุดเพื่อดูนัดนั้น')}` : ''}
+        {games?.some((g) => g.id) ? ` ${t('Choose a point to open that match.', 'กดที่จุดเพื่อดูนัดนั้น')}` : ''}
       </p>
       <div className="dx-run" ref={ref}>
         <div className="dx-run-y" aria-hidden>{[1, 4, 10, teams - 3, teams].map((r) => <span key={r} style={{ top: `${Y(r)}%` }}>{r}</span>)}</div>
@@ -89,7 +89,7 @@ function Run({ slug, run, games, teams = 20 }: { slug: string; run: { wk: number
               : t(`Matchweek ${r.wk}: ${r.rank}${ordinal(r.rank, 'en')}`, `นัดที่ ${r.wk}: อันดับ ${r.rank}`);
             const cls = `dx-dot dx-dot-${m?.result ?? 'none'}`;
             const inner = <><span className="dx-dot-k" aria-hidden /><span className="dx-tip" data-edge={i < n * 0.2 ? 'l' : i > n * 0.8 ? 'r' : 'c'}>{text}</span></>;
-            return m?.id && hasDetail(m.season)
+            return m?.id
               ? <MatchLink key={r.wk} id={m.id} className={cls} style={pos}>{inner}</MatchLink>
               : <span key={r.wk} className={cls} style={pos}>{inner}</span>;
           })}
@@ -237,7 +237,7 @@ function Charts({ slug, list, ex }: { slug: string; list: Game[]; ex: ExtrasMap 
   const xFull = (i: number) => `${fmtDate(list[i].date, lang)} ${name(list[i])} ${list[i].gf}–${list[i].ga}${list[i].xg != null ? ` · ${list[i].xgSource ?? 'Understat'} xG` : ''}`;
   const has = (v: (number | null)[]) => v.some((y) => y != null);
   const go = useOpenMatch();
-  const open = (i: number) => { const m = list[i]; if (m.id && hasDetail(m.season)) go(m.id); };
+  const open = (i: number) => { const m = list[i]; if (m.id) go(m.id); };
   const own = 'var(--cl)', opp = 'var(--ink-2)';
   const S = (k: string, n: string, color: string, v: (number | null)[], more?: Partial<Series>): Series => ({ k, name: n, color, v, ...more });
   const none = (what: string) => <Missing>{t(`${what}: not recorded for ${seasonName(season)} in this competition.`, `${what}: ไม่มีข้อมูลฤดูกาล ${seasonName(season)} ในรายการนี้`)}</Missing>;

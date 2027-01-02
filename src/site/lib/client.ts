@@ -93,7 +93,7 @@ export function load<T>(url: string): Promise<T> {
   let p = store.get(url) as Promise<T> | undefined;
   if (!p) {
     p = fetch(BASE + url).then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`, { cause: r.status });
       return r.json() as Promise<T>;
     });
     p.catch(() => store.delete(url));
@@ -101,7 +101,21 @@ export function load<T>(url: string): Promise<T> {
   }
   return p;
 }
-export const loadMatch = (id: string) => load<MatchFile>(`/data/match/${id}.json`);
+const basics = new Map<string, MatchFile>();
+/** A match with a report has its own file; the others (result only) share 16 files, see basicMatches in data.ts. */
+export async function loadMatch(id: string): Promise<MatchFile> {
+  const known = basics.get(id);
+  if (known) return known;
+  try {
+    return await load<MatchFile>(`/data/match/${id}.json`);
+  } catch (e) {
+    if (!(e instanceof Error) || e.cause !== 404 || !/^[0-9a-f]{8}$/.test(id)) throw e;
+    const m = (await load<Record<string, MatchFile>>(`/data/app/basic-${id[0]}.json`))[id];
+    if (!m) throw e;
+    basics.set(id, m);
+    return m;
+  }
+}
 export const loadPlayers = (club: string) => load<PlayerFile>(`/data/app/players-${club}.json`);
 
 const siteFile = <T,>(name: string) => load<T>(`/data/app/${name}.json`);
