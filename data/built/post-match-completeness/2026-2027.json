@@ -1,12 +1,12 @@
 {
   "season": "2026-2027",
-  "generatedAt": "2026-12-31T09:21:46+00:00",
+  "generatedAt": "2027-01-02T11:39:33+00:00",
   "source": "Opta Analyst FT fixtures reconciled with built club rows, Understat league data, FotMob details, and tactical payloads",
   "summary": {
-    "verifiedFtFixtures": 171,
+    "verifiedFtFixtures": 172,
     "xgByProvider": {
       "Understat": 79,
-      "FotMob": 92
+      "FotMob": 93
     },
     "unresolvedFixtures": 0,
     "unresolvedFields": 0
@@ -2916,6 +2916,23 @@
       "understatEligible": false,
       "xgProvider": "FotMob",
       "xgSourceURL": "https://www.fotmob.com/matches/nottingham-forest-vs-newcastle-united/3gocct",
+      "missing": [],
+      "retry": null
+    },
+    {
+      "date": "2027-01-01",
+      "home": "leeds-united",
+      "away": "everton",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "optaMatchId": "5o1jbjdl9dgssrir56ilccums",
+      "fbrefMatchId": null,
+      "fotmobMatchId": "5795600",
+      "understatEligible": false,
+      "xgProvider": "FotMob",
+      "xgSourceURL": "https://www.fotmob.com/matches/leeds-united-vs-everton/2fdf72",
       "missing": [],
       "retry": null
     }
