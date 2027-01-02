@@ -1,4 +1,4 @@
-import { Env, checkAuth, json } from '../_shared';
+import { API_SECURITY_HEADERS, Env, checkAuth, json } from '../_shared';
 
 // GET /api/img/<kv-key> — returns a stored feedback image (keys are flat:
 // fb-<uuid>.<ext>).
@@ -15,9 +15,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, params })
 
   return new Response(value as ArrayBuffer, {
     headers: {
+      ...API_SECURITY_HEADERS,
       'Content-Type': metadata?.contentType ?? 'application/octet-stream',
-      'Cache-Control': 'no-store',
-      'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; sandbox",
     },
   });
 };

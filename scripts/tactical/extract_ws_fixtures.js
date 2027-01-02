@@ -1,6 +1,7 @@
 // Extract require.config.params['args'].fixtureMatches array from a WS team page.
 // Usage: node extract_ws_fixtures.js <input.html> <output.json>
 const fs = require('fs');
+const { parseJsLiteral } = require('./parse_js_literal');
 const h = fs.readFileSync(process.argv[2], 'utf8');
 const marker = 'fixtureMatches:';
 let i = h.indexOf(marker);
@@ -20,6 +21,6 @@ for (; j < h.length; j++) {
   if (c === '[') depth++;
   else if (c === ']') { depth--; if (depth === 0) { j++; break; } }
 }
-const arr = eval('(' + h.slice(i, j) + ')');
+const arr = parseJsLiteral(h.slice(i, j));
 fs.writeFileSync(process.argv[3], JSON.stringify(arr));
 console.log('rows', arr.length);

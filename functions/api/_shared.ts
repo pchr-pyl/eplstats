@@ -6,6 +6,7 @@ export interface Env {
   ADMIN_EMAIL?: string;
   ADMIN_PASSWORD?: string;
   ADMIN_SECRET?: string;
+  VISITOR_SALT?: string;
 }
 
 // Admin auth fails CLOSED: there are no default credentials. Set ADMIN_EMAIL,
@@ -22,13 +23,20 @@ export function authConfigured(env: Env): boolean {
   return !!email && !!password && secret.length >= 16 && secret !== password;
 }
 
+export const API_SECURITY_HEADERS: Record<string, string> = {
+  'Cache-Control': 'no-store',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Referrer-Policy': 'no-referrer',
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+};
+
 export function json(body: unknown, status = 200): Response {
   return Response.json(body, {
     status,
-    headers: {
-      'Cache-Control': 'no-store',
-      'X-Content-Type-Options': 'nosniff',
-    },
+    headers: { ...API_SECURITY_HEADERS },
   });
 }
 
@@ -153,8 +161,53 @@ export function str(v: unknown, max = 4000): string | null {
   return s ? s.slice(0, max) : null;
 }
 
-/** Salt for the daily visitor hash — never the raw IP. */
-export const visitorSalt = (env: Env) => env.ADMIN_SECRET || 'eplstats-visitor-salt';
+/** Check whether an Origin or Referer URL belongs to this deployment. */
+export function isAllowedOrigin(request: Request): boolean {
+  const raw = request.headers.get('origin') ?? request.headers.get('referer');
+  if (!raw) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    return false;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (parsed.protocol === 'https:') {
+    if (host === 'eplstats.pages.dev') return true;
+    if (host.endsWith('.eplstats.pages.dev') && host.length > '.eplstats.pages.dev'.length) {
+      return true;
+    }
+    return false;
+  }
+  // Allow localhost/127.0.0.1 only when the request itself targets localhost (local dev).
+  const reqHost = new URL(request.url).hostname.toLowerCase();
+  const isLocalReq = reqHost === 'localhost' || reqHost === '127.0.0.1';
+  if (isLocalReq && (host === 'localhost' || host === '127.0.0.1')) {
+    return true;
+  }
+  return false;
+}
+
+// Per-isolate fallback salt when neither VISITOR_SALT nor ADMIN_SECRET is set
+// (e.g. local dev without secrets), avoiding a hardcoded static fallback.
+let fallbackVisitorSalt: string | null = null;
+
+/**
+ * Salt for the daily visitor hash — never the raw IP.
+ * Prefers a dedicated VISITOR_SALT secret; otherwise derives a domain-separated
+ * salt from ADMIN_SECRET via HMAC-SHA256 so ADMIN_SECRET is never concatenated
+ * directly into public hash inputs.
+ */
+export async function visitorSalt(env: Env): Promise<string> {
+  if (env.VISITOR_SALT) return env.VISITOR_SALT;
+  if (env.ADMIN_SECRET) {
+    return hmacHex(env.ADMIN_SECRET, 'eplstats-visitor-salt-v1');
+  }
+  if (!fallbackVisitorSalt) {
+    fallbackVisitorSalt = crypto.randomUUID();
+  }
+  return fallbackVisitorSalt;
+}
 
 /** YYYY-MM-DD in UTC+7 (site timezone). */
 export function thaiDate(ms = Date.now()): string {

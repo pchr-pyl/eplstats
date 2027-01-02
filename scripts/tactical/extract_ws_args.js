@@ -1,6 +1,7 @@
 // Extract require.config.params["args"] object literal from a WhoScored HTML file.
 // Usage: node extract_ws_args.js <input.html> <output.json>
 const fs = require('fs');
+const { parseJsLiteral } = require('./parse_js_literal');
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const marker = 'require.config.params["args"] =';
 let i = html.indexOf(marker);
@@ -31,7 +32,7 @@ for (let j = i; j < html.length; j++) {
 }
 if (end < 0) { console.error('end not found'); process.exit(1); }
 const literal = html.slice(i, end);
-const obj = eval('(' + literal + ')');
+const obj = parseJsLiteral(literal);
 fs.writeFileSync(process.argv[3], JSON.stringify(obj));
 console.log('wrote', process.argv[3], literal.length, 'chars');
 console.log('keys:', Object.keys(obj));
