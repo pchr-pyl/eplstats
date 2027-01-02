@@ -85,13 +85,14 @@ function Season({ data }: { data: HomeData }) {
             <span>{list.length ? (done ? t(`${goals} goals in ${done} matches`, `${goals} ประตูจาก ${done} นัด`) : t('Not played yet', 'ยังไม่แข่ง')) : want && !weeks && file.state !== 'error' ? t('Loading', 'กำลังโหลด') : t('No matches listed', 'ไม่มีรายการแข่ง')}</span>
           </p>
           <button type="button" className="dx-tool" disabled={wk >= total} onClick={() => go(wk + 1)} aria-label={t('Next matchweek', 'นัดถัดไป')}><ChevronRight size={19} aria-hidden /></button>
-          {wk !== data.week && <button type="button" className="dx-tool" onClick={() => setWk(data.week)}>{t('Latest', 'ล่าสุด')}</button>}
+          {wk !== data.week && <button type="button" className="dx-tool" onClick={() => { setWant(false); setWk(data.week); }}>{t('Latest', 'ล่าสุด')}</button>}
         </div>
       </div>
       <Recap2026Banner />
 
       <div className="dx-wrap dx-main">
-        <Standings data={data} wk={wk} setWk={go} weeks={weeks} />
+        {/* Untouched, the table is the live one, including a part-played matchweek; it needs no replay file. */}
+        <Standings data={data} wk={want ? wk : total} setWk={go} weeks={weeks} />
         <Leaders data={data} />
       </div>
       <Summary data={data} />
